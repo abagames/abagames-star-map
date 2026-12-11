@@ -529,7 +529,8 @@
     "catalog-8fba9ee433696021",
     "catalog-cce48e4d55a563f6",
     "catalog-ff06ffdfa4b70b45",
-    "catalog-35bbd6ba487ed35d"
+    "catalog-35bbd6ba487ed35d",
+    "catalog-ee51e09e5ff9c898"
   ],
   "source_snapshot": "sources/mechanics-stage1-survey.json",
   "scope": "未着手525候補の資料経路・初期文書調査。共通profile確認と17セクションへの構造化は別の未完了作業。取得のみの行を読解済みと数えない。",
@@ -230072,6 +230073,389 @@
               "execution": "not_attempted",
               "remaining_work": [
                 "面ごとの敵・boss・仕掛けの個々、乱数分布、実行・戦略は後段"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target_id": "catalog-ee51e09e5ff9c898",
+      "reviewed_at": "2026-12-11",
+      "source_ids": [
+        "s-ba60824780d40e4e22e1",
+        "s-47358f36b2d515531c4d",
+        "s-57f91081ff25b98b818b",
+        "s-43055957b5f00f70a1c4"
+      ],
+      "review_scope": "source_acquisition_only",
+      "observations": [],
+      "stage1_status": "started",
+      "required_slot_review": "not_completed",
+      "second_read": "not_completed",
+      "atlas_profile_status": "not_assessed",
+      "execution": "not_attempted",
+      "source_route_problems": [],
+      "remaining_work": [
+        "資料の取得・入口確認まで。8カテゴリ/15slotの主要効果の構造化と第二読は後続のreviewに記録。"
+      ],
+      "subsequent_reviews": [
+        {
+          "reviewed_at": "2026-12-11",
+          "review_scope": "complete_game_update_source_read",
+          "source_ids": [
+            "s-ba60824780d40e4e22e1",
+            "s-47358f36b2d515531c4d"
+          ],
+          "observation_kind": "implemented",
+          "status": "explicit",
+          "scope": "固定commit 48d3526のdocs/dawn-line/sim.js（C・create・step・drift・道の生成）と、game.jsの入力からstepへの接続とseedを読解。場面ごとの地形と物、描画・音・bot・検査道具・実行は範囲外。所見は同じ読解から作る型付き記録の項目を要約したもの。",
+          "required_slots": [
+            {
+              "name": "gameplay_mappings",
+              "status": "read_unstructured",
+              "observation": "stepへの入力は{steer −1〜1, brake}だけ。keyboard（←→/AD、毎秒7で寄る）、touchの左の横すべり、gamepadの左stick（比例）とd-padがsteer。Space・Z・X・↓・Shift、touchの右、padのbuttonがairbrake。driftはairbrakeを短く叩いてsteerする組み合わせ。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "functional_actions",
+              "status": "read_unstructured",
+              "observation": "zoneの速さでの自動の前進、steer（機首の回転、慣性あり）、airbrake（0.9倍へ減速しgripを増す）、drift（短い叩きとsteerで入り、深い角では道に沿って回り続ける）。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "main_interactions",
+              "status": "read_unstructured",
+              "observation": "壁に急な角度で当たるとenergyを角度で6〜30失い跳ね返って0.8倍に減速、浅いと滑って毎秒12、押し当てると毎秒20。どれもstreakが0。padは加速0.22・点・zone時計0.4秒。steerで抑えられない角ほどdriftの減りがなくなり、cleanなdriftは点・energy+6・加速。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "ongoing_relationships",
+              "status": "read_unstructured",
+              "observation": "機体の位置は道に沿った座標で、padは道の直線か緩い曲がりに付く。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "same_instance_changes",
+              "status": "read_unstructured",
+              "observation": "同じinstanceの役割が変わる処理はない。driftは機体のstate。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "main_state_categories",
+              "status": "read_unstructured",
+              "observation": "得点、energy、zone、zone時計、速さ、boost、距離、横の位置、機首と進む向き、drift、streak、zoneが無傷か、周回、曲がりのきつさ、高速の補助、コース。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "inputs_outputs_consumption",
+              "status": "read_unstructured",
+              "observation": "zoneの速さとの比でenergyが増減、夜明けの残りenergy→1につき2000点、距離→点（streakの倍率）。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "space_and_persistence",
+              "status": "read_unstructured",
+              "observation": "ルールは道の空間（距離と±12mの横の位置）。3Dで描くが高さと地形はルールに入らない。残るものはない。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "time_and_timing",
+              "status": "read_unstructured",
+              "observation": "1/120秒のstep。zone 10秒、driftの合図は0.25秒以内の離しと0.2秒の猶予、cleanなdriftは0.6秒以上、padは0.3秒に1回。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "score_triggers",
+              "status": "read_unstructured",
+              "observation": "距離、zoneの通過（無傷なら追加）、pad、cleanなdrift、夜明けの残りenergy。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "score_modifiers",
+              "status": "read_unstructured",
+              "observation": "距離の点×(1+0.1×streak)。zone・pad・driftの点は(zone+1)倍。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "structure",
+              "status": "read_unstructured",
+              "observation": "1回のrun。コースの場面を周回する1本の道で、zone 100の夜明けで終わる。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "advancement",
+              "status": "read_unstructured",
+              "observation": "10秒（padで縮む）ごとにzoneが上がり、zone 100で完了。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "difficulty",
+              "status": "read_unstructured",
+              "observation": "速さが60+6×zone。周回ごとに曲がりがきつく（最小0.4倍）、zone 50から高速の補助が強まる。道はseed 3の固定で毎回同じ。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            },
+            {
+              "name": "termination_and_penalties",
+              "status": "read_unstructured",
+              "observation": "energy 0で終わり、zone 100で完了。壁とbrakeはenergyを減らすだけで終わらせない。",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-ba60824780d40e4e22e1",
+                  "location": "docs/dawn-line/sim.js:whole file"
+                },
+                {
+                  "source_id": "s-47358f36b2d515531c4d",
+                  "location": "docs/dawn-line/game.js:readInput/newState"
+                }
+              ]
+            }
+          ],
+          "second_read": {
+            "status": "not_completed",
+            "scope": "型付き記録との必要slot第二読は後続のstructured_followupsに記録。"
+          },
+          "atlas_profile_status": "not_assessed",
+          "execution": "not_attempted",
+          "remaining_work": [
+            "型付き記録と採用Pointer/claimへ接続",
+            "原資料との必要slot第二読"
+          ],
+          "timing": {
+            "first_read_start_utc": null,
+            "first_read_end_utc": null,
+            "note_writing_start_utc": null,
+            "note_writing_end_utc": null
+          },
+          "structured_followups": [
+            {
+              "reviewed_at": "2026-12-11",
+              "review_scope": "stage1_core_typed_connection",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d",
+                "s-57f91081ff25b98b818b",
+                "s-43055957b5f00f70a1c4"
+              ],
+              "scope": "保存source主要15項目型接続。",
+              "structured_record_path": "games/mechanics/dawn-line/web-7d582986-standard.json",
+              "stage1_status": "required_items_incomplete",
+              "second_read": {
+                "status": "not_completed",
+                "scope": "原資料Pointer/role/残留照合は継続"
+              },
+              "atlas_profile_status": "incomplete",
+              "execution": "not_attempted",
+              "remaining_work": [
+                "全15slot原資料第二読"
+              ]
+            },
+            {
+              "reviewed_at": "2026-12-11",
+              "review_scope": "stage1_core_typed_second_read",
+              "source_ids": [
+                "s-ba60824780d40e4e22e1",
+                "s-47358f36b2d515531c4d",
+                "s-57f91081ff25b98b818b",
+                "s-43055957b5f00f70a1c4"
+              ],
+              "scope": "保存source主要15項目全15slot第二読。",
+              "structured_record_path": "games/mechanics/dawn-line/web-7d582986-standard.json",
+              "stage1_status": "required_items_confirmed",
+              "second_read": {
+                "status": "completed",
+                "scope": "主要15項目Pointer/claim原資料照合"
+              },
+              "atlas_profile_status": "eligible",
+              "execution": "not_attempted",
+              "remaining_work": [
+                "場面ごとの地形と物、道の生成の分布、実行・戦略は後段"
               ]
             }
           ]

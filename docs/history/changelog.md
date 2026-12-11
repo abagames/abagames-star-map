@@ -152,3 +152,12 @@ actor・targetがともにnullの相互作用のうち、効果がentity 1つだ
 - **テスト**：検査、Python 3本、ブラウザ10本が通った。
 
 著者の判断（「1. ok 2. ok 3. タグ無しで良い」）で、公開年を2026年と確定し、年代台帳に`author_reported`の行を足した（推定の行は根拠の履歴として残す）。3つの船と通常の順・REVERSEを1つのvariantにまとめること、著者のタグを付けないことも、そのままとした。
+
+## DAWN LINEの追加
+
+著者の指示（「同様に以下を追加」）で、agentic-gamedev-gamesの夜の反重力レースDAWN LINEを、SWATH・EMBER HAWKと同じ手順で加えた。カタログではbrowserの先頭（EMBER HAWKの前）に置き、Mechanicsにも載せた。カタログのスナップショット日は2026-12-11。
+
+- **年代**：DAWN LINEを加えたコミット（9f42d5c）の年から、公開年を2026年と推した（`inferred`）。著者は公開年を個別に述べていない。
+- **記録**：固定commit 48d3526の`docs/dawn-line/sim.js`（rulesの全体）と`game.js`の入力接続を読み、[記録](../../games/mechanics/dawn-line/README.md)（`dawn-line` / `web-7d582986-standard`）を書いた。主要15項目を原資料との第二読で確認した。役割の変化はない（`known_absent`）。3つのコースは同じルールの設定として1つのvariantにした（調査者の案）。著者のタグは付けていない。
+- **Atlasの変化**：524 variant・514作品。群の数と構成（h0.64は41、h0.73は54、h0.76は54）、確かさ、確かな群の名前は変わらず、DAWN LINEはどの群にも入らない。似ている作品3本が変わった作品はない（523中0）。DAWN LINEから最も近いのはDRAFT LINE（0.782）、次にCAR GATE（0.812）、Urban Drivin'（0.812）で、近い作品の閾値0.7より遠いので「近い作品なし」になる。
+- **テスト**：検査、Python 3本、ブラウザ10本が通った。
