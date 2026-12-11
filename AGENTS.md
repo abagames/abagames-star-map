@@ -1,102 +1,103 @@
-# エージェント向けの手順
+# Instructions for agents
 
-このリポジトリで作業するエージェントの入口。星図アプリの説明と設計判断は [README.md](README.md) と [DESIGN.md](DESIGN.md)、Mechanicsビューの仕様は [docs/atlas-spec.md](docs/atlas-spec.md)、経過の記録は [docs/history/](docs/history/README.md)、メカニクス記録の規則は [games/mechanics/README.md](games/mechanics/README.md) と [games/mechanics-data-plan.md](games/mechanics-data-plan.md) が正本で、ここは作業の順番と、間違えやすい点だけをまとめる。
+The entry point for agents working in this repository. The canonical sources are: [README.md](README.md) and [DESIGN.md](DESIGN.md) for the star map app and its design decisions, [docs/atlas-spec.md](docs/atlas-spec.md) for the specification of the Mechanics view, [docs/history/](docs/history/README.md) for the history, and [games/mechanics/README.md](games/mechanics/README.md) and [games/mechanics-data-plan.md](games/mechanics-data-plan.md) for the rules of the mechanics records. This page only sums up the order of work and the points that are easy to get wrong.
 
-## このリポジトリの位置づけ
+## What this repository is
 
-- 著者のナレッジベース（KB、`abagames-knowledge-base` の `main` be47ee6）の `work-star-map/` から独立した。星図の入力は、分離以降ここが正本である。
-  - `sources/abagames_games.csv`：作品カタログ（星図の作品一覧）
-  - `games/chronology.csv`：年代台帳（Timelineの年）
-  - `games/mechanics/`：メカニクス調査記録（Mechanicsビュー）
-- KB側の同じファイルは分離時点の記録で、ここから自動では同期しない。KBへ戻すかどうかは著者が決める。
-- 古い記録が根拠として引くKBのページ（11件）は [sources/kb-origin-paths.json](sources/kb-origin-paths.json) に列挙してあり、検査はこの11件だけを手元にファイルがなくても通す。新しい記録はこのリポジトリ内のファイルかURLを根拠にし、この一覧には足さない。
-- `docs/history/` の記録（試行の報告、点検、変更の記録）の数字やパスは、今の状態に合わせて書き換えない。そこに出てくる `work-star-map/X` は、今の `X` に当たる。
+- It was separated from `work-star-map/` in the author's knowledge base (KB, `abagames-knowledge-base` `main` be47ee6). Since the separation, this repository is the canonical source of the star map's inputs.
+  - `sources/abagames_games.csv`: the catalog of works (the star map's list of works)
+  - `games/chronology.csv`: the chronology ledger (the years in Timeline)
+  - `games/mechanics/`: the mechanics survey records (the Mechanics view)
+- The same files on the KB side are the record at the time of separation and are not synced from here automatically. Whether to bring changes back to the KB is the author's decision.
+- The KB pages (11) that old records cite as evidence are listed in [sources/kb-origin-paths.json](sources/kb-origin-paths.json), and the checks let only these 11 pass without a local file. New records cite files in this repository or URLs as evidence and are not added to this list.
+- The numbers and paths in the records of `docs/history/` (trial reports, audits, changelog) are not rewritten to match the present state. A `work-star-map/X` there corresponds to today's `X`.
 
-## 守ること
+## Rules
 
-- **根拠と解釈を分ける。** 確認した事実、著者の言明（原文の引用）、推定を区別する。`(inferred)`・`(unverified)` のラベルは外さない。分からないことは埋めずに「不明」「未確認」と書く。
-- **著者が決めること**：
-  - 語彙（`vocabulary.json`）の追加・変更
-  - variantを分けるかどうか
-  - 資料にない公開年
-  - 対象外（out_of_scope）にすること
-  - Atlasの重みや生成方式の変更
-  - KBへ戻すかどうか
+- **Keep evidence and interpretation apart.** Distinguish confirmed facts, the author's statements (quoted), and inferences. Do not remove the `(inferred)` and `(unverified)` labels. Do not fill in what is not known; write "unknown" or "unconfirmed".
+- **The author decides**:
+  - additions to and changes of the vocabulary (`vocabulary.json`)
+  - whether to split variants
+  - publication years not in the sources
+  - putting a work out of scope (out_of_scope)
+  - changes to the Atlas weights or generation method
+  - whether to bring changes back to the KB
 
-  エージェントは案と根拠を示し、決めない。
-- **variantの規則**（著者）：難度だけが違う設定はvariantにしない。1つのvariantの設定状態として記録する。終了条件・行動・入力などのルールが違うときだけ分ける。
-- 正本のJSON（`stage1-*.json`、`registry.json`、記録）は手で直接直す。作業用の一時スクリプトの出力を正本として再実行しない。例外は `scripts/sync-ledgers.py` で、カタログに合わせた台帳の行の追加・照合値（ハッシュ、行番号、読み直した記録の `record_ids`）の更新だけを行う。JSONは `json.dumps(data, ensure_ascii=False, indent=2) + '\n'` の形式を保つ。
-- 著者に頼まれない限り、push・公開・タグ付けはしない。
-- **Markdownに日付を書かない**（著者の方針）：作業日、判断の日付、`updated:` を書かない。いつ変えたかはgitの履歴に残る。ゲームの公開年、資料の日付、カタログのスナップショット日（`--snapshot`）は書いてよい。年代台帳（CSV）や記録（JSON）の日付の欄は、これまでどおり埋める。
+  The agent shows proposals and their basis, and does not decide.
+- **The variant rule** (the author's): settings that differ only in difficulty are not variants. Record them as setting states of one variant. Split only when the rules differ, such as end conditions, actions or inputs.
+- Edit the canonical JSON (`stage1-*.json`, `registry.json`, records) directly by hand. Do not re-run the output of a temporary work script as canonical. The exception is `scripts/sync-ledgers.py`, which only adds ledger rows to match the catalog and updates the check values (hashes, row numbers, and the `record_ids` of records that were read again). Keep JSON in the format `json.dumps(data, ensure_ascii=False, indent=2) + '\n'`.
+- Do not push, publish or tag unless the author asks.
+- **Write Markdown in English.** The JSON records and the ledgers keep their existing language.
+- **Do not write dates in Markdown** (the author's policy): no work dates, no dates of decisions, no `updated:`. When something changed is in the git history. Publication years of games, dates of sources and the catalog snapshot date (`--snapshot`) may be written. The date fields of the chronology ledger (CSV) and the records (JSON) are filled as before.
 
-## 環境
+## Environment
 
-- 閲覧とブラウザテストは、リポジトリのルートで `python3 -m http.server 8765 --bind 127.0.0.1` を起動し、`http://127.0.0.1:8765/` を開く。ハッシュの照合に `crypto.subtle` を使うため、`127.0.0.1` で開くこと。
-- Pythonは標準ライブラリだけで動く。例外は射影（`scripts/build-atlas-layout.py`）で、`uv run --no-project` で版を固定して実行する（コマンドはREADMEの「Mechanicsのデータ生成」）。サンドボックスでは `UV_CACHE_DIR` を書ける場所にする。プロジェクトへpipで入れない。
-- ブラウザテストと色の生成にはPlaywrightとChromiumを使う。別の場所に導入済みなら、`STAR_MAP_PLAYWRIGHT` にモジュールのパスを渡す。画像のキャッシュは `STAR_MAP_IMAGE_CACHE`（既定は `/tmp/aba-star-map-image-cache`）。
-- 著者の手元（WSL）での実例：
-  - Playwrightは `STAR_MAP_PLAYWRIGHT=/home/cs8k/github/agentic-gamedev-games/node_modules/playwright`。そのchromiumは `~/.cache/ms-playwright` にある。
-  - Claude Codeのサンドボックスでは、コマンドごとにネットワークが分かれる。HTTPサーバーとテストは同じコマンドの中で起動する。サンドボックス内では外部画像の取得が遮断される。
-  - `STAR_MAP_IMAGE_CACHE` と `UV_CACHE_DIR` は `$TMPDIR` の下にする。
-- `tests/mechanics.cjs` は、外部画像が読めない環境を前提にしている。外部画像が読めるとcanvasが汚染されて失敗する。テストが `tests/*.png` を書き換えた場合は、意図した更新でなければ元に戻す。
-- 一連のコマンドをパイプでつなぐときは `set -o pipefail` を付ける。`build-atlas.py` が失敗しても、後段の射影が古いデータで動いてしまうのを防ぐため。
+- For viewing and browser tests, start `python3 -m http.server 8765 --bind 127.0.0.1` at the repository root and open `http://127.0.0.1:8765/`. Hash checks use `crypto.subtle`, so open it at `127.0.0.1`.
+- Python runs on the standard library only. The exception is the projection (`scripts/build-atlas-layout.py`), run with pinned versions by `uv run --no-project` (the command is in the README's "Generating the Mechanics data"). In a sandbox, point `UV_CACHE_DIR` to a writable place. Do not pip-install into the project.
+- Browser tests and colour generation use Playwright and Chromium. If they are installed elsewhere, pass the module path in `STAR_MAP_PLAYWRIGHT`. The image cache is `STAR_MAP_IMAGE_CACHE` (default `/tmp/aba-star-map-image-cache`).
+- An example from the author's machine (WSL):
+  - Playwright is `STAR_MAP_PLAYWRIGHT=/home/cs8k/github/agentic-gamedev-games/node_modules/playwright`. Its Chromium is in `~/.cache/ms-playwright`.
+  - In the Claude Code sandbox the network is separate for each command. Start the HTTP server and the tests in the same command. Fetching external images is blocked inside the sandbox.
+  - Put `STAR_MAP_IMAGE_CACHE` and `UV_CACHE_DIR` under `$TMPDIR`.
+- `tests/mechanics.cjs` assumes an environment where external images cannot be loaded. If external images load, the canvas is tainted and it fails. If the tests rewrite `tests/*.png`, put them back unless the update was intended.
+- When chaining commands with pipes, add `set -o pipefail`. This keeps the projection from running on stale data after `build-atlas.py` fails.
 
-## 検査（変更の最後に必ず実行し、終了コードを確認する）
+## Checks (always run at the end of a change, and check the exit codes)
 
 ```sh
 python3 scripts/check-game-chronology.py
 python3 scripts/check-stage1-survey.py
 python3 scripts/check-game-mechanics.py --self-test
 python3 scripts/check-stage1-research.py --self-test
-python3 scripts/sync-ledgers.py   # 書き込まずに照合する。「in step」以外なら対処する
+python3 scripts/sync-ledgers.py   # checks without writing; act on anything other than "in step"
 python3 tests/data-update.py
 python3 tests/ledger-sync.py
 python3 tests/atlas-build.py
-# 下はHTTPサーバーを同じシェルで起動してから実行する
+# run the following after starting the HTTP server in the same shell
 for t in tests/*.cjs; do node "$t" || echo "FAIL $t"; done
 ```
 
-## 作品を追加する
+## Adding a work
 
-新しいゲームを1つ加える手順。複数を加えるときも、作品ごとに1〜3を済ませてから4〜6を1回だけ行う。
+The steps for adding one new game. When adding several, finish 1–3 for each work, then do 4–6 once.
 
-カタログに行を足して `update.py` を実行すれば、Categories・Timelineには出る。台帳の決まった更新は `scripts/sync-ledgers.py` が行う（`update.py` から呼ばれる）。
+Add a row to the catalog and run `update.py`, and the work appears in Categories and Timeline. `scripts/sync-ledgers.py` does the fixed ledger updates (it is called from `update.py`):
 
-- 年代台帳に、年が未確認の行を足す。
-- 対象台帳に未着手の候補と追加の履歴を足す。
-- 配置CSV、台帳の行番号、`seed_files` のハッシュを更新する。
+- Adds a row with an unconfirmed year to the chronology ledger.
+- Adds a not-started candidate and an addition history entry to the target ledger.
+- Updates the placement CSV, the ledger row numbers and the `seed_files` hashes.
 
-作品の削除、題名・リンクの変更（work IDが変わる）は、報告するだけで書き換えない（「decide:」の行）。どう扱うかは著者に確かめる。
+Removing a work, or changing a title or link (which changes the work ID), is only reported, not rewritten (the "decide:" lines). Ask the author how to handle it.
 
-### 1. カタログ
+### 1. Catalog
 
-1. 著者の上流CSV（games-web-pages）にその作品の行があれば、その値に合わせる。
-2. `sources/abagames_games.csv` に行を加える。列は `title,image_url,link_url,link_type,platform_name`。
-   - `link_type` は `play` か `detail`。
-   - URLがなければ `undefined` と書く。
-   - 並び順は上流に合わせる。
-3. work IDは `sha256(title + "\0" + link_url)` の先頭16桁。題名かリンクを変えるとIDが変わる。
+1. If the author's upstream CSV (games-web-pages) has a row for the work, match its values.
+2. Add a row to `sources/abagames_games.csv`. The columns are `title,image_url,link_url,link_type,platform_name`.
+   - `link_type` is `play` or `detail`.
+   - Write `undefined` when there is no URL.
+   - Follow the upstream order.
+3. The work ID is the first 16 hex digits of `sha256(title + "\0" + link_url)`. Changing the title or link changes the ID.
 
-### 2. 星図データと色
+### 2. Star map data and colour
 
 ```sh
-python3 scripts/update.py --snapshot YYYY-MM-DD   # YYYY-MM-DD はカタログを更新した日
+python3 scripts/update.py --snapshot YYYY-MM-DD   # YYYY-MM-DD is the day the catalog was updated
 ```
 
-- `sync-ledgers.py` で台帳をそろえてから、`data/works.json` と `data/colors.json` を作る。失敗したら、台帳も含めて元に戻す。
-- 画像の取得にネットワークが要る。
-- この時点で、Categories・Timelineに新しい作品が出る（年は未確認）。Mechanicsには、調査済みでない作品として出る。
+- It aligns the ledgers with `sync-ledgers.py`, then builds `data/works.json` and `data/colors.json`. On failure it rolls back, ledgers included.
+- Fetching images needs the network.
+- At this point the new work appears in Categories and Timeline (year unconfirmed). In Mechanics it appears as a work not yet surveyed.
 
-### 3. 年代
+### 3. Chronology
 
-1. 自動で足された行（`<work_id>:release`、`certainty=unknown`）は残し、根拠のある年の行を別に加える。追加したPARALLAXIAなどの行が手本になる。
-   - `record_id` は `<work_id>:<出来事>`。
-   - `catalog_member` は `true`。
-   - 根拠は `source_url` に書く（ソースを追加したコミットなど）。
-   - `kb_path` と `kb_status` は空にする。
-   - コミット日から推した年は `certainty=inferred` とし、`basis` に `(inferred)` を書く。著者が年を述べたときは、原文を添えて `author_reported` の行を別に加える。推定の行は根拠の履歴として残す。
-   - 資料から年が分からなければ、行を足さずに著者に確かめる。
-2. 台帳と星図データを作り直す。
+1. Keep the automatically added row (`<work_id>:release`, `certainty=unknown`) and add separate rows with an evidenced year. The added PARALLAXIA rows and similar are examples.
+   - `record_id` is `<work_id>:<event>`.
+   - `catalog_member` is `true`.
+   - Put the evidence in `source_url` (such as the commit that added the source).
+   - Leave `kb_path` and `kb_status` empty.
+   - A year inferred from a commit date gets `certainty=inferred`, with `(inferred)` in `basis`. When the author states the year, add a separate `author_reported` row with the author's words. Keep the inferred row as the history of the evidence.
+   - If the sources do not tell the year, do not add a row; ask the author.
+2. Rebuild the ledgers and the star map data.
 
    ```sh
    python3 scripts/sync-ledgers.py --write
@@ -104,69 +105,69 @@ python3 scripts/update.py --snapshot YYYY-MM-DD   # YYYY-MM-DD はカタログ�
    python3 scripts/build-data.py --snapshot YYYY-MM-DD
    ```
 
-### 4. メカニクス調査（Mechanicsビューに載せる場合）
+### 4. Mechanics survey (to show the work in the Mechanics view)
 
-調査範囲は [第1段階・Atlas共通チェック表](games/mechanics-data-plan.md#第1段階atlas共通チェック表) の15項目。手順は同じ文書の「調査手順」に従う。手本には最近の記録 [PARALLAXIA](games/mechanics/parallaxia/README.md) を使い、`parallaxia` / `catalog-cce48e4d55a563f6` で各ファイルを検索すると、同じ形の項目が見つかる。
+The survey scope is the 15 items of [the stage 1 Atlas common check table](games/mechanics-data-plan.md#stage-1-atlas-common-check-table). Follow the "Survey procedure" in the same document. Use the recent record [PARALLAXIA](games/mechanics/parallaxia/README.md) as the example: searching each file for `parallaxia` / `catalog-cce48e4d55a563f6` finds items of the same shape.
 
-1. **対象台帳** `games/mechanics/stage1-targets.json`：`sync-ledgers.py` が足した候補（`target_id: "catalog-<work_id>"`、`not_started`）の `stage1_status` を `started` にする。
-2. **資料の保存**：ゲームのリポジトリをローカルにクローンし、記録の根拠にするファイルを固定コミットで保存する。
+1. **Target ledger** `games/mechanics/stage1-targets.json`: set the `stage1_status` of the candidate added by `sync-ledgers.py` (`target_id: "catalog-<work_id>"`, `not_started`) to `started`.
+2. **Keep the sources**: clone the game's repository locally and keep the files the record is based on at a fixed commit.
 
    ```sh
    python3 scripts/add-survey-sources.py --target-id catalog-<work_id> --title TITLE --locator <link_url> \
-     --repo-url https://github.com/abagames/<repo> --repo-dir <clone> --revision <40桁のcommit> \
+     --repo-url https://github.com/abagames/<repo> --repo-dir <clone> --revision <40-digit commit> \
      --date YYYY-MM-DD <path> [<path> ...] --write
    ```
 
-   - 資料のsnapshot（sources、route、取得の履歴）と、調査ノートの取得段階の項目を更新する。
-   - 実装は `--kind source_code`（既定）、README等は `--kind documentation`。
-3. **コード読解の記録** `games/mechanics/stage1-survey-notes.json`：
-   - その作品のnoteの `subsequent_reviews` に `review_scope: "complete_game_update_source_read"` を加える。
-   - 15 slotそれぞれに `status: "read_unstructured"`・観察・`source_ids`・位置を書く。
-4. **型付き記録**：
-   - 記録は `games/mechanics/<game_id>/<variant_id>.json`。
-     - `game_id` は恒久の短い名前で、題名から自動では作らない。
-     - `variant_id` は `<platform>-<主要ソースのsha256先頭8桁>-<mode>` の形（例：`web-de55229d-standard`）。
-   - 同じディレクトリに `README.md`（100〜200字の要約と記録の一覧）を置く。
-   - `registry.json` の `works` に、作品・variant・`catalog_work_ids`・同一性の根拠を加える。
-   - 語彙は `vocabulary.json` の現行版だけを使う。足りない分類があれば、作業を止めて著者に提案する。
-5. **項目別チェック** `games/mechanics/stage1-checks.json`：
-   - `variants` に、`record_path`・8カテゴリ15 slotの採用Pointer・`record_ids`・`claim_ids`・第二読を書く。
-   - 記録を書いた後や直した後は、原資料と読み比べてから、照合値を更新する。`record_sha256` と、slotの `record_ids` が記録の項目と合うように書き直される。
+   - It updates the source snapshot (sources, route, fetch history) and the fetch-stage items of the survey notes.
+   - Implementation is `--kind source_code` (the default); README and similar are `--kind documentation`.
+3. **Record of the code reading** `games/mechanics/stage1-survey-notes.json`:
+   - Add `review_scope: "complete_game_update_source_read"` to that work's note's `subsequent_reviews`.
+   - For each of the 15 slots, write `status: "read_unstructured"`, the observation, `source_ids` and locations.
+4. **Typed record**:
+   - The record is `games/mechanics/<game_id>/<variant_id>.json`.
+     - `game_id` is a permanent short name, not made from the title automatically.
+     - `variant_id` has the form `<platform>-<first 8 hex digits of the main source's sha256>-<mode>` (for example `web-de55229d-standard`).
+   - Put a `README.md` in the same directory (a summary of about 100–200 characters and the list of records).
+   - Add the work, variant, `catalog_work_ids` and identity basis to `works` in `registry.json`.
+   - Use only the current version of `vocabulary.json`. If a classification is missing, stop and propose it to the author.
+5. **Per-item checks** `games/mechanics/stage1-checks.json`:
+   - In `variants`, write `record_path`, the adopted Pointers of the 15 slots in 8 categories, `record_ids`, `claim_ids` and the second read.
+   - After writing or fixing a record, compare it with the primary sources, then update the check values. `record_sha256`, and the slots' `record_ids` so that they match the record's items, are rewritten.
 
      ```sh
      python3 scripts/sync-ledgers.py --write --reviewed games/mechanics/<game_id>/<variant_id>.json
      ```
 
-   - `--reviewed` を付けない限り、変わった記録は「decide:」として報告されるだけで、照合値は変わらない。`record_ids` が記録と食い違うと、Atlasはそのvariantを `check_selection_mismatch` として落とす。`check-stage1-research.py` もこれを検出する。
-   - role_transitionsの除外は行番号で指定されているので、記録の行は末尾に足す。
-6. **台帳の更新**：原資料との第二読を終えたら、対象の `stage1_status` を `required_items_confirmed` にし、`record_paths` と `stop_reason`（確認した範囲と残した範囲）を書く。
-7. 検査の4本を通す。
+   - Without `--reviewed`, a changed record is only reported as "decide:" and the check values do not change. If `record_ids` disagree with the record, the Atlas drops that variant as `check_selection_mismatch`. `check-stage1-research.py` also detects it.
+   - The role_transitions exclusions are given by row number, so add record rows at the end.
+6. **Ledger update**: after the second read against the primary sources, set the target's `stage1_status` to `required_items_confirmed` and write `record_paths` and `stop_reason` (what was confirmed and what was left).
+7. Pass the 4 checks.
 
-### 5. Atlasの再生成
+### 5. Regenerating the Atlas
 
-READMEの「Mechanicsのデータ生成」の3コマンドを順に実行し、`tests/atlas-build.py` を通す。
+Run the 3 commands of the README's "Generating the Mechanics data" in order, and pass `tests/atlas-build.py`.
 
-射影は全体を引き直すので、既存作品の位置も動く。次の変化を数えて報告する。
+The projection is redrawn as a whole, so the positions of existing works move too. Count and report these changes:
 
-- 群の数と構成
-- 確かな群の名前
-- 「似ている作品」上位3本が変わった作品の数
-- 新しい作品から最も近い作品とその距離
+- the number and composition of groups
+- the names of the stable groups
+- the number of works whose top 3 "similar works" changed
+- the nearest work to the new work and its distance
 
-### 6. テストと記録
+### 6. Tests and the record
 
-- テストの件数は、データから読む（`tests/expected.cjs`）ので直さない。
-- 全テストを通す。
-- [docs/history/changelog.md](docs/history/changelog.md) の末尾に節を足し、次を書く。
-  - 何を加えたか
-  - 著者の判断（原文を添える）
-  - 上の変化の数
-  - テストの結果
+- The test counts are read from the data (`tests/expected.cjs`), so do not edit them.
+- Pass all tests.
+- Add a section to the end of [docs/history/changelog.md](docs/history/changelog.md) with:
+  - what was added
+  - the author's decisions (with the author's words)
+  - the counts of change above
+  - the test results
 
-## 対象外にすること
+## Out of scope
 
-上の手順は、新しい作品を星図に加える作業だけを扱う。次の作業は別の作業として、著者が頼んだときに行う。
+The steps above cover only adding new works to the star map. The following are separate work, done when the author asks:
 
-- 調査範囲の拡張（全敵・全stage、因果、ハードウェアの特徴）
-- 語彙やtokenの見直し
-- ビューアの機能追加
+- widening the survey scope (all enemies and stages, causality, hardware affordances)
+- revising the vocabulary or tokens
+- adding viewer features

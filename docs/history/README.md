@@ -1,37 +1,37 @@
-# 経過の記録
+# History
 
-星図とAtlasを作ってきた過程の記録の索引。ここにある文書は日付を除いて元のまま残し、数字やパスを今の状態に合わせて書き換えない。著者の判断の原文と、その根拠になった集計はここにある。今の仕様と手順は、次の文書にある。
+The index of the records of how the star map and the Atlas were built. The documents here are kept as they were, except for dates; their numbers and paths are not rewritten to match the present state. The author's decisions and the counts they were based on are here. The current specification and procedures are in these documents:
 
-- [README](../../README.md)：起動、構成、検証、データ生成
-- [DESIGN.md](../../DESIGN.md)：設計判断
-- [Atlasの仕様](../atlas-spec.md)：Mechanicsビューのデータ生成と表示
-- [メカニクスデータ拡充方針](../../games/mechanics-data-plan.md)と[メカニクス記録の入口](../../games/mechanics/README.md)：調査と記録の規則
+- [README](../../README.md): start-up, structure, checks, data generation
+- [DESIGN.md](../../DESIGN.md): design decisions
+- [Atlas specification](../atlas-spec.md): data generation and display of the Mechanics view
+- [Mechanics data plan](../../games/mechanics-data-plan.md) and [the mechanics records entry](../../games/mechanics/README.md): rules of the survey and the records
 
-## 文書
+## Documents
 
-| 文書 | 内容 |
+| Document | Contents |
 | --- | --- |
-| [変更の記録](changelog.md) | カタログの追加、記録の直し、tokenの版ごとの変化の数（以前はREADMEにあった節） |
-| [メカニクス初期試行](mechanics-pilot.md) | 3作品・6 variantで記録の形と検査を試した結果 |
-| [Atlasの拡張案と試行](atlas-plan-and-trials.md) | Mechanicsビューの当初の設計案と、試行1〜3の報告・著者の判断 |
-| [Atlasのtoken点検](atlas-token-audits.md) | 不適切・自明なtokenの点検と、見落としの点検 |
+| [Changelog](changelog.md) | Catalog additions, record fixes, and the counts of change for each token version (a section formerly in the README) |
+| [Mechanics pilot](mechanics-pilot.md) | The results of trying the record format and checks on 3 works and 6 variants |
+| [Atlas plan and trials](atlas-plan-and-trials.md) | The original design plan of the Mechanics view, the reports of trials 1–3, and the author's decisions |
+| [Atlas token audits](atlas-token-audits.md) | The audit of unsuitable and self-evident tokens, and the audit of omissions |
 
-第1段階調査の最終の到達状態は[第1段階調査記録](../../games/mechanics-stage1.md)にある。調査の作業ログと引き継ぎ文書は、KBの `archive/` に残っている（このリポジトリにはない）。
+The final state reached by the stage 1 survey is in [the stage 1 survey record](../../games/mechanics-stage1.md). The survey's work logs and handoff documents remain in the KB's `archive/` (not in this repository).
 
-## 経過の順
+## In order
 
-古い順に並べる。
+Oldest first.
 
-| 出来事 | 記録 |
+| Event | Record |
 | --- | --- |
-| 原カタログ513行で星図（Star）を作る | [DESIGN.md](../../DESIGN.md) |
-| 9作品を追加。Timelineを加える | [変更の記録](changelog.md)、[DESIGN.md](../../DESIGN.md) |
-| メカニクス記録の初期試行。Atlasの拡張案 | [初期試行](mechanics-pilot.md)、[拡張案](atlas-plan-and-trials.md#aba-games-atlas-ビューア拡張案) |
-| 全ゲームの第1段階調査 | [第1段階調査記録](../../games/mechanics-stage1.md) |
-| 試行1：特徴・距離・近傍 | [試行1](atlas-plan-and-trials.md#atlas-試行1の報告特徴距離近傍) |
-| 試行2：射影とAxes。Mechanics / Axesビューの初版 | [試行2](atlas-plan-and-trials.md#atlas-試行2の報告射影とaxes) |
-| 試行3：群と孤立度。ビューア第2版。tokenの点検 | [試行3](atlas-plan-and-trials.md#atlas-試行3の報告群群の名前規則の量孤立度)、[token点検](atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素) |
-| tokenの表記の見直し | [DESIGN.md](../../DESIGN.md) |
-| 5作品を追加。Axesビュー・一覧・Group色・None色を廃止。回復の慣習を外す（tokens-0.7） | [変更の記録](changelog.md)、[DESIGN.md](../../DESIGN.md#axesビューの廃止) |
-| よくあるtokenの整理（tokens-0.9）。操作の目的と著者のタグ（tokens-1.0〜1.2） | [変更の記録](changelog.md)、[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし) |
-| KBから独立。経過の文書をここへまとめる | [README](../../README.md) |
+| The star map (Star) built from the original 513-row catalog | [DESIGN.md](../../DESIGN.md) |
+| 9 works added. Timeline added | [Changelog](changelog.md), [DESIGN.md](../../DESIGN.md) |
+| Pilot of the mechanics records. The Atlas extension plan | [Pilot](mechanics-pilot.md), [extension plan](atlas-plan-and-trials.md#aba-games-atlas-viewer-extension-plan) |
+| Stage 1 survey of all games | [Stage 1 survey record](../../games/mechanics-stage1.md) |
+| Trial 1: features, distances, neighbors | [Trial 1](atlas-plan-and-trials.md#atlas-trial-1-report-features-distances-neighbors) |
+| Trial 2: projection and Axes. First version of the Mechanics / Axes views | [Trial 2](atlas-plan-and-trials.md#atlas-trial-2-report-projection-and-axes) |
+| Trial 3: groups and isolation. Second version of the viewer. Token audit | [Trial 3](atlas-plan-and-trials.md#atlas-trial-3-report-groups-group-names-rule-volume-isolation), [token audit](atlas-token-audits.md#atlas-token-audit-unsuitable-and-self-evident-elements) |
+| Token notation revised | [DESIGN.md](../../DESIGN.md) |
+| 5 works added. Axes view, list, Group colour and None colour removed. The recovery convention dropped (tokens-0.7) | [Changelog](changelog.md), [DESIGN.md](../../DESIGN.md#removing-the-axes-view) |
+| Common tokens reorganised (tokens-0.9). Operation purposes and the author's tags (tokens-1.0–1.2) | [Changelog](changelog.md), [omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements) |
+| Separated from the KB. The history documents gathered here | [README](../../README.md) |

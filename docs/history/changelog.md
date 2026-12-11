@@ -1,165 +1,169 @@
-# 変更の記録
+# Changelog
 
-[README](../../README.md)にあった節を、ここへ移した。古い順に並ぶ。本文は日付を除いて元のままで、作品数・variant数などはその時点の値。以後の変更も、節として末尾に足す。設計上の判断は[DESIGN.md](../../DESIGN.md)、Atlasの試行と点検は[索引](README.md)から辿れる。
+The sections that were in the [README](../../README.md) were moved here. They are in order, oldest first. The text is as it was except for dates, and counts of works, variants and so on are the values at that time. Later changes are also added as sections at the end. Design decisions are in [DESIGN.md](../../DESIGN.md), and the Atlas trials and audits can be reached from [the index](README.md).
 
-## カタログ追加
+## Catalog additions
 
-agentic-gamedev-gamesのREADME内9作品を著者指定で追加し、現在522作品・17分類です。ZIG SABER→BLINK SCOPEをone_button先頭、OVERTURN→HEAD RUSH→TWIN VECTOR→UNDERTOW→WRECKFALL→SKYHAUL→DRAFT LINEをbrowser先頭に追加しました。全9作品は2026年。DRAFT LINE・WRECKFALLはitch.ioへのdetailリンクです。画像色は435件で抽出、67件が有彩色少、20件が画像URL未設定。従来513行は履歴CSVに保存しています。
+The 9 works in the agentic-gamedev-games README were added as the author specified, making 522 works and 17 categories now. ZIG SABER → BLINK SCOPE were added at the head of one_button, and OVERTURN → HEAD RUSH → TWIN VECTOR → UNDERTOW → WRECKFALL → SKYHAUL → DRAFT LINE at the head of browser. All 9 works are from 2026. DRAFT LINE and WRECKFALL are detail links to itch.io. Image colours: extracted for 435, few chromatic colours for 67, no image URL for 20. The former 513 rows are kept in a history CSV.
 
-## カタログ追加と並びの修正
+## Catalog additions and order fix
 
-著者指定で5作品を正規CSVのbrowserへ追加し、現在527作品・17分類です（one_button 247、flash 114、browser 104）。PILEUP（agentic-gamedev-games、旧作のcrisp-game-lib PILEUPとは別行）とPARALLAXIAは、続く再取り込みで作者の上流CSVの位置になりました（下記）。VOLT KEEPER→COMET SLASH→CHAIN DRIFT（crisp-game-lib-12-games）はDRAFT LINEの直後に置きました。5作品の年は著者が2026年と確定しました。画像色は440件で抽出、67件が有彩色少、20件が画像URL未設定です。
+5 works were added to browser in the canonical CSV as the author specified, making 527 works and 17 categories now (one_button 247, flash 114, browser 104). PILEUP (agentic-gamedev-games; a separate row from the older crisp-game-lib PILEUP) and PARALLAXIA moved to the positions of the author's upstream CSV in the following re-import (below). VOLT KEEPER → COMET SLASH → CHAIN DRIFT (crisp-game-lib-12-games) were placed right after DRAFT LINE. The author confirmed the year of the 5 works as 2026. Image colours: extracted for 440, few chromatic colours for 67, no image URL for 20.
 
-同時に、生成のworks.jsonが正規CSVと食い違っていた点を解消しました。CSVはその生成の4分後にPAKU PAKU→ZIG SABER→BLINK SCOPEの順へ変わっていましたが、works.jsonは古い順のままでした（作品の内容は一致、ハッシュのみ不一致）。上の「カタログ追加」節の「one_button先頭」は当時の生成物についての記述です。
+At the same time, a mismatch between the generated works.json and the canonical CSV was fixed. Four minutes after that generation, the CSV had changed to the order PAKU PAKU → ZIG SABER → BLINK SCOPE, but works.json stayed in the old order (the works' contents matched; only the hashes did not). "At the head of one_button" in the "Catalog additions" section above describes the output of that time.
 
-CHAIN DRIFT・COMET SLASH・VOLT KEEPERは調査済みのvariantがカタログ行と結び付き、Mechanics / Axesで年を持つようになりました。続けて、著者の指示（「a」）でPARALLAXIA・PILEUPの第1段階を調査し（[PARALLAXIA](../../games/mechanics/parallaxia/README.md)、[PILEUP](../../games/mechanics/pileup-getaway/README.md)）、Atlasを作り直しました。variantは524件になり、射影は全体を引き直しています。群は3段とも数（33・43・40）も構成も変わらず、新しい2作品はどの群にも入りません（最も近い作品との距離はPARALLAXIAが0.632、PILEUPが0.661）。群の名前はh0.60-21とh0.65-13で3つのtokenの1つが入れ替わり、確かな群の判定は変わっていません。既存522 variantの「似ている作品」上位3本も変わっていません。`tests/` の作品数を527、Mechanics一覧のvariant数を524に更新し、全検査がChromium（ヘッドレス、外部画像遮断）で通りました。PNGは更新していません。Flashの置き場の変更（`flash-browser/shared` → `games`）は星図から参照していないため、影響はありません。
+CHAIN DRIFT, COMET SLASH and VOLT KEEPER had their surveyed variants linked to catalog rows and now have years in Mechanics / Axes. Next, on the author's instruction ("a"), stage 1 of PARALLAXIA and PILEUP was surveyed ([PARALLAXIA](../../games/mechanics/parallaxia/README.md), [PILEUP](../../games/mechanics/pileup-getaway/README.md)), and the Atlas was rebuilt. The variants are now 524, and the projection was redrawn as a whole. The groups did not change in number (33, 43, 40) or composition at any of the 3 levels, and the 2 new works are in no group (distance to the nearest work: PARALLAXIA 0.632, PILEUP 0.661). In the group names, one of the 3 tokens changed in h0.60-21 and h0.65-13; which groups are stable did not change. The top 3 "similar works" of the existing 522 variants did not change either. The work count in `tests/` was updated to 527 and the variant count of the Mechanics list to 524, and all checks passed in Chromium (headless, external images blocked). The PNGs were not updated. Moving the Flash files (`flash-browser/shared` → `games`) has no effect, since the star map does not refer to them.
 
-## 上流CSVの再取り込み（Flashのリンク）
+## Re-importing the upstream CSV (Flash links)
 
-作者の上流CSV（games-web-pages）の2026-10-25の更新を取り込みました。Flash 114作品のリンクと画像は `https://abagames.sakura.ne.jp/flash/<slug>/` になり（slugは `flash-browser/games/` と一致）、111作品のリンク種別がdetailからplayになりました。そのためプレイ先の絞り込みは456件です。browserの並びも作者のものに合わせました。上流にない12-gamesの3作品は残しています。
+The 2026-10-25 update of the author's upstream CSV (games-web-pages) was imported. The links and images of the 114 Flash works became `https://abagames.sakura.ne.jp/flash/<slug>/` (the slug matching `flash-browser/games/`), and the link type of 111 works changed from detail to play. So filtering by play link gives 456. The browser order was also matched to the author's. The 3 12-games works that are not upstream were kept.
 
-作品IDは題名とリンクから作るので、Flash 114作品のIDが変わりました。色は新しい画像から取り直し、抽出449件、有彩色少75件、画像URL未設定3件です（URLがある524件はすべて取得・分析できました）。Atlasは作品IDの付け替えだけで、特徴・距離・近傍・群・射影座標は変わっていません。全検査がChromium（ヘッドレス、外部画像遮断）で通りました。
+Work IDs are made from the title and link, so the IDs of the 114 Flash works changed. Colours were taken again from the new images: 449 extracted, 75 with few chromatic colours, 3 with no image URL (all 524 with a URL were fetched and analysed). For the Atlas only the work IDs were relinked; features, distances, neighbours, groups and projected coordinates did not change. All checks passed in Chromium (headless, external images blocked).
 
-## Noiz2saのvariant統合
+## Merging the Noiz2sa variants
 
-著者の判断で、難度だけが違うNoiz2saのendless 4 variantを1つに統合し、variantは521件になりました。射影は全体を引き直しています。群の数は3段とも変わりません（33・43・40）。h0.60のNoiz2saを含む群（A7Xpg・Labyracer・PARSEC47など、9→6）が確かな群になり、名前が表示されるようになりました。h0.65の群（17→13）からはNoiz2saの3点とBADDALIONが外れ、名前の3語が変わりました。`tests/mechanics.cjs` のvariant数を521に更新し、全検査が通りました。
+By the author's decision, Noiz2sa's 4 endless variants that differed only in difficulty were merged into one, making 521 variants. The projection was redrawn as a whole. The number of groups did not change at any of the 3 levels (33, 43, 40). At h0.60 the group with Noiz2sa (A7Xpg, Labyracer, PARSEC47 and others, 9→6) became stable, and its name is now shown. From the h0.65 group (17→13), the 3 Noiz2sa points and BADDALION left, and the 3 words of the name changed. The variant count in `tests/mechanics.cjs` was updated to 521, and all checks passed.
 
-## 回復の慣習の除外と「近い作品なし」
+## Excluding the recovery convention, and "No close games"
 
-[token点検の追補](atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)の著者判断で、プレイヤーのミス・出現後の無敵の行（13 variant・26行）をAtlasのtokenから外しました（生成器0.8.0、feature `tokens-0.7`）。Titanionは記録を復帰の無敵とCLASSICの捕獲beamの無敵に分け、復帰の側だけを外しています。似ている作品3本が変わったのは521中24です。群は細かい段33（確か26）、中間43（13）、粗い段39（14）。
+By the author's decision in [the addendum to the token audit](atlas-token-audits.md#atlas-token-audit-unsuitable-and-self-evident-elements), the rows for the player's invincibility after a miss or on appearing (13 variants, 26 rows) were removed from the Atlas tokens (generator 0.8.0, feature `tokens-0.7`). Titanion's record was split into the invincibility on recovery and the invincibility of CLASSIC's capture beam, and only the recovery side was removed. The 3 similar works changed for 24 of 521. Groups: fine level 33 (26 stable), middle 43 (13), coarse 39 (14).
 
-詳細の「Similar games」と地図の近傍の線は、距離が `close_limit` 未満の作品だけになり、1件もなければ「No close games」と表示します。`neighbors.json` は従来どおり3本を持ち、各本に `close` を付けます。しきい値は `scripts/build-atlas.py` の `CLOSE_LIMIT` で、著者の判断により0.6です。521中54（10%）が「No close games」になり、3本のうち1,309本が表示されます。`tests/close-neighbours.cjs` で両方の場合を確かめます。
+"Similar games" in the details and the neighbour lines on the map now include only works at a distance below `close_limit`; if there are none, "No close games" is shown. `neighbors.json` still holds 3 as before, each with `close`. The threshold is `CLOSE_LIMIT` in `scripts/build-atlas.py`, 0.6 by the author's decision. 54 of 521 (10%) show "No close games", and 1,309 of the 3-each are shown. `tests/close-neighbours.cjs` checks both cases.
 
-PARALLAXIAとPILEUPの記録の分類を既存の記録に揃えたので（[PARALLAXIA](../../games/mechanics/parallaxia/README.md)）、PARALLAXIAの最近傍はPARSEC47（0.599）になりました。「No close games」は53件です。
+The classifications in the PARALLAXIA and PILEUP records were aligned with the existing records ([PARALLAXIA](../../games/mechanics/parallaxia/README.md)), so PARALLAXIA's nearest became PARSEC47 (0.599). "No close games" is 53.
 
-## Axesビューの廃止
+## Removing the Axes view
 
-著者の判断で、Axesビューを外しました。AutomationとIsolationはColorに、Signal varietyはInputのDiscreteの分割（one kind / several kinds）に、Role swapsを含む全指標はMechanicsの一覧の並べ替え（Sort）に移しました。生成物は変えていません。分析と判断は[DESIGN.md](../../DESIGN.md#axesビューの廃止)にあります。`tests/mechanics.cjs` を新しい動作に合わせて更新し、全検査がChromium（ヘッドレス、外部画像遮断）で通りました。PNGは更新していません。
+By the author's decision, the Axes view was removed. Automation and Isolation moved to Color, Signal variety to the split of Input's Discrete (one kind / several kinds), and all measures, Role swaps included, to sorting (Sort) of the Mechanics list. The outputs were not changed. The analysis and decision are in [DESIGN.md](../../DESIGN.md#removing-the-axes-view). `tests/mechanics.cjs` was updated for the new behaviour, and all checks passed in Chromium (headless, external images blocked). The PNGs were not updated.
 
-## 一覧の統合
+## Merging the list
 
-著者の判断で、Map / Listの切り替えをなくし、一覧をSearchの欄に統合しました。検索語が空なら現在のビューの作品をすべて並べ（以前の60件の上限はなくした）、MechanicsではSortで並べ替えます。一覧はビューの切り替えに追従し、詳細を閉じると選んだ行へ戻ります。`L`キーと画像を並べた表示（グリッド）はなくなりました。経緯は[DESIGN.md](../../DESIGN.md#一覧の検索欄への統合)。検査を新しい動作に合わせて更新し、全検査がChromium（ヘッドレス、外部画像遮断）で通りました。PNGは更新していません（`mobile-list.png`は以前の一覧の画像のまま）。
+By the author's decision, the Map / List switch was removed and the list merged into the Search field. With an empty query it lists all works of the current view (the former limit of 60 was dropped), and in Mechanics Sort orders them. The list follows view switching, and closing the details returns to the selected row. The `L` key and the image grid display are gone. The background is in [DESIGN.md](../../DESIGN.md#merging-the-list-into-the-search-field). The checks were updated for the new behaviour, and all checks passed in Chromium (headless, external images blocked). The PNGs were not updated (`mobile-list.png` is still the image of the former list).
 
-## Group色の廃止
+## Removing the Group colour
 
-著者の判断で、ColorのGroupを外しました。粗い段の確かな群は14で143 variant（27%）しか含まず、色にすると大半が灰色になるためです。群は地図の影・名前・群のカード・詳細の「Groups」で引き続き示します。経緯は[DESIGN.md](../../DESIGN.md#group色の廃止)。全検査が通りました。
+By the author's decision, Group was removed from Color. The stable groups at the coarse level are 14 and hold only 143 variants (27%), so as a colour most points would be grey. Groups are still shown by the map's shading, names, group cards and "Groups" in the details. The background is in [DESIGN.md](../../DESIGN.md#removing-the-group-colour). All checks passed.
 
-## None色の廃止
+## Removing the None colour
 
-著者の判断で、ColorのNone（全点を同じ中立色で塗る）を外しました。検索の絞り込み・規則の骨格の強調・選択は、点の色に関係なく薄さと輪で示すため、中立色の役割がほとんどありませんでした。経緯は[DESIGN.md](../../DESIGN.md#none色の廃止)。全検査が通りました。
+By the author's decision, None (painting all points the same neutral colour) was removed from Color. Search filtering, highlighting of rule skeletons and selection are shown by fading and rings regardless of the points' colours, so the neutral colour had almost no role. The background is in [DESIGN.md](../../DESIGN.md#removing-the-none-colour). All checks passed.
 
-## 画像の色枠
+## Colour frames on images
 
-著者の判断で、拡大して点が作品画像に替わったとき、画像の外周に現在の色（Year・Platform・Input・Automation・Isolation）の1pxの四角い枠を描くようにしました。Imageでは枠を付けません（色が画像そのものに由来するため）。経緯は[DESIGN.md](../../DESIGN.md#画像の色枠)。`tests/mechanics.cjs` で枠が色に従うこととImageで枠がないことを画素で確かめ、全検査が通りました。この環境では外部画像の取得が遮断されていたため、実際の画像の上での見え方は確認していません。
+By the author's decision, when a point turns into the work's image on zooming, a 1px square frame of the current colour (Year, Platform, Input, Automation, Isolation) is drawn around the image. No frame is drawn for Image (the colour comes from the image itself). The background is in [DESIGN.md](../../DESIGN.md#colour-frames-on-images). `tests/mechanics.cjs` checks by pixels that the frame follows the colour and that there is no frame with Image, and all checks passed. In this environment fetching external images was blocked, so how it looks over actual images was not confirmed.
 
-## 接触の主体の記入
+## Filling in the parties to contacts
 
-HOARD SPOUTとTURTLE TIDEの記録で、actor・targetがnullだった接触の行を原資料で確かめて記入したので（[第1段階調査記録](../../games/mechanics-stage1.md)の該当する段落）、Atlasの生成物を作り直しました。HOARD SPOUTの近傍からPHASERUNが外れました（[試行2](atlas-plan-and-trials.md#atlas-試行2の報告射影とaxes)で指摘された問題）。近傍が変わったのはHOARD SPOUT・PHASERUN・MISSILE GUIDEの3作品で、ほかは距離だけが変わりました。生成器とtokenの定義は変えていません。
+In the HOARD SPOUT and TURTLE TIDE records, the contact rows whose actor and target were null were checked against the primary sources and filled in (the relevant paragraph of [the stage 1 survey record](../../games/mechanics-stage1.md)), so the Atlas outputs were rebuilt. PHASERUN left HOARD SPOUT's neighbours (the problem pointed out in [trial 2](atlas-plan-and-trials.md#atlas-trial-2-report-projection-and-axes)). The neighbours changed for 3 works, HOARD SPOUT, PHASERUN and MISSILE GUIDE; for the others only distances changed. The generator and token definitions were not changed.
 
-## 定期的な加点の分離
+## Separating periodic scoring
 
-著者の判断で、記録の語彙0.4にtriggerの`periodic`（毎updateや一定の間隔の到来による加点）が加わり、得点の`timeout` 70行のうち46行が`periodic`へ移りました（[第1段階調査記録](../../games/mechanics-stage1.md)の該当する段落）。Atlasの生成物を作り直し、似ている作品3本が変わったのは521中26です。`mechanics.js`は`periodic`を「Scores over time or distance (periodic)」、残る`timeout`を「Scores when a timer fires (timeout)」と表示します。生成器は変えていません。ブラウザ試験のPAKU PAKUのグループの確認は、固定の「6 games」をやめて`clusters.json`から期待値を作る形にしました（PAKU PAKUの群は今回不安定になり、表示されません）。
+By the author's decision, the trigger `periodic` (scoring by every update or the arrival of a fixed interval) was added to the record vocabulary 0.4, and 46 of the 70 `timeout` score rows moved to `periodic` (the relevant paragraph of [the stage 1 survey record](../../games/mechanics-stage1.md)). The Atlas outputs were rebuilt, and the 3 similar works changed for 26 of 521. `mechanics.js` shows `periodic` as "Scores over time or distance (periodic)" and the remaining `timeout` as "Scores when a timer fires (timeout)". The generator was not changed. The browser test's check of PAKU PAKU's group stopped using a fixed "6 games" and builds the expected value from `clusters.json` (PAKU PAKU's group became unstable this time and is not shown).
 
-## 敵の出現の猶予
+## Grace period of enemy appearance
 
-著者の判断で、Labyracerの敵の出現後の猶予（記録で分けた2行）を、自機の無敵と同じ慣習としてtokenから外しました（`ENEMY_SPAWN_GRACE`、tokenの集合は変わらないのでfeatureの版は`tokens-0.7`のまま）。続けてTYPINGCOMMANDの時間の行の分類を直したので、Atlasの生成物を作り直しました。
+By the author's decision, Labyracer's grace period after enemies appear (the 2 rows split in the record) was removed from the tokens under the same convention as the player's invincibility (`ENEMY_SPAWN_GRACE`; the token set does not change, so the feature version stays `tokens-0.7`). Next, the classification of TYPINGCOMMAND's time rows was fixed, so the Atlas outputs were rebuilt.
 
-## 難度変化の付け替え
+## Retargeting difficulty changes
 
-難度変化でtargetがpositionだった行のうち69行を、移動量を表すspeedの算出状態へ付け替えた（[第1段階調査記録](../../games/mechanics-stage1.md)の該当する段落）ので、Atlasを作り直しました。似ている作品3本が変わったのは521中64です。ブラウザ試験の入れ子の群の確認は、固定のSUB JUMP（小さい群が不安定になった）をやめ、`clusters.json`から2つの表示される群を持つ作品を選ぶ形にしました。
+Of the difficulty changes whose target was position, 69 rows were retargeted to the derived state speed, which expresses the amount of movement (the relevant paragraph of [the stage 1 survey record](../../games/mechanics-stage1.md)), so the Atlas was rebuilt. The 3 similar works changed for 64 of 521. The browser test's check of nested groups stopped using the fixed SUB JUMP (its small group became unstable) and picks a work with 2 shown groups from `clusters.json`.
 
-## durationの整理
+## Sorting out duration
 
-記録の`duration`のうち処理順の27行を`sequence`、周期の4行を`frequency`へ移した（[第1段階調査記録](../../games/mechanics-stage1.md)の該当する段落）ので、Atlasの生成物を作り直しました。ブラウザ試験の「どの群にも入らない作品」と「入れ子の群」の確認は、固定の作品名（GRAVITY BOMB・SUB JUMP）をやめて`clusters.json`から選ぶ形にしました。
+Of the records' `duration`, 27 rows of processing order moved to `sequence` and 4 rows of periods to `frequency` (the relevant paragraph of [the stage 1 survey record](../../games/mechanics-stage1.md)), so the Atlas outputs were rebuilt. The browser test's checks of "a work in no group" and "nested groups" stopped using fixed work names (GRAVITY BOMB, SUB JUMP) and pick them from `clusters.json`.
 
-## 残り距離のdistance
+## distance for remaining distance
 
-語彙0.5でstateの分類に`distance`（次の出現までなどの残り距離、74件）を加えた（[第1段階調査記録](../../games/mechanics-stage1.md)の該当する段落）ので、Atlasを作り直しました。似ている作品3本が変わったのは、durationの整理と合わせて521中110です。`mechanics.js`は残り距離を「Tracks a distance to the next event」、その難度変化を「Distances to the next event get shorter over play」と表示します。確かな群のうち名前に使うtokenがない群（粗い段の68作品）が初めて現れたので、地図には名前を出さず、カードと一覧では「A group with no distinctive rules」と示します（[DESIGN.md](../../DESIGN.md)）。
+Vocabulary 0.5 added `distance` to the state categories (remaining distance, such as to the next appearance; 74 items) (the relevant paragraph of [the stage 1 survey record](../../games/mechanics-stage1.md)), so the Atlas was rebuilt. Together with sorting out duration, the 3 similar works changed for 110 of 521. `mechanics.js` shows remaining distance as "Tracks a distance to the next event", and its difficulty change as "Distances to the next event get shorter over play". A stable group with no token usable for a name (68 works at the coarse level) appeared for the first time, so the map shows no name for it, and the card and list say "A group with no distinctive rules" ([DESIGN.md](../../DESIGN.md)).
 
-## 残り距離の追加
+## More remaining distances
 
-記録で、原資料を読み直した残り距離9件を`distance`へ移した（[第1段階調査記録](../../games/mechanics-stage1.md)の該当する段落）ので、Atlasの生成物を作り直しました。生成器・表示は変えていません。
+In the records, 9 remaining distances re-read against the primary sources were moved to `distance` (the relevant paragraph of [the stage 1 survey record](../../games/mechanics-stage1.md)), so the Atlas outputs were rebuilt. The generator and display were not changed.
 
-## nullの相互作用
+## Null interactions
 
-actor・targetがともにnullの相互作用のうち、効果がentity 1つだけに作用する25行のtargetを埋めた（[第1段階調査記録](../../games/mechanics-stage1.md)の該当する段落）ので、Atlasの生成物を作り直しました。生成器・表示は変えていません。
+Of the interactions whose actor and target were both null, the target was filled in for 25 rows whose effect acts on a single entity (the relevant paragraph of [the stage 1 survey record](../../games/mechanics-stage1.md)), so the Atlas outputs were rebuilt. The generator and display were not changed.
 
-## きっかけを持たない継続処理（tokens-0.8）
+## Continuous processing with no trigger (tokens-0.8)
 
-記録で、得点以外の毎updateの継続処理251行のtriggerをnull（きっかけなし）にした（[第1段階調査記録](../../games/mechanics-stage1.md)の該当する段落）。生成器はnullのtriggerからきっかけのtoken（`trigger_op`）を作らない（生成器、feature `tokens-0.8`、`mechanics.js`の対応版も更新）。「A timer (timeout) causes movement」を持つ作品は36%から17%になり、似ている作品3本が変わったのは521中71です。
+In the records, the trigger of 251 rows of per-update continuous processing other than scoring was set to null (no trigger) (the relevant paragraph of [the stage 1 survey record](../../games/mechanics-stage1.md)). The generator makes no trigger token (`trigger_op`) from a null trigger (generator, feature `tokens-0.8`; the supported version in `mechanics.js` updated too). Works with "A timer (timeout) causes movement" went from 36% to 17%, and the 3 similar works changed for 71 of 521.
 
-## よくあるtokenの整理（tokens-0.9）と閾値の決め直し
+## Sorting out common tokens (tokens-0.9) and re-setting the thresholds
 
-著者の判断で、4割以上のvariantが持つtoken 32個を整理した（記録は変えない）。共通のtokenは似ている根拠にならないためである。
+By the author's decision, 32 tokens held by 40% or more of the variants were sorted out (the records were not changed), because common tokens are no basis for similarity.
 
-- **既定値を削る（8個）**：リアルタイム、入力と無関係に時間が進む、2D、端あり、連続空間、終わりなし、固定カメラ、スクロールなし。少数派の値（ターン制、3D・1D、端なし・wrap、grid、stages等）は別のtokenとして残る。1つのvariantが複数の値を持つ場合も、削るのは多数派の値だけ。
-- **反対側に置き換える（3個）**：得点を持つ→「Tracks no score」、移動する→「Has no move action」、押し続けて操作→「No input acts while held」。不在のtokenは、その欄（state一覧・行動一覧・入力）全体の根拠claimに基づく。
-- **削る（14個）**：stateを持つか（位置・難度・速さ・時間・モード・倍率・配置・向き）、大まかなきっかけ（接触→状態変化・接触→破壊・閾値→状態変化・接触→得点・閾値→破壊）、時間で難度が上がる。
-- **残す（7個）**：ほぼ半々で反対側が自然に決まらないもの（押す、保持、一瞬の入力、接触で終了、自動で動く、倍率）と、反対側が複数ある「ミスしても続く」。
+- **Drop the defaults (8)**: realtime, time advancing independently of input, 2D, bounded, continuous space, no end, fixed camera, no scrolling. The minority values (turn-based, 3D and 1D, unbounded and wrap, grid, stages and so on) remain as separate tokens. When one variant has several values, only the majority value is dropped.
+- **Replace with the opposite (3)**: has a score → "Tracks no score", moves → "Has no move action", operation by holding → "No input acts while held". The absence tokens are based on the evidence claims of the whole field (the state list, the action list, the input).
+- **Drop (14)**: having a state (position, difficulty, speed, time, mode, multiplier, placement, orientation), rough triggers (contact → state change, contact → destruction, threshold → state change, contact → score, threshold → destruction), difficulty rising over time.
+- **Keep (7)**: those split roughly half and half whose opposite is not naturally defined (press, hold, instantaneous input, ending on contact, automatic movement, multiplier), and "continues after a miss", which has several opposites.
 
-作品どうしの距離が全体に大きくなった（中央値0.77→0.91）ので、著者の判断で閾値を新しい分布から決め直した。群を切る高さは0.50・0.60・0.65から0.64・0.73・0.76へ（各段で群に入るvariantが変更前とほぼ同じ153・326・380）、`close_limit`は0.6から0.7へ（近い作品なしが51、変更前56）。似ている作品3本が変わったのは521中477（重なりの平均0.58）。規則の量と孤立度の相関（rho）は0.02から0.19に上がった。ブラウザ試験の粗い段のIDは、固定の`h0.65`をやめて`clusters.json`から取る。
+Distances between works grew overall (median 0.77→0.91), so by the author's decision the thresholds were re-set from the new distribution. The group cut heights went from 0.50, 0.60, 0.65 to 0.64, 0.73, 0.76 (at each level, the variants in groups are almost the same as before the change: 153, 326, 380), and `close_limit` from 0.6 to 0.7 (no close works: 51; before the change 56). The 3 similar works changed for 477 of 521 (mean overlap 0.58). The correlation (rho) between the amount of rules and isolation rose from 0.02 to 0.19. The browser test's ID of the coarse level stopped using the fixed `h0.65` and is taken from `clusters.json`.
 
-## 操作の目的と著者のタグ（tokens-1.0）
+## Operation purposes and the author's tags (tokens-1.0)
 
-[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)の著者判断で、記録の語彙0.6に操作の目的`purpose`とゲーム単位の`mechanic_tags`を加え、全521記録に付けた。語彙は著者の2023年のメカニクスタグ（[写し](../../sources/mechanic-tags-2023.md)）による。生成器0.9.0・feature `tokens-1.0`で、カテゴリPurpose（重み1.5）とMechanic tags（重み0.5）を加えた。Mechanic tagsは、両方の作品がタグを持つときだけ比べ、調査者の判断（推定）のタグもtokenにする。ビューアは2つのカテゴリと新しいtokenの表記（「Hold to extend (purpose)」「Mechanic tag “player: string”」など）に対応した。似ている作品3本が変わったのは521中402（重なりの平均0.61）、近い作品なしは56（変更前51）。`close_limit`と群を切る高さは変えていない。
+By the author's decision in [the omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements), the operation purpose `purpose` and the per-game `mechanic_tags` were added to the record vocabulary 0.6 and given to all 521 records. The vocabulary follows the author's 2023 mechanic tags ([copy](../../sources/mechanic-tags-2023.md)). Generator 0.9.0, feature `tokens-1.0`, added the categories Purpose (weight 1.5) and Mechanic tags (weight 0.5). Mechanic tags are compared only when both works have tags, and tags from the surveyor's judgement (inferred) are tokens too. The viewer supports the 2 categories and the notation of the new tokens ("Hold to extend (purpose)", "Mechanic tag “player: string”" and so on). The 3 similar works changed for 402 of 521 (mean overlap 0.61); no close works: 56 (51 before the change). `close_limit` and the group cut heights were not changed.
 
-続けて、著者の判断で、場（field）の空間・形の16タグもMechanic tagsに入れた（題材の3タグは入れない）。著者のタグを81記録に101件写し、タグのない作品に調査者の判断で163記録に199件付けた。重みは0.5のままとした（試算では、上げても伸縮の作品のまとまりは良くならず、近傍の入れ替わりが増えるだけだった）。場のタグを加える前と比べ、似ている作品3本が変わったのは521中113（重なりの平均0.92）、近い作品なしは62（加える前56）。
+Next, by the author's decision, the 16 field tags for space and shape were also put into Mechanic tags (the 3 subject-matter tags were not). 101 of the author's tags were copied to 81 records, and for works with no tags, 199 were given to 163 records by the surveyor's judgement. The weight stayed 0.5 (in estimates, raising it did not bring the stretching works together and only increased the churn of neighbours). Compared with before adding the field tags, the 3 similar works changed for 113 of 521 (mean overlap 0.92); no close works: 62 (56 before).
 
-続けて、著者の判断で、操作の分類を言い直すだけの目的（移動の操作の目的がmove、など）には「入力→目的」のtokenを出さないことにした（生成器0.9.1、feature `tokens-1.1`）。Inputの「入力→操作」と同じことを二重に数えていたためである。`purpose=…`のtokenは残す。Purposeの重みは1.5のまま。整理の前と比べて似ている作品3本が変わったのは521中183（重なりの平均0.86）、近い作品なしは58。経過は[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)の「意味の重なるtokenの整理」。
+Next, by the author's decision, purposes that only restate the operation's classification (a move operation's purpose being move, and so on) no longer produce "input → purpose" tokens (generator 0.9.1, feature `tokens-1.1`). They were counting the same thing twice as Input's "input → operation". The `purpose=…` tokens stay. The Purpose weight stays 1.5. Compared with before the change, the 3 similar works changed for 183 of 521 (mean overlap 0.86); no close works: 58. The history is in "Sorting out tokens with overlapping meaning" in [the omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements).
 
-さらに、著者の判断で、押すキーの選び方そのものが操作の内容になる入力（キーの配置が画面の位置に対応する、文字や数字を打つ）を、記録の信号の`key_range: whole_keyboard`で表した（6作品）。生成器0.9.2・feature `tokens-1.2`で、Inputのtoken `key_range=whole_keyboard`になる。似ている作品3本が変わったのは521中5。
+Further, by the author's decision, inputs where the choice of the key pressed is itself the content of the operation (the keyboard layout corresponds to screen positions; typing letters or numbers) were expressed by the record signal's `key_range: whole_keyboard` (6 works). Generator 0.9.2, feature `tokens-1.2`, makes it the Input token `key_range=whole_keyboard`. The 3 similar works changed for 5 of 521.
 
-続けて、著者の判断で、記録の操作の分類transformとmanipulateの境目を定め（体の形を変えるか、それ以外の状態を変えるか）、22の操作を振り分け直した。SIN CARの操作に目的extendも付けた。生成器とfeatureの版は変えていない。似ている作品3本が変わったのは521中40。SINE CIRCUSとSIN CAR（0.880→0.762）、TAPE JとBOX SNAKEが互いの近傍に入った。経過は[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)。
+Next, by the author's decision, the boundary between the record operation categories transform and manipulate was set (changing the shape of the body, or changing another state), and 22 operations were re-sorted. The purpose extend was also given to SIN CAR's operation. The generator and feature versions were not changed. The 3 similar works changed for 40 of 521. SINE CIRCUS and SIN CAR (0.880→0.762), and TAPE J and BOX SNAKE, entered each other's neighbours. The history is in [the omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements).
 
-続けて、著者の判断でBallBlastの記録にタグ2つを足し、輪を自機から外した。似ている作品3本が変わったのはBallBlastだけで、B BLASTが1位（0.778→0.752）になった。経過は[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)。
+Next, by the author's decision, 2 tags were added to BallBlast's record and the ring was detached from the player. Only BallBlast's 3 similar works changed, with B BLAST becoming first (0.778→0.752). The history is in [the omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements).
 
-続けて、著者の判断でBOXINBOXにタグ3つを足した。似ている作品3本が変わったのはBOXINBOXだけ（3位がWALLALLからSKI GAMEへ）。Noizとの近さ（0.509）は変わらない。経過は[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)。
+Next, by the author's decision, 3 tags were added to BOXINBOX. Only BOXINBOX's 3 similar works changed (third went from WALLALL to SKI GAME). Its closeness to Noiz (0.509) did not change. The history is in [the omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements).
 
-続けて、著者の判断でFROM FOUR SIDESにタグを足し、FROM TWO SIDESの記録の書き方を揃えた。2作は0.640から0.408になり、互いの1位になった。似ている作品3本が変わったのは521中10。経過は[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)。
+Next, by the author's decision, a tag was added to FROM FOUR SIDES and the way FROM TWO SIDES's record is written was aligned. The 2 works went from 0.640 to 0.408 and became each other's first. The 3 similar works changed for 10 of 521. The history is in [the omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements).
 
-続けて、近さの点検の試行で出た3件を原資料で確かめ、Noiz2の2記録の星の仕組みの書き方をNoiz2saに揃え、WIPE BLADEの目的にreverse_stateを加えた（RPSは著者のタグどおりで変えない）。Noiz2—Noiz2saは0.742から0.613、WIPE BLADEの1位はWIPER（0.672）になった。似ている作品3本が変わったのは521中7。経過は[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)。
+Next, the 3 cases raised in the closeness audit trial were checked against the primary sources: the way the star mechanism is written in Noiz2's 2 records was aligned with Noiz2sa, and reverse_state was added to WIPE BLADE's purposes (RPS follows the author's tag and was not changed). Noiz2—Noiz2sa went from 0.742 to 0.613, and WIPE BLADE's first became WIPER (0.672). The 3 similar works changed for 7 of 521. The history is in [the omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements).
 
-## 作品の追加と台帳の同期
+## Adding works and syncing the ledgers
 
-カタログに作品を足すたびに手で直していた台帳を、`scripts/sync-ledgers.py` がそろえるようにした。`update.py` は、データを作る前にこれを呼ぶ。
+The ledgers that were fixed by hand every time a work was added to the catalog are now aligned by `scripts/sync-ledgers.py`. `update.py` calls it before building the data.
 
-- **カタログに加わった作品**：年代台帳に年が未確認の行（`certainty=unknown`、年は著者が決める）を、対象台帳に未着手（`not_started`）の候補と追加の履歴を足す。配置CSV、台帳の「data row」の行番号、`seed_files` のハッシュを更新する。
-- **カタログから消えた作品、題名・リンクが変わった作品**：「decide:」として報告するだけで、台帳は書き換えない。
-- **変わった記録**：照合値（`record_sha256`、slotの `record_ids`）は、`--reviewed` で読み直したと示した記録だけを更新する。それ以外は報告する。`check-stage1-research.py` は、`record_ids` と記録の項目の食い違いも検出するようになった（これまではAtlasがそのvariantを黙って落としていた）。
+- **Works added to the catalog**: adds a row with an unconfirmed year (`certainty=unknown`; the author decides the year) to the chronology ledger, and a not-started (`not_started`) candidate and an addition history entry to the target ledger. Updates the placement CSV, the ledgers' "data row" numbers and the `seed_files` hashes.
+- **Works removed from the catalog, works whose title or link changed**: only reported as "decide:"; the ledgers are not rewritten.
+- **Changed records**: the check values (`record_sha256`, the slots' `record_ids`) are updated only for records marked as read again with `--reviewed`. Others are reported. `check-stage1-research.py` now also detects a mismatch between `record_ids` and the record's items (until now the Atlas silently dropped that variant).
 
-ブラウザテストの件数（作品数、カテゴリ数、`play` の数、variant数）は、`tests/expected.cjs` がデータから読む。年が未確認の作品と、Atlasを作った後に加わった作品も、テストで扱えるようにした。
+The counts in the browser tests (works, categories, `play`, variants) are read from the data by `tests/expected.cjs`. Works with an unconfirmed year, and works added after the Atlas was built, can now be handled by the tests.
 
-作業用のコピーで、カタログに1行足して `update.py` を実行した。年代台帳・対象台帳・配置CSVの差分はそれぞれ追加の行だけで、検査と全ブラウザテストが通った。台帳の同期は `tests/ledger-sync.py` で確かめる（追加、削除の報告、記録の変更の報告と更新）。
+In a working copy, one row was added to the catalog and `update.py` was run. The diffs of the chronology ledger, target ledger and placement CSV were each only the added rows, and the checks and all browser tests passed. Syncing the ledgers is checked by `tests/ledger-sync.py` (additions, reporting removals, reporting and updating changed records).
 
-## SWATHの追加
+## Adding SWATH
 
-著者の指示（「まず csv ファイルの browser ゲームの先頭に以下のゲームSWATHの情報1行を追加できるか」「上記方針で良い。進めよ」）で、agentic-gamedev-gamesの見下ろし型アリーナシューティングSWATHをカタログのbrowserの先頭に加え、Mechanicsにも載せた。カタログのスナップショット日は2026-12-11。
+On the author's instruction ("First, can you add one row for the game SWATH below at the head of the browser games in the csv file", "That approach is fine. Go ahead"), SWATH, a top-down arena shooter from agentic-gamedev-games, was added at the head of browser in the catalog and also put in Mechanics. The catalog snapshot date is 2026-12-11.
 
-- **年代**：SWATHを加えたコミット（4e3d646）の年から、公開年を2026年と推した（`inferred`）。著者は公開年を個別に述べていない。
-- **記録**：固定commit 48d3526の`docs/swath/core.js`と`main.js`の入力接続を読み、[記録](../../games/mechanics/swath/README.md)（`swath` / `web-1f7ff56b-standard`）を書いた。主要15項目を原資料との第二読で確認した。42の船、level 0〜5、clear後の継続は同じルールの設定として1つのvariantにした。調査者の判断で、著者のタグ`weapon:auto aiming`を付けた（推定）。
-- **Atlasの変化**：522 variant・512作品。群の数と構成（h0.64は41、h0.73は54、h0.76は54）、確かな群の名前は変わらず、SWATHはどの群にも入らない。似ている作品3本が変わったのは521中1（PARALLAXIAの3位にSWATHが入った）。SWATHから最も近いのはBLASNAKE（0.723）、次にPARALLAXIA（0.724）で、近い作品の閾値0.7より遠いので「近い作品なし」になる。
-- **テスト**：検査、Python 3本、ブラウザ10本が通った。
+- **Year**: the publication year was inferred as 2026 from the year of the commit that added SWATH (4e3d646) (`inferred`). The author had not stated the publication year individually.
+- **Record**: `docs/swath/core.js` at the fixed commit 48d3526 and the input wiring in `main.js` were read, and [the record](../../games/mechanics/swath/README.md) (`swath` / `web-1f7ff56b-standard`) was written. The 15 main items were confirmed in a second read against the primary sources. The 42 ships, levels 0–5 and continuing after clear were made one variant as settings of the same rules. By the surveyor's judgement, the author's tag `weapon:auto aiming` was given (inferred).
+- **Atlas changes**: 522 variants, 512 works. The number and composition of groups (h0.64: 41, h0.73: 54, h0.76: 54) and the names of stable groups did not change, and SWATH is in no group. The 3 similar works changed for 1 of 521 (SWATH entered third for PARALLAXIA). SWATH's nearest is BLASNAKE (0.723), then PARALLAXIA (0.724); they are farther than the close-works threshold 0.7, so it shows "no close games".
+- **Tests**: the checks, 3 Python tests and 10 browser tests passed.
 
-著者の判断（「2026で良い。同じで良い。auto aiming で良い」）で、公開年を2026年と確定し、年代台帳に`author_reported`の行を足した（推定の行は根拠の履歴として残す）。船・level・継続を1つのvariantにまとめること、`weapon:auto aiming`のタグも、そのままとした。
+By the author's decision ("2026 is fine. Keeping it the same is fine. auto aiming is fine"), the publication year was confirmed as 2026 and an `author_reported` row was added to the chronology ledger (the inferred row is kept as the history of the evidence). Keeping the ships, levels and continuation as one variant, and the tag `weapon:auto aiming`, were also left as they were.
 
-## EMBER HAWKの追加
+## Adding EMBER HAWK
 
-著者の指示（「次に以下を同様に追加」）で、agentic-gamedev-gamesのボクセル縦スクロールシューティングEMBER HAWKを、SWATHと同じ手順で加えた。カタログではbrowserの先頭（SWATHの前）に置き、Mechanicsにも載せた。カタログのスナップショット日は2026-12-11。
+On the author's instruction ("Next, add the following in the same way"), EMBER HAWK, a voxel vertical-scrolling shooter from agentic-gamedev-games, was added in the same steps as SWATH. In the catalog it was placed at the head of browser (before SWATH) and also put in Mechanics. The catalog snapshot date is 2026-12-11.
 
-- **年代**：EMBER HAWKを加えたコミット（c4c9e96）の年から、公開年を2026年と推した（`inferred`）。著者は公開年を個別に述べていない。
-- **記録**：固定commit 48d3526の`docs/ember-hawk/main.js`（rulesの主要関数）と`levels.js`（7面の値）を読み、[記録](../../games/mechanics/ember-hawk/README.md)（`ember-hawk` / `web-de9a338c-standard`）を書いた。主要15項目を原資料との第二読で確認した。3つの船と、通常の順・REVERSEは、同じルールの設定として1つのvariantにした（調査者の案）。ショットは決まった扇で狙わないので、`weapon:auto aiming`のタグは付けていない。
-- **Atlasの変化**：523 variant・513作品。群の数と構成（h0.64は41、h0.73は54、h0.76は54）と確かさは変わらず、EMBER HAWKはどの群にも入らない。確かな群の名前は1つ変わった：h0.64のI'M FRONTLINE・DEADLY BALLS BOUNCE・pongpectorの群で、3つ目の語が`timing=frequency`から`score_modifier=risk`になった。似ている作品3本が変わったのは522中1（SWATHの1位にEMBER HAWKが入った）。EMBER HAWKから最も近いのはComraid（0.624）、次にBlasnake（0.638）、Noiz2sa（0.656）で、3本とも近い作品の閾値0.7より近い。
-- **テスト**：検査、Python 3本、ブラウザ10本が通った。
+- **Year**: the publication year was inferred as 2026 from the year of the commit that added EMBER HAWK (c4c9e96) (`inferred`). The author had not stated the publication year individually.
+- **Record**: `docs/ember-hawk/main.js` (the main rule functions) and `levels.js` (the values of the 7 stages) at the fixed commit 48d3526 were read, and [the record](../../games/mechanics/ember-hawk/README.md) (`ember-hawk` / `web-de9a338c-standard`) was written. The 15 main items were confirmed in a second read against the primary sources. The 3 ships and the normal order and REVERSE were made one variant as settings of the same rules (the surveyor's proposal). The shots are a fixed fan and are not aimed, so the tag `weapon:auto aiming` was not given.
+- **Atlas changes**: 523 variants, 513 works. The number and composition of groups (h0.64: 41, h0.73: 54, h0.76: 54) and stability did not change, and EMBER HAWK is in no group. The name of one stable group changed: in the h0.64 group of I'M FRONTLINE, DEADLY BALLS BOUNCE and pongpector, the third word went from `timing=frequency` to `score_modifier=risk`. The 3 similar works changed for 1 of 522 (EMBER HAWK entered first for SWATH). EMBER HAWK's nearest is Comraid (0.624), then Blasnake (0.638) and Noiz2sa (0.656); all 3 are nearer than the close-works threshold 0.7.
+- **Tests**: the checks, 3 Python tests and 10 browser tests passed.
 
-著者の判断（「1. ok 2. ok 3. タグ無しで良い」）で、公開年を2026年と確定し、年代台帳に`author_reported`の行を足した（推定の行は根拠の履歴として残す）。3つの船と通常の順・REVERSEを1つのvariantにまとめること、著者のタグを付けないことも、そのままとした。
+By the author's decision ("1. ok 2. ok 3. no tag is fine"), the publication year was confirmed as 2026 and an `author_reported` row was added to the chronology ledger (the inferred row is kept as the history of the evidence). Keeping the 3 ships and the normal order and REVERSE as one variant, and giving no author's tag, were also left as they were.
 
-## DAWN LINEの追加
+## Adding DAWN LINE
 
-著者の指示（「同様に以下を追加」）で、agentic-gamedev-gamesの夜の反重力レースDAWN LINEを、SWATH・EMBER HAWKと同じ手順で加えた。カタログではbrowserの先頭（EMBER HAWKの前）に置き、Mechanicsにも載せた。カタログのスナップショット日は2026-12-11。
+On the author's instruction ("Add the following in the same way"), DAWN LINE, a night-time anti-gravity racer from agentic-gamedev-games, was added in the same steps as SWATH and EMBER HAWK. In the catalog it was placed at the head of browser (before EMBER HAWK) and also put in Mechanics. The catalog snapshot date is 2026-12-11.
 
-- **年代**：DAWN LINEを加えたコミット（9f42d5c）の年から、公開年を2026年と推した（`inferred`）。著者は公開年を個別に述べていない。
-- **記録**：固定commit 48d3526の`docs/dawn-line/sim.js`（rulesの全体）と`game.js`の入力接続を読み、[記録](../../games/mechanics/dawn-line/README.md)（`dawn-line` / `web-7d582986-standard`）を書いた。主要15項目を原資料との第二読で確認した。役割の変化はない（`known_absent`）。3つのコースは同じルールの設定として1つのvariantにした（調査者の案）。著者のタグは付けていない。
-- **Atlasの変化**：524 variant・514作品。群の数と構成（h0.64は41、h0.73は54、h0.76は54）、確かさ、確かな群の名前は変わらず、DAWN LINEはどの群にも入らない。似ている作品3本が変わった作品はない（523中0）。DAWN LINEから最も近いのはDRAFT LINE（0.782）、次にCAR GATE（0.812）、Urban Drivin'（0.812）で、近い作品の閾値0.7より遠いので「近い作品なし」になる。
-- **テスト**：検査、Python 3本、ブラウザ10本が通った。
+- **Year**: the publication year was inferred as 2026 from the year of the commit that added DAWN LINE (9f42d5c) (`inferred`). The author had not stated the publication year individually.
+- **Record**: `docs/dawn-line/sim.js` (the whole of the rules) at the fixed commit 48d3526 and the input wiring in `game.js` were read, and [the record](../../games/mechanics/dawn-line/README.md) (`dawn-line` / `web-7d582986-standard`) was written. The 15 main items were confirmed in a second read against the primary sources. There are no role changes (`known_absent`). The 3 courses were made one variant as settings of the same rules (the surveyor's proposal). No author's tag was given.
+- **Atlas changes**: 524 variants, 514 works. The number and composition of groups (h0.64: 41, h0.73: 54, h0.76: 54), stability and the names of stable groups did not change, and DAWN LINE is in no group. No work's 3 similar works changed (0 of 523). DAWN LINE's nearest is DRAFT LINE (0.782), then CAR GATE (0.812) and Urban Drivin' (0.812); they are farther than the close-works threshold 0.7, so it shows "no close games".
+- **Tests**: the checks, 3 Python tests and 10 browser tests passed.
 
-著者の判断（「1. ok 2. ok 3. field:3d」）で、公開年を2026年と確定し、年代台帳に`author_reported`の行を足した（推定の行は根拠の履歴として残す）。3つのコースを1つのvariantにまとめることもそのままとし、著者のタグ`field:3D`を付けた（調査者が示した候補から著者が選んだ）。タグを足してAtlasを作り直すと、群の数と構成、確かさ、確かな群の名前は変わらず、似ている作品3本が変わったのは524中2（DAWN LINE自身と、DRAFT LINEの3位にDAWN LINEが入った）。DAWN LINEから最も近いのはDRAFT LINE（0.767）、次にGearToyGear（0.777）、Urban Drivin'（0.797）で、どれも閾値0.7より遠い。検査とブラウザ10本が通った。
+By the author's decision ("1. ok 2. ok 3. field:3d"), the publication year was confirmed as 2026 and an `author_reported` row was added to the chronology ledger (the inferred row is kept as the history of the evidence). Keeping the 3 courses as one variant was also left as it was, and the author's tag `field:3D` was given (the author chose it from candidates the surveyor showed). Rebuilding the Atlas with the tag added, the number and composition of groups, stability and the names of stable groups did not change, and the 3 similar works changed for 2 of 524 (DAWN LINE itself, and DAWN LINE entered third for DRAFT LINE). DAWN LINE's nearest is DRAFT LINE (0.767), then GearToyGear (0.777) and Urban Drivin' (0.797); all are farther than the threshold 0.7. The checks and 10 browser tests passed.
+
+## Translating the documents into English
+
+On the author's instruction ("I want to translate all the documents into English"), all Markdown in the repository was translated into English. The history documents keep their numbers, paths and dates as they were, and quotes of the author's words were replaced with English translations (the author's decision). The JSON records, the ledgers and the scripts keep their existing language.

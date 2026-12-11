@@ -1,227 +1,227 @@
-# Atlasの仕様（Mechanicsビュー）
+# Atlas specification (the Mechanics view)
 
-Mechanicsビューのデータをどう作り、どう表示するかの今の仕様。当初の拡張案（実装用契約案0.2-draft）を、その後の試行・点検・著者の判断を反映した現行の内容に書き直した。経過と判断の原文は[Atlasの拡張案と試行](history/atlas-plan-and-trials.md)、[tokenの点検](history/atlas-token-audits.md)、[変更の記録](history/changelog.md)、表示の判断は[DESIGN.md](../DESIGN.md)にある。
+The current specification of how the Mechanics view's data is made and shown. The original extension plan (implementation contract draft 0.2-draft) was rewritten into the current content, reflecting the later trials, audits and the author's decisions. The history and the decisions are in [Atlas plan and trials](history/atlas-plan-and-trials.md), [the token audits](history/atlas-token-audits.md) and [the changelog](history/changelog.md); the display decisions are in [DESIGN.md](../DESIGN.md).
 
-値の正本は生成器（`scripts/build-atlas*.py`）と、生成物の `data/atlas/manifest.json` である。この文書と食い違うときは生成器が正しく、この文書を直す。
+The canonical values are the generators (`scripts/build-atlas*.py`) and the output `data/atlas/manifest.json`. When they disagree with this document, the generators are right, and this document is fixed.
 
-この時点の版：
+Versions at this point:
 
-| 項目 | 版 |
+| Item | Version |
 | --- | --- |
-| 生成物の形式 | `atlas-0.1` |
-| 生成器 | `build-atlas.py` 0.9.2 |
+| Output format | `atlas-0.1` |
+| Generator | `build-atlas.py` 0.9.2 |
 | profile | `stage1-core-sets-v1` |
 | feature | `stage1-core-sets-v1/tokens-1.2` |
-| 射影 | `umap-precomputed-0.2` |
-| 群 | `clusters-0.6` |
-| 記録のschema・語彙 | 0.1・0.6 |
+| Projection | `umap-precomputed-0.2` |
+| Groups | `clusters-0.6` |
+| Record schema, vocabulary | 0.1, 0.6 |
 
-## 目的と読み方の限界
+## Purpose and limits of reading
 
-調査した作品のルールの骨格を比べ、似たルールの作品、見た目やジャンルを越えた構造の近さ、まとまりから離れた作品を探せるようにする。
+It compares the skeletons of the rules of the surveyed works, so that works with similar rules, structural closeness beyond looks and genre, and works far from any cluster can be found.
 
-- 比べるのは第1段階で確認した主要ルール（[共通チェック表](../games/mechanics-data-plan.md#第1段階atlas共通チェック表)の15項目）だけで、作品の全ルールではない。
-- tokenは条件や数量を落とした関係の骨格である。共有していても、条件や量まで同じとは言わない。
-- 地図上の位置は近傍を見つけるための近似で、「遠い＝違う」「空白＝未探索」「まとまり＝ジャンル」とは読まない。似ているかどうかは元の距離で判断する。
-- 群・Isolationは調査した作品の中での相対的な値で、ジャンル・新規性・優劣を表さない。
-- 人間による探索の評価は、まだしていない。
+- Only the main rules confirmed in stage 1 (the 15 items of [the common check table](../games/mechanics-data-plan.md#stage-1-atlas-common-check-table)) are compared, not all the rules of a work.
+- A token is a skeleton of relations with conditions and quantities dropped. Sharing tokens does not mean the conditions and quantities are the same too.
+- A position on the map is an approximation for finding neighbours; do not read "far = different", "empty = unexplored" or "cluster = genre". Whether things are similar is judged by the original distance.
+- Groups and Isolation are relative values among the surveyed works, and express neither genre, novelty nor merit.
+- Exploration by people has not been evaluated yet.
 
-## 生成の流れ
-
-```text
-調査記録（games/mechanics/*/*.json）＋項目別チェック（stage1-checks.json）
-→ build-atlas.py           特徴token・距離・近傍       manifest, variants, features, distances, neighbors
-→ build-atlas-layout.py    UMAPの射影・指標             layouts
-→ build-atlas-clusters.py  群・Isolation                 clusters（layoutsとmanifestに追記）
-```
-
-コマンドは[READMEの「Mechanicsのデータ生成」](../README.md#mechanicsのデータ生成)にある。射影だけは `uv` で版を固定して実行し、ほかは標準ライブラリで動く。
-
-- 前段を実行すると、後段の古い生成物を消す。古い座標や群が新しい距離と組み合わさらないようにするため。
-- 正規の調査記録は読むだけで、書き換えない。
-- 記録の `record_sha256` が項目別チェックの値と違えば、生成を止める。
-- 調査記録・チェック記録・語彙・カタログ（`data/works.json`）を変えたら、3つとも順に実行し直す。
-
-## 生成物
-
-`data/atlas/` の7ファイル。キーは `variant_id`、作品への接続は `game_id`、カタログ（Categories / Timeline）への接続は `catalog_work_ids`。
-
-| ファイル | 中身 |
-| --- | --- |
-| `manifest.json` | 各版、入力ファイルと生成物のSHA-256、重み・カテゴリ・slot・tokenの定義、件数、除外したvariantと理由、根拠規則で外したtoken、射影の条件と評価、群の条件と評価、指標の定義と相関。最後に書く |
-| `variants.json` | variantごとの作品・カタログとの対応、カテゴリの状態、比較・配置の可否と理由、Inputの分類、表示用の年・platform、資料のURL。`catalog_coverage` はカタログ項目とvariantの対応 |
-| `features.json` | variant → カテゴリ → token。各tokenに元の行のJSON Pointerとclaim ID、根拠の種類 |
-| `distances.json` | 対称な距離行列と並び順、nullの理由、カテゴリ別の距離（上三角） |
-| `neighbors.json` | variantごとの似ている作品（他の作品から最大3本）と同じ作品の別variant、距離、カテゴリ別の寄与、共有点と相違点 |
-| `layouts.json` | Mechanicsの座標と射影の状態、指標の値・根拠・nullの理由 |
-| `clusters.json` | 群の条件、段ごとの群と構成員、名前のtoken、確かさ、代表作、境界の作品 |
-
-## 対象
-
-1点は調査した1つのvariant（ルールの版）。時点で521 variant（511作品）が対象で、すべてが比較・配置できる。
-
-次のいずれかに当たるvariantは比較から除き、`variants.json` と `manifest.json` に理由のコードを残す。
-
-| コード | 条件 |
-| --- | --- |
-| `not_researched` | 架空例など、`record_kind` が `researched` でない |
-| `reference_check_failed` | 記録の参照検査に失敗した |
-| `check_identity_mismatch` | 記録とチェック記録の `game_id`・`variant_id` が違う |
-| `check_not_eligible` | チェック記録で必要項目確認済み・eligibleになっていない |
-| `target_version_unknown` | 調査した版が決まっていない |
-| `check_selection_mismatch` | チェック記録が採用した行と記録が合わない（`record_ids` の欠けなど） |
-| `record_gap` | 行動の効果が自由文にしかないなど、記録に欠けがある |
-| `category_incomplete` | 8カテゴリのどれかが未確認 |
-| `no_confirmed_action` | 確認済みの行動が1つもない |
-
-カタログとの対応（`catalog_coverage`）：カタログ527項目のうち、調査対象外の24項目（ツール・ライブラリ・文章など）はMechanicsに点を持たない。カタログにない11作品（補足候補として調査したもの）は、Mechanicsにだけ点を持つ。
-
-## 特徴token
-
-### カテゴリと重み
-
-| カテゴリ | 重み | 主なtoken（`TOKEN_DEFINITIONS` が正本） |
-| --- | --- | --- |
-| Input | 1 | `signal=`、`temporal=`、`signal>action=`、`key_range=`（キーの選び方自体が操作のとき） |
-| Actions | 1 | `action=<category>`、連続・自動の組み合わせ |
-| Interactions | 1.5 | `interaction=<actor役>|<operation>|<target役>`、`trigger_op=<trigger>|<operation>`、`relation=<subject役>|<relation>|<object役>` |
-| Role transitions | 1.5 | `transition=-{外れる役}+{付く役}` |
-| Resource conversion | 1.5 | `state=<category>`、`conversion=<入力>|consumed=<bool>><出力>` |
-| Space/Time | 1 | 次元・境界・接続・スクロール・カメラ・残留物、時間の進み方・入力への依存・時間操作・`timing=` |
-| Scoring | 1 | `score_trigger=`、`score_modifier=` |
-| Progression | 1 | `structure=`、`advancement=`、`difficulty=<方向>|<対象>`、`termination=<scope>|<outcome>|<category>`、`penalty=` |
-| Purpose | 1.5 | 操作の目的 `purpose=`、`signal>purpose=`、`item>purpose=`（語彙0.6） |
-| Mechanic tags | 0.5 | 作品単位のタグ `tag=`（著者の2023年のタグ、または調査者の判断） |
-
-最初の8カテゴリの重みは著者の原案（確定値ではない）、Purpose・Mechanic tagsの重みは見落としの点検の試行で決めた（著者）。重みの変更は著者が決める。
-
-### tokenにしないもの
-
-- 数量・式・確率・自由文の条件・可逆性・`score_survival_relation`・`derived_patterns`・`hardware_affordances`・描画。ID・原名・platform・年・実装名。詳細と比較の表示には残す。
-- ローカルIDの文字列。参照先の汎用分類と役で表す。役の集合は1つずつの役に分ける（tokens-0.2）。他の役も持つ実体の `target` 役からは作らない（tokens-0.6）。
-- 推定（inferred/uncertain）のclaimだけに支えられた行。明示claimを1つ以上含む行はtokenにする。例外はMechanic tagsで、調査者の判断のタグもtokenにする（tokens-1.0）。
-- 自由文の `(unverified)`・`(inferred)` は、それが効く対象そのものを確定できないと述べる行だけ外す。判断は生成器の `LABEL_DECISIONS` に行ごとに書き、未判断のラベル付きの行があれば生成を止める。
-- メニューの一時停止（`usage=menu` の時間操作、tokens-0.3）と、1フレーム内の処理順（`timing=sequence`、tokens-0.5）。
-- 作品の特徴でない処理（`CONSTRAINT_EXCLUSIONS`）：jsgame256の文字数制約によるやり直し（tokens-0.4）、ミスの後や出現時の無敵と、出現直後の敵の猶予（tokens-0.7）。記録には残す。
-- きっかけを持たない毎updateの継続処理の `trigger_op`（tokens-0.8）。
-- 4割以上のvariantが持つありふれたtoken（tokens-0.9、`COMMON_DROP`・`COMMON_INVERT`）。反対側に意味があるものは「〜がない」token（例：`absent:state=score`）に置き換え、それ以外は消す。ほぼ半々のものは残す。
-- 操作の分類を言い直すだけの目的の `signal>purpose=`（tokens-1.1）。
-
-除外したtokenと理由は、すべて `manifest.json` に書き出す。
-
-### カテゴリの状態
-
-カテゴリごとに、必要slotを確認してtokenがある（`known_present`）、確認して不存在（`known_absent`）、未確認（`incomplete`）を区別する。不明を不存在に読み替えない。確認済みでも使えるtokenが外れて空になったカテゴリは `incomplete` とする。
-
-## 距離
-
-カテゴリgのtoken集合を A_g、B_g とする。
+## Generation flow
 
 ```text
-d_g = 1 - |A_g ∩ B_g| / |A_g ∪ B_g|      （和集合が空でないカテゴリだけ）
-D(A,B) = Σ w_g × d_g / Σ w_g              （和はactiveなカテゴリ）
+survey records (games/mechanics/*/*.json) + per-item checks (stage1-checks.json)
+→ build-atlas.py           feature tokens, distances, neighbours   manifest, variants, features, distances, neighbors
+→ build-atlas-layout.py    UMAP projection, measures              layouts
+→ build-atlas-clusters.py  groups, Isolation                      clusters (appended to layouts and manifest)
 ```
 
-- 両方とも空のカテゴリは分子・分母に入れない。片方だけ空なら d_g=1。
-- Mechanic tagsは、両方がタグを持つときだけ比べる。タグの一覧は網羅的でなく、タグがないことは仕組みがないことを意味しないため。
-- activeなカテゴリがなければ距離はnull（`no_active_category`）。自己距離は0。値は0〜1で対称だが、三角不等式は保証しない。
+The commands are in [the README's "Generating the Mechanics data"](../README.md#generating-the-mechanics-data). Only the projection runs with versions pinned by `uv`; the others run on the standard library.
 
-## 似ている作品
+- Running an earlier stage removes the stale outputs of the later stages, so that old coordinates or groups are not combined with new distances.
+- The canonical survey records are only read, never rewritten.
+- If a record's `record_sha256` differs from the value in the per-item checks, generation stops.
+- After changing the survey records, check records, vocabulary or catalog (`data/works.json`), re-run all three in order.
 
-- 元の距離の小さい順に、他の作品を最大3本選ぶ。作品ごとに最も近いvariantを代表にし、同じ距離なら `game_id`、`variant_id` の辞書順。同じ作品の別variantは別枠にする。
-- 距離が `close_limit`（0.7）以上の相手は似ている作品として扱わない。1本もなければ「No close games」と表示する。上位3本は比較と検査のため `close=false` で残す（著者。値はtokens-0.9の後に決め直した）。
-- 似ている理由は、共有tokenのあるカテゴリを、重み×共有の割合の大きい順に最大3つ選ぶ。相違点は、片側だけのtokenがあるカテゴリを寄与の大きい順に最大3つ選ぶ。共通の不存在は理由にしない。
+## Outputs
 
-## 群
+The 7 files of `data/atlas/`. The key is `variant_id`; the link to the work is `game_id`, and to the catalog (Categories / Timeline) `catalog_work_ids`.
 
-元の距離で群を作る。2Dの座標からは作らない。
+| File | Contents |
+| --- | --- |
+| `manifest.json` | Versions, SHA-256 of the input files and outputs, definitions of weights, categories, slots and tokens, counts, excluded variants and reasons, tokens removed by the evidence rules, projection conditions and evaluation, group conditions and evaluation, measure definitions and correlations. Written last |
+| `variants.json` | For each variant: the link to the work and catalog, category states, whether it can be compared and placed and why, the Input classification, the year and platform for display, source URLs. `catalog_coverage` is the mapping between catalog items and variants |
+| `features.json` | variant → category → token. Each token has the JSON Pointer and claim IDs of its original row, and the kind of evidence |
+| `distances.json` | The symmetric distance matrix and its order, reasons for nulls, per-category distances (upper triangle) |
+| `neighbors.json` | For each variant: similar works (up to 3 from other works) and other variants of the same work, distances, per-category contributions, shared points and differences |
+| `layouts.json` | Mechanics coordinates and projection state, measure values, their basis and reasons for nulls |
+| `clusters.json` | Group conditions, groups and members per level, name tokens, stability, representative work, boundary works |
 
-- 平均連結の階層クラスタリングを、高さ0.64・0.73・0.76の3段で切る（細かい段から粗い段。分布に合わせて決め直した）。
-- 異なる作品が3本以上ない群は数えない。同じ作品のvariantだけの群も数えない。
-- **確かさ**：切る高さを±0.025、各カテゴリの重みを±20%変えたそれぞれで、構成員の重なり（Jaccard）が最も大きい群を探す。すべての場合に0.5以上なら確かな群とする。確かでない群はデータに残すが、表示しない（著者）。
-- **名前**：群の作品の6割以上が持つtokenを、群内と群外の割合の差の大きい順に最大3つ選ぶ。全作品の3割以上が持つtokenは使わない。同じ事実を別カテゴリで述べるもの（入力と操作、アイテムの取得、得点のきっかけ、規則によるプレイヤーの除去と失敗の終了）は1つの観点として、観点ごとに1つだけ選ぶ。該当するtokenがなければ名前のない群になる。
-- **カードの値**：全員が持つtoken、群内で割れているtoken（3〜7割）、代表作（群内の平均距離が最小）、境界の作品（他の群のほうが平均で近い）。
+## Targets
 
-## 射影
+One point is one surveyed variant (a version of the rules). At this point 521 variants (511 works) are targets, and all can be compared and placed.
 
-UMAP、`metric=precomputed`、2次元、`n_neighbors=min(5, N−1)`、`min_dist=0.1`、`random_state=42`。パッケージの版と並び順は `manifest.json` に固定する。seed 0〜3でも射影し、近傍の一致と信頼度を評価として記録する。
+A variant that meets any of the following is excluded from comparison, with the reason code kept in `variants.json` and `manifest.json`.
 
-- `n_neighbors=5` は、当初の15より近い作品の一致が高いため（著者）。
-- variantが5未満か、異なる作品が3本未満なら射影しない（`not_enough_comparable_variants`）。座標が有限でない点は `projection_failed` とし、配置しない。
-- 欠けた距離を1や平均で埋めて射影しない。孤立した点を中央や端へ人工的に置かない。
-- 前の版の配置への整列は行っていない（`alignment` はnull）。
+| Code | Condition |
+| --- | --- |
+| `not_researched` | `record_kind` is not `researched`, as for a fictional example |
+| `reference_check_failed` | The record failed the reference check |
+| `check_identity_mismatch` | The record's and the check record's `game_id` / `variant_id` differ |
+| `check_not_eligible` | The check record does not have required items confirmed and eligible |
+| `target_version_unknown` | The surveyed version is not settled |
+| `check_selection_mismatch` | The rows adopted by the check record do not match the record (missing `record_ids` and so on) |
+| `record_gap` | The record has a gap, such as an action's effect only in free text |
+| `category_incomplete` | One of the 8 categories is unconfirmed |
+| `no_confirmed_action` | Not a single confirmed action |
 
-## 指標
+Mapping to the catalog (`catalog_coverage`): of the 527 catalog items, 24 outside the survey's scope (tools, libraries, writings and so on) have no point in Mechanics. 11 works not in the catalog (surveyed as supplementary candidates) have points only in Mechanics.
 
-`layouts.json` の `axes` に、variantごとの値・根拠・nullの理由を持つ。Axesビューを廃止したので、軸ではなく、色・一覧の並べ替え・詳細の「Measures」に使う。
+## Feature tokens
 
-| 指標 | 定義 | 使う場所 |
+### Categories and weights
+
+| Category | Weight | Main tokens (`TOKEN_DEFINITIONS` is canonical) |
 | --- | --- | --- |
-| Signal variety | ゲーム中の入力の対応が参照する信号の種類の数 | Inputの色のDiscreteを「one kind」「several kinds」に分ける。並べ替え |
-| Automation | 機能的な行動のうち自動のものの割合（0〜1）。自動かどうか不明な行動があればnull | 色、並べ替え |
-| Role swaps | 役が外れて別の役が付く、同じ実体の変化の種類の数 | 並べ替え |
-| Year | カタログ項目の最初の年（推定を含み、その旨を持つ）。調査した版の年ではない | 色（Year）、並べ替え |
-| Isolation | 他の作品の最も近い3本への平均距離。3本に満たなければnull | 色、並べ替え |
+| Input | 1 | `signal=`, `temporal=`, `signal>action=`, `key_range=` (when the choice of key is itself the operation) |
+| Actions | 1 | `action=<category>`, combinations of continuous and automatic |
+| Interactions | 1.5 | `interaction=<actor role>|<operation>|<target role>`, `trigger_op=<trigger>|<operation>`, `relation=<subject role>|<relation>|<object role>` |
+| Role transitions | 1.5 | `transition=-{roles removed}+{roles added}` |
+| Resource conversion | 1.5 | `state=<category>`, `conversion=<input>|consumed=<bool>><output>` |
+| Space/Time | 1 | Dimensions, boundaries, connectivity, scrolling, camera, persistence; how time progresses, dependency on input, time manipulation, `timing=` |
+| Scoring | 1 | `score_trigger=`, `score_modifier=` |
+| Progression | 1 | `structure=`, `advancement=`, `difficulty=<direction>|<target>`, `termination=<scope>|<outcome>|<category>`, `penalty=` |
+| Purpose | 1.5 | Operation purposes `purpose=`, `signal>purpose=`, `item>purpose=` (vocabulary 0.6) |
+| Mechanic tags | 0.5 | Per-work tags `tag=` (the author's 2023 tags, or the surveyor's judgement) |
 
-数値の大きさを複雑さや優秀さと読まない。Rule count（規則の量）は記録の行数との相関が0.84で、記録の量を測っていたため外した（著者）。
+The weights of the first 8 categories are the author's original proposal (not final values); the weights of Purpose and Mechanic tags were set in the omission-audit trial (the author). Changing weights is the author's decision.
 
-## 表示
+### What is not made into tokens
 
-### 読み込みと版
+- Quantities, expressions, probabilities, free-text conditions, reversibility, `score_survival_relation`, `derived_patterns`, `hardware_affordances`, rendering. IDs, original names, platforms, years, implementation names. These remain in the details and comparison display.
+- Local ID strings. They are expressed by the generic classification and role of what they refer to. Sets of roles are split into single roles (tokens-0.2). None are made from the `target` role of an entity that has other roles too (tokens-0.6).
+- Rows supported only by inferred/uncertain claims. A row that includes at least one explicit claim is made into tokens. The exception is Mechanic tags: tags from the surveyor's judgement are tokens too (tokens-1.0).
+- Free-text `(unverified)` and `(inferred)` remove a row only when it states that the very thing it acts on cannot be settled. The decisions are written row by row in the generator's `LABEL_DECISIONS`, and generation stops if there is a labelled row with no decision.
+- Pausing from a menu (time manipulation with `usage=menu`, tokens-0.3), and processing order within one frame (`timing=sequence`, tokens-0.5).
+- Processing that is not a feature of the work (`CONSTRAINT_EXCLUSIONS`): retries forced by jsgame256's character limit (tokens-0.4), invincibility after a miss or on appearing, and the grace period of enemies just after appearing (tokens-0.7). They stay in the records.
+- The `trigger_op` of continuous per-update processing with no trigger (tokens-0.8).
+- Common tokens held by 40% or more of the variants (tokens-0.9, `COMMON_DROP`, `COMMON_INVERT`). Those whose opposite side is meaningful are replaced by an "absence" token (for example `absent:state=score`); the rest are removed. Those split roughly half and half are kept.
+- `signal>purpose=` whose purpose only restates the operation's classification (tokens-1.1).
 
-- Mechanicsを初めて開いたとき（またはCategories / TimelineでAutomation・Isolationの色を選んだとき）に生成物を読み、`manifest.json` の版と各ファイルのSHA-256を照合する。`crypto.subtle` を使うので、`127.0.0.1` などの安全な文脈で開く。
-- ビューアが対応する版は `mechanics.js` の `SUPPORTED`（形式・feature・射影・群）。feature・射影の版が違えばMechanicsを出さず理由を示し、Categories / Timelineはそのまま使える。群の版だけ違えば、群の表示だけを省く。
-- ブラウザでは距離・射影・群を計算しない。
+All removed tokens and the reasons are written out in `manifest.json`.
 
-### ビューの切り替え
+### Category state
 
-- ヘッダーのCategories / Timeline / Mechanics（C・T・M）。Categories / Timelineはカタログ項目、Mechanicsはvariantの点。
-- 切り替えでは、カタログ項目とvariantの対応に従って点を動かす（1対1は移動、複数variantは分かれる・合流する、対応がなければ薄れて消える・現れる）。選択中の作品か画面中央の点を基準にし、モーション低減の設定では即座に切り替える。
+For each category, the cases are distinguished: required slots confirmed with tokens (`known_present`), confirmed and absent (`known_absent`), and unconfirmed (`incomplete`). Unknown is not read as absent. A confirmed category that becomes empty because its usable tokens were removed is `incomplete`.
 
-### 選択と詳細
+## Distance
 
-- 複数variantの作品は、標準版を推定せずvariantを選ばせる。調査対象外の作品は「Not mapped in Mechanics」と理由を示し、「Show in Categories」などで元のビューへ移れる。カタログ外の作品は、画像・リンクがない旨と資料のURLを示す。
-- 詳細には次を出す。
-  - 似ている作品：寄与バーと「Shared most in」
-  - Compare：共有・片側だけをカテゴリごとに並べる
-  - Rule structure：規則の構造
-  - Measures：上の5指標
-  - Groups：属する確かな群
-- 著者の言明だけに基づく記録には、その旨を示す。
-- 詳細の規則の骨格にhover・focusすると、その骨格を持つ全variantを光らせ、件数を示す。
-- 選択中は、同じ作品のvariantを細線で、似ている作品を点線の輪と線で示す。線の太さは元の距離による。
-- 直接リンク：`#view=mechanics&variant=<id>`、`#view=mechanics&group=<id>`。以前の `#view=axes` はMechanicsで開く。
+Let A_g and B_g be the token sets of category g.
 
-### 群の表示
+```text
+d_g = 1 - |A_g ∩ B_g| / |A_g ∪ B_g|      (only categories whose union is not empty)
+D(A,B) = Σ w_g × d_g / Σ w_g              (summed over active categories)
+```
 
-- 確かな群だけを、構成員の点を中心とする円の集まりとして薄く塗る。段は全体が収まる倍率との比で切り替える（1.8倍未満は粗い段、3.5倍未満は中間、それ以上は細かい段）。
-- 名前は代表作の上に、群に偏るtokenの最初の2つを出す。名前のない群は地図に名前を出さず、カードで「A group with no distinctive rules」と示す。
-- 名前か塗りを押すと群のカードを開く。
+- A category empty on both sides enters neither numerator nor denominator. If only one side is empty, d_g=1.
+- Mechanic tags are compared only when both sides have tags. The tag lists are not exhaustive, and the absence of a tag does not mean the absence of the mechanism.
+- With no active category, the distance is null (`no_active_category`). The self-distance is 0. Values are 0–1 and symmetric, but the triangle inequality is not guaranteed.
 
-### 色
+## Similar works
 
-Colorは全ビュー共通で、Image / Year / Platform / Input / Automation / Isolation の6つ（既定はImage）。
+- Up to 3 other works are chosen, smallest original distance first. Each work is represented by its nearest variant; ties go by `game_id`, then `variant_id` in lexical order. Other variants of the same work are listed separately.
+- A partner at distance `close_limit` (0.7) or more is not treated as a similar work. If there are none, "No close games" is shown. The top 3 are kept with `close=false` for comparison and checks (the author; the value was re-set after tokens-0.9).
+- The reasons for similarity are up to 3 categories with shared tokens, largest weight × shared fraction first. The differences are up to 3 categories with tokens on one side only, largest contribution first. A common absence is not a reason.
 
-- Platformは、Categories / Timelineではカタログの分類、Mechanicsでは調査した版の動作環境。
-- Inputは、信号の分類で Discrete（one kind / several kinds）/ Continuous / Gesture / Mixed / Automatic only / Unknown。
-- Year・Automation・Isolationは色の帯で示す。カタログ項目は、対応するvariantの値がそろえばその値、異なれば「variants differ」、対応がなければ「not compared」。
-- Image以外の色では、拡大して画像に替わった点に作品の色の1px枠を付ける。
+## Groups
 
-### 一覧
+Groups are made from the original distances, not from the 2D coordinates.
 
-Searchの欄が一覧を兼ねる。Mechanicsでは調査したvariantの後に、調査対象外のカタログ項目を続ける。Sortで5指標の大きい順に並べ替える（不明は最後）。
+- Average-linkage hierarchical clustering is cut at 3 heights, 0.64, 0.73 and 0.76 (from fine to coarse; re-set to fit the distribution).
+- A group without 3 or more different works is not counted. A group of only variants of the same work is not counted either.
+- **Stability**: for each case of moving the cut height by ±0.025 and each category's weight by ±20%, the group with the largest member overlap (Jaccard) is found. If it is 0.5 or more in every case, the group is stable. Unstable groups stay in the data but are not shown (the author).
+- **Name**: up to 3 tokens held by 60% or more of the group's works, largest difference between the in-group and out-group fractions first. Tokens held by 30% or more of all works are not used. Those that state the same fact in different categories (input and operation, getting items, score triggers, a player removed by a rule and ending in failure) count as one aspect, and only one is chosen per aspect. If no token qualifies, the group has no name.
+- **Card values**: tokens held by all, tokens split within the group (30–70%), the representative work (smallest mean distance within the group), boundary works (closer on average to another group).
 
-## 変更の手順
+## Projection
 
-- **記録・チェック・カタログの変更**：3つの生成器を順に実行する。似ている作品・群・座標が変わるので、変化を数えて[変更の記録](history/changelog.md)に書く（数え方は[AGENTS.md](../AGENTS.md)）。
-- **tokenの規則の変更**：`FEATURE_VERSION`（`tokens-x.y`）を上げ、`TOKEN_DEFINITIONS` に著者の判断を書き、`mechanics.js` の `SUPPORTED.feature` を合わせる。
-- **群の条件の変更**：`CLUSTERS_VERSION` と `SUPPORTED.clusters` を上げる。
-- **射影の条件の変更**：`PROJECTION_VERSION` と `SUPPORTED.projection` を上げる。
-- **重み、token・群・射影の条件**：変えるかどうかは著者が決める。エージェントは試算と案を示す。
+UMAP, `metric=precomputed`, 2 dimensions, `n_neighbors=min(5, N−1)`, `min_dist=0.1`, `random_state=42`. Package versions and the order are fixed in `manifest.json`. It is also projected with seeds 0–3, and the agreement of neighbours and trustworthiness are recorded as the evaluation.
 
-## まだしていないこと
+- `n_neighbors=5` because agreement with the near works is higher than with the original 15 (the author).
+- With fewer than 5 variants or fewer than 3 different works, there is no projection (`not_enough_comparable_variants`). A point whose coordinates are not finite is `projection_failed` and is not placed.
+- Missing distances are not filled with 1 or the mean before projecting. Isolated points are not placed artificially at the centre or edges.
+- No alignment to the previous version's layout is done (`alignment` is null).
 
-- 数量・条件を比べるtoken（`condition-sets`）、独立した因果関係を距離に入れること。
-- Coverage・Diversity・Density・Novelty。Isolationは年代の順を見ないので、Noveltyの代わりにしない。
-- 前の版の配置への整列と、版の間の差分の記録。
-- 実機・利用者による探索の評価。画像を取得できる環境での表示密度。
+## Measures
+
+`axes` in `layouts.json` holds, for each variant, the value, its basis and the reason for nulls. Since the Axes view was removed, they are not used as axes but for colour, sorting the list and the "Measures" in the details.
+
+| Measure | Definition | Where used |
+| --- | --- | --- |
+| Signal variety | The number of kinds of signal referred to by the in-game input mappings | Splits Discrete in the Input colour into "one kind" and "several kinds". Sorting |
+| Automation | The fraction of functional actions that are automatic (0–1). Null if any action is not known to be automatic or not | Colour, sorting |
+| Role swaps | The number of kinds of change of the same entity where a role is removed and another added | Sorting |
+| Year | The first year of the catalog item (including inferred ones, marked as such). Not the year of the surveyed version | Colour (Year), sorting |
+| Isolation | The mean distance to the 3 nearest other works. Null if there are fewer than 3 | Colour, sorting |
+
+Do not read the size of a value as complexity or excellence. Rule count (the amount of rules) correlated 0.84 with the number of rows in the record and was measuring the size of the record, so it was removed (the author).
+
+## Display
+
+### Loading and versions
+
+- When Mechanics is first opened (or when the Automation or Isolation colour is chosen in Categories / Timeline), the outputs are read and the version in `manifest.json` and each file's SHA-256 are checked. It uses `crypto.subtle`, so open it in a secure context such as `127.0.0.1`.
+- The versions the viewer supports are `SUPPORTED` in `mechanics.js` (format, feature, projection, groups). If the feature or projection version differs, Mechanics is not shown and the reason is given; Categories / Timeline stay usable. If only the groups version differs, only the group display is left out.
+- The browser computes no distances, projections or groups.
+
+### Switching views
+
+- Categories / Timeline / Mechanics in the header (C, T, M). Categories / Timeline show catalog items; Mechanics shows variant points.
+- Switching moves points according to the mapping between catalog items and variants (one-to-one moves; several variants split and merge; no counterpart fades out or in). The selected work or the point at the screen centre is the reference, and with the reduced-motion setting it switches at once.
+
+### Selection and details
+
+- For a work with several variants, the user chooses the variant; no standard version is guessed. A work outside the survey's scope shows "Not mapped in Mechanics" with the reason, and "Show in Categories" and the like move to the original view. A work outside the catalog shows that it has no image or link, with the source URLs.
+- The details show:
+  - Similar works: contribution bars and "Shared most in"
+  - Compare: shared and one-sided tokens by category
+  - Rule structure: the structure of the rules
+  - Measures: the 5 measures above
+  - Groups: the stable groups it belongs to
+- Records based only on the author's statements say so.
+- Hovering or focusing a skeleton of rules in the details highlights all variants that have that skeleton and shows the count.
+- While selected, variants of the same work are shown with thin lines, and similar works with dotted rings and lines. Line width follows the original distance.
+- Direct links: `#view=mechanics&variant=<id>`, `#view=mechanics&group=<id>`. The former `#view=axes` opens in Mechanics.
+
+### Group display
+
+- Only stable groups are lightly filled, as a collection of circles centred on the member points. The level switches by the ratio to the zoom that fits everything (below 1.8×: coarse level; below 3.5×: middle; above: fine).
+- The name, the first 2 tokens biased toward the group, is shown above the representative work. A group with no name shows no name on the map, and its card says "A group with no distinctive rules".
+- Pressing a name or fill opens the group's card.
+
+### Colour
+
+Color is common to all views, with 6 choices: Image / Year / Platform / Input / Automation / Isolation (Image by default).
+
+- Platform is the catalog's classification in Categories / Timeline, and the environment of the surveyed version in Mechanics.
+- Input is the classification of signals: Discrete (one kind / several kinds) / Continuous / Gesture / Mixed / Automatic only / Unknown.
+- Year, Automation and Isolation are shown as colour bands. A catalog item takes the value when its corresponding variants agree, "variants differ" when they differ, and "not compared" when it has no counterpart.
+- With colours other than Image, points that have turned into images on zooming get a 1px border of the work's colour.
+
+### List
+
+The Search field doubles as the list. In Mechanics, the surveyed variants are followed by the catalog items outside the survey's scope. Sort orders by the 5 measures, largest first (unknown last).
+
+## Change procedure
+
+- **Changing records, checks or the catalog**: run the 3 generators in order. Similar works, groups and coordinates change, so count the changes and write them in [the changelog](history/changelog.md) (how to count is in [AGENTS.md](../AGENTS.md)).
+- **Changing the token rules**: raise `FEATURE_VERSION` (`tokens-x.y`), write the author's decision in `TOKEN_DEFINITIONS`, and match `SUPPORTED.feature` in `mechanics.js`.
+- **Changing the group conditions**: raise `CLUSTERS_VERSION` and `SUPPORTED.clusters`.
+- **Changing the projection conditions**: raise `PROJECTION_VERSION` and `SUPPORTED.projection`.
+- **Weights, and token, group and projection conditions**: whether to change them is the author's decision. The agent shows estimates and proposals.
+
+## Not done yet
+
+- Tokens that compare quantities and conditions (`condition-sets`), and putting independent causal relations into the distance.
+- Coverage, Diversity, Density, Novelty. Isolation does not look at the order of years, so it is not a substitute for Novelty.
+- Alignment to the previous version's layout, and a record of the differences between versions.
+- Evaluation of exploration on real devices and by users. Display density in an environment where images can be fetched.
