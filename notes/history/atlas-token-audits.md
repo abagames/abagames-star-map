@@ -124,7 +124,7 @@ From these 4 angles all tokens were listed mechanically, and starting from the m
 
 **Facts**
 - Of 189 rows, 62 contain words of processing order.
-- Some rows describe play time: "the sooner you pick it up the bigger the points" (downward), "breaking another colour during this time raises the multiplier" (SPEED BARRIER).
+- Some rows describe play time: "the sooner you pick it up the bigger the points" (downward), "breaking another color during this time raises the multiplier" (SPEED BARRIER).
 - Some rows describe internal counters: "hit 60, -- every frame before drawing" (ORBIT GRAZER), "shot every 2 ticks" (SIDE SHOT BOOSTER).
 
 **Interpretation**: many internal counters are also times the player feels, such as invincibility time and firing intervals, so they cannot be removed uniformly.
@@ -691,13 +691,13 @@ The author's question: "Is the fact that SIN CIRCUS and SIN CAR are not very clo
 
 The author's decisions: "First commit the current state. Then think with 1." (1. being the proposal to give SIN CAR the purpose extend); on proposal B, to decide the boundary and reassign, "proceed with B"; and on TAPE J, which needed a decision, "tape j is transform".
 
-**Facts**: the boundary was set as follows and written in the data plan. transform is an action that changes the size, length, shape, colour or phase of the body of the ship or a thing (including attached arms, tongues, strings and lines). manipulate is an action that changes other states (path, gravity, cells of the field, speed, time, viewpoint, multiplier, progression), and the reach of effects (selection range, interference range, detection ring, beam range, counterattack arc) also goes here. Actions where the change of shape is only a by-product of charging, slowing or pushing in stay manipulate following the main function shown by purpose (STAR EATER, PULSE PIPER, MONKEY T, TORNADO TWISTER, NEON POLLINATOR, RICOCHET PINS).
+**Facts**: the boundary was set as follows and written in the data plan. transform is an action that changes the size, length, shape, color or phase of the body of the ship or a thing (including attached arms, tongues, strings and lines). manipulate is an action that changes other states (path, gravity, cells of the field, speed, time, viewpoint, multiplier, progression), and the reach of effects (selection range, interference range, detection ring, beam range, counterattack arc) also goes here. Actions where the change of shape is only a by-product of charging, slowing or pushing in stay manipulate following the main function shown by purpose (STAR EATER, PULSE PIPER, MONKEY T, TORNADO TWISTER, NEON POLLINATOR, RICOCHET PINS).
 
 | Before | After | Actions |
 | --- | --- | --- |
 | transform | manipulate | SINE CIRCUS (stretch-curve: spacing of the path), REV GRAV (reversing gravity), EXVERT (reversing the dots of the field) |
 | transform | attack | DIMCOM (detonate: removes the bullet and produces an explosion) |
-| manipulate | transform | BOX SNAKE (stretch, auto-retract), CIRCLE W (expand, auto-shrink), PHASERUN (grow, resize), CLEANER (extend), SQUARE BAR (grow), TWIN P (stretch), TAPPUMP (pump), TONGUE HUNTER (retract), GRAVITY BOMB / IN AND OUT (pulse-body), SPRINGING (restore-body-height), NS CLIMB (reverse: switching poles read as a phase like colour), VINE CLIMBER (deform-vine) |
+| manipulate | transform | BOX SNAKE (stretch, auto-retract), CIRCLE W (expand, auto-shrink), PHASERUN (grow, resize), CLEANER (extend), SQUARE BAR (grow), TWIN P (stretch), TAPPUMP (pump), TONGUE HUNTER (retract), GRAVITY BOMB / IN AND OUT (pulse-body), SPRINGING (restore-body-height), NS CLIMB (reverse: switching poles read as a phase like color), VINE CLIMBER (deform-vine) |
 | move | transform | TAPE J (pull, retract) |
 
 SIN CAR's set-frequency was given the purpose extend. All are inferred by the surveyor's judgement, with the reasons in the claims' reasoning.

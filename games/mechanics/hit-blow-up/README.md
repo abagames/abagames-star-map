@@ -8,7 +8,7 @@ status: draft
 
 # HIT BLOW UP — mechanics record
 
-Deduce colour codes, gaining stage rewards from the history and the remaining space of the rising selector.
+Deduce color codes, gaining stage rewards from the history and the remaining space of the rising selector.
 
 The main rules are connected with types; the second read of the original sources and role classification continue.
 

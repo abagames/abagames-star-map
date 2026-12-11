@@ -35,7 +35,7 @@ The entry point for agents working in this repository. The canonical sources are
 
 - For viewing and browser tests, start `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` at the repository root and open `http://127.0.0.1:8765/`. Hash checks use `crypto.subtle`, so open it at `127.0.0.1`.
 - Python runs on the standard library only. The exception is the projection (`scripts/build-atlas-layout.py`), run with pinned versions by `uv run --no-project` (the command is in the README's "Generating the Mechanics data"). In a sandbox, point `UV_CACHE_DIR` to a writable place. Do not pip-install into the project.
-- Browser tests and colour generation use Playwright and Chromium. If they are installed elsewhere, pass the module path in `STAR_MAP_PLAYWRIGHT`. The image cache is `STAR_MAP_IMAGE_CACHE` (default `/tmp/aba-star-map-image-cache`).
+- Browser tests and color generation use Playwright and Chromium. If they are installed elsewhere, pass the module path in `STAR_MAP_PLAYWRIGHT`. The image cache is `STAR_MAP_IMAGE_CACHE` (default `/tmp/aba-star-map-image-cache`).
 - An example setup (WSL):
   - Playwright is installed in another project: `STAR_MAP_PLAYWRIGHT=<that project>/node_modules/playwright`. Its Chromium is in `~/.cache/ms-playwright`.
   - In the Claude Code sandbox the network is separate for each command. Start the HTTP server and the tests in the same command. Fetching external images is blocked inside the sandbox.
@@ -79,7 +79,7 @@ Removing a work, or changing a title or link (which changes the work ID), is onl
    - Follow the upstream order.
 3. The work ID is the first 16 hex digits of `sha256(title + "\0" + link_url)`. Changing the title or link changes the ID.
 
-### 2. Star map data and colour
+### 2. Star map data and color
 
 ```sh
 python3 scripts/update.py --snapshot YYYY-MM-DD   # YYYY-MM-DD is the day the catalog was updated

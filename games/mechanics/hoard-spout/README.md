@@ -20,4 +20,4 @@ The trigger of ongoing processing done every update other than scoring was chang
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-f0730f1b-standard.json](web-f0730f1b-standard.json) | draft | Colour alternation / role change on maturing / keeping size / collecting the same colour. |
+| [web-f0730f1b-standard.json](web-f0730f1b-standard.json) | draft | Color alternation / role change on maturing / keeping size / collecting the same color. |

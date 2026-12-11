@@ -8,7 +8,7 @@ status: draft
 
 # REFLECTOR SATELLITES — mechanics record
 
-The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Distinguishes reflection by the central cannon's 4-way shots and flipping the tilt of 8 mirrors, chain scoring for 3 of the same colour in a row, mirrors lost on enemy contact and termination on cannon contact, and wave progression. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Distinguishes reflection by the central cannon's 4-way shots and flipping the tilt of 8 mirrors, chain scoring for 3 of the same color in a row, mirrors lost on enemy contact and termination on cannon contact, and wave progression. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |

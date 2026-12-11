@@ -787,7 +787,7 @@ def explain(fa, fb, pair, weights=WEIGHTS, limit=3):
     return reasons, differences
 
 
-# Input colour families (plan: 色と説明の生成規則).
+# Input color families (plan: 色と説明の生成規則).
 SIGNAL_FAMILIES = {'press': 'Discrete', 'release': 'Discrete', 'hold': 'Discrete', 'discrete_direction': 'Discrete',
                    'absolute_position': 'Continuous', 'relative_motion': 'Continuous', 'analog_value': 'Continuous',
                    'path': 'Gesture', 'gesture': 'Gesture', 'tap_frequency': 'Gesture'}

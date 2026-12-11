@@ -10,7 +10,7 @@ Choose a view in the header:
 - **Timeline**: years on the horizontal axis, categories on the vertical.
 - **Mechanics**: the surveyed variants, placed by how similar their main rules are. The details of a work show its similar works, a comparison and the structure of its rules.
 
-Search in the header doubles as the list of works. With Color in the footer, stars can be coloured by Image, Year, Platform, Input, Automation or Isolation. The color stays the same across the views.
+Search in the header doubles as the list of works. With Color in the footer, stars can be colored by Image, Year, Platform, Input, Automation or Isolation. The color stays the same across the views.
 
 Things to know when reading the map:
 
@@ -67,7 +67,7 @@ After editing the catalog, run the following with the date the CSV was obtained:
 python3 scripts/update.py --snapshot YYYY-MM-DD
 ```
 
-It syncs the ledgers, generates `docs/data/works.json`, updates the colours and checks the result. On failure it puts the data and ledgers back. Colour generation needs the network, curl, Node, Playwright and Chromium; give the path of an installed Playwright module in `STAR_MAP_PLAYWRIGHT` if needed. Useful options: `--retry-unavailable` retries images that failed, and `--refresh-colors` re-analyses every image.
+It syncs the ledgers, generates `docs/data/works.json`, updates the colors and checks the result. On failure it puts the data and ledgers back. Color generation needs the network, curl, Node, Playwright and Chromium; give the path of an installed Playwright module in `STAR_MAP_PLAYWRIGHT` if needed. Useful options: `--retry-unavailable` retries images that failed, and `--refresh-colors` re-analyses every image.
 
 A new work appears in Categories and Timeline with an unknown year. Settling its year and surveying its mechanics follow "Adding a work" in [AGENTS.md](AGENTS.md).
 

@@ -66,7 +66,7 @@ const base='http://127.0.0.1:8765/';
  await page.locator('#mech button',{hasText:'Show in Categories'}).click();await page.waitForFunction(()=>window.starMap.view==='star');await settle();
  assert.equal(await page.locator('#detail-title').textContent(),'BulletML');await page.keyboard.press('Escape');await clearSearch();
 
- // One colour mode for all views: a choice made in one view stays in the others; the legend follows the view.
+ // One color mode for all views: a choice made in one view stays in the others; the legend follows the view.
  await page.keyboard.press('m');await settle();assert.equal(await page.evaluate(()=>window.starMap.colorMode),'image');assert.equal(await page.locator('#legend').isVisible(),false);
  await page.locator('#color-mode').selectOption('input');assert.match(await page.locator('#legend').textContent(),/Input.*Discrete, one kind.*Discrete, several kinds/);
  await page.keyboard.press('c');await settle();assert.equal(await page.evaluate(()=>window.starMap.colorMode),'input');assert.match(await page.locator('#legend').textContent(),/Input.*Not compared/);
@@ -90,18 +90,18 @@ const base='http://127.0.0.1:8765/';
  const layouts=JSON.parse(await (await page.request.get(base+'data/atlas/layouts.json')).text());
  await search('PAKU PAKU');assert.match(await page.locator('#mech').textContent(),/Measures/);assert.doesNotMatch(await page.locator('#mech').textContent(),/Same position in Axes/);
  await page.keyboard.press('Escape');await clearSearch();
- // Measure colours: a ramp legend with end labels; catalog entries take their variants' value or "variants differ".
+ // Measure colors: a ramp legend with end labels; catalog entries take their variants' value or "variants differ".
  await page.locator('#color-mode').selectOption('automation');assert.match(await page.locator('#legend').textContent(),/Automation.*all by input.*all automatic.*unknown/);assert.equal(await page.locator('#legend .ramp').count(),1);
  await page.locator('#color-mode').selectOption('isolation');assert.match(await page.locator('#legend').textContent(),/Isolation.*close.*isolated.*Not novelty/);
  await page.keyboard.press('c');await settle();assert.match(await page.locator('#legend').textContent(),/Isolation.*variants differ.*not compared/);
  await page.keyboard.press('m');await settle();await page.locator('#color-mode').selectOption('input');
- // Zoomed in, a screenshot tile keeps the colour mode as a square frame; Image mode has none.
+ // Zoomed in, a screenshot tile keeps the color mode as a square frame; Image mode has none.
  const edgePixel=()=>page.evaluate(()=>{const id=window.starMap.selectedId,c=window.starMap.screenOf(id),s=29*window.starMap.scale,d=devicePixelRatio;
   return [...document.querySelector('#map').getContext('2d').getImageData(Math.floor((c.x-s/2)*d)-1,Math.round(c.y*d),3,1).data].filter((_,i)=>i%4<3);});
  await search('PAKU PAKU');assert.ok(await page.evaluate(()=>window.starMap.scale)>=1.85);await page.waitForTimeout(100);
  const inputEdge=await edgePixel();await page.locator('#color-mode').selectOption('year');await page.waitForTimeout(100);const yearEdge=await edgePixel();
  await page.locator('#color-mode').selectOption('image');await page.waitForTimeout(100);const imageEdge=await edgePixel();
- assert.notDeepEqual(inputEdge,yearEdge,'the frame follows the colour mode');assert.notDeepEqual(inputEdge,imageEdge,'no frame in Image mode');
+ assert.notDeepEqual(inputEdge,yearEdge,'the frame follows the color mode');assert.notDeepEqual(inputEdge,imageEdge,'no frame in Image mode');
  await page.keyboard.press('Escape');await clearSearch();await page.locator('#color-mode').selectOption('input');
  // The Find panel is the list (List view merged 2026-11-05). In Mechanics it sorts by a measure, highest first,
  // showing each value; Default keeps the original order. It follows the view and returns after a detail closes.
@@ -135,7 +135,7 @@ const base='http://127.0.0.1:8765/';
  const groups=await browser.newPage({viewport:{width:1440,height:1000}});const groupErrors=[];groups.on('pageerror',e=>groupErrors.push(e.message));
  const gsettle=()=>groups.waitForFunction(()=>!window.starMap.transitioning);
  await groups.goto(base);await groups.waitForFunction(n=>window.starMap?.count===n,E.entries);
- // Group is no longer a colour (author 2026-11-05); a measure colour chosen in Categories loads the Mechanics data on demand.
+ // Group is no longer a color (author 2026-11-05); a measure color chosen in Categories loads the Mechanics data on demand.
  assert.equal(await groups.locator('#color-mode option[value="group"]').count(),0);assert.equal(await groups.locator('#color-mode option[value="none"]').count(),0);
  assert.deepEqual(await groups.locator('#color-mode option').evaluateAll(o=>o.map(x=>x.value)),['image','year','platform','input','automation','isolation']);
  await groups.locator('#color-mode').selectOption('automation');await groups.waitForFunction(()=>window.starMap.atlasReady&&window.starMap.colorMode==='automation');
@@ -243,5 +243,5 @@ const base='http://127.0.0.1:8765/';
  await tampered.locator('#projection').click();await tampered.waitForFunction(()=>window.starMap.sideMode);assert.deepEqual(tamperedErrors,[]);
 
  assert.deepEqual(errors,[]);await page.screenshot({path:'tests/mechanics.png'});await browser.close();
- console.log('PASS: lazy checked data, anchored view change, nearest/compare, variant choice, unmapped entry, one colour mode for all views, cross-family transition (moves/splits/fades, interruption, reduced motion), overlap list, no Axes view (old links → Mechanics), Discrete split, measure colours, colour frame on screenshots, Find panel as the list (sort by measure, follows the view, return after detail), deep link, mobile header, peer view buttons, groups (levels, stable names, card, area hover/press, deep link), similarity bars, rule highlight, player-role note, works outside the catalog, measure colour loads the data from Categories, hash mismatch');
+ console.log('PASS: lazy checked data, anchored view change, nearest/compare, variant choice, unmapped entry, one color mode for all views, cross-family transition (moves/splits/fades, interruption, reduced motion), overlap list, no Axes view (old links → Mechanics), Discrete split, measure colors, color frame on screenshots, Find panel as the list (sort by measure, follows the view, return after detail), deep link, mobile header, peer view buttons, groups (levels, stable names, card, area hover/press, deep link), similarity bars, rule highlight, player-role note, works outside the catalog, measure color loads the data from Categories, hash mismatch');
 })().catch(e=>{console.error(e);process.exit(1)});

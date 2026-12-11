@@ -54,7 +54,7 @@ The generator, checks and outputs were made, and [the trial 3 report](#atlas-tri
 The author asked for a way of showing, in the overall map, "why the works near a work were judged similar" and "for what reason a cluster is clustered", and instructed that trial 3 be planned in the following form.
 
 - The map of similarity (Mechanics) carries areas of groups made from the original distances, names from their characteristic tokens, and neighbour lines.
-- Add "rule volume × isolation" to Axes. Groups are shown by colour, and the operation of lighting up the map from shared points is used in both views.
+- Add "rule volume × isolation" to Axes. Groups are shown by color, and the operation of lighting up the map from shared points is used in both views.
 - In the prototype, measure the correlation of the two axes, and adopt them as axes only after it is low enough.
 
 Background: the reproduction of neighbours in the 2D layout is low (trial 2, agreement of 10 neighbours 0.374). So explanations of closeness and clusters are made not from on-screen positions but from the original distances and tokens. Also, the original idea of rarity (the average rarity of held tokens) had a correlation of 0.64 with rule volume in tallies. Many of the 793/1874 tokens held by only 1 work are combination tokens (conversion 260, interaction 245, relation 153, transition 67), reflecting how finely records combine things. So rarity is replaced by isolation in the original distance.
@@ -86,7 +86,7 @@ How to proceed is the same as trials 1 and 2: offline generation and a report fi
   - Give the rank correlation of rule volume and isolation. The guideline for adoption is |ρ|<0.3, and the guideline itself is also confirmed with the author in the report.
   - Compare and report alternatives if it exceeds the guideline: (a) remove rule volume from the axes and make it the size of points, (b) make isolation the residual after removing the effect of rule volume by regression.
   - Also check the correlation of isolation with the following: the number of record rows, the number of active categories, and whether the record has only the author's statements. This is to see whether thin records look like isolation.
-- **Consistency with 2D**: measure how much group members cluster on the UMAP (for example the share of the same group among the 5 nearest points in 2D). This is material for deciding, in viewer version 2, whether to draw groups as areas or only as colour and outline.
+- **Consistency with 2D**: measure how much group members cluster on the UMAP (for example the share of the same group among the 5 nearest points in 2D). This is material for deciding, in viewer version 2, whether to draw groups as areas or only as color and outline.
 
 **Output**
 
@@ -132,8 +132,8 @@ Structural checks of the outputs (group members do not duplicate, hashes match) 
   - Show groups of low certainty faintly, or not at all.
 - Axes
   - Add rule volume × isolation in the form decided for adoption.
-  - Show groups by colour only, without overlaying areas or names, because on axis charts closeness does not mean similarity.
-- For the selected work, colouring by closeness when one category is chosen (per-category closeness) is a candidate after the features above.
+  - Show groups by color only, without overlaying areas or names, because on axis charts closeness does not mean similarity.
+- For the selected work, coloring by closeness when one category is chosen (per-category closeness) is a candidate after the features above.
 
 All of these are made from the existing `neighbors.json` and `features.json` and the new `clusters.json`, with no new analysis in the browser.
 
@@ -153,7 +153,7 @@ Color: Image / Year / Platform / Input / None
 Search
 ```
 
-The author's original proposal had 2 views, Similarity / Axes, with Similarity as the initial display and Year as the initial colour. In the integration proposal, Mechanics is the candidate display name for Similarity, and for the time being the initial display stays Star with Image. When Mechanics is chosen, Year is the candidate initial colour, and the colour choice is remembered per view. Changing the initial view is considered after enough survey scope is in place.
+The author's original proposal had 2 views, Similarity / Axes, with Similarity as the initial display and Year as the initial color. In the integration proposal, Mechanics is the candidate display name for Similarity, and for the time being the initial display stays Star with Image. When Mechanics is chosen, Year is the candidate initial color, and the color choice is remembered per view. Changing the initial view is considered after enough survey scope is in place.
 
 Advanced analysis, filters, a year slider and Density display are not in the first version. Existing panning, zooming, Help, keyboard operation, the list and the routes to publication links are kept, and the 3 main controls are distinguished from auxiliary ones.
 
@@ -203,11 +203,11 @@ Meaningful axes are shown directly, with X/Y choices only when Axes is chosen. C
 
 Each axis has a definition, computation rule, levels or value range, evidence references and handling of unknown values. At first only 2–3 axes whose measurement specification is settled. Unknown values are not set to zero but explained as insufficient axis values. Combinations of arbitrary schema fields and continuous ratings by the agent's impressions are not introduced.
 
-### Colour, points and information display
+### Color, points and information display
 
-Position and colour are independent, with a small legend. Estimated years and ranges, and multiple platforms, are supplemented in hover and details, without losing the certainty of the chronology ledger. Input is added once a family classification can be defined. The author's original Game family and Hardware dependence are also candidates once their vocabulary and values are settled.
+Position and color are independent, with a small legend. Estimated years and ranges, and multiple platforms, are supplemented in hover and details, without losing the certainty of the chronology ledger. Input is added once a family classification can be defined. The author's original Game family and Hardware dependence are also candidates once their vocabulary and values are settled.
 
-Points are in principle the same size. Normal, selected and search/related highlighting are told apart. Selection outlines and the like are used, not relying on colour alone. Images can use the existing display on zooming, checking overlap and performance.
+Points are in principle the same size. Normal, selected and search/related highlighting are told apart. Selection outlines and the like are used, not relying on color alone. Images can use the existing display on zooming, checking overlap and performance.
 
 PC hover shows the title, variant, year/platform and up to 3 features. On mobile the first tap selects and shows brief information, from which the details open. Hover is not required, and selection is possible by keyboard too.
 
@@ -235,7 +235,7 @@ Coverage needs a definition of the population or a reference design space. Diver
 2. Confirm that the contributions to distance can be explained for several comparison pairs. A projection of a particular group of works only is not interpreted as the whole design space.
 3. Before the UI, generate the features, distances and neighbours of all 523 variants offline once, and check the reasons for similarity of representative pairs against the original sources. After confirming the effects of mixed vocabulary versions and differences in record granularity (the verification below), confirm the changes in neighbours and projection when weights, seed and parameters change. Surveying all enemies and stages is not a prerequisite of this trial.
 4. Generate distances, neighbours and coordinates offline with a fixed data version, and add them to the existing viewer.
-5. Verify Star/Timeline, search, returning from details, variant choice, colour legends, display of unsurveyed works, PC/mobile/keyboard, reduced motion and overlapping points.
+5. Verify Star/Timeline, search, returning from details, variant choice, color legends, display of unsurveyed works, PC/mobile/keyboard, reduced motion and overlapping points.
 
 Explainable reasons for similarity and connection to evidence take priority. The visual cohesion of UMAP alone is not a success condition.
 
@@ -329,7 +329,7 @@ On revision, the old layout is aligned to by translation, rotation and uniform s
 
 #### Definition of the initial Axes
 
-By the author's decision, the Axes view was removed. The measures moved to colour (Automation, Isolation), a split of Input's Discrete (Signal variety) and sorting of the Mechanics list (all measures). The history is in [DESIGN.md](../../DESIGN.md#removing-the-axes-view). Below is the record of the time.
+By the author's decision, the Axes view was removed. The measures moved to color (Automation, Isolation), a split of Input's Discrete (Signal variety) and sorting of the Mechanics list (all measures). The history is in [DESIGN.md](../../DESIGN.md#removing-the-axes-view). Below is the record of the time.
 
 In the review of axes (the author's decision), Role transformation types was replaced by Role swaps, which counts only changes with roles on both sides. Year (the first year of the catalog item) was added and Rule count removed. Isolation was kept. The history is in [DESIGN.md](../../DESIGN.md#reviewing-the-axes). The table below is the original definition.
 
@@ -375,7 +375,7 @@ The state has activeView, per-view camera/color, query, selectedGame/variant, co
 | Confirming a search candidate, selecting a point | Saves the exploring snapshot before the first selection and updates the selection. Successive selections do not replace the snapshot. query is kept. Neighbours in the original space are highlighted. |
 | Changing variant | Keeps selectedGame, query and the exploring snapshot, and updates the variant. The old variant's neighbours are cleared and fetched again. |
 | Changing View | Keeps query and selection, and closes a comparison if one is open. Restores the per-view camera/color, aligning the reference position only if there is a corresponding point. |
-| Changing Color | Updates only colour. Coordinates, neighbours, selection and camera are kept. |
+| Changing Color | Updates only color. Coordinates, neighbours, selection and camera are kept. |
 | Starting Compare | Saves the current camera and focus to a separate snapshot. Compares up to 2 variants, keeping the original selection. |
 | Ending Compare | Clears compareTarget and restores the camera/focus from before the comparison. Game details are kept. |
 | Closing details | Clears the selection, comparison and neighbour highlighting. Returns to the exploring snapshot from before the first selection. query is kept. If the view changed, uses a reference point restorable in the current view. |
@@ -388,15 +388,15 @@ When only a game is confirmed in search, the currently selected variant takes pr
 
 On mobile the first tap selects and shows brief information, with `Details` opening the details. Tapping blank space closes the brief information and keeps the current camera. A mere end of hover does not clear the selection. Tapping overlapping points opens a candidate list, rather than making only the topmost point selectable.
 
-#### Rules for generating colours and explanations
+#### Rules for generating colors and explanations
 
-Year uses a continuous colour based on the adopted year range of the whole catalog, shared by all, and the colour range does not change with view switching or search. The fixed year range and colour stops are recorded in the manifest. Year ranges are coloured by the start year, with the rule and range shown in the legend and details. Estimated and revision fallbacks are annotated in hover/details. Unknown years are neutral grey, and estimated years are not treated as unknown.
+Year uses a continuous color based on the adopted year range of the whole catalog, shared by all, and the color range does not change with view switching or search. The fixed year range and color stops are recorded in the manifest. Year ranges are colored by the start year, with the rule and range shown in the legend and details. Estimated and revision fallbacks are annotated in hover/details. Unknown years are neutral grey, and estimated years are not treated as unknown.
 
-Platform uses the platform actually applying to the target variant. Several get a dedicated `Multiple` colour, unknown gets `Unknown`. A stable colour mapping is saved per display version, and when there are many items the legend can be opened to check. A variant is not painted with all ports of the whole game.
+Platform uses the platform actually applying to the target variant. Several get a dedicated `Multiple` color, unknown gets `Unknown`. A stable color mapping is saved per display version, and when there are many items the legend can be opened to check. A variant is not painted with all ports of the whole game.
 
 Input classifies signals: `Discrete` (press/release/hold/discrete_direction), `Continuous` (absolute_position/relative_motion/analog_value), `Gesture` (path/gesture/tap_frequency), `Mixed` for several families, `Automatic only` for confirmed no input, and `Unknown` for unknown. Continuous action by hold is not equated with continuous signals. If there are unclassified terms, Unknown with the reason is shown.
 
-Image uses the existing palette, telling apart white for images lacking chromatic colour and grey for images not fetched. None is a common neutral colour. Each colour mode has a legend showing its current meaning, and confidence is not doubled up as colour.
+Image uses the existing palette, telling apart white for images lacking chromatic color and grey for images not fetched. None is a common neutral color. Each color mode has a legend showing its current meaning, and confidence is not doubled up as color.
 
 Reasons for similarity are generated as set phrases from shared tokens and category contributions. Only categories with positive shared tokens are candidates, and up to 3 are chosen by weighted sharing, fixed category order and token order. Shared absence is not made a "shared mechanic". Tokens that do not adopt conditions or quantities are explained as "the skeleton of relations is shared", not written as completely identical.
 
@@ -410,7 +410,7 @@ The targets of initial performance verification are up to 2,000 variants, PC 144
 
 With a fixed test environment, provisional targets are a p95 frame interval of 33ms or less during continuous panning, and p95 of 200ms or less from selection to showing the details (with local data already loaded; transition animation time is separate). If not met, the amount of images and labels is reduced and the results and conditions recorded. Loading huge pair data in full is not a condition of the initial display.
 
-All points can be reached by keyboard from search, the list, variant choice and Nearest. Targets are not hidden in the canvas alone, and selection information is presented in the DOM with appropriate reading aloud. Ending details/Compare returns focus to where it started. Outlines and text are used besides colour, and reduced motion switches instantly. Existing Help keys are not duplicated, and new shortcuts are registered in the list when implemented.
+All points can be reached by keyboard from search, the list, variant choice and Nearest. Targets are not hidden in the canvas alone, and selection information is presented in the DOM with appropriate reading aloud. Ending details/Compare returns focus to where it started. Outlines and text are used besides color, and reduced motion switches instantly. Existing Help keys are not duplicated, and new shortcuts are registered in the list when implemented.
 
 #### Fixed examples for verification and acceptance criteria
 
@@ -430,7 +430,7 @@ The following are checked with synthetic data. synthetic_example is allowed only
 | Adding and removing roles in reversed directions | Different tokens. Also told apart from mere coexistence of roles. |
 | An effect and its describes summary | Not added as two independent features. |
 | Unknown Axes value, confirmed zero automatic actions | The former is null/unplaced, the latter has Automation 0. |
-| Changing the number of variants, colour, search or comparison | Camera and focus are restored following the state transition table above. |
+| Changing the number of variants, color, search or comparison | Camera and focus are restored following the state transition table above. |
 | Version/hash mismatch of outputs, projection failure | The new views show the reason, without spreading the effect to the existing Star/Timeline. |
 
 Structural checks cover JSON, references, evidence targets, vocabulary, manifest/hash, matrix symmetry and value range, removal of game duplicates from neighbours, and axis computation. Browser checks include PC/mobile, crowded points, unplaced works, keyboard, chains of selection, switching midway, closing and reduced motion.
@@ -585,7 +585,7 @@ For each pair, the shared tokens and main differences were checked against the o
 | LONG EDGE WINS ↔ MAGNETIC ACTION | records with few rows | 0.376 (0.384) | 0.80 (0.83) | continuous movement by arrow keys, fixed screen, stages, run ends on collision | The shared tokens match the code. But the play differs greatly, "absorb by hitting with the long side" versus "avoid converging enemies", and the closeness comes from generic tokens. Scoring is empty in both and excluded from comparison (per the rules). It hardly moves in tokens-0.2 either. |
 | BOUNCY BALLS ↔ DIE IN EXTENDING | a record with only the author's statements | 0.383 (0.409) | 0.83 (1.00) | arrow-key movement, lives (the run continues), scoring on collecting, difficulty rising over time, a role change becoming dangerous after appearing | BOUNCY BALLS matches the author's statement (quoted in the README). DIE IN EXTENDING matches the code (bullets are hit-tested 30 frames after appearing, `difficulty` increases over time and decreases when hit, lives `left`). DIE IN EXTENDING's bullets have the empty base role `{}` and gain `hazard` by a role change, so the contact fragments still do not match. |
 | LEVITATION ↔ FRACAVE | a pair that newly became nearest in tokens-0.2 | 0.443 | 0.33 | bouncing off flowing terrain, each time scoring, changing speed and position, ending off screen | Matches both codes (LEVITATION does `addScore(multiplier)` and `vel.y*=-1.5` on landing on a platform; FRACAVE reflects and does `addScore(1)` on hitting a wall). A reasonable closeness. Part of what is shared (spawning new terrain, removing terrain off screen) is clean-up processing. |
-| HOARD SPOUT ↔ PHASERUN | a pair that newly became nearest in tokens-0.2 | 0.538 | 0.42 | spawning collectibles and hazards by the clock, moving them, removing them on timeout or off screen, updating time, direction and size states | Most of what is shared was world-side processing with actor `none` and `trigger_op`. The HOARD SPOUT record also makes the actor null for contact with the ship. The play (sucking in sparks of the same colour and growing / switching phase to pass obstacles and take coins) differs. **An example of apparent closeness from partial matches.** |
+| HOARD SPOUT ↔ PHASERUN | a pair that newly became nearest in tokens-0.2 | 0.538 | 0.42 | spawning collectibles and hazards by the clock, moving them, removing them on timeout or off screen, updating time, direction and size states | Most of what is shared was world-side processing with actor `none` and `trigger_op`. The HOARD SPOUT record also makes the actor null for contact with the ship. The play (sucking in sparks of the same color and growing / switching phase to pass obstacles and take coins) differs. **An example of apparent closeness from partial matches.** |
 | The Kibasen ↔ inoutcar and others | the most isolated work | 0.745 | — | weak sharing | The top 3 (inoutcar, CHARGE SEVEN, rRootage) are all around 0.75, not distances that can be called neighbours. Not grounds to read isolation as "different"; it shows few works are available for comparison. |
 | GROWTH ↔ CONSOMATON | far | 0.987 | 1.00 | only `time=realtime` and `input_dependency=independent` | One is a 1D action that advances sideways automatically while growing only during hold (the record's action effect formula). The other is a puzzle of writing 3×3 rewriting rules (the README summary). Being far is reasonable. |
 
@@ -1091,7 +1091,7 @@ The author took all 5 items as proposed.
    - While the axes are in use, the Axes notes and details show cautions about rule volume and isolation.
 5. **Boundary works**: stay as the comparison of average distances (negative silhouette).
 
-6. **Removing commonplace elements from names** (an additional decision): tokens held by 30% or more of all games are not name candidates (clusters `clusters-0.3`, with `share_all` saved on each token). Group members, areas, colours and certainty do not change.
+6. **Removing commonplace elements from names** (an additional decision): tokens held by 30% or more of all games are not name candidates (clusters `clusters-0.3`, with `share_all` saved on each token). Group members, areas, colors and certainty do not change.
    - Groups whose names became shorter: h0.65-02 (44 works) became only "Point to move".
    - Examples where name elements decreased or were swapped: h0.60-03 changed from "Hold to move / The player scores / The run ends on collision (failure)" to "Hold to move / Collision has no direct effect".
    - Unsettled: elements that lean towards a group but are hard to understand, such as "Collision has no direct effect" (`trigger_op=collision|-`, contact with no direct effect) and "The game moves things", now appear in names.
@@ -1116,7 +1116,7 @@ Viewer version 2 was implemented next. Details are in [DESIGN.md](../../DESIGN.m
   - Group cards and direct links
   - Contribution bars
   - The count of lit points matching the count from `features.json`
-  - Group colour
+  - Group color
   - Ticks and notes of the new axes
   - The wording of `timeout`
 - Performance (headless Chromium, 1440×1000):

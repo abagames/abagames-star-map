@@ -8,7 +8,7 @@ status: draft
 
 # PARKING — mechanics record
 
-Holding turns the shared direction of all cars to the right, and getting into the parking strip gains points and increases the number of cars controlled. Collecting gold increases the multiplier. Contact with a coloured car body, or leaving at the bottom without parking, ends the game.
+Holding turns the shared direction of all cars to the right, and getting into the parking strip gains points and increases the number of cars controlled. Collecting gold increases the multiplier. Contact with a colored car body, or leaving at the bottom without parking, ends the game.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

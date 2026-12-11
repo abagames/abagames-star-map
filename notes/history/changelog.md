@@ -4,11 +4,11 @@ The sections that were in the [README](../../README.md) were moved here. They ar
 
 ## Catalog additions
 
-The 9 works in the agentic-gamedev-games README were added as the author specified, making 522 works and 17 categories now. ZIG SABER → BLINK SCOPE were added at the head of one_button, and OVERTURN → HEAD RUSH → TWIN VECTOR → UNDERTOW → WRECKFALL → SKYHAUL → DRAFT LINE at the head of browser. All 9 works are from 2026. DRAFT LINE and WRECKFALL are detail links to itch.io. Image colours: extracted for 435, few chromatic colours for 67, no image URL for 20. The former 513 rows are kept in a history CSV.
+The 9 works in the agentic-gamedev-games README were added as the author specified, making 522 works and 17 categories now. ZIG SABER → BLINK SCOPE were added at the head of one_button, and OVERTURN → HEAD RUSH → TWIN VECTOR → UNDERTOW → WRECKFALL → SKYHAUL → DRAFT LINE at the head of browser. All 9 works are from 2026. DRAFT LINE and WRECKFALL are detail links to itch.io. Image colors: extracted for 435, few chromatic colors for 67, no image URL for 20. The former 513 rows are kept in a history CSV.
 
 ## Catalog additions and order fix
 
-5 works were added to browser in the canonical CSV as the author specified, making 527 works and 17 categories now (one_button 247, flash 114, browser 104). PILEUP (agentic-gamedev-games; a separate row from the older crisp-game-lib PILEUP) and PARALLAXIA moved to the positions of the author's upstream CSV in the following re-import (below). VOLT KEEPER → COMET SLASH → CHAIN DRIFT (crisp-game-lib-12-games) were placed right after DRAFT LINE. The author confirmed the year of the 5 works as 2026. Image colours: extracted for 440, few chromatic colours for 67, no image URL for 20.
+5 works were added to browser in the canonical CSV as the author specified, making 527 works and 17 categories now (one_button 247, flash 114, browser 104). PILEUP (agentic-gamedev-games; a separate row from the older crisp-game-lib PILEUP) and PARALLAXIA moved to the positions of the author's upstream CSV in the following re-import (below). VOLT KEEPER → COMET SLASH → CHAIN DRIFT (crisp-game-lib-12-games) were placed right after DRAFT LINE. The author confirmed the year of the 5 works as 2026. Image colors: extracted for 440, few chromatic colors for 67, no image URL for 20.
 
 At the same time, a mismatch between the generated works.json and the canonical CSV was fixed. Four minutes after that generation, the CSV had changed to the order PAKU PAKU → ZIG SABER → BLINK SCOPE, but works.json stayed in the old order (the works' contents matched; only the hashes did not). "At the head of one_button" in the "Catalog additions" section above describes the output of that time.
 
@@ -18,7 +18,7 @@ CHAIN DRIFT, COMET SLASH and VOLT KEEPER had their surveyed variants linked to c
 
 The 2026-10-25 update of the author's upstream CSV (games-web-pages) was imported. The links and images of the 114 Flash works became `https://abagames.sakura.ne.jp/flash/<slug>/` (the slug matching `flash-browser/games/`), and the link type of 111 works changed from detail to play. So filtering by play link gives 456. The browser order was also matched to the author's. The 3 12-games works that are not upstream were kept.
 
-Work IDs are made from the title and link, so the IDs of the 114 Flash works changed. Colours were taken again from the new images: 449 extracted, 75 with few chromatic colours, 3 with no image URL (all 524 with a URL were fetched and analysed). For the Atlas only the work IDs were relinked; features, distances, neighbours, groups and projected coordinates did not change. All checks passed in Chromium (headless, external images blocked).
+Work IDs are made from the title and link, so the IDs of the 114 Flash works changed. Colors were taken again from the new images: 449 extracted, 75 with few chromatic colors, 3 with no image URL (all 524 with a URL were fetched and analysed). For the Atlas only the work IDs were relinked; features, distances, neighbours, groups and projected coordinates did not change. All checks passed in Chromium (headless, external images blocked).
 
 ## Merging the Noiz2sa variants
 
@@ -40,17 +40,17 @@ By the author's decision, the Axes view was removed. Automation and Isolation mo
 
 By the author's decision, the Map / List switch was removed and the list merged into the Search field. With an empty query it lists all works of the current view (the former limit of 60 was dropped), and in Mechanics Sort orders them. The list follows view switching, and closing the details returns to the selected row. The `L` key and the image grid display are gone. The background is in [DESIGN.md](../../DESIGN.md#merging-the-list-into-the-search-field). The checks were updated for the new behaviour, and all checks passed in Chromium (headless, external images blocked). The PNGs were not updated (`mobile-list.png` is still the image of the former list).
 
-## Removing the Group colour
+## Removing the Group color
 
-By the author's decision, Group was removed from Color. The stable groups at the coarse level are 14 and hold only 143 variants (27%), so as a colour most points would be grey. Groups are still shown by the map's shading, names, group cards and "Groups" in the details. The background is in [DESIGN.md](../../DESIGN.md#removing-the-group-colour). All checks passed.
+By the author's decision, Group was removed from Color. The stable groups at the coarse level are 14 and hold only 143 variants (27%), so as a color most points would be grey. Groups are still shown by the map's shading, names, group cards and "Groups" in the details. The background is in [DESIGN.md](../../DESIGN.md#removing-the-group-color). All checks passed.
 
-## Removing the None colour
+## Removing the None color
 
-By the author's decision, None (painting all points the same neutral colour) was removed from Color. Search filtering, highlighting of rule skeletons and selection are shown by fading and rings regardless of the points' colours, so the neutral colour had almost no role. The background is in [DESIGN.md](../../DESIGN.md#removing-the-none-colour). All checks passed.
+By the author's decision, None (painting all points the same neutral color) was removed from Color. Search filtering, highlighting of rule skeletons and selection are shown by fading and rings regardless of the points' colors, so the neutral color had almost no role. The background is in [DESIGN.md](../../DESIGN.md#removing-the-none-color). All checks passed.
 
-## Colour frames on images
+## Color frames on images
 
-By the author's decision, when a point turns into the work's image on zooming, a 1px square frame of the current colour (Year, Platform, Input, Automation, Isolation) is drawn around the image. No frame is drawn for Image (the colour comes from the image itself). The background is in [DESIGN.md](../../DESIGN.md#colour-frames-on-images). `tests/mechanics.cjs` checks by pixels that the frame follows the colour and that there is no frame with Image, and all checks passed. In this environment fetching external images was blocked, so how it looks over actual images was not confirmed.
+By the author's decision, when a point turns into the work's image on zooming, a 1px square frame of the current color (Year, Platform, Input, Automation, Isolation) is drawn around the image. No frame is drawn for Image (the color comes from the image itself). The background is in [DESIGN.md](../../DESIGN.md#color-frames-on-images). `tests/mechanics.cjs` checks by pixels that the frame follows the color and that there is no frame with Image, and all checks passed. In this environment fetching external images was blocked, so how it looks over actual images was not confirmed.
 
 ## Filling in the parties to contacts
 

@@ -16,4 +16,4 @@ duration rows of the time dependencies were moved to processing order (sequence)
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-b709d83b-standard.json](web-b709d83b-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified colour as configuration, the cycle of special cubes as time, and failure by the cube count limit as objective_failure. Recorded the handling of simultaneous contact (isRemoving guard). |
+| [web-b709d83b-standard.json](web-b709d83b-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified color as configuration, the cycle of special cubes as time, and failure by the cube count limit as objective_failure. Recorded the handling of simultaneous contact (isRemoving guard). |

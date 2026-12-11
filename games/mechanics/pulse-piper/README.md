@@ -16,4 +16,4 @@ The trigger of ongoing processing done every update other than scoring was chang
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-04f75bae-standard.json](web-04f75bae-standard.json) | draft | Charge consumption / same-body attack / colour query scoring. |
+| [web-04f75bae-standard.json](web-04f75bae-standard.json) | draft | Charge consumption / same-body attack / color query scoring. |

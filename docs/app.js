@@ -9,9 +9,9 @@ const slot=38,tile=29;
 const labelOffsets=[{x:0,y:0}];for(let y=-300;y<=300;y+=12)for(let x=-300;x<=300;x+=12)labelOffsets.push({x,y});labelOffsets.sort((a,b)=>a.x*a.x+4*a.y*a.y-b.x*b.x-4*b.y*b.y);
 let snapshotDate='',sideMode=false,timeLayout=null,starBounds=null,transition=null,projectionMix=0,cameraMotion=null,exploration=null,statusDefault='',hoverPoint=null;
 // Views: Star and Timeline place catalog entries; Mechanics places surveyed variants. The Axes view was removed
-// (author 2026-11-05): its measures became colours, the Input split and the list sort.
+// (author 2026-11-05): its measures became colors, the Input split and the list sort.
 let view='star',atlas=null,atlasLoading=null,mechBounds=null,measureRange={},listSort='default',compare=null,coverage={},yearRange={first:1980,last:2026},workColors={};
-// One colour mode for every view, so a work keeps its colour across view changes (author 2026-10-23).
+// One color mode for every view, so a work keeps its color across view changes (author 2026-10-23).
 const cameras={},chosenVariant=new Map(),VARIANTS_DIFFER='#d6dde0',MIXED='mixed',MEASURE_COLORS=['automation','isolation'];let colorMode='image',crossFade=null,crossSummary=null;
 // Groups (trial 3): levels fine → coarse; a group card dims non-members, a hovered rule skeleton dims non-holders.
 let clusterLevels=[],groupById=new Map(),variantById=new Map(),focusGroup=null,highlight=null,tokenIndex=null,highlightSeq=0,shownLevel=null,hoverGroup=null;
@@ -135,7 +135,7 @@ function drawCross(now){
   const to=it.to&&{x:(it.to.x+tile/2)*scale+tx,y:(it.to.y+tile/2)*scale+ty,color:colorOf(it.to),size:dotSize(it.to)},from=it.from;
   const x=from&&to?from.x+(to.x-from.x)*e:(from||to).x,y=from&&to?from.y+(to.y-from.y)*e:(from||to).y;
   if(x<-20||y<-20||x>width+20||y>height+20)continue;
-  // Colours cross-fade (one colour mode, but a variant and its catalog entry can differ, e.g. Platform).
+  // Colors cross-fade (one color mode, but a variant and its catalog entry can differ, e.g. Platform).
   for(const [end,a]of [[from,from&&to?1-e:1-e],[to,e]]){if(!end||a<=0)continue;ctx.globalAlpha=a;ctx.fillStyle=end.color;ctx.save();ctx.shadowColor=end.color;ctx.shadowBlur=5;ctx.beginPath();ctx.arc(x,y,end.size,0,Math.PI*2);ctx.fill();ctx.restore();}
  }
  ctx.globalAlpha=1;
@@ -167,7 +167,7 @@ function visibleWorks(){return points().filter(p=>placed(p)&&filtered(p));}
 function redraw(){if(!frame)frame=requestAnimationFrame(draw);}
 function requestImage(w){const key=w.image_url;if(images.has(key)||pending>=16||key==='undefined'||!key)return;const im=new Image();images.set(key,{im,state:'loading'});pending++;let released=false;const release=()=>{if(!released){released=true;pending--;}};const timer=setTimeout(()=>{release();if(images.get(key).state==='loading')images.get(key).state='failed';redraw();},15000);im.onload=()=>{clearTimeout(timer);images.get(key).state='ready';release();redraw();};im.onerror=()=>{clearTimeout(timer);images.get(key).state='failed';release();redraw();};im.src=key;}
 
-// Colour is independent of position; each mode has a legend.
+// Color is independent of position; each mode has a legend.
 function colorOf(p){
  const mode=colorMode;
  if(mode==='image')return p.starColor||NEUTRAL;
@@ -183,7 +183,7 @@ function updateLegend(){
  if(mode==='image'){legend.hidden=true;return;}
  legend.hidden=false;const title=document.createElement('strong');
  title.textContent=mode==='year'?'Year':mode==='platform'?(isVariantView(view)?'Platform (surveyed version)':'Catalog category'):mode==='input'?'Input':atlas.layouts.axes[mode].label;legend.append(title);
- // Year colours are continuous, so the legend is a ramp with the end years rather than a few swatches.
+ // Year colors are continuous, so the legend is a ramp with the end years rather than a few swatches.
  if(mode==='year'){const ramp=document.createElement('i');ramp.className='ramp';const span=yearRange.last-yearRange.first||1;
   ramp.style.background=`linear-gradient(90deg,${Array.from({length:9},(_,i)=>yearColor(yearRange.first+span*i/8,yearRange)).join(',')})`;
   ramp.setAttribute('role','img');ramp.setAttribute('aria-label',`from ${yearRange.first} (blue) to ${yearRange.last} (orange)`);
@@ -212,8 +212,8 @@ function draw(now){frame=0;advanceCamera(now);advanceProjection(now);
  ctx.fillStyle=colorOf(w);
  if(match){ctx.save();ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=active?12:5;ctx.beginPath();ctx.arc(cx,cy,active?size+1.5:size,0,Math.PI*2);ctx.fill();ctx.restore();}else {ctx.beginPath();ctx.arc(cx,cy,size,0,Math.PI*2);ctx.fill();}
  if(reveal>0&&match){requestImage(w);const cached=images.get(w.image_url);ctx.globalAlpha=reveal;ctx.fillStyle='#1b242a';ctx.fillRect(x,y,s,s);if(cached?.state==='ready'){const im=cached.im,ratio=Math.min(s/im.width,s/im.height);ctx.drawImage(im,x+(s-im.width*ratio)/2,y+(s-im.height*ratio)/2,im.width*ratio,im.height*ratio);}else{ctx.fillStyle='#b9c7cb';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(w.title.slice(0,6),cx,cy+3);if(!cached&&w.image_url!=='undefined'&&w.image_url)waiting=true;}
-  // The colour mode stays readable once a point becomes a screenshot: a thin square frame in the point's colour
-  // (not in Image mode, where the colour comes from the screenshot itself; author 2026-11-05).
+  // The color mode stays readable once a point becomes a screenshot: a thin square frame in the point's color
+  // (not in Image mode, where the color comes from the screenshot itself; author 2026-11-05).
   if(colorMode!=='image'){ctx.strokeStyle=colorOf(w);ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,s-1,s-1);}}
  if(related.has(w.id)&&match){ctx.globalAlpha=1;ctx.strokeStyle='#8fc7d8';ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,reveal>0?s*.7:8,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
  if(match&&highlight&&isVariantView(view)){ctx.globalAlpha=1;ctx.strokeStyle='#9fe0b5';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,reveal>0?s*.66:6,0,Math.PI*2);ctx.stroke();}
@@ -569,7 +569,7 @@ canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);gesture
 canvas.addEventListener('pointerleave',clearHover);
 $('search-open').onclick=()=>{if($('search-panel').hidden)openPanel();else closePanel();};$('query').oninput=updateSearch;$('play-only').onchange=updateSearch;$('categories').onclick=()=>switchView('star');$('projection').onclick=()=>switchView('timeline');$('mechanics').onclick=()=>switchView('mechanics');$('close').onclick=closeDetail;$('home').onclick=home;$('plus').onclick=()=>zoom(1.4);$('minus').onclick=()=>zoom(1/1.4);$('about-open').onclick=()=>$('about').showModal();
 $('color-mode').onchange=async()=>{const next=$('color-mode').value;
- // Measure colours come with the Mechanics data; load it on demand from Categories / Timeline.
+ // Measure colors come with the Mechanics data; load it on demand from Categories / Timeline.
  if(MEASURE_COLORS.includes(next)&&!await ensureAtlas()){$('color-mode').value=colorMode;return;}
  colorMode=next;updateLegend();redraw();};$('list-sort').onchange=()=>{listSort=$('list-sort').value;renderResults();$('results').scrollTop=0;};
 document.addEventListener('keydown',e=>{

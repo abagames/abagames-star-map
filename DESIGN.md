@@ -19,7 +19,7 @@ These are design decisions informed by the public descriptions; they are not a r
 
 A dark space with glowing points makes it hard to see differences between works in the whole view. An image grid is easy to read, but the breadth of the collection fits into an ordinary list. The first version used a pale, plate-like image map, but the author pointed out that it did not look like a star map. The current version places star clusters on a deep ink background, switching to the work images when close. Search and the list remain as alternative routes to the same data.
 
-Background #10171E, text #D9E1E4, selection #E5B97F. In the distance, stars in the characteristic colour extracted from each work's image. Close up, images keep their aspect ratio. The rules around category labels are removed. Every star corresponds to a catalog item; no decorative stars or unfounded connecting lines are added. A faint glow is applied only to stars. Differences in star size are decoration for telling stars apart, and do not represent popularity or importance. Star colours come from the images, and do not represent category, era or how fun a work is.
+Background #10171E, text #D9E1E4, selection #E5B97F. In the distance, stars in the characteristic color extracted from each work's image. Close up, images keep their aspect ratio. The rules around category labels are removed. Every star corresponds to a catalog item; no decorative stars or unfounded connecting lines are added. A faint glow is applied only to stars. Differences in star size are decoration for telling stars apart, and do not represent popularity or importance. Star colors come from the images, and do not represent category, era or how fun a work is.
 
 ## Layout
 
@@ -50,13 +50,13 @@ Images are fetched externally. Guarantees that works run, coverage of all period
 
 Visual optimality and feel are unsettled. Mechanical checks of operation and human evaluation of exploration are kept distinct.
 
-## Star colours: matching the work images
+## Star colors: matching the work images
 
-Implements "the colours of the work screen", chosen by the author. At build time the image is fetched, and the first frame is reduced to 64×64 in the browser and analysed. Transparent pixels, lightness under 0.10 or over 0.92, and saturation under 0.20 are excluded. Pixels are sorted into 24 hue bins, and the RGB average of the bin with the most weight (weighted by saturation squared) is the representative colour. To be distinguishable on a dark background, the display colour's saturation is adjusted to 48–90% and lightness to 59–73%; the original RGB is kept too. This approximates the characteristic colour of the image; it is not a measurement of temperature or of what play is like.
+Implements "the colors of the work screen", chosen by the author. At build time the image is fetched, and the first frame is reduced to 64×64 in the browser and analysed. Transparent pixels, lightness under 0.10 or over 0.92, and saturation under 0.20 are excluded. Pixels are sorted into 24 hue bins, and the RGB average of the bin with the most weight (weighted by saturation squared) is the representative color. To be distinguishable on a dark background, the display color's saturation is adjusted to 48–90% and lightness to 59–73%; the original RGB is kept too. This approximates the characteristic color of the image; it is not a measurement of temperature or of what play is like.
 
-If fewer than 8 pixels qualify, white; if there is no valid image, grey. The on-screen legend and the colour swatch in the details explain the meaning. Stars keep their colour while selected; selection is shown by a gold outline. In the distance only the colour JSON is read, and external images are fetched on zooming in. Analysing external images directly in the browser is avoided, so that colours in the whole view do not depend on CORS or network waits.
+If fewer than 8 pixels qualify, white; if there is no valid image, grey. The on-screen legend and the color swatch in the details explain the meaning. Stars keep their color while selected; selection is shown by a gold outline. In the distance only the color JSON is read, and external images are fetched on zooming in. Analysing external images directly in the browser is avoided, so that colors in the whole view do not depend on CORS or network waits.
 
-`docs/data/colors.json` holds the catalog hash, the original image URLs, the fetched image hashes, the extraction results and the reasons for missing values. GitHub raw links are resolved to the equivalent raw.githubusercontent.com, and trailing spaces in URLs are removed only when fetching. The original URLs are kept. Images are their content at fetch time, with no guarantee that they are the same as at the catalog snapshot. Image files are kept only in a temporary cache and not copied into the outputs. See the README for how to generate. Colour changes across whole animations are out of scope.
+`docs/data/colors.json` holds the catalog hash, the original image URLs, the fetched image hashes, the extraction results and the reasons for missing values. GitHub raw links are resolved to the equivalent raw.githubusercontent.com, and trailing spaces in URLs are removed only when fetching. The original URLs are kept. Images are their content at fetch time, with no guarantee that they are the same as at the catalog snapshot. Image files are kept only in a temporary cache and not copied into the outputs. See the README for how to generate. Color changes across whole animations are out of scope.
 
 ## Keyboard
 
@@ -64,13 +64,13 @@ If fewer than 8 pixels qualify, white; if there is no valid image, grey. The on-
 
 ## Revising the CSV
 
-`scripts/update.py --snapshot YYYY-MM-DD` updates the derived data and colours. The counts and the collection date on screen are not fixed. New categories are placed automatically outside the existing clusters, with category names taken from the source data. Colours of items with the same image URL are reused, and colours of removed items are dropped. Re-analysing when only the image content has changed requires `--refresh-colors` explicitly. The update does not change the source CSV or the KB text. On format errors or failures the derived JSON is restored, and concurrent runs are prevented.
+`scripts/update.py --snapshot YYYY-MM-DD` updates the derived data and colors. The counts and the collection date on screen are not fixed. New categories are placed automatically outside the existing clusters, with category names taken from the source data. Colors of items with the same image URL are reused, and colors of removed items are dropped. Re-analysing when only the image content has changed requires `--refresh-colors` explicitly. The update does not change the source CSV or the KB text. On format errors or failures the derived JSON is restored, and concurrent runs are prevented.
 
 ## Projecting onto the time axis
 
 At the author's request, a chronological view that looks at the star map from the side was added. The existing top-down cluster layout is kept, and the view switches to a separate set of coordinates. With years horizontally and categories vertically, the shift in platforms, the density of works each year and changes in the image palette can be read. The 3 columns within a year are placed for readability and do not indicate month, day or order of making. The height of category bands is fitted to crowding, so the area is not to be read as amount of activity.
 
-Year ranges in the sources are positioned by their start year, and the details keep the range. Years specified by the author, estimated, and of revised editions are also used, with their nature stated in the details. Star colour is not repurposed for certainty; the correspondence to each image's representative colour is kept. Moving to categories, zooming, search, the list and external links to works use the same controls.
+Year ranges in the sources are positioned by their start year, and the details keep the range. Years specified by the author, estimated, and of revised editions are also used, with their nature stated in the details. Star color is not repurposed for certainty; the correspondence to each image's representative color is kept. Moving to categories, zooming, search, the list and external links to works use the same controls.
 
 ## Continuity when switching projection
 
@@ -117,7 +117,7 @@ At the author's instruction, the first version of [the extension plan](notes/his
 - **Details**: first states that the comparison is of the main rules of stage 1 (profile stage1-core-sets-v1). Similar works are up to 3 other works by the original distance, with other variants of the same work in a separate box. Reasons show up to 3 categories with the most shared tokens, up to 3 items each, described as "sharing the skeleton of the rules", without claiming that conditions or amounts match. The distance value is folded away, with a note that it is not a probability. Compare lists the shared and one-sided items by category (all categories are confirmed, so one-sided items are confirmed differences). The structure of the rules is read when the feature file is opened. Records based only on the author's statements say so.
 - **Display**: while selected, variants of the same work are joined by thin lines and similar works are marked with dotted rings. Pressing overlapping points opens a list of candidates. The Mechanics notes say that distances on screen are approximate, that empty space is not unexplored, and that clusters are not genres.
 - **Axes**: the default is Signal variety × Automation. Points are placed on a grid by value, and points with the same value are arranged in a spiral for display only (not saved; the legend and notes say it is not a difference in value). Selecting a point lists the candidates at the same position in the details. The coordinate scale matches Mechanics, so things look about the same size at the same zoom.
-- **Colour**: Image / Year / Platform / Input / None, remembered per view (initially Image for Star and Timeline, Year for Mechanics and Axes; changed to be shared by all views, see "Unifying colour" below). Year is the start year of the year range across the whole catalog, grey if unknown. Platform is the catalog category in Star / Timeline, and the grouping of the surveyed version's platform in Mechanics / Axes. Input is the classification of signals per variant (Discrete / Continuous / Gesture / Mixed / Automatic only / Unknown). For catalog items, Mixed if the classifications of the corresponding variants differ, and Not compared for items out of the survey's scope.
+- **Color**: Image / Year / Platform / Input / None, remembered per view (initially Image for Star and Timeline, Year for Mechanics and Axes; changed to be shared by all views, see "Unifying color" below). Year is the start year of the year range across the whole catalog, grey if unknown. Platform is the catalog category in Star / Timeline, and the grouping of the surveyed version's platform in Mechanics / Axes. Input is the classification of signals per variant (Discrete / Continuous / Gesture / Mixed / Automatic only / Unknown). For catalog items, Mixed if the classifications of the corresponding variants differ, and Not compared for items out of the survey's scope.
 - **Narrow screens**: below 600px the header buttons get short names (Find / Time / Mech / Axes / List), with the full names kept as labels for screen readers. Mechanics details become one column.
 - **Keyboard**: M and X switch views, and the same key returns to Star (changed; see "Choosing the view" below). The list shows the current set of points (522 variants in Mechanics / Axes).
 
@@ -129,7 +129,7 @@ Items of the plan not implemented in the first version: on mobile, "the first ta
 
 Added on the basis of the author's decisions on [trial 3](notes/history/atlas-plan-and-trials.md#atlas-trial-3-report-groups-group-names-rule-volume--isolation) (all as proposed). Groups, group names and certainty are read from `docs/data/atlas/clusters.json` (clusters-0.2) and are not computed in the browser. If this file is missing or its version differs, only the group display is omitted.
 
-- **Group areas**: in Mechanics, a group made from the original distances is shaded faintly as a union of circles centred on each member's point. To keep overlapping circles of the same group from getting darker, they are drawn on one layer and then composited. Only stable groups are shaded, in a colour per group. Unstable groups are neither shown nor selectable (not in the map shading, selection from areas, the details' "Groups", related groups on cards, the Group colour, or direct links; the author's decision). They remain in `clusters.json` in the data.
+- **Group areas**: in Mechanics, a group made from the original distances is shaded faintly as a union of circles centred on each member's point. To keep overlapping circles of the same group from getting darker, they are drawn on one layer and then composited. Only stable groups are shaded, in a color per group. Unstable groups are neither shown nor selectable (not in the map shading, selection from areas, the details' "Groups", related groups on cards, the Group color, or direct links; the author's decision). They remain in `clusters.json` in the data.
 - **Levels by scale**: relative to the zoom that fits everything, below 1.8× the coarse level (h0.65), below 3.5× the middle (h0.60), and above that the fine level (h0.50) is shown.
 - **Opening a group from its area**: for groups whose name is not nearby, hovering over the shading of a stable group (where there are no points) highlights that group and shows "Group: … — click to open" in the status. Pressing opens the group's card. Over a point, a work is selected as before. The shading radius is at least 18px, leaving a pressable rim outside the points' hit area (12px) (in the whole view about 30–40% of the shading is pressable, 50–80% when zoomed; the author's decision).
 - **Group names**: placed above the representative work of a stable group. Larger groups take priority, and names are not shown where they overlap or at zooms where screenshots appear. A name is the first 2 tokens that lean towards the group. Input and action are the same fact, so they are treated as one aspect. Picking up items ("The player picks up a collectible", "The player removes a resource" and "A collectible/resource is used up for …"), triggers of scoring (`score_trigger` and `trigger_op=…|score`), and removal of the player by a rule (`interaction=none|destroy|player`) with termination ending in failure are each treated as one aspect as well. Common tokens held by 30% or more of all games are not used in names (to convey differences between groups; all on the generator side, the author's decision). So some groups have names of 1–2 elements. Elements shared by all members can be seen under "Shared by all" on the card.
@@ -145,14 +145,14 @@ Added on the basis of the author's decisions on [trial 3](notes/history/atlas-pl
   - The groups it belongs to at the 3 levels are listed.
 - **Lighting up shared points**: for the rule skeletons in the details (reasons for similarity, Compare, the structure of rules, group cards), hover and focus light up all variants with that skeleton and dim the rest. The status shows "N of 522 variants (G games)". A common skeleton lights up the whole map, showing that it is not a reason. Works in both Mechanics and Axes.
 - **Neighbour lines**: in Mechanics, lines go from the selected work to its 3 similar works. Thickness reflects the original distance, and lines are drawn even to partners that are far away in 2D.
-- **Colour**: Group (a colour per coarse-level group, grey for none) was added to Mechanics / Axes. In Axes, groups are shown by colour only, without overlaying areas or names.
+- **Color**: Group (a color per coarse-level group, grey for none) was added to Mechanics / Axes. In Axes, groups are shown by color only, without overlaying areas or names.
 - **Axes**: Rule count and Isolation were added to the choices (the default unchanged; Rule count was later removed in the review of axes, see "Reviewing the axes" below). Axes with many kinds of values get ticks at round numbers instead of one per value. As notes on the axes in use, it is stated that the amount of rules depends on how fine-grained the record is, and that isolation is relative among surveyed works and not Novelty.
 - **Excluding processing due to implementation constraints**: in 5 jsgame256 works, the effect of resetting the score and frame counter on collision is due to the 256-character constraint and is not a feature of the works (the author's statement). It is removed from the Atlas tokens (feature `tokens-0.4`; the records are unchanged).
 - **Excluding processing order**: `sequence` in `timing_dependencies` is the processing order within a frame in the records, so it is excluded from comparison (feature `tokens-0.5`, [the token audit](notes/history/atlas-token-audits.md#atlas-token-audit-unsuitable-and-self-evident-elements), the author's decision).
 - **Works outside the catalog**: the 11 works surveyed as supplementary candidates in stage 1 (zyoukuu, rowcov, 3 works of crisp-game-lib-12-games, 2 works of rewinders, 業平 / Narihira, 2 works of solitaire-forge, sample-deep-diver) have no catalog row and no images or links. To avoid confusion with load failures they show "Not in the catalog — surveyed from its source. No image or play link is recorded.", and the first URL of the sources read in the survey is shown as "Source ↗" (`source_urls` in `variants.json`, generator 0.3.1). They are not excluded from computation (the author's decision).
 - **Wording**: tokens are shown as short English sentences (for example `signal>action=hold>move` as "Hold to move", `interaction=player|score|state:score` as "The player scores", `termination=run|failure|collision` as "The run ends on collision (failure)"). In one-line places (group names on the map, card headings, the status) they are separated by " / ", and in the details panel they are a bulleted list, one item per line (the author's decision). The old separator "·" was hard to tell from the "→" inside elements. The player removing a collectible is written "The player picks up a collectible" (the records' vocabulary has no pick-up effect, and pick-ups are recorded as removal). About 85% of resource removals are pick-ups, but there are exceptions, so it is written "The player removes a resource (mostly pickups)". Tokens made from another role of the player's entity (target and the like) get "(the player)" (in a work's details judged by that work's record, for groups by more than half of the holding works). State variables of kind time (remaining power-up time, waiting time, frame counters and the like) are written "a timer", distinguished from manipulating the flow of time ("Time can slow down" and the like, `time_manipulation`). The former "The player changes the time" made the rule of jsgame 256 works (lineart, piyopoyon and others), "reset the score and frame counter on collision", look like time manipulation. Score `timeout` is shown as "Scores over time or distance (timeout)", and effect `timeout` as "A timer (timeout) causes …", because many of the surveyed records were periodic scoring or processing (checking the vocabulary is a candidate in the BACKLOG).
 
-Unsettled: how users read group names and areas, and the number of group colours (37 colours repeat). The way names are chosen still has the duplication where scoring (`score_trigger`) and effects (`trigger_op=…|score`) state the same fact in different categories, and elements whose meaning is hard to convey, such as "Collision has no direct effect" ("Reflecting the decisions" in the trial 3 report).
+Unsettled: how users read group names and areas, and the number of group colors (37 colors repeat). The way names are chosen still has the duplication where scoring (`score_trigger`) and effects (`trigger_op=…|score`) state the same fact in different categories, and elements whose meaning is hard to convey, such as "Collision has no direct effect" ("Reflecting the decisions" in the trial 3 report).
 
 ## Conflict between keyboard and mouse in the list
 
@@ -175,16 +175,16 @@ At the author's instruction, switching views was changed to 4 buttons in the hea
 - **Keyboard**: C, T, M and X go to each view. Returning to Categories with the same key was removed.
 - **Narrow screens**: below 600px abbreviations are used (Cat / Time / Mech / Axes). Even at 320px, Find, the 4 views, List and ? fit on screen (checked in `tests/mechanics.cjs`).
 
-## Unifying colour
+## Unifying color
 
 By the author's decision, the Color choice is shared by all views (initially Image).
 
-- **Reason**: colour marks a work, and if the same work has the same colour when the view changes, its position can be followed in another view. Remembering it per view changes the colour of every point on each switch, breaking the marks and making the chosen colour seem to vanish.
+- **Reason**: color marks a work, and if the same work has the same color when the view changes, its position can be followed in another view. Remembering it per view changes the color of every point on each switch, breaking the marks and making the chosen color seem to vanish.
 - **Group**: selectable in all views.
-  - Catalog items are coloured with the stable coarse-level group of the corresponding variant. When there are several variants in different groups (including when one has no group), pale grey "variants in different groups"; with no corresponding group, grey.
+  - Catalog items are colored with the stable coarse-level group of the corresponding variant. When there are several variants in different groups (including when one has no group), pale grey "variants in different groups"; with no corresponding group, grey.
   - Choosing Group in Categories / Timeline loads the Mechanics data on the spot. If it cannot load, the choice is reverted.
-- **Year legend**: year colours change continuously, so instead of 3 swatches they are shown as a colour band from the first year to the last (with the years at both ends). Unknown (grey) is a separate swatch apart from the band.
-- **Colours whose meaning changes by view**: Platform is the catalog category in Categories / Timeline, and the surveyed version's runtime environment in Mechanics / Axes. The legend heading tells them apart.
+- **Year legend**: year colors change continuously, so instead of 3 swatches they are shown as a color band from the first year to the last (with the years at both ends). Unknown (grey) is a separate swatch apart from the band.
+- **Colors whose meaning changes by view**: Platform is the catalog category in Categories / Timeline, and the surveyed version's runtime environment in Mechanics / Axes. The legend heading tells them apart.
 
 ## Movement when switching across views
 
@@ -196,7 +196,7 @@ At the author's instruction, movement of points was added to switches between Ca
   - The 24 items out of the survey's scope fade out in place, and the 11 works outside the catalog appear in place.
 - **Coordinates**: the 2 views differ in coordinate units and zoom, so interpolation is in screen coordinates, from the position under the camera before the switch to the position under the camera after. The arrival position is computed every frame, so panning during the move does not throw it off. The reference point (the selected work or the point nearest the centre of the screen) does not move.
 - **Time**: 820ms. Points further from the reference point start moving up to 220ms later, to make them easier to follow.
-- **Colour**: the kind of colour is shared by all views, but values can differ between catalog items and variants, as with Platform, so colours are blended along the movement.
+- **Color**: the kind of color is shared by all views, but values can differ between catalog items and variants, as with Platform, so colors are blended along the movement.
 - **Display**: during the move, category names, group areas and names, and images are not shown; only points are drawn.
 - **Interruption**: choosing another view during the move stops the movement and starts the new switch.
 - **Reduced motion**: if set, the switch is instant as before.
@@ -219,7 +219,7 @@ At the author's request, the Axes axes were checked for dependence on how fine-g
   - The relation between score and survival: only 1 work has a value in the records.
   - Strictness of input timing: only 101 works apply, mostly 0.
   - Counts of resource conversions and interactions: correlations with the record row count of 0.54 and 0.67.
-  - Kinds of ending: not numeric, so suited to colour rather than an axis.
+  - Kinds of ending: not numeric, so suited to color rather than an axis.
 - **Default**: still Signal variety × Automation.
 - **Notes**: every axis gets a one-line description (the author's decision). Below the Axes chart the descriptions of the 2 chosen axes are shown, and in the details below each axis's value.
 - **Generation**: generator 0.6.0 (`AXES` in `build-atlas.py`). Isolation is in `EXTRA_AXES` of `build-atlas-clusters.py`, and the manifest's `extra_axes` keeps the correlations with the record row count, year and so on.
@@ -255,7 +255,7 @@ The author's decision. Role changes that only lose the target role and gain no n
 
 ## Removing level names from the groups in the details
 
-The author's decision. "Groups" in the details no longer has a row per level (Fine / Middle / Coarse); it lists only the stable groups the work is in, smallest first, with "N games". A group that appears at a higher level with the same members is merged into one (of the 259 variants in some group, 193 are effectively in 1 group and 66 in 2 nested groups). If it is in no group, a single line "Not in a group" is written, without separating the reasons (not enough close works / the group is unstable and hidden). On group cards too, the level name in the heading and "cut at distance …" were removed, and "Other levels (Coarser/Finer)" became "Larger and smaller groups (Larger/Smaller)" (levels with the same members are skipped). Levels are used only for switching by zoom on the map and for the Group colour (Coarse), which are unchanged.
+The author's decision. "Groups" in the details no longer has a row per level (Fine / Middle / Coarse); it lists only the stable groups the work is in, smallest first, with "N games". A group that appears at a higher level with the same members is merged into one (of the 259 variants in some group, 193 are effectively in 1 group and 66 in 2 nested groups). If it is in no group, a single line "Not in a group" is written, without separating the reasons (not enough close works / the group is unstable and hidden). On group cards too, the level name in the heading and "cut at distance …" were removed, and "Other levels (Coarser/Finer)" became "Larger and smaller groups (Larger/Smaller)" (levels with the same members are skipped). Levels are used only for switching by zoom on the map and for the Group color (Coarse), which are unchanged.
 
 ## Wording of movement by rules
 
@@ -272,27 +272,27 @@ The author's decision. Of the interactions without an actor (changes by the game
 
 ## Removing the Axes view
 
-After an analysis answering the author's question (does Axes help to survey the works, is Mechanics alone enough?), the author took option (a). The Axes view was removed, and its measures moved to colour, a split of Input, and sorting of the list.
+After an analysis answering the author's question (does Axes help to survey the works, is Mechanics alone enough?), the author took option (a). The Axes view was removed, and its measures moved to color, a split of Input, and sorting of the list.
 
 The analysis (521 variants, aggregated from the outputs in `docs/data/atlas/`; not a human evaluation of exploration):
 
 - **Concentration of values**: Signal variety is 1 or 2 for 89%, and Role swaps is 0 for 87%. On the default 2 axes (Signal variety × Automation), 521 points overlapped at 26 places (at most 128 points).
 - **Granularity of Automation**: it is a ratio over 1–4 functional actions, and 140 points are "1 of 2 automatic". Its value depends on how the record splits things more than on the rules.
 - **Correspondence with Mechanics**: the Spearman correlations between differences in axis values and the original distance are Signal variety 0.09, Automation 0.11, Role swaps 0.21, Isolation 0.18, Year 0.33. The share of pairs with distance under 0.6 at the same position on the default 2 axes is 28%, not much different from 15% for random pairs. The coarse-level groups were scattered across the axes (the group of 82 works at 10 places).
-- **Coherence as colour**: the difference between the share of the 5 nearest points in the Mechanics layout with the same value and the share of random pairs with the same value is Automation +0.17, Signal variety +0.15, Isolation +0.11, Role swaps +0.06.
+- **Coherence as color**: the difference between the share of the 5 nearest points in the Mechanics layout with the same value and the share of random pairs with the same value is Automation +0.17, Signal variety +0.15, Isolation +0.11, Role swaps +0.06.
 - **Signal variety and Input**: Mixed is all Signal variety 2 or more, Continuous nearly all 1. The only new information is within Discrete: 196 with 1, 182 with 2 or more.
 
 Decisions and implementation:
 
 - **Axes view**: removed. The header button, the `X` key, the axis choice and the list of candidates at the same position are gone. Old `#view=axes` links open Mechanics.
-- **Colour**: Automation and Isolation were added to Color. They are shown with the same band legend as Year, with hues from purple (low) to yellow-green (high) to tell them from years. The ends are labelled "all by input" / "all automatic" for Automation and "close" / "isolated" for Isolation. The legend gets a one-line description of the measure. Catalog items take the value if the corresponding variants agree, "variants differ" if they differ, and "not compared" if there is no counterpart. Choosing them in Categories / Timeline loads the Mechanics data on the spot.
-- **Signal variety**: not a colour of its own. Input's Discrete is split into "Discrete, one kind" and "Discrete, several kinds" (split in the viewer; `input_family` in `variants.json` is unchanged). One-button works with press + hold also become "several kinds", so it is not the number of buttons. The legend adds "kinds: press, hold, point, …".
-- **Role swaps**: not a colour. It remains as a sort of the Mechanics list.
+- **Color**: Automation and Isolation were added to Color. They are shown with the same band legend as Year, with hues from purple (low) to yellow-green (high) to tell them from years. The ends are labelled "all by input" / "all automatic" for Automation and "close" / "isolated" for Isolation. The legend gets a one-line description of the measure. Catalog items take the value if the corresponding variants agree, "variants differ" if they differ, and "not compared" if there is no counterpart. Choosing them in Categories / Timeline loads the Mechanics data on the spot.
+- **Signal variety**: not a color of its own. Input's Discrete is split into "Discrete, one kind" and "Discrete, several kinds" (split in the viewer; `input_family` in `variants.json` is unchanged). One-button works with press + hold also become "several kinds", so it is not the number of buttons. The legend adds "kinds: press, hold, point, …".
+- **Role swaps**: not a color. It remains as a sort of the Mechanics list.
 - **Sorting the list**: a Sort in the footer of the Mechanics list orders by any of the 5 measures, highest first (unknown last, ties by title), showing the value on each item. Default returns to the original order. Map positions do not change.
 - **Details**: the heading "Axes" became "Measures". The values of the 5 measures and their one-line descriptions remain.
-- **Outputs**: unchanged. `axes` in `layouts.json` (values, basis, reasons for null) is read by colour, sorting and details.
+- **Outputs**: unchanged. `axes` in `layouts.json` (values, basis, reasons for null) is read by color, sorting and details.
 
-Unsettled: whether differences in value can be read from the colour band, and whether sorting the list is used in exploring, have not been evaluated by people.
+Unsettled: whether differences in value can be read from the color band, and whether sorting the list is used in exploring, have not been evaluated by people.
 
 ## Merging the list into the Search field
 
@@ -312,31 +312,31 @@ The author took the plan to merge List's roles into the Search field.
 - **Removed**: the Map / List button, the `L` key, and the display of images in a grid. Images can be seen by zooming the map. Whether this replaces the grid has not been evaluated by people.
 - **Button name**: the header button stays "Search" ("Find" on narrow screens). The description (title, Help) was worded to say that it also serves as the list.
 
-## Removing the Group colour
+## Removing the Group color
 
 By the author's decision, Group was removed from Color.
 
-- **Its meaning at the time**: points were coloured by the stable groups (groups where more than half the members remain under ±0.025 of the cut height and ±20% of each aspect's weight) of the coarse level (height 0.65). Catalog items took the colour of the corresponding variant's group, "variants in different groups" if the groups differed, and grey if there was none.
-- **Why it was removed**: there are 14 stable groups, covering 143 variants (27% of 521). One group has 82 works, and the other 13 have 3–9 works. As a colour, about 73% would be grey, which does not help to divide the whole by colour. The legend's "colors repeat" was written when there were 37 groups, and no longer applied with 14.
-- **Kept**: the groups themselves. The shading and names on the Mechanics map (switching levels by scale), group cards, the details' "Groups" and direct `#group=` links are unchanged. The colours of group areas (`groupColor`) are unchanged too.
-- **Effect**: the colours that load Mechanics data from Categories / Timeline are now only Automation and Isolation. The processing that gave catalog items a group colour was removed.
+- **Its meaning at the time**: points were colored by the stable groups (groups where more than half the members remain under ±0.025 of the cut height and ±20% of each aspect's weight) of the coarse level (height 0.65). Catalog items took the color of the corresponding variant's group, "variants in different groups" if the groups differed, and grey if there was none.
+- **Why it was removed**: there are 14 stable groups, covering 143 variants (27% of 521). One group has 82 works, and the other 13 have 3–9 works. As a color, about 73% would be grey, which does not help to divide the whole by color. The legend's "colors repeat" was written when there were 37 groups, and no longer applied with 14.
+- **Kept**: the groups themselves. The shading and names on the Mechanics map (switching levels by scale), group cards, the details' "Groups" and direct `#group=` links are unchanged. The colors of group areas (`groupColor`) are unchanged too.
+- **Effect**: the colors that load Mechanics data from Categories / Timeline are now only Automation and Isolation. The processing that gave catalog items a group color was removed.
 
-## Removing the None colour
+## Removing the None color
 
 By the author's decision, None was removed from Color. Color now has 6: Image / Year / Platform / Input / Automation / Isolation.
 
-- **Its meaning at the time**: all points painted the same neutral colour (`#9fb1bd`), with the legend "No color". Apart from "None is a common neutral colour" in the extension plan, there was no record of when it was used.
-- **Why it was removed**: information shown on top does not rely on point colour. Search filtering and highlighting rule skeletons dim the points not involved (opacity 0.12); highlighting is a green ring, selection a gold ring, and similar works dotted rings and lines. The neutral colour helps a little only when reading Mechanics group shading, and shading is an area larger than the points, so it can be read with Image colours too.
-- **Migration**: the colour choice is not saved, so nothing is needed. The default stays Image.
+- **Its meaning at the time**: all points painted the same neutral color (`#9fb1bd`), with the legend "No color". Apart from "None is a common neutral color" in the extension plan, there was no record of when it was used.
+- **Why it was removed**: information shown on top does not rely on point color. Search filtering and highlighting rule skeletons dim the points not involved (opacity 0.12); highlighting is a green ring, selection a gold ring, and similar works dotted rings and lines. The neutral color helps a little only when reading Mechanics group shading, and shading is an area larger than the points, so it can be read with Image colors too.
+- **Migration**: the color choice is not saved, so nothing is needed. The default stays Image.
 
-## Colour frames on images
+## Color frames on images
 
-The author's decision. Before, when zooming in turned points into work images, the image background and the image covered the point, and the chosen colour (Year, Input and so on) vanished from the map. The legend stayed, so the visible map and the legend disagreed.
+The author's decision. Before, when zooming in turned points into work images, the image background and the image covered the point, and the chosen color (Year, Input and so on) vanished from the map. The legend stayed, so the visible map and the legend disagreed.
 
-- **Frame**: for colours other than Image, a 1px square frame in the work's colour is drawn around the image (2px at first, made 1px by the author's decision that it was too assertive). It appears at the same zooms as images (1.05–1.85). The same applies when a title stands in for an image that could not be fetched.
-- **Image**: no frame. The colour is the characteristic colour taken from the image, so a frame would repeat the image.
-- **Telling it from other marks**: selection (gold), similar works (blue dotted) and highlighting of rule skeletons (green) are shown by circles outside the image. The colour frame is a square along the image's edge, so they can be told apart by shape. It may come close to the blue and green of year colours, but the shapes differ.
-- **Checks**: the tests confirm that frame pixels change between Input and Year, and that Image has no frame. On screenshots in an environment with external images blocked (titles standing in), the frame colour and its distinction from rings were confirmed. How it looks over real images is unconfirmed.
+- **Frame**: for colors other than Image, a 1px square frame in the work's color is drawn around the image (2px at first, made 1px by the author's decision that it was too assertive). It appears at the same zooms as images (1.05–1.85). The same applies when a title stands in for an image that could not be fetched.
+- **Image**: no frame. The color is the characteristic color taken from the image, so a frame would repeat the image.
+- **Telling it from other marks**: selection (gold), similar works (blue dotted) and highlighting of rule skeletons (green) are shown by circles outside the image. The color frame is a square along the image's edge, so they can be told apart by shape. It may come close to the blue and green of year colors, but the shapes differ.
+- **Checks**: the tests confirm that frame pixels change between Input and Year, and that Image has no frame. On screenshots in an environment with external images blocked (titles standing in), the frame color and its distinction from rings were confirmed. How it looks over real images is unconfirmed.
 
 ## Groups without names
 

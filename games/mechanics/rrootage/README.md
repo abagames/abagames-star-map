@@ -14,7 +14,7 @@ For all 4 modes, the adopted main 15 slots were second-read against the original
 
 ### The author's direct statement
 
-> PSY has no colour; grazing enemy bullets a set amount makes you invincible for a set time
+> PSY has no color; grazing enemy bullets a set amount makes you invincible for a set time
 >
 > — The author's direct statement
 

@@ -153,15 +153,15 @@ UMAP, `metric=precomputed`, 2 dimensions, `n_neighbors=min(5, N−1)`, `min_dist
 
 ## Measures
 
-`axes` in `layouts.json` holds, for each variant, the value, its basis and the reason for nulls. Since the Axes view was removed, they are not used as axes but for colour, sorting the list and the "Measures" in the details.
+`axes` in `layouts.json` holds, for each variant, the value, its basis and the reason for nulls. Since the Axes view was removed, they are not used as axes but for color, sorting the list and the "Measures" in the details.
 
 | Measure | Definition | Where used |
 | --- | --- | --- |
-| Signal variety | The number of kinds of signal referred to by the in-game input mappings | Splits Discrete in the Input colour into "one kind" and "several kinds". Sorting |
-| Automation | The fraction of functional actions that are automatic (0–1). Null if any action is not known to be automatic or not | Colour, sorting |
+| Signal variety | The number of kinds of signal referred to by the in-game input mappings | Splits Discrete in the Input color into "one kind" and "several kinds". Sorting |
+| Automation | The fraction of functional actions that are automatic (0–1). Null if any action is not known to be automatic or not | Color, sorting |
 | Role swaps | The number of kinds of change of the same entity where a role is removed and another added | Sorting |
-| Year | The first year of the catalog item (including inferred ones, marked as such). Not the year of the surveyed version | Colour (Year), sorting |
-| Isolation | The mean distance to the 3 nearest other works. Null if there are fewer than 3 | Colour, sorting |
+| Year | The first year of the catalog item (including inferred ones, marked as such). Not the year of the surveyed version | Color (Year), sorting |
+| Isolation | The mean distance to the 3 nearest other works. Null if there are fewer than 3 | Color, sorting |
 
 Do not read the size of a value as complexity or excellence. Rule count (the amount of rules) correlated 0.84 with the number of rows in the record and was measuring the size of the record, so it was removed (the author).
 
@@ -169,7 +169,7 @@ Do not read the size of a value as complexity or excellence. Rule count (the amo
 
 ### Loading and versions
 
-- When Mechanics is first opened (or when the Automation or Isolation colour is chosen in Categories / Timeline), the outputs are read and the version in `manifest.json` and each file's SHA-256 are checked. It uses `crypto.subtle`, so open it in a secure context such as `127.0.0.1`.
+- When Mechanics is first opened (or when the Automation or Isolation color is chosen in Categories / Timeline), the outputs are read and the version in `manifest.json` and each file's SHA-256 are checked. It uses `crypto.subtle`, so open it in a secure context such as `127.0.0.1`.
 - The versions the viewer supports are `SUPPORTED` in `mechanics.js` (format, feature, projection, groups). If the feature or projection version differs, Mechanics is not shown and the reason is given; Categories / Timeline stay usable. If only the groups version differs, only the group display is left out.
 - The browser computes no distances, projections or groups.
 
@@ -198,14 +198,14 @@ Do not read the size of a value as complexity or excellence. Rule count (the amo
 - The name, the first 2 tokens biased toward the group, is shown above the representative work. A group with no name shows no name on the map, and its card says "A group with no distinctive rules".
 - Pressing a name or fill opens the group's card.
 
-### Colour
+### Color
 
 Color is common to all views, with 6 choices: Image / Year / Platform / Input / Automation / Isolation (Image by default).
 
 - Platform is the catalog's classification in Categories / Timeline, and the environment of the surveyed version in Mechanics.
 - Input is the classification of signals: Discrete (one kind / several kinds) / Continuous / Gesture / Mixed / Automatic only / Unknown.
-- Year, Automation and Isolation are shown as colour bands. A catalog item takes the value when its corresponding variants agree, "variants differ" when they differ, and "not compared" when it has no counterpart.
-- With colours other than Image, points that have turned into images on zooming get a 1px border of the work's colour.
+- Year, Automation and Isolation are shown as color bands. A catalog item takes the value when its corresponding variants agree, "variants differ" when they differ, and "not compared" when it has no counterpart.
+- With colors other than Image, points that have turned into images on zooming get a 1px border of the work's color.
 
 ### List
 

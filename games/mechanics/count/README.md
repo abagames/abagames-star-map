@@ -8,7 +8,7 @@ status: draft
 
 # COUNT — mechanics record
 
-Count the objects on screen matching the specified type or colour, and stop a rising counter with Tap. A correct answer gives 1 point and moves to the next turn; a wrong answer or overcount ends the game after waiting for the result. The display scale is not converted into counts.
+Count the objects on screen matching the specified type or color, and stop a rising counter with Tap. A correct answer gives 1 point and moves to the next turn; a wrong answer or overcount ends the game after waiting for the result. The display scale is not converted into counts.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

@@ -91,7 +91,7 @@ The comparisons in this table are local structures of the fixed code, not proof 
 - TUMIKI's attached amount → rank enters the ENEMY branch of BulletInst.rank. Since all BulletML is unsurveyed, no quantitative claim is made about how much harder the whole becomes.
 - In rRootage PSY during normal invincibility, the position of a break inside a case makes it go on to the IKA same-attribute absorption. The observation in the code was recorded as invincible-fallthrough-absorb. The author's intent and the frequency of execution are not filled in.
 - In the enemy bullet handling of IKA/GW, collision with the player's trail comes before the mode's defence. It was kept in execution without assuming that the contact defence always applies first.
-- The player's attribute colour differs from visibility, so it was given category=null, classification_status=pending, proposed_value=attribute. It was not added to the vocabulary on the spot.
+- The player's attribute color differs from visibility, so it was given category=null, classification_status=pending, proposed_value=attribute. It was not added to the vocabulary on the spot.
 - The empty no_termination_scopes array of the fictional example in the original plan was connected to claim c4 on the JSON side, and the original plan's text was kept.
 
 The basis for all of the above is the claim.references of each JSON and the [original bytes](../../sources/mechanics-evidence.json). Areas not confirmed remain in gaps/excluded.

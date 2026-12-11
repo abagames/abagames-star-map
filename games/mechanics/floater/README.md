@@ -8,7 +8,7 @@ status: draft
 
 # FLOATER — mechanics record
 
-Ride floors and jump with Tap according to the floor's vertical speed. Holding slows falling in the air. After a jump the floor turns an inactive colour, but the choice of boarding is a search over all floors' x after blue contact, so the stored reference and the selection condition are distinguished.
+Ride floors and jump with Tap according to the floor's vertical speed. Holding slows falling in the air. After a jump the floor turns an inactive color, but the choice of boarding is a search over all floors' x after blue contact, so the stored reference and the selection condition are distinguished.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

@@ -8,7 +8,7 @@ status: draft
 
 # CIRCLE TRIANGLE CROSS — mechanics record
 
-The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Shoot circles, crosses and triangles flowing diagonally with a laser running along the lines of a cross, telling them apart. Missing a circle ends the game, shooting a cross ends it, and 3 triangles of the same colour in a row give a bonus. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Shoot circles, crosses and triangles flowing diagonally with a laser running along the lines of a cross, telling them apart. Missing a circle ends the game, shooting a cross ends it, and 3 triangles of the same color in a row give a bonus. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |

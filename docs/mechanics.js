@@ -4,7 +4,7 @@ export const CATEGORIES=['Input','Actions','Interactions','Role transitions','Re
 export const CATEGORY_NAMES={'Input':'Input','Actions':'Actions','Interactions':'Interactions','Role transitions':'Role changes','Resource conversion':'Resources','Space/Time':'Space & time','Scoring':'Scoring','Progression':'Progression','Purpose':'Purpose','Mechanic tags':'Mechanic tags'};
 export const AXIS_IDS=['signal_variety','automation','role_swaps','year','isolation'];
 // Per-variant measures (formerly the Axes view, removed by the author 2026-11-05). One short line each, shown
-// beside the value in the detail, in the colour legend and in the list sort.
+// beside the value in the detail, in the color legend and in the list sort.
 export const AXIS_NOTES={signal_variety:'Kinds of input the game uses (press, hold, point, …).',automation:'Share of actions that happen without input.',role_swaps:'Changes that turn one role into another (e.g. hazard → collectible), not appearing or leaving.',year:'The catalog entry’s first year, estimates included.',isolation:'Distance to the 3 most similar surveyed games. Not novelty.'};
 
 async function sha256(buffer){
@@ -32,7 +32,7 @@ export async function loadAtlas(){
   async features(){if(!features)features=verified('features.json',manifest).then(d=>d.variants);return features;}};
 }
 
-// Colour modes. Year uses one fixed range for every view; unknown years stay neutral.
+// Color modes. Year uses one fixed range for every view; unknown years stay neutral.
 export const NEUTRAL='#6c7883';
 export function yearColor(year,range){
  if(!year)return NEUTRAL;
