@@ -33,6 +33,10 @@
 - 閲覧とブラウザテストは、リポジトリのルートで `python3 -m http.server 8765 --bind 127.0.0.1` を起動し、`http://127.0.0.1:8765/` を開く。ハッシュの照合に `crypto.subtle` を使うため、`127.0.0.1` で開くこと。
 - Pythonは標準ライブラリだけで動く。例外は射影（`scripts/build-atlas-layout.py`）で、`uv run --no-project` で版を固定して実行する（コマンドはREADMEの「Mechanics / Axesのデータ生成」）。サンドボックスでは `UV_CACHE_DIR` を書ける場所にする。プロジェクトへpipで入れない。
 - ブラウザテストと色の生成にはPlaywrightとChromiumを使う。別の場所に導入済みなら、`STAR_MAP_PLAYWRIGHT` にモジュールのパスを渡す。画像のキャッシュは `STAR_MAP_IMAGE_CACHE`（既定は `/tmp/aba-star-map-image-cache`）。
+- 著者の手元（WSL）での実例：
+  - Playwrightは `STAR_MAP_PLAYWRIGHT=/home/cs8k/github/agentic-gamedev-games/node_modules/playwright`。そのchromiumは `~/.cache/ms-playwright` にある。
+  - Claude Codeのサンドボックスでは、コマンドごとにネットワークが分かれる。HTTPサーバーとテストは同じコマンドの中で起動する。サンドボックス内では外部画像の取得が遮断される。
+  - `STAR_MAP_IMAGE_CACHE` と `UV_CACHE_DIR` は `$TMPDIR` の下にする。
 - `tests/mechanics.cjs` は、外部画像が読めない環境を前提にしている。外部画像が読めるとcanvasが汚染されて失敗する。テストが `tests/*.png` を書き換えた場合は、意図した更新でなければ元に戻す。
 - 一連のコマンドをパイプでつなぐときは `set -o pipefail` を付ける。`build-atlas.py` が失敗しても、後段の射影が古いデータで動いてしまうのを防ぐため。
 
