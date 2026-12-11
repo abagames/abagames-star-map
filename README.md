@@ -2,13 +2,15 @@
 
 A static web app that lays out the works of ABA Games as a star map. It has no build step and no runtime dependencies.
 
+**[DEMO](https://abagames.github.io/abagames-star-map/)**
+
 Choose a view in the header:
 
 - **Categories**: star clusters by the catalog's categories.
 - **Timeline**: years on the horizontal axis, categories on the vertical.
 - **Mechanics**: the surveyed variants, placed by how similar their main rules are. The details of a work show its similar works, a comparison and the structure of its rules.
 
-Search in the header doubles as the list of works. With Color in the footer, stars can be coloured by Image, Year, Platform, Input, Automation or Isolation. The colour stays the same across the views.
+Search in the header doubles as the list of works. With Color in the footer, stars can be coloured by Image, Year, Platform, Input, Automation or Isolation. The color stays the same across the views.
 
 Things to know when reading the map:
 
@@ -18,27 +20,17 @@ Things to know when reading the map:
 - Images are loaded from the original sites and are not stored here. A work whose image cannot be loaded is shown by its title.
 - `play` is the catalog's link category, not a promise that the work runs in today's browsers.
 
-## Running
-
-Run at the repository root:
-
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
-```
-
-Open `http://127.0.0.1:8765/`. Mechanics checks its data with `crypto.subtle`, so open it at `127.0.0.1` (a secure context). If the check fails, Mechanics states the reason and Categories / Timeline stay usable.
-
 ## Keyboard
 
-| Key | Action |
-| --- | --- |
-| `+` / `=`, `-` | Zoom in, zoom out |
-| Arrows, Shift + arrows | Move the map, move further |
-| `0` / Home | Full view |
-| `/` / `F` | Search and list |
-| `C`, `T`, `M` | Categories, Timeline, Mechanics |
-| `?` | Help |
-| Escape | Close, in order: overlapping-point candidates, comparison, search, details |
+| Key                    | Action                                                                     |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `+` / `=`, `-`         | Zoom in, zoom out                                                          |
+| Arrows, Shift + arrows | Move the map, move further                                                 |
+| `0` / Home             | Full view                                                                  |
+| `/` / `F`              | Search and list                                                            |
+| `C`, `T`, `M`          | Categories, Timeline, Mechanics                                            |
+| `?`                    | Help                                                                       |
+| Escape                 | Close, in order: overlapping-point candidates, comparison, search, details |
 
 Map shortcuts do not fire while typing, during IME conversion or inside Help. Browser shortcuts with Ctrl, Command or Alt are left alone.
 
