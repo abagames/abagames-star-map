@@ -22,7 +22,7 @@ It compares the skeletons of the rules of the surveyed works, so that works with
 
 - Only the main rules confirmed in stage 1 (the 15 items of [the common check table](../games/mechanics-data-plan.md#stage-1-atlas-common-check-table)) are compared, not all the rules of a work.
 - A token is a skeleton of relations with conditions and quantities dropped. Sharing tokens does not mean the conditions and quantities are the same too.
-- A position on the map is an approximation for finding neighbours; do not read "far = different", "empty = unexplored" or "cluster = genre". Whether things are similar is judged by the original distance.
+- A position on the map is an approximation for finding neighbors; do not read "far = different", "empty = unexplored" or "cluster = genre". Whether things are similar is judged by the original distance.
 - Groups and Isolation are relative values among the surveyed works, and express neither genre, novelty nor merit.
 - Exploration by people has not been evaluated yet.
 
@@ -30,7 +30,7 @@ It compares the skeletons of the rules of the surveyed works, so that works with
 
 ```text
 survey records (games/mechanics/*/*.json) + per-item checks (stage1-checks.json)
-→ build-atlas.py           feature tokens, distances, neighbours   manifest, variants, features, distances, neighbors
+→ build-atlas.py           feature tokens, distances, neighbors   manifest, variants, features, distances, neighbors
 → build-atlas-layout.py    UMAP projection, measures              layouts
 → build-atlas-clusters.py  groups, Isolation                      clusters (appended to layouts and manifest)
 ```
@@ -144,11 +144,11 @@ Groups are made from the original distances, not from the 2D coordinates.
 
 ## Projection
 
-UMAP, `metric=precomputed`, 2 dimensions, `n_neighbors=min(5, N−1)`, `min_dist=0.1`, `random_state=42`. Package versions and the order are fixed in `manifest.json`. It is also projected with seeds 0–3, and the agreement of neighbours and trustworthiness are recorded as the evaluation.
+UMAP, `metric=precomputed`, 2 dimensions, `n_neighbors=min(5, N−1)`, `min_dist=0.1`, `random_state=42`. Package versions and the order are fixed in `manifest.json`. It is also projected with seeds 0–3, and the agreement of neighbors and trustworthiness are recorded as the evaluation.
 
 - `n_neighbors=5` because agreement with the near works is higher than with the original 15 (the author).
 - With fewer than 5 variants or fewer than 3 different works, there is no projection (`not_enough_comparable_variants`). A point whose coordinates are not finite is `projection_failed` and is not placed.
-- Missing distances are not filled with 1 or the mean before projecting. Isolated points are not placed artificially at the centre or edges.
+- Missing distances are not filled with 1 or the mean before projecting. Isolated points are not placed artificially at the center or edges.
 - No alignment to the previous version's layout is done (`alignment` is null).
 
 ## Measures
@@ -176,7 +176,7 @@ Do not read the size of a value as complexity or excellence. Rule count (the amo
 ### Switching views
 
 - Categories / Timeline / Mechanics in the header (C, T, M). Categories / Timeline show catalog items; Mechanics shows variant points.
-- Switching moves points according to the mapping between catalog items and variants (one-to-one moves; several variants split and merge; no counterpart fades out or in). The selected work or the point at the screen centre is the reference, and with the reduced-motion setting it switches at once.
+- Switching moves points according to the mapping between catalog items and variants (one-to-one moves; several variants split and merge; no counterpart fades out or in). The selected work or the point at the screen center is the reference, and with the reduced-motion setting it switches at once.
 
 ### Selection and details
 
@@ -194,7 +194,7 @@ Do not read the size of a value as complexity or excellence. Rule count (the amo
 
 ### Group display
 
-- Only stable groups are lightly filled, as a collection of circles centred on the member points. The level switches by the ratio to the zoom that fits everything (below 1.8×: coarse level; below 3.5×: middle; above: fine).
+- Only stable groups are lightly filled, as a collection of circles centered on the member points. The level switches by the ratio to the zoom that fits everything (below 1.8×: coarse level; below 3.5×: middle; above: fine).
 - The name, the first 2 tokens biased toward the group, is shown above the representative work. A group with no name shows no name on the map, and its card says "A group with no distinctive rules".
 - Pressing a name or fill opens the group's card.
 

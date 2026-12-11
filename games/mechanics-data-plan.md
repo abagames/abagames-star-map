@@ -53,7 +53,7 @@ The initial comparison profile is `stage1-core-sets-v1`. All required slots belo
 | Category | Required slots confirmed in stage 1 | Details not included in the initial distance |
 | --- | --- | --- |
 | Input | List of functional mappings during play, the referenced signal.category, temporal_mode and action.category. If there is no input, its basis. | Listing all synonymous keys, differences of physical devices, menu operations. |
-| Actions | List of functional actions in scope, category, continuous, automatic, important conditions and direct effects. | All enemy AI behaviour, exact matches of amounts and coordinates. |
+| Actions | List of functional actions in scope, category, continuous, automatic, important conditions and direct effects. | All enemy AI behavior, exact matches of amounts and coordinates. |
 | Interactions | Roles or state.category of actor/target of the main interactions, trigger.category, effect.operation and its target, direction of ongoing relationships. | Exceptions of all enemies and bullet patterns, judging semantic equivalence of condition expressions. |
 | Role transitions | remove_roles→add_roles of the same instance of the main objects, kept apart from spawning another instance. If absent, the scope and basis. | Lists of transformations of all enemy types. |
 | Resource conversion | Main state.category related to abilities, rewards and dangers, input/output category or roles of confirmed conversions and whether consumed. The absence of conversions is also recorded with a basis. | All internal variables, covering initial values and bounds, amounts, covering reversibility. |
@@ -87,9 +87,9 @@ A mode or version that changes the meaning of input, collision results, scoring,
 2. Check the code, official READMEs, manuals and distribution pages, play, the author's commentary and secondary sources. Code takes priority, but unused processing, version differences and mismatches between implementation and description are kept.
 3. Keep the commit and file location for repositories, the version and hash for distributions, the URL and fetch date for pages, and the version used, procedure and observation record for play.
 4. Structure the confirmed rules, and connect every important statement to evidence. Do not settle anything on secondary sources alone, and do not fill in unknowns.
-5. Map to the normalised vocabulary. Proper names are kept in `original_name` and the like, but are not mixed into the classifications used for comparison.
+5. Map to the normalized vocabulary. Proper names are kept in `original_name` and the like, but are not mixed into the classifications used for comparison.
 6. Check the references and evidence, and do a second read against the original sources. State what was not surveyed, what disagreed, and what was set aside for cost.
-7. Apart from the JSON, summarise in 100–200 characters only the characteristic causal structure, the features useful for comparison and the remaining uncertainty.
+7. Apart from the JSON, summarize in 100–200 characters only the characteristic causal structure, the features useful for comparison and the remaining uncertainty.
 
 Fetching prefers existing local sources and caches. External fetching is limited to the sources needed, and cached to avoid re-fetching. The survey scope and stop reason are recorded, and fetching everything for all works is not a condition of the initial stage.
 
@@ -388,7 +388,7 @@ The following is a fictional example for checking the format. It is not a survey
 - E2: each press of the button while alive advances the piece one cell to the right, and one turn passes. While not pressed, the state does not advance. There is no repeat by holding, no direction choice and no continuous movement.
 - E3: when the piece enters the point's cell, the point is removed and the score increases by 1. There are no multipliers or other scoring events.
 - E4: entering the wall reduces health by 1. At health 0 the run ends in failure, and later presses are not accepted. There are no separate units of life or stage within a run.
-- E5: at the start of a run, position 0, health 1, score 0 and one point are initialised. There is no carry-over between runs. No implementation or runnable restart UI comes with these fictional rules.
+- E5: at the start of a run, position 0, health 1, score 0 and one point are initialized. There is no carry-over between runs. No implementation or runnable restart UI comes with these fictional rules.
 - E6: E1–E5 are the whole scope of the rules; there are no role changes, ownership or attachment relationships, resource conversions, leftovers, time manipulation, stage progression, difficulty changes, randomness or use of special hardware. The process where collecting removes the point and increases the score is recorded as a reward event, not defined as an exchange of resources. The strategic relationship between score and survival and the assessment of derived patterns were not done.
 
 confirmed in this example represents only the confirmation state within the fictional rules. partial shows the case where known scoring rules and unsurveyed relationship classifications are mixed, and not_investigated the case where pattern extraction has not started. The latter two are not converted into "no such feature".

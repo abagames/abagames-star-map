@@ -8,7 +8,7 @@ status: draft
 
 # EAROCK — mechanics record
 
-Holding gives inertial thrust, and releasing turns you towards the centre. Collecting stars with the hull raises the next points, and the ship bouncing lowers points and speed. A star reaching the centre ends the game.
+Holding gives inertial thrust, and releasing turns you towards the center. Collecting stars with the hull raises the next points, and the ship bouncing lowers points and speed. A star reaching the center ends the game.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

@@ -10,7 +10,7 @@ status: draft
 
 Per-variant JSON following [the record rules](../README.md). Comparisons and the limits of the survey can be seen in [the pilot results and summary](../../../notes/history/mechanics-pilot.md). Read each JSON's coverage and survey_scope alongside.
 
-Second-read the adopted main 15 slots against the original sources and confirmed the required items. No errors were found in the rules of main.js, and the previously unsurveyed parts on the crisp-game-lib 1.1.1 side were filled in: input combination (keyboard and pointer presses), score initialisation (0), and the difficulty formula (ticks/3600+1, applied to the speeds of the ship and ghosts and the power time). Evidence is c-second-core-20261020 and r2-* in the JSON. Individual keyboard/pointer correspondences, random distributions, running and strategy are unconfirmed.
+Second-read the adopted main 15 slots against the original sources and confirmed the required items. No errors were found in the rules of main.js, and the previously unsurveyed parts on the crisp-game-lib 1.1.1 side were filled in: input combination (keyboard and pointer presses), score initialization (0), and the difficulty formula (ticks/3600+1, applied to the speeds of the ship and ghosts and the power time). Evidence is c-second-core-20261020 and r2-* in the JSON. Individual keyboard/pointer correspondences, random distributions, running and strategy are unconfirmed.
 
 ## Contents
 

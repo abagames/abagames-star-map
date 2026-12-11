@@ -14,7 +14,7 @@ A work for Petit Computer 3 (SmileBASIC, Nintendo 3DS) (the catalog's placement 
 
 The first description:
 
-> In ROBOT SWARM, on a fixed screen, the player at the bottom centre of the screen attacks and defeats a swarm of robots approaching from the top. Pull the analogue stick down to adjust the landing point of a weapon that flies in a parabola; releasing fires it, and it explodes at the landing point
+> In ROBOT SWARM, on a fixed screen, the player at the bottom center of the screen attacks and defeats a swarm of robots approaching from the top. Pull the analogue stick down to adjust the landing point of a weapon that flies in a parabola; releasing fires it, and it explodes at the landing point
 >
 > — The author's direct statement
 

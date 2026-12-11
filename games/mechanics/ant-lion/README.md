@@ -8,7 +8,7 @@ status: draft
 
 # ANT LION — mechanics record
 
-Avoid the danger in the centre while changing the turning direction by holding. Touching a bar boards it, climbing outward regardless of input, but the bar's inward movement also speeds up. Boarding scores and raises the multiplier by 2, and the bar disappearing lowers the multiplier.
+Avoid the danger in the center while changing the turning direction by holding. Touching a bar boards it, climbing outward regardless of input, but the bar's inward movement also speeds up. Boarding scores and raises the multiplier by 2, and the bar disappearing lowers the multiplier.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

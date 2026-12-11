@@ -39,8 +39,8 @@ const base='http://127.0.0.1:8765/';
  const variantId=await page.evaluate(()=>window.starMap.selectedId);assert.equal(variantId,'web-5f2086b-standard');
  const after=await page.evaluate(id=>window.starMap.screenOf(id),variantId);assert.ok(Math.hypot(after.x-before.x,after.y-before.y)<1,'anchor moved on view change');
  assert.match(await page.locator('#detail-group').textContent(),/MECHANICS/);
- const neighbours=JSON.parse(await (await page.request.get(base+'data/atlas/neighbors.json')).text()).variants[variantId].nearest.map(n=>n.game_id);
- assert.equal(await page.locator('#mech .nearest > li').count(),neighbours.length);assert.equal(neighbours.length,3);
+ const neighbors=JSON.parse(await (await page.request.get(base+'data/atlas/neighbors.json')).text()).variants[variantId].nearest.map(n=>n.game_id);
+ assert.equal(await page.locator('#mech .nearest > li').count(),neighbors.length);assert.equal(neighbors.length,3);
  assert.equal(await page.locator('#mech .nearest details[open]').count(),0,'distances stay folded by default');
  assert.match(await page.locator('#mech').textContent(),/stage1-core-sets-v1/);
  // Compare, then Escape returns to the detail and to the button that opened it.

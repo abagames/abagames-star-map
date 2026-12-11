@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atlas trial 1: stage1-core-sets-v1 feature tokens, distances and neighbours.
+"""Atlas trial 1: stage1-core-sets-v1 feature tokens, distances and neighbors.
 
 Python standard library only. Reads the canonical mechanics records and the
 stage-1 check record; never writes to them. The specification is
@@ -355,7 +355,7 @@ class Extractor:
                 if {'category': category, 'token': token} not in row['tokens']:
                     row['tokens'].append({'category': category, 'token': token})
 
-    def summarises(self, row, kind, unit):
+    def summarizes(self, row, kind, unit):
         """A row that `describes` another row of the same kind adds no independent token."""
         same = [d for d in row.get('describes') or [] if d.startswith(kind + ':')]
         if same:
@@ -412,7 +412,7 @@ class Extractor:
 
         for i, x in enumerate(r['interactions']['data']['items'] or []):
             row = '/interactions/data/items/%d' % i
-            if self.summarises(x, 'interaction', row):
+            if self.summarizes(x, 'interaction', row):
                 continue
             trigger = (x.get('trigger') or {}).get('category')
             effects = [(row + '/effects/%d' % j, e.get('operation'), e.get('target'))
@@ -447,7 +447,7 @@ class Extractor:
             self.add('Resource conversion', 'state=%s' % s.get('category'), unit, unit, s.get('evidence_ids'))
         for i, c in enumerate(r['conversions']['items'] or []):
             unit = '/conversions/items/%d' % i
-            if self.summarises(c, 'conversion', unit):
+            if self.summarizes(c, 'conversion', unit):
                 continue
             for inp in c.get('inputs') or []:
                 for out in c.get('outputs') or []:
@@ -487,7 +487,7 @@ class Extractor:
 
         for i, e in enumerate(r['scoring']['data'].get('events') or []):
             unit = '/scoring/data/events/%d' % i
-            if self.summarises(e, 'event', unit):
+            if self.summarizes(e, 'event', unit):
                 continue
             self.add('Scoring', 'score_trigger=%s' % (e.get('trigger') or {}).get('category'), unit, unit,
                      e.get('evidence_ids'), e.get('describes'))
@@ -745,8 +745,8 @@ def contributions(pair, weights=WEIGHTS):
             for c, d in pair['categories'].items()}
 
 
-def rank_neighbours(order, games, matrix, i, k=3):
-    """Other-game neighbours (best variant per game, max k) and same-game variants."""
+def rank_neighbors(order, games, matrix, i, k=3):
+    """Other-game neighbors (best variant per game, max k) and same-game variants."""
     best = {}
     for j, other in enumerate(order):
         if j == i or matrix[i][j] is None:
@@ -954,9 +954,9 @@ def build(out=OUT, checks_path=MECHANICS / 'stage1-checks.json', allow_synthetic
                 per_category[c].append(None if d is None else round(d, 6))
     rounded = [[None if x is None else round(x, 6) for x in row] for row in matrix]
 
-    neighbours = {}
+    neighbors = {}
     for i, vid in enumerate(order):
-        top, same, ranked = rank_neighbours(order, games, matrix, i)
+        top, same, ranked = rank_neighbors(order, games, matrix, i)
         def entry(d, other):
             j = order.index(other)
             p = pairs[(min(i, j), max(i, j))] if i != j else None
@@ -968,7 +968,7 @@ def build(out=OUT, checks_path=MECHANICS / 'stage1-checks.json', allow_synthetic
                     'active_weight': p['active_weight'], 'known_weight_fraction': 1,
                     'close': d < CLOSE_LIMIT, 'reasons': reasons, 'differences': diffs}
         cutoff_tie = len(ranked) > 3 and ranked[3][0] == ranked[2][0]
-        neighbours[vid] = {'game_id': games[i], 'nearest': [entry(d, o) for d, _, o in top],
+        neighbors[vid] = {'game_id': games[i], 'nearest': [entry(d, o) for d, _, o in top],
                            'same_game': [entry(d, o) for d, o in same], 'tie_beyond_cutoff': cutoff_tie,
                            'shortfall_reason': None if len(top) == 3 else 'fewer than 3 comparable games'}
 
@@ -986,12 +986,12 @@ def build(out=OUT, checks_path=MECHANICS / 'stage1-checks.json', allow_synthetic
     distance_doc = {'format_version': FORMAT_VERSION, 'order': order, 'matrix': rounded,
                     'null_reasons': {}, 'categories_upper_triangle': per_category,
                     'upper_triangle_order': 'row-major i<j over order', 'weights': WEIGHTS}
-    neighbour_doc = {'format_version': FORMAT_VERSION, 'profile': PROFILE, 'k': 3, 'close_limit': CLOSE_LIMIT,
-                     'variants': neighbours}
+    neighbor_doc = {'format_version': FORMAT_VERSION, 'profile': PROFILE, 'k': 3, 'close_limit': CLOSE_LIMIT,
+                     'variants': neighbors}
     dump(out / 'features.json', feature_doc)
     dump(out / 'variants.json', variant_doc, indent=1)
     dump(out / 'distances.json', distance_doc)
-    dump(out / 'neighbors.json', neighbour_doc)
+    dump(out / 'neighbors.json', neighbor_doc)
     counts = {'variants': len(variants), 'comparable': len(order),
               'games': len({v['game_id'] for v in variants}),
               'comparable_games': len(set(games)),

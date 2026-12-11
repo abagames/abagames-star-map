@@ -204,7 +204,7 @@ function draw(now){frame=0;advanceCamera(now);advanceProjection(now);
  if(view==='mechanics'&&clusterLevels.length)drawGroups();
  if(selected?.kind==='variant'&&isVariantView(view))drawRelations(selected);
  // Every light is a catalog entry or a surveyed variant; there are no decorative background stars.
- const reveal=Math.max(0,Math.min(1,(scale-1.05)/.8)),related=new Set(selected?.kind==='variant'?closeNeighbours(selected.id).map(n=>n.variant_id):[]);
+ const reveal=Math.max(0,Math.min(1,(scale-1.05)/.8)),related=new Set(selected?.kind==='variant'?closeNeighbors(selected.id).map(n=>n.variant_id):[]);
  for(const w of points()){if(!placed(w))continue;const x=w.x*scale+tx,y=w.y*scale+ty,s=tile*scale,cx=x+s/2,cy=y+s/2;if(x+s<0||y+s<0||x>width||y>height)continue;
  const lit=!isVariantView(view)||(highlight?highlight.ids.has(w.id):focusGroup?focusGroup.set.has(w.id):true);
  const match=filtered(w)&&lit,active=selected===w||hover===w;ctx.globalAlpha=match?1:.12;
@@ -229,7 +229,7 @@ function drawRelations(v){
  if(!placed(v))return;const line=o=>{ctx.beginPath();ctx.moveTo((v.x+tile/2)*scale+tx,(v.y+tile/2)*scale+ty);ctx.lineTo((o.x+tile/2)*scale+tx,(o.y+tile/2)*scale+ty);ctx.stroke();};
  ctx.save();ctx.strokeStyle='#e5b97f';ctx.globalAlpha=.45;ctx.lineWidth=.8;
  for(const o of variants.filter(o=>o!==v&&o.game===v.game&&placed(o)))line(o);
- if(view==='mechanics'){ctx.strokeStyle='#8fc7d8';ctx.globalAlpha=.7;for(const e of closeNeighbours(v.id)){const o=variantById.get(e.variant_id);if(!o||!placed(o))continue;ctx.lineWidth=.8+3.2*(1-e.distance);line(o);}}
+ if(view==='mechanics'){ctx.strokeStyle='#8fc7d8';ctx.globalAlpha=.7;for(const e of closeNeighbors(v.id)){const o=variantById.get(e.variant_id);if(!o||!placed(o))continue;ctx.lineWidth=.8+3.2*(1-e.distance);line(o);}}
  ctx.restore();
 }
 // Group areas: each member contributes a disc on one shared layer, so overlapping discs do not darken.
@@ -352,8 +352,8 @@ function selectVariant(v){
  $('detail-date').textContent=`Variant ${v.targetText} · ${v.work?dateText(v.work):'Year unknown'}`;$('detail-color').hidden=true;
  fillCommon(v,v.image_url,v.work);markOutsideCatalog(v);renderMechanics(v);document.body.classList.add('detail-open');$('detail').classList.add('mech');history.replaceState(null,'','#view='+view+'&variant='+encodeURIComponent(v.id));$('hint').hidden=true;$('close').focus({preventScroll:true});redraw();
 }
-// Only neighbours closer than the generator's close_limit count as similar (author 2026-11-05).
-function closeNeighbours(id){return (atlas?.neighbors.variants[id]?.nearest||[]).filter(e=>e.close!==false);}
+// Only neighbors closer than the generator's close_limit count as similar (author 2026-11-05).
+function closeNeighbors(id){return (atlas?.neighbors.variants[id]?.nearest||[]).filter(e=>e.close!==false);}
 function variantButton(v,label){const b=el('button',label||v.title,'near');b.append(el('small',v.platform+' · '+v.targetText));b.onclick=()=>go(v);return b;}
 function renderMechanics(v){
  const mech=$('mech');mech.hidden=false;mech.replaceChildren();
@@ -362,7 +362,7 @@ function renderMechanics(v){
  if(siblings.length>1){mech.append(el('h2','Variants of this game'));const row=el('div',undefined,'variant-row');for(const o of siblings){const b=el('button',o.targetText);if(o===v)b.setAttribute('aria-current','true');b.onclick=()=>go(o);row.append(b);}mech.append(row);}
  const n=atlas.neighbors.variants[v.id];
  mech.append(el('h2','Similar games'));
- const list=el('ol',undefined,'nearest'),close=closeNeighbours(v.id);
+ const list=el('ol',undefined,'nearest'),close=closeNeighbors(v.id);
  if(!close.length)mech.append(el('p','No close games','mech-note'));
  for(const entry of close){const o=variants.find(x=>x.id===entry.variant_id),li=el('li');li.append(variantButton(o));
   li.append(similarityBar(entry));
@@ -528,7 +528,7 @@ function scrolledUnder(e){return !!lastPointer&&e.clientX===lastPointer.x&&e.cli
 
 // Commit hashes and artifact digests are shortened for display; the record keeps the full value.
 function shortVersion(v){if(!v)return '';const s=String(v).replace(/^sha256:/,'');return /^[0-9a-f]{12,}$/i.test(s)?s.slice(0,7):s;}
-// Mechanics data arrives on first use; positions, distances and neighbours come from one checked set.
+// Mechanics data arrives on first use; positions, distances and neighbors come from one checked set.
 function setupAtlas(data){
  atlas=data;coverage=data.variants.catalog_coverage;const byWork=new Map(works.map(w=>[w.id,w]));
  const coords=Object.entries(data.layouts.variants).filter(([,p])=>p.mechanics.projection_status==='projected');

@@ -18,7 +18,7 @@ For all 4 modes, the adopted main 15 slots were second-read against the original
 >
 > — The author's direct statement
 
-Next, the author decided that the black/white attribute of IKA's ship and bullets (ship.color) is classified as configuration of vocabulary 0.2. This resolved the pending classifications of PSY/IKA. ship.color in the PSY record is placed in the same configuration as an internal value not changed by operation (fixed at 0), and the branch that proceeds to IKA's absorption processing while invincible is written separately as implementation behaviour, not the author's rule ((unverified) the intent and the effect on play).
+Next, the author decided that the black/white attribute of IKA's ship and bullets (ship.color) is classified as configuration of vocabulary 0.2. This resolved the pending classifications of PSY/IKA. ship.color in the PSY record is placed in the same configuration as an internal value not changed by operation (fixed at 0), and the branch that proceeds to IKA's absorption processing while invincible is written separately as implementation behavior, not the author's rule ((unverified) the intent and the effect on play).
 
 Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 

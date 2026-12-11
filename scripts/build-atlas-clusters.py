@@ -94,7 +94,7 @@ def sha256(path):
 
 
 def average_linkage(matrix):
-    """UPGMA by the nearest-neighbour chain. Returns merges (height, a, b, size); leaves are 0..n-1 and
+    """UPGMA by the nearest-neighbor chain. Returns merges (height, a, b, size); leaves are 0..n-1 and
     merge i creates node n+i. Ties go to the lower index, so the result is deterministic."""
     n = len(matrix)
     d = [row[:] for row in matrix]
@@ -209,7 +209,7 @@ def qualifying(groups, game_list):
 
 def isolation(order, game_list, matrix, i):
     """Mean distance to the ISOLATION_K nearest other games (Nearest ranking), or None if too few."""
-    top, _, _ = atlas.rank_neighbours(order, game_list, matrix, i, ISOLATION_K)
+    top, _, _ = atlas.rank_neighbors(order, game_list, matrix, i, ISOLATION_K)
     if len(top) < ISOLATION_K:
         return None, []
     return round(statistics.mean(d for d, _, _ in top), 6), [o for _, _, o in top]

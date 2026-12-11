@@ -16,4 +16,4 @@ The main rules from the hashed version of the stored main.js are partly connecte
 | --- | --- | --- |
 | [web-b7ae7be8-standard.json](web-b7ae7be8-standard.json) | draft | A partial record of the main rules in 17 sections. |
 
-All 15 items second-read. Connected the man→planet orbit centre reference and planet destruction → score and multiplier. Kept the order of ray drawing / planet scroll / candidate selection / scoring by destroy flag / removal in the next update. Main state categories and typed completion of the farthest candidate / overlap / delayed removal remain.
+All 15 items second-read. Connected the man→planet orbit center reference and planet destruction → score and multiplier. Kept the order of ray drawing / planet scroll / candidate selection / scoring by destroy flag / removal in the next update. Main state categories and typed completion of the farthest candidate / overlap / delayed removal remain.

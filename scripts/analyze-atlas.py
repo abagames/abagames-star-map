@@ -2,8 +2,8 @@
 """Atlas trial 1 checks reported in docs/history/atlas-plan-and-trials.md (試行1).
 
 Reads the generated data (default docs/data/atlas) and prints: token and
-distance summaries, per-category behaviour, vocabulary-version mixing, record
-granularity, and top-3 neighbour overlap under +/-20% category weights.
+distance summaries, per-category behavior, vocabulary-version mixing, record
+granularity, and top-3 neighbor overlap under +/-20% category weights.
 Python standard library only; writes nothing.
 """
 import argparse
@@ -45,7 +45,7 @@ def main(data):
     variants = {v['variant_id']: v for v in json.loads((data / 'variants.json').read_text())['variants']}
     features = json.loads((data / 'features.json').read_text())['variants']
     dist = json.loads((data / 'distances.json').read_text())
-    neighbours = json.loads((data / 'neighbors.json').read_text())['variants']
+    neighbors = json.loads((data / 'neighbors.json').read_text())['variants']
     order, matrix = dist['order'], dist['matrix']
     n = len(order)
     games = [variants[v]['game_id'] for v in order]
@@ -60,7 +60,7 @@ def main(data):
     for c in C:
         counts = collections.Counter(t for v in order for t in sets[v][c])
         xs = [x for x in tri[c] if x is not None]
-        near = [x['categories'][c] for e in neighbours.values() for x in e['nearest'] if x['categories'][c] is not None]
+        near = [x['categories'][c] for e in neighbors.values() for x in e['nearest'] if x['categories'][c] is not None]
         print('%-20s distinct %4d | empty %3d | all pairs: median d %.2f, d=1 %.2f | top-3: median d %.2f, d=1 %.2f'
               % (c, len(counts), sum(1 for v in order if not sets[v][c]), statistics.median(xs),
                  sum(1 for x in xs if x == 1) / len(xs), statistics.median(near),
@@ -68,21 +68,21 @@ def main(data):
 
     print('== distances')
     pairs = [matrix[i][j] for i in range(n) for j in range(i + 1, n)]
-    nearest = [neighbours[v]['nearest'][0]['distance'] for v in order]
+    nearest = [neighbors[v]['nearest'][0]['distance'] for v in order]
     print('all pairs median %.3f; nearest-1 median %.3f (min %.3f, max %.3f); cross-game D=0 pairs %d; '
           'ties beyond 3rd %d' % (statistics.median(pairs), statistics.median(nearest), min(nearest), max(nearest),
                                   sum(1 for i in range(n) for j in range(i + 1, n)
                                       if matrix[i][j] == 0 and games[i] != games[j]),
-                                  sum(1 for v in order if neighbours[v]['tie_beyond_cutoff'])))
+                                  sum(1 for v in order if neighbors[v]['tie_beyond_cutoff'])))
 
     print('== vocabulary versions')
     version = {v: variants[v]['vocabulary_version'] for v in order}
     print(dict(collections.Counter(version.values())))
     for vv in sorted(set(version.values())):
         ids = [v for v in order if version[v] == vv]
-        nb = [x['variant_id'] for v in ids for x in neighbours[v]['nearest']]
+        nb = [x['variant_id'] for v in ids for x in neighbors[v]['nearest']]
         same = sum(1 for x in nb if version[x] == vv)
-        print('%s: top-3 neighbours of the same version %d/%d = %.3f (base rate %.3f)' % (
+        print('%s: top-3 neighbors of the same version %d/%d = %.3f (base rate %.3f)' % (
             vv, same, len(nb), same / len(nb), (len(ids) - 1) / (n - 1)))
 
     def strip(t):
@@ -108,7 +108,7 @@ def main(data):
         return {g for _, g, _ in sorted(best.values())[:3]}
     overlap = []
     for v in affected:
-        before = {x['game_id'] for x in neighbours[v]['nearest']}
+        before = {x['game_id'] for x in neighbors[v]['nearest']}
         after = top3(v, stripped)
         overlap.append(len(before & after) / 3)
         if before != after:
@@ -122,7 +122,7 @@ def main(data):
     print('spearman(token rows, nearest-1 D) %.3f; spearman(tokens, nearest-1 D) %.3f' % (
         spearman(rows, nearest), spearman(toks, nearest)))
     small = [v for v in order if variants[v]['token_count'] <= q1]
-    partner = [variants[x['variant_id']]['token_count'] for v in small for x in neighbours[v]['nearest']]
+    partner = [variants[x['variant_id']]['token_count'] for v in small for x in neighbors[v]['nearest']]
     print('tokens Q1 %d, Q3 %d; nearest-1 median: small %.3f, large %.3f; small records\' top-3 also small %.2f' % (
         q1, q3, statistics.median(d for d, t in zip(nearest, toks) if t <= q1),
         statistics.median(d for d, t in zip(nearest, toks) if t >= q3),
@@ -148,7 +148,7 @@ def main(data):
                         num += w[c] * x
                         den += w[c]
                 m[i][j] = m[j][i] = num / den
-        return [{g for _, g, _ in atlas.rank_neighbours(order, games, m, i)[0]} for i in range(n)]
+        return [{g for _, g, _ in atlas.rank_neighbors(order, games, m, i)[0]} for i in range(n)]
     base = top_sets(W)
     for c in C:
         for f in (0.8, 1.2):

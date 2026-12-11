@@ -14,7 +14,7 @@ The repository is the author's own index of the mechanics in the author's action
 
 ## Contents of the JSON
 
-- `files`: the original text of `README.md`, `LICENSE.txt` (MIT) and the six data files `src/categories.csv`, `src/categories_ja.csv`, `src/tags.csv`, `src/tags_ja.csv`, `src/games.csv` and `src/game_urls.csv`, each with its Git blob ID, SHA-256 and byte count. Line endings and encoding are not normalised.
+- `files`: the original text of `README.md`, `LICENSE.txt` (MIT) and the six data files `src/categories.csv`, `src/categories_ja.csv`, `src/tags.csv`, `src/tags_ja.csv`, `src/games.csv` and `src/game_urls.csv`, each with its Git blob ID, SHA-256 and byte count. Line endings and encoding are not normalized.
 - `tags`: 110 tags, each with its category, the typical game, the English and Japanese overview and description, and the titles of the games that carry it. By category: field 19, rule 16, player 15, weapon 15, on pressed 13, on holding 13, obstacle 8, on tapped location 4, on got item 3, on released 2, on sliding 2.
 - `games`: 159 games and 540 game–tag assignments, with each game's play URL from `src/game_urls.csv`.
 - Catalog comparison: for each game, the catalog titles whose `link_url` equals its play URL exactly, and the catalog URLs whose title equals its title (whitespace stripped, case folded), against [abagames-games-2026-08-15.csv](abagames-games-2026-08-15.csv). 157 games match by URL. PAKU PAKU and THUNDER match by title only: the catalog links their itch.io pages. No game is unmatched.

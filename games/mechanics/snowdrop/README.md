@@ -22,4 +22,4 @@ The record keeps, as implemented, the processing that resets the score and the f
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [snowdrop-web-f75cdd0-standard.json](snowdrop-web-f75cdd0-standard.json) | draft | A partial record in 17 sections. Input, main actions, interactions, scoring/reset and evidence, with pending classifications and unconnected items. Required items confirmed by completion: classified the boundaries (bounded/wrap), the wind every 99 updates as frequency, and the reinitialisation at T=-1 as run failure termination. |
+| [snowdrop-web-f75cdd0-standard.json](snowdrop-web-f75cdd0-standard.json) | draft | A partial record in 17 sections. Input, main actions, interactions, scoring/reset and evidence, with pending classifications and unconnected items. Required items confirmed by completion: classified the boundaries (bounded/wrap), the wind every 99 updates as frequency, and the reinitialization at T=-1 as run failure termination. |

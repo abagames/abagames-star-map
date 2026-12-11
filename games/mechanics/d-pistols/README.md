@@ -8,7 +8,7 @@ status: draft
 
 # D PISTOLS — mechanics record
 
-Tap reverses the vertical movement direction and fires left and right; holding slows movement while firing periodically in four directions. Shooting lowers the multiplier, and destroying an enemy raises the multiplier before scoring. Enemies decide their direction towards the ship's current position at the centre. The destroy check takes priority over ending by contact with the ship.
+Tap reverses the vertical movement direction and fires left and right; holding slows movement while firing periodically in four directions. Shooting lowers the multiplier, and destroying an enemy raises the multiplier before scoring. Enemies decide their direction towards the ship's current position at the center. The destroy check takes priority over ending by contact with the ship.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

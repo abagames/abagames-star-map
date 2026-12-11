@@ -5,13 +5,13 @@ The 4 documents that were at the root (`atlas-extension-plan.md`, `atlas-trial-1
 | Chapter | Content | Main decisions of the author |
 | --- | --- | --- |
 | [Extension plan](#aba-games-atlas-viewer-extension-plan) | A design proposal bringing together the 2D Visualization Specification and its review, instructions for the trials, and the draft implementation contract (0.2-draft) | Handling of kinds of evidence and unsettled values |
-| [Trial 1](#atlas-trial-1-report-features-distances-neighbors) | Feature tokens, distances, neighbours (523 variants) | Split Interactions into single roles (tokens-0.2), put the outputs in the repository |
+| [Trial 1](#atlas-trial-1-report-features-distances-neighbors) | Feature tokens, distances, neighbors (523 variants) | Split Interactions into single roles (tokens-0.2), put the outputs in the repository |
 | [Trial 2](#atlas-trial-2-report-projection-and-axes) | UMAP projection and initial Axes | n_neighbors=5 (umap-precomputed-0.2), remove menu pause (tokens-0.3) |
 | [Trial 3](#atlas-trial-3-report-groups-group-names-rule-volume--isolation) | Groups, group names, rule volume × isolation | The 5 points to confirm as proposed, remove retrying in jsgame256 (tokens-0.4), do not show unstable groups |
 
 ## ABA Games Atlas viewer extension plan
 
-A design proposal bringing together the author's 2D Visualization Specification and its review. Following instructions after the initial survey, the stage 1 survey of all games and the required items of the initial comparison profile were aligned. Stage 1 is complete (the 15 required items confirmed for 508 target candidates, the second read of 523 real variants; [the stage 1 survey record](../../games/mechanics-stage1.md#final-state-reached)). The state after completion and the author's decisions (handling of kinds of evidence and unsettled values) were reflected in this plan. Trial 1 (features, distances, neighbours) and trial 2 (projection, Axes) were finished, and the first version of the Mechanics / Axes views was implemented. Next, trial 3, testing how to show reasons for similarity and groups and the axis of rule volume × isolation, was planned and carried out, and the viewer's second version was implemented on the author's decisions ([next work](#trial-3-groups-reasons-for-similarity-rule-volume--isolation-plan)). The exploration experience of the author's proposal is kept, and the handling of unsurveyed works, the interpretation of the projection and integration with the existing views are recorded as amendments proposed by the review.
+A design proposal bringing together the author's 2D Visualization Specification and its review. Following instructions after the initial survey, the stage 1 survey of all games and the required items of the initial comparison profile were aligned. Stage 1 is complete (the 15 required items confirmed for 508 target candidates, the second read of 523 real variants; [the stage 1 survey record](../../games/mechanics-stage1.md#final-state-reached)). The state after completion and the author's decisions (handling of kinds of evidence and unsettled values) were reflected in this plan. Trial 1 (features, distances, neighbors) and trial 2 (projection, Axes) were finished, and the first version of the Mechanics / Axes views was implemented. Next, trial 3, testing how to show reasons for similarity and groups and the axis of rule volume × isolation, was planned and carried out, and the viewer's second version was implemented on the author's decisions ([next work](#trial-3-groups-reasons-for-similarity-rule-volume--isolation-plan)). The exploration experience of the author's proposal is kept, and the handling of unsurveyed works, the interpretation of the projection and integration with the existing views are recorded as amendments proposed by the review.
 
 For survey methods and canonical data, see [the plan for expanding the game mechanics data](../../games/mechanics-data-plan.md). This file is a design document of a viewer derived from the KB, not a source that settles the mechanics of individual games.
 
@@ -19,27 +19,27 @@ For survey methods and canonical data, see [the plan for expanding the game mech
 
 The author instructed that this plan go ahead. The work proceeds in the order trial 1 → trial 2 → viewer implementation → trial 3 → viewer version 2, reporting at the end of each trial and getting the author's decisions before moving on. The sections below (including the contract proposal) are the specification, and this section sets the scope and order of the work.
 
-#### Trial 1: features, distances, neighbours (done)
+#### Trial 1: features, distances, neighbors (done)
 
 The generator, checks and outputs were made, and [the trial 1 report](#atlas-trial-1-report-features-distances-neighbors) was written. In the following decisions by the author, Interactions tokens were changed to option (d) (single roles, 2 fragments `actor role|operation|target` and `trigger|operation`, feature version tokens-0.2), 2 ID mix-ups in the check records were rechecked in the original sources and fixed, and ports with a different game_id stay as classified in the registry. 523/523 variants are placement candidates. The remaining points to confirm were also decided by the author (summaries across categories, vocabulary versions and rows with null classification values stay as they are, the outputs go in the repository, the clean-up fragments are decided after trial 2). Below are the instructions for trial 1 (the original scope).
 
-- **Scope**: with the `stage1-core-sets-v1` profile, generate the feature tokens, distances and neighbours of the 523 real variants. The projection (UMAP), Axes and viewer UI changes are not included.
+- **Scope**: with the `stage1-core-sets-v1` profile, generate the feature tokens, distances and neighbors of the 523 real variants. The projection (UMAP), Axes and viewer UI changes are not included.
 - **Input**: the canonical survey JSON (`games/mechanics/*/*.json`, researched only), the slot judgements and adopted Pointers (`selection`) of [the per-item checks](../../games/mechanics/stage1-checks.json), [the vocabulary](../../games/mechanics/vocabulary.json) and [the registry](../../games/mechanics/registry.json). For variants whose `record_sha256` in the check records does not match the record's actual hash, generation stops and reports. Canonical data is not rewritten.
 - **Generator**: `work-star-map/scripts/build-atlas.py`. Trial 1 is written with the standard library only.
 - **Output**: manifest.json, variants.json, features.json, distances.json and neighbors.json in `work-star-map/data/atlas/` (format in "Contract for generated data"). layouts.json is made in trial 2. The viewer does not read these yet.
-- **Checks**: implement the synthetic data examples of "Fixed examples for verification and acceptance criteria" as checks in `work-star-map/tests/`. Include structural checks of the outputs (symmetry of the matrix, value range, diagonal 0, removing game duplicates from neighbours, the evidence Pointers of tokens).
+- **Checks**: implement the synthetic data examples of "Fixed examples for verification and acceptance criteria" as checks in `work-star-map/tests/`. Include structural checks of the outputs (symmetry of the matrix, value range, diagonal 0, removing game duplicates from neighbors, the evidence Pointers of tokens).
 - **Deliverable**: write the trial report in `work-star-map/atlas-trial-1.md`, with:
   - the number generated, the numbers of placement candidates and exclusions with reasons, and the list of tokens removed by evidence rules (the same as the manifest)
   - the results of checking mixed vocabulary versions and differences in record granularity
   - the results of checking the reasons for similarity and the differences of representative pairs (including close, far, pairs of records with few rows, and records with only the author's statements) against the original sources
-  - the overlap of the top 3 neighbours when weights are changed by ±20%
+  - the overlap of the top 3 neighbors when weights are changed by ±20%
 - **Where to stop and ask the author**: before changing weights, the profile or token definitions from the plan, before choosing a measure for vocabulary versions, and when a token cannot be decided for removal by the wording of the rules alone.
 
 #### Trial 2: projection and Axes (done)
 
 The projection and Axes generator and `layouts.json` were made, and [the trial 2 report](#atlas-trial-2-report-projection-and-axes) was written. By the author's decisions, the projection uses n_neighbors=5 (projection `umap-precomputed-0.2`), menu pause was removed from tokens (feature `tokens-0.3`), the actions of 4 works that fired both by input and automatically were split on the record side, and overlaps in Axes use both a list of tied candidates and arrangement at display time. The clean-up fragments go ahead as they are, and reviewing the HOARD SPOUT record became a BACKLOG candidate. 523/523 variants are projected. Below are the instructions for trial 2 (the original scope).
 
-Carried out after the author has checked the results of trial 1. External modules such as UMAP may be installed with `uv` (the author). Do not pip install directly into the project's Python; run with fixed versions using `uv run --with <package>==<version>` and the like, and record the versions used in the manifest. Make layouts.json following "Projection conditions and updating the layout" and "Definition of the initial Axes", and report the agreement rate between neighbours in the original space and 2D neighbours over several seeds.
+Carried out after the author has checked the results of trial 1. External modules such as UMAP may be installed with `uv` (the author). Do not pip install directly into the project's Python; run with fixed versions using `uv run --with <package>==<version>` and the like, and record the versions used in the manifest. Make layouts.json following "Projection conditions and updating the layout" and "Definition of the initial Axes", and report the agreement rate between neighbors in the original space and 2D neighbors over several seeds.
 
 #### Viewer implementation (first version)
 
@@ -53,11 +53,11 @@ The generator, checks and outputs were made, and [the trial 3 report](#atlas-tri
 
 The author asked for a way of showing, in the overall map, "why the works near a work were judged similar" and "for what reason a cluster is clustered", and instructed that trial 3 be planned in the following form.
 
-- The map of similarity (Mechanics) carries areas of groups made from the original distances, names from their characteristic tokens, and neighbour lines.
+- The map of similarity (Mechanics) carries areas of groups made from the original distances, names from their characteristic tokens, and neighbor lines.
 - Add "rule volume × isolation" to Axes. Groups are shown by color, and the operation of lighting up the map from shared points is used in both views.
 - In the prototype, measure the correlation of the two axes, and adopt them as axes only after it is low enough.
 
-Background: the reproduction of neighbours in the 2D layout is low (trial 2, agreement of 10 neighbours 0.374). So explanations of closeness and clusters are made not from on-screen positions but from the original distances and tokens. Also, the original idea of rarity (the average rarity of held tokens) had a correlation of 0.64 with rule volume in tallies. Many of the 793/1874 tokens held by only 1 work are combination tokens (conversion 260, interaction 245, relation 153, transition 67), reflecting how finely records combine things. So rarity is replaced by isolation in the original distance.
+Background: the reproduction of neighbors in the 2D layout is low (trial 2, agreement of 10 neighbors 0.374). So explanations of closeness and clusters are made not from on-screen positions but from the original distances and tokens. Also, the original idea of rarity (the average rarity of held tokens) had a correlation of 0.64 with rule volume in tallies. Many of the 793/1874 tokens held by only 1 work are combination tokens (conversion 260, interaction 245, relation 153, transition 67), reflecting how finely records combine things. So rarity is replaced by isolation in the original distance.
 
 How to proceed is the same as trials 1 and 2: offline generation and a report first, then viewer version 2 after the author's decisions.
 
@@ -126,7 +126,7 @@ Structural checks of the outputs (group members do not duplicate, hashes match) 
   - For each similar work, show the per-category contribution as a bar of 8 segments.
   - Hovering or focusing a shared point lights up the works that have it on the map. Used in both Mechanics and Axes, without hiding that common points light up everything.
 - Mechanics
-  - Draw neighbour lines from the selected work to its 3 similar works. Line thickness is set by the original distance, and lines are drawn even to partners far away in 2D.
+  - Draw neighbor lines from the selected work to its 3 similar works. Line thickness is set by the original distance, and lines are drawn even to partners far away in 2D.
   - Show group areas and names at the coarse and fine levels depending on scale.
   - Provide group cards (shared points, split points, representative work, boundary works).
   - Show groups of low certainty faintly, or not at all.
@@ -141,7 +141,7 @@ All of these are made from the existing `neighbors.json` and `features.json` and
 
 Explore works with similar rules, structural similarities beyond appearance and genre, biases by era and platform, and works that are characteristic within the comparison set.
 
-The centre of the experience is "see the whole → choose → understand the structure → see similar works → compare the differences between two". A large amount of information is not the goal of the permanent display; it is compressed into position, similar works, and causal structures with evidence.
+The center of the experience is "see the whole → choose → understand the structure → see similar works → compare the differences between two". A large amount of information is not the goal of the permanent display; it is compressed into position, similar works, and causal structures with evidence.
 
 ### Proposal for integration with the existing star map
 
@@ -173,15 +173,15 @@ The processing is as follows.
 
 ```text
 Validated JSON
-→ normalising the vocabulary
+→ normalizing the vocabulary
 → classification features + conditional relation features
 → aggregating distances per category
-→ neighbours in high dimensions / 2D projection
+→ neighbors in high dimensions / 2D projection
 ```
 
 Input signals and their temporal meaning, input→action, actions, collisions and interactions, role changes, state quantities and conversions, space and time, progression and termination, and scoring are used. Proper names, genre, platform, year and implementation language are not put into distances. Physical devices can become a proxy for platform, so signals and meaning are central, and the scope of adoption and weights are verified.
 
-Not only the presence of words but normalised relations such as "condition→effect" and "state→ability" are made into features. The strings of local IDs themselves are not used for comparison; the generic classifications and relations of what they refer to are used. derived_patterns are for explanation at first, to avoid adding them twice with the original rules.
+Not only the presence of words but normalized relations such as "condition→effect" and "state→ability" are made into features. The strings of local IDs themselves are not used for comparison; the generic classifications and relations of what they refer to are used. derived_patterns are for explanation at first, to avoid adding them twice with the original rules.
 
 The initial concrete proposal is a set Jaccard distance per category. Gower-style mixing of numbers is a candidate for the next stage. Weights are applied after aggregating within a category, so that influence does not grow merely with the number of items. The author's original weights are Input 1, Actions 1, Interactions 1.5, Role transitions 1.5, Resource conversion 1.5, Space/Time 1, Scoring 1, Progression 1, not settled values.
 
@@ -189,9 +189,9 @@ Shared absence is not counted as a large number of matches. Unknown features are
 
 ### Mechanics display and projection
 
-Coordinates from UMAP and the like are for exploration. They get no axis names and are used to discover neighbour candidates. Do not interpret "far = different", "blank = unexplored", "2D area = coverage" or "cluster = objective genre". Crowding in the projection is not taken as density in the original space.
+Coordinates from UMAP and the like are for exploration. They get no axis names and are used to discover neighbor candidates. Do not interpret "far = different", "blank = unexplored", "2D area = coverage" or "cluster = objective genre". Crowding in the projection is not taken as density in the original space.
 
-Display coordinates, distances and neighbours are stored separately. The data version, feature version, weights, projection method and parameters, and seed are stored. On revision, aligning to the previous layout is considered, without confusing changes with real mechanics differences.
+Display coordinates, distances and neighbors are stored separately. The data version, feature version, weights, projection method and parameters, and seed are stored. On revision, aligning to the previous layout is considered, without confusing changes with real mechanics differences.
 
 Overlaps are resolved with a list of selection candidates or temporary expansion. Tiny display offsets are not reflected in analysis distances. Identical features may have distance zero, while keeping them as separate works.
 
@@ -219,22 +219,22 @@ Nearest is up to 3 other games by the original high-dimensional distance. Varian
 
 Two works are compared only when Compare is pressed. Shared points and differences, variants, evidence and unknowns are shown. Unknown items are not treated as differences or absence. On closing, the original selection and viewpoint are restored.
 
-Title search selects and moves into view, and in Mechanics highlights the neighbours in the original space. The surroundings in 2D are not used as grounds for similar works. For works with several variants, a variant can be chosen, and unplaced works can still reach the existing details.
+Title search selects and moves into view, and in Mechanics highlights the neighbors in the original space. The surroundings in 2D are not used as grounds for similar works. For works with several variants, a variant can be chosen, and unplaced works can still reach the existing details.
 
-The candidates are details on the right on desktop and at the bottom on mobile. The current behaviour is carried over: opening details does not hide points, and closing returns to the exploring position.
+The candidates are details on the right on desktop and at the bottom on mobile. The current behavior is carried over: opening details does not hide points, and closing returns to the exploring position.
 
 ### Future analysis measures
 
 Coverage, Diversity, Density and Novelty are not implemented in the first version. Even computed in the original feature space, they still depend on the vocabulary, weights and survey scope.
 
-Coverage needs a definition of the population or a reference design space. Diversity and Density distinguish the numbers of games and variants. Novelty is "the distance to surveyed past works" and does not mean novelty in the world. Uncertainty from provisional years, order within a year and gaps in the survey is kept too. Isolation in trial 3 is a neighbour distance among surveyed works that does not consider era, and is not treated as a substitute for Novelty.
+Coverage needs a definition of the population or a reference design space. Diversity and Density distinguish the numbers of games and variants. Novelty is "the distance to surveyed past works" and does not mean novelty in the world. Uncertainty from provisional years, order within a year and gaps in the survey is kept too. Isolation in trial 3 is a neighbor distance among surveyed works that does not consider era, and is not treated as a substitute for Novelty.
 
 ### Trials before implementation and acceptance criteria
 
 1. Check the stage 1 common check table against the profile judgements. All slots of the 523 real variants, including the initial 3 works / 6 variants, have had the second read, and all are eligible in [the per-item checks](../../games/mechanics/stage1-checks.json). The generator reads the slot judgements and adopted Pointers of these check records, and does not treat passing the JSON checks alone as placeable.
 2. Confirm that the contributions to distance can be explained for several comparison pairs. A projection of a particular group of works only is not interpreted as the whole design space.
-3. Before the UI, generate the features, distances and neighbours of all 523 variants offline once, and check the reasons for similarity of representative pairs against the original sources. After confirming the effects of mixed vocabulary versions and differences in record granularity (the verification below), confirm the changes in neighbours and projection when weights, seed and parameters change. Surveying all enemies and stages is not a prerequisite of this trial.
-4. Generate distances, neighbours and coordinates offline with a fixed data version, and add them to the existing viewer.
+3. Before the UI, generate the features, distances and neighbors of all 523 variants offline once, and check the reasons for similarity of representative pairs against the original sources. After confirming the effects of mixed vocabulary versions and differences in record granularity (the verification below), confirm the changes in neighbors and projection when weights, seed and parameters change. Surveying all enemies and stages is not a prerequisite of this trial.
+4. Generate distances, neighbors and coordinates offline with a fixed data version, and add them to the existing viewer.
 5. Verify Star/Timeline, search, returning from details, variant choice, color legends, display of unsurveyed works, PC/mobile/keyboard, reduced motion and overlapping points.
 
 Explainable reasons for similarity and connection to evidence take priority. The visual cohesion of UMAP alone is not a success condition.
@@ -270,9 +270,9 @@ The initial feature profile is `stage1-core-sets-v1`. Slots such as "classificat
 
 Numerical amounts, formulas, probabilities, real cooldown values, free-text conditions, reversibility, score_survival_relation, derived_patterns and hardware_affordances are not put into the initial distance; they remain for details and comparison. This does not mean amounts and conditions are unimportant; it is because a common comparison of units and conditions is not settled.
 
-Conditions keep the original description as material for judging whether both sides are the same rule. Initial tokens show only a match of the skeleton of relations, and do not explain "the conditions are the same too". The later `condition-sets` normalises known refs, operators and thresholds, but does not fill in by guess-parsing free text or expressions. Negation is told apart as an explicit false or removal of roles, and negative tokens are not made from unknown.
+Conditions keep the original description as material for judging whether both sides are the same rule. Initial tokens show only a match of the skeleton of relations, and do not explain "the conditions are the same too". The later `condition-sets` normalizes known refs, operators and thresholds, but does not fill in by guess-parsing free text or expressions. Negation is told apart as an explicit false or removal of roles, and negative tokens are not made from unknown.
 
-causal_relations are used as evidence for structural explanations. Relations that summarise interactions and the like via describes are not added again. A method that puts independent causal relations not corresponding to primary rules into distances is a task for the next stage. So the initial map is not a comparison covering all causal structure.
+causal_relations are used as evidence for structural explanations. Relations that summarize interactions and the like via describes are not added again. A method that puts independent causal relations not corresponding to primary rules into distances is a task for the next stage. So the initial map is not a comparison covering all causal structure.
 
 #### The stage 1 profile and conditions for adoption
 
@@ -321,9 +321,9 @@ The initial UMAP uses precomputed distances, 2 components, random_state=42, min_
 
 If N<5 or there are fewer than 3 different games, the projection is not run; Mechanics shows `Not enough comparable variants` and leads to Axes and the list. Small trials are used to check distances and explanations. Even if the conditions are met, if the independent distance structure is poor, overlaps are explained, not hidden.
 
-The matrix is checked to be finite, symmetric with diagonal 0. Nulls are not replaced with 1 or the mean for projection. Points with non-finite coordinates or disconnection in the projection result are `projection_failed`, and unplaced even if neighbours are comparable. Projected and distance-comparable states are separated.
+The matrix is checked to be finite, symmetric with diagonal 0. Nulls are not replaced with 1 or the mean for projection. Points with non-finite coordinates or disconnection in the projection result are `projection_failed`, and unplaced even if neighbors are comparable. Projected and distance-comparable states are separated.
 
-Isolated points are not placed artificially in the centre or at the edges to fabricate similarity. Display overlaps are expanded temporarily while keeping coordinates. Ties in Axes are treated the same way.
+Isolated points are not placed artificially in the center or at the edges to fabricate similarity. Display overlaps are expanded temporarily while keeping coordinates. Ties in Axes are treated the same way.
 
 On revision, the old layout is aligned to by translation, rotation and uniform scaling, using shared variants whose features did not change as reference points. If there are fewer than 3 reference points, or no non-collinear reference, alignment is skipped and recorded. The amount of movement after alignment is stored, and a large movement is not asserted to be a change in mechanics.
 
@@ -361,9 +361,9 @@ Outputs are made offline from the canonical survey JSON and do not overwrite can
 
 The key of coordinates and distances is variant_id, the connection to works is game_id, and the connection to the existing star map is catalog_work_ids. Star/Timeline keep points for catalog items, not replaced by variant points. For works with several catalog items, the publication destination can be chosen from the details. Ambiguous correspondences are not merged arbitrarily.
 
-The browser reads a set whose manifest version and output hashes match. Outside the versions supported by the initial implementation, with reference inconsistencies, or with missing or failed outputs, Mechanics/Axes show an error while Star/Timeline stay usable. Coordinates and neighbours of different versions are not mixed. Switching the root manifest is done last, and if generation fails the previous set is kept.
+The browser reads a set whose manifest version and output hashes match. Outside the versions supported by the initial implementation, with reference inconsistencies, or with missing or failed outputs, Mechanics/Axes show an error while Star/Timeline stay usable. Coordinates and neighbors of different versions are not mixed. Switching the root manifest is done last, and if generation fails the previous set is kept.
 
-Changes of the input survey, vocabulary, slots or weights regenerate features onwards. Changing only projection parameters regenerates layouts. Changing only years, images or publication destinations updates display attributes without changing distances or Mechanics coordinates. Added/excluded IDs, changes of state and neighbours, and coordinate movement are recorded in a diff. While data is small at first, recomputing all distances is preferred, avoiding stale values left by partial updates.
+Changes of the input survey, vocabulary, slots or weights regenerate features onwards. Changing only projection parameters regenerates layouts. Changing only years, images or publication destinations updates display attributes without changing distances or Mechanics coordinates. Added/excluded IDs, changes of state and neighbors, and coordinate movement are recorded in a diff. While data is small at first, recomputing all distances is preferred, avoiding stale values left by partial updates.
 
 #### UI state and transitions
 
@@ -372,13 +372,13 @@ The state has activeView, per-view camera/color, query, selectedGame/variant, co
 | Operation | State kept or updated |
 | --- | --- |
 | Typing a title search | Updates only query. Shows candidates; does not move the selection or camera on each keystroke. |
-| Confirming a search candidate, selecting a point | Saves the exploring snapshot before the first selection and updates the selection. Successive selections do not replace the snapshot. query is kept. Neighbours in the original space are highlighted. |
-| Changing variant | Keeps selectedGame, query and the exploring snapshot, and updates the variant. The old variant's neighbours are cleared and fetched again. |
+| Confirming a search candidate, selecting a point | Saves the exploring snapshot before the first selection and updates the selection. Successive selections do not replace the snapshot. query is kept. Neighbors in the original space are highlighted. |
+| Changing variant | Keeps selectedGame, query and the exploring snapshot, and updates the variant. The old variant's neighbors are cleared and fetched again. |
 | Changing View | Keeps query and selection, and closes a comparison if one is open. Restores the per-view camera/color, aligning the reference position only if there is a corresponding point. |
-| Changing Color | Updates only color. Coordinates, neighbours, selection and camera are kept. |
+| Changing Color | Updates only color. Coordinates, neighbors, selection and camera are kept. |
 | Starting Compare | Saves the current camera and focus to a separate snapshot. Compares up to 2 variants, keeping the original selection. |
 | Ending Compare | Clears compareTarget and restores the camera/focus from before the comparison. Game details are kept. |
-| Closing details | Clears the selection, comparison and neighbour highlighting. Returns to the exploring snapshot from before the first selection. query is kept. If the view changed, uses a reference point restorable in the current view. |
+| Closing details | Clears the selection, comparison and neighbor highlighting. Returns to the exploring snapshot from before the first selection. query is kept. If the view changed, uses a reference point restorable in the current view. |
 | Manual pan / zoom | Interrupts camera transitions. Keeps the selection. The snapshot for closing is kept according to the current existing specification. |
 | Escape | During a comparison ends the comparison; during normal details closes the details; when only candidates are shown, closes the candidates. |
 
@@ -433,13 +433,13 @@ The following are checked with synthetic data. synthetic_example is allowed only
 | Changing the number of variants, color, search or comparison | Camera and focus are restored following the state transition table above. |
 | Version/hash mismatch of outputs, projection failure | The new views show the reason, without spreading the effect to the existing Star/Timeline. |
 
-Structural checks cover JSON, references, evidence targets, vocabulary, manifest/hash, matrix symmetry and value range, removal of game duplicates from neighbours, and axis computation. Browser checks include PC/mobile, crowded points, unplaced works, keyboard, chains of selection, switching midway, closing and reduced motion.
+Structural checks cover JSON, references, evidence targets, vocabulary, manifest/hash, matrix symmetry and value range, removal of game duplicates from neighbors, and axis computation. Browser checks include PC/mobile, crowded points, unplaced works, keyboard, chains of selection, switching midway, closing and reduced motion.
 
 The vocabulary_version of records is mixed (0.2 in 471, 0.3 in 39, 0.1 in 13 records). Values added in 0.3 (roles source/force_field/shield/breaker, relations linked_to/follows, state classes force/load, modifier visibility) appear only in records rechecked in 0.3, so the trials check whether the same structure becomes a different token or goes missing because of the version difference. The countermeasure (comparing with added values mapped to broader values, rechecking the relevant records and so on) is decided after seeing the results, and recorded in the manifest.
 
-Record granularity also differs greatly by work (the number of main rows has a median of about 22 and a maximum of 93). Set Jaccard tends to put coarse records close to each other, so whether the neighbours among records with few rows can be explained by reasons for similarity is checked.
+Record granularity also differs greatly by work (the number of main rows has a median of about 22 and a maximum of 93). Set Jaccard tends to put coarse records close to each other, so whether the neighbors among records with few rows can be explained by reasons for similarity is checked.
 
-The trials check the shared and differing reasons of representative pairs against the original sources. They report the overlap of the top 3 neighbours when weights change by ±20%, and the agreement rate between neighbours in the original space and 2D neighbours over several seeds. Numerical pass thresholds are decided after trials on representative data, without claiming correctness by arbitrary thresholds.
+The trials check the shared and differing reasons of representative pairs against the original sources. They report the overlap of the top 3 neighbors when weights change by ±20%, and the agreement rate between neighbors in the original space and 2D neighbors over several seeds. Numerical pass thresholds are decided after trials on representative data, without claiming correctness by arbitrary thresholds.
 
 ### References
 
@@ -449,7 +449,7 @@ The trials check the shared and differing reasons of representative pairs agains
 
 ## Atlas trial 1 report: features, distances, neighbors
 
-The report of trial 1 under "Next work" in [the extension plan](#aba-games-atlas-viewer-extension-plan). With the `stage1-core-sets-v1` profile, the feature tokens, distances and neighbours of the 523 real variants were generated offline. Projection, Axes and UI are not included. All points to confirm have been decided by the author ("Points for the author to decide" at the end).
+The report of trial 1 under "Next work" in [the extension plan](#aba-games-atlas-viewer-extension-plan). With the `stage1-core-sets-v1` profile, the feature tokens, distances and neighbors of the 523 real variants were generated offline. Projection, Axes and UI are not included. All points to confirm have been decided by the author ("Points for the author to decide" at the end).
 
 This report is a work record of a viewer derived from the KB, not a source that settles the mechanics of individual games. Below, "fact" marks values counted from outputs and records, "interpretation" the agent's reading, and "unsettled" what has not been decided.
 
@@ -521,14 +521,14 @@ Implementations the agent chose where the plan's wording did not decide. All are
    - Entities without roles are `{}`, a null actor is `none`, and states use their class (`state:score` and so on).
    - Interactions with empty effects (mainly collisions leading to game end) have the operation `-`, with the interaction's own target as target.
    - Ongoing relationships are also per role, `relation=<subject role>|<relation>|<object role>`.
-5. **Entity roles** use the recorded `roles` as is, without reflecting roles gained by role changes (in the first estimate, including them hardly changed neighbours).
-6. **Summaries of the same kind** (an interaction summarising an interaction and the like) are not added. There are none in the real data. **Summaries across categories** (409 scoring events summarising interactions, 320 conversions doing so) were kept, because the plan's table defines Scoring/Resource conversion as separate categories (question 1).
+5. **Entity roles** use the recorded `roles` as is, without reflecting roles gained by role changes (in the first estimate, including them hardly changed neighbors).
+6. **Summaries of the same kind** (an interaction summarizing an interaction and the like) are not added. There are none in the real data. **Summaries across categories** (409 scoring events summarizing interactions, 320 conversions doing so) were kept, because the plan's table defines Scoring/Resource conversion as separate categories (question 1).
 7. Menu pause (`time_manipulation=pause|menu`, 28 variants) was included, following the plan's table (time manipulation category/usage). Losses that do not end are `penalty=continues:<scope>`.
 8. Per-slot judgements (adopted Pointer, record_ids, claims, scope) are put in each variant of features.json rather than the manifest (to keep the manifest light).
 
 ### How each category works (facts and interpretation)
 
-| Category (weight) | Distinct tokens | Share of all pairs with d=1 | Share of top-3 neighbours with d=1 | Median d of top-3 neighbours |
+| Category (weight) | Distinct tokens | Share of all pairs with d=1 | Share of top-3 neighbors with d=1 | Median d of top-3 neighbors |
 | --- | --- | --- | --- | --- |
 | Input (1) | 91 | 0.21 | 0.03 | 0.50 |
 | Actions (1) | 62 | 0.30 | 0.06 | 0.50 |
@@ -539,11 +539,11 @@ Implementations the agent chose where the plan's wording did not decide. All are
 | Scoring (1) | 17 | 0.60 | 0.14 | 0.50 |
 | Progression (1) | 77 | 0.15 | 0.03 | 0.50 |
 
-The number of tokens per variant has a median of 52 (min 20, max 203). Distances: median over all pairs 0.773, median of the nearest neighbour 0.467 (min 0, max 0.745). Only 2 pairs between different games have D=0: Noiz Palm/Java and Noiz2 Java/PocketCosmo (treated as separate games as classified in the registry, the author's decision). 1 work has its 3rd and 4th at the same distance.
+The number of tokens per variant has a median of 52 (min 20, max 203). Distances: median over all pairs 0.773, median of the nearest neighbor 0.467 (min 0, max 0.745). Only 2 pairs between different games have D=0: Noiz Palm/Java and Noiz2 Java/PocketCosmo (treated as separate games as classified in the registry, the author's decision). 1 work has its 3rd and 4th at the same distance.
 
 Interpretation:
 
-- Interactions now work in judging neighbours. But the breakdown of Interactions fragments shared by top-3 neighbour pairs is `trigger_op` 42%, actor `none` (world-side processing) 19%, and the rest (who does what to whom) 39%. `trigger_op` has few kinds of words and matches easily. Fragments with actor=none include much clean-up processing such as spawning or moving things by the clock and removing them off screen (16% of all Interactions tokens). In checking representative pairs, an example was confirmed where matching clean-up brought together a pair with different play (HOARD SPOUT↔PHASERUN, below). Whether a countermeasure is needed will be given as material together with the neighbours and projection of trial 2 (question 5).
+- Interactions now work in judging neighbors. But the breakdown of Interactions fragments shared by top-3 neighbor pairs is `trigger_op` 42%, actor `none` (world-side processing) 19%, and the rest (who does what to whom) 39%. `trigger_op` has few kinds of words and matches easily. Fragments with actor=none include much clean-up processing such as spawning or moving things by the clock and removing them off screen (16% of all Interactions tokens). In checking representative pairs, an example was confirmed where matching clean-up brought together a pair with different play (HOARD SPOUT↔PHASERUN, below). Whether a countermeasure is needed will be given as material together with the neighbors and projection of trial 2 (question 5).
 - The top Space/Time tokens (`time=realtime` 516, `input_dependency=independent` 509, `dimensions=2d` 501) are common to almost all works. They are matches of presence, not shared absence, so they do not break the rules, but generic matches raise closeness across the board.
 - Role transitions are empty in 356, and d=1 (weight 1.5) if present on only one side. They strongly separate works with role changes from those without. Working as planned.
 
@@ -553,9 +553,9 @@ Facts:
 
 - The 523 candidates are 471 in 0.2, 39 in 0.3 and 13 in 0.1.
 - 29 records (137 tokens) have values usable only in 0.3 appearing in tokens: relations `linked_to`/`follows`, roles `source`/`force_field`/`shield`/`breaker`, states `force`/`load`, modifier `visibility`.
-- Among the top-3 neighbours of 0.3 records, 9/117 = 0.077 are also 0.3, about the same as the base rate 0.073. No clustering by version is seen.
-- Recomputing neighbours with the 0.3-only values removed from the 29 (removing fragments from those roles and the relation, state and modifier tokens), the average agreement of the top 3 is 0.908, with 22 unchanged. 7 were swapped (IN TOW, RING BLAST, D LASER, HOLES, NS CLIMB, DARK CAVE, MAKE MAZE), one work each.
-- For the 13 records in 0.1, 30.8% of their top-3 neighbours are also 0.1 (base rate 2.3%; 20.5% in tokens-0.1). The bias is concentrated in springcar, lineart and piyopoyon (works on the same common library) and the set of SPRINGING, IN AND OUT and GRAVITY BOMB. The 0.1 records use none of the state classes added in 0.2 (orientation/mode/level/configuration).
+- Among the top-3 neighbors of 0.3 records, 9/117 = 0.077 are also 0.3, about the same as the base rate 0.073. No clustering by version is seen.
+- Recomputing neighbors with the 0.3-only values removed from the 29 (removing fragments from those roles and the relation, state and modifier tokens), the average agreement of the top 3 is 0.908, with 22 unchanged. 7 were swapped (IN TOW, RING BLAST, D LASER, HOLES, NS CLIMB, DARK CAVE, MAKE MAZE), one work each.
+- For the 13 records in 0.1, 30.8% of their top-3 neighbors are also 0.1 (base rate 2.3%; 20.5% in tokens-0.1). The bias is concentrated in springcar, lineart and piyopoyon (works on the same common library) and the set of SPRINGING, IN AND OUT and GRAVITY BOMB. The 0.1 records use none of the state classes added in 0.2 (orientation/mode/level/configuration).
 - Whether 0.2 records have structures that should use 0.3 values recorded with other values cannot be judged without rereading the records (unsettled). There were 0 pending classifications in all records.
 
 Interpretation:
@@ -569,10 +569,10 @@ Interpretation:
 Facts:
 
 - The number of rows that produced tokens has a median of 35 (max 125). This is counted differently from the extension plan's "number of main rows (median about 22, max 93)" (here mappings, state variables and each effect are included).
-- The rank correlation with the nearest-neighbour distance is 0.102 for token count and 0.011 for row count. The median nearest-neighbour distance is 0.444 for records in the bottom quarter of token count and 0.484 for the top quarter.
-- Of the top-3 neighbours of records in the bottom quarter of token count, 64% are also in the bottom quarter (base 25%).
+- The rank correlation with the nearest-neighbor distance is 0.102 for token count and 0.011 for row count. The median nearest-neighbor distance is 0.444 for records in the bottom quarter of token count and 0.484 for the top quarter.
+- Of the top-3 neighbors of records in the bottom quarter of token count, 64% are also in the bottom quarter (base 25%).
 
-Interpretation: set Jaccard does not put coarse records uniformly close. But it tends to choose coarse records as each other's neighbours. In checking a representative pair (LONG EDGE WINS↔MAGNETIC ACTION), the closeness between small records was explained by generic tokens (arrow keys, fixed screen, stages), not by similar play content.
+Interpretation: set Jaccard does not put coarse records uniformly close. But it tends to choose coarse records as each other's neighbors. In checking a representative pair (LONG EDGE WINS↔MAGNETIC ACTION), the closeness between small records was explained by generic tokens (arrow keys, fixed screen, stages), not by similar play content.
 
 ### Checking representative pairs (going back to the original sources)
 
@@ -586,16 +586,16 @@ For each pair, the shared tokens and main differences were checked against the o
 | BOUNCY BALLS ↔ DIE IN EXTENDING | a record with only the author's statements | 0.383 (0.409) | 0.83 (1.00) | arrow-key movement, lives (the run continues), scoring on collecting, difficulty rising over time, a role change becoming dangerous after appearing | BOUNCY BALLS matches the author's statement (quoted in the README). DIE IN EXTENDING matches the code (bullets are hit-tested 30 frames after appearing, `difficulty` increases over time and decreases when hit, lives `left`). DIE IN EXTENDING's bullets have the empty base role `{}` and gain `hazard` by a role change, so the contact fragments still do not match. |
 | LEVITATION ↔ FRACAVE | a pair that newly became nearest in tokens-0.2 | 0.443 | 0.33 | bouncing off flowing terrain, each time scoring, changing speed and position, ending off screen | Matches both codes (LEVITATION does `addScore(multiplier)` and `vel.y*=-1.5` on landing on a platform; FRACAVE reflects and does `addScore(1)` on hitting a wall). A reasonable closeness. Part of what is shared (spawning new terrain, removing terrain off screen) is clean-up processing. |
 | HOARD SPOUT ↔ PHASERUN | a pair that newly became nearest in tokens-0.2 | 0.538 | 0.42 | spawning collectibles and hazards by the clock, moving them, removing them on timeout or off screen, updating time, direction and size states | Most of what is shared was world-side processing with actor `none` and `trigger_op`. The HOARD SPOUT record also makes the actor null for contact with the ship. The play (sucking in sparks of the same color and growing / switching phase to pass obstacles and take coins) differs. **An example of apparent closeness from partial matches.** |
-| The Kibasen ↔ inoutcar and others | the most isolated work | 0.745 | — | weak sharing | The top 3 (inoutcar, CHARGE SEVEN, rRootage) are all around 0.75, not distances that can be called neighbours. Not grounds to read isolation as "different"; it shows few works are available for comparison. |
+| The Kibasen ↔ inoutcar and others | the most isolated work | 0.745 | — | weak sharing | The top 3 (inoutcar, CHARGE SEVEN, rRootage) are all around 0.75, not distances that can be called neighbors. Not grounds to read isolation as "different"; it shows few works are available for comparison. |
 | GROWTH ↔ CONSOMATON | far | 0.987 | 1.00 | only `time=realtime` and `input_dependency=independent` | One is a 1D action that advances sideways automatically while growing only during hold (the record's action effect formula). The other is a puzzle of writing 3×3 rewriting rules (the README summary). Being far is reasonable. |
 
 Interpretation:
 
 - In every pair, the reasons shared matched the original sources. No mistaken sharing was found.
 - In tokens-0.2, pairs confirmed to share structure came closer, and pairs confirmed to differ in play hardly moved.
-- On the other hand, some pairs came closer through matching clean-up processing (HOARD SPOUT↔PHASERUN). In tokens-0.2, 15 works had their 1st nearest neighbour replaced from outside the first run's top 3.
+- On the other hand, some pairs came closer through matching clean-up processing (HOARD SPOUT↔PHASERUN). In tokens-0.2, 15 works had their 1st nearest neighbor replaced from outside the first run's top 3.
 
-### Overlap of the top 3 neighbours when weights change by ±20%
+### Overlap of the top 3 neighbors when weights change by ±20%
 
 Each category's weight was set to 0.8× and 1.2× one at a time, and the sets of the top 3 other games were compared (average over 523).
 
@@ -613,7 +613,7 @@ Each category's weight was set to 0.8× and 1.2× one at a time, and the sets of
 Interpretation:
 
 - Average agreement is 0.91–0.97; in every category only about one work is swapped.
-- In tokens-0.1, moving the Interactions weight hardly changed neighbours (because d≈1 uniformly). In tokens-0.2 it has as much effect as other categories.
+- In tokens-0.1, moving the Interactions weight hardly changed neighbors (because d≈1 uniformly). In tokens-0.2 it has as much effect as other categories.
 - No pass threshold was set, as in the plan.
 
 ### Comparison with the first run (tokens-0.1)
@@ -623,7 +623,7 @@ Interpretation:
 | Placement candidates | 521 (before fixing the check records) | 523 |
 | Distinct Interactions tokens | 1,906 | 1,083 |
 | Interactions d=1 (all pairs / top 3) | 0.81 / 0.44 | 0.10 / 0.03 |
-| Median nearest-neighbour distance | 0.492 | 0.467 |
+| Median nearest-neighbor distance | 0.492 | 0.467 |
 | Set-unchanged rate with Interactions weight ±20% | 0.92–0.93 | 0.86–0.89 |
 
 At the time of tokens-0.1, 4 options (a)–(d) for handling role sets were estimated for the work.
@@ -635,11 +635,11 @@ At the time of tokens-0.1, 4 options (a)–(d) for handling role sets were estim
 
 ### Trial 1: points for the author to decide
 
-1. **Summaries across categories**: is the current handling, putting scoring events and conversions that summarise interactions into Scoring and Resource conversion as separate tokens, acceptable? → **The author's decision: as it is (option A).** In estimates, removing the summary rows would make Scoring empty for 69 variants (fabricating absence), and removing scoring fragments from Interactions swapped about 5% of the top-3 neighbours.
-2. **Measures for vocabulary versions**: the effect of the values added in 0.3 is about one work swapped in 7 of 29. Keep it as it is (recorded in the manifest), adopt a comparison mapping the added values, or recheck the 0.1/0.2 records? The bias of 0.1 has not been separated from survey batches and common libraries. → **The author's decision: as it is (option A).** A supplementary estimate: for the jsgame256 works, even in 0.2 records 89% of the top-3 neighbours are in the same group of works, so the main cause of the 0.1 bias reads as structural similarity of the group rather than vocabulary version. For the html5/mgl works, the 0.1 bias cannot be told apart from the habits of the version and batch (unsettled).
+1. **Summaries across categories**: is the current handling, putting scoring events and conversions that summarize interactions into Scoring and Resource conversion as separate tokens, acceptable? → **The author's decision: as it is (option A).** In estimates, removing the summary rows would make Scoring empty for 69 variants (fabricating absence), and removing scoring fragments from Interactions swapped about 5% of the top-3 neighbors.
+2. **Measures for vocabulary versions**: the effect of the values added in 0.3 is about one work swapped in 7 of 29. Keep it as it is (recorded in the manifest), adopt a comparison mapping the added values, or recheck the 0.1/0.2 records? The bias of 0.1 has not been separated from survey batches and common libraries. → **The author's decision: as it is (option A).** A supplementary estimate: for the jsgame256 works, even in 0.2 records 89% of the top-3 neighbors are in the same group of works, so the main cause of the 0.1 bias reads as structural similarity of the group rather than vocabulary version. For the html5/mgl works, the 0.1 bias cannot be told apart from the habits of the version and batch (unsettled).
 3. **Rows with null classification values**: is it acceptable to remove the 6 rows with null difficulty direction and the like and keep placement? → **The author's decision: as it is (option A).** The proposal to reclassify the 6 rows in the original sources (cycle candidates for HEAD RUSH and METEORITE, splitting UD CAVE's row, handling Suzuri's start-time setting, Comraid's direction, lineart's scope) was not taken.
 4. **Size of the outputs**: about 20MB in all. Put the outputs in the repository, or keep only the generation procedure? → **The author's decision: put them in the repository.**
-5. **Clean-up fragments** (a new observation, not urgent): of the Interactions shared, `trigger_op` and actor=none fragments make up 60%, and there are examples bringing together pairs with different play. Is the order acceptable: keep the definition now, and decide on a countermeasure after seeing neighbours and the projection in trial 2? → **The author's decision: that order is fine** (material to be given in the trial 2 report).
+5. **Clean-up fragments** (a new observation, not urgent): of the Interactions shared, `trigger_op` and actor=none fragments make up 60%, and there are examples bringing together pairs with different play. Is the order acceptable: keep the definition now, and decide on a countermeasure after seeing neighbors and the projection in trial 2? → **The author's decision: that order is fine** (material to be given in the trial 2 report).
 
 With this, all points to confirm in trial 1 are decided. The tokens-0.2 outputs are the result of trial 1, and work moves on to trial 2 (projection, Axes).
 
@@ -651,7 +651,7 @@ With this, all points to confirm in trial 1 are decided. The tokens-0.2 outputs 
   - Unconfirmed slots are excluded. Unsurveyed details alone still allow placement. Out-of-scope additions change nothing. Effects only in free text go back for repair.
   - Changes of local IDs or metadata change nothing. Directions of role changes are told apart. describes are not counted twice.
   - Evidence rules, label decisions, ID mismatches in the check records.
-  - Symmetry, value range and diagonal 0 of the outputs, removal of game duplicates from neighbours, evidence Pointers of tokens.
+  - Symmetry, value range and diagonal 0 of the outputs, removal of game duplicates from neighbors, evidence Pointers of tokens.
 - Tallies: [scripts/analyze-atlas.py](../../scripts/analyze-atlas.py)
 - Outputs: `data/atlas/`
 
@@ -665,7 +665,7 @@ This report is a work record of a viewer derived from the KB, not a source that 
 ### Trial 2: outputs and reproduction
 
 ```sh
-python3 work-star-map/scripts/build-atlas.py          # features, distances, neighbours (trial 1); removes the old layouts.json
+python3 work-star-map/scripts/build-atlas.py          # features, distances, neighbors (trial 1); removes the old layouts.json
 UV_CACHE_DIR=<a writable place> uv run --no-project --python 3.12 \
   --with umap-learn==0.5.7 --with numpy==2.0.2 --with scipy==1.14.1 --with scikit-learn==1.5.2 \
   --with numba==0.60.0 --with llvmlite==0.43.0 --with pynndescent==0.5.13 \
@@ -686,11 +686,11 @@ python3 work-star-map/tests/atlas-build.py            # checks of fixed examples
 - Parameters: precomputed distances, 2 components, n_neighbors=15, min_dist=0.1, random_state=42 (the plan's trial values).
 - Warnings: only 2, "no parallelism because random_state is set" and "inverse_transform cannot be used with precomputed". No warning of a disconnected graph appeared.
 
-#### Neighbour agreement with different seeds
+#### Neighbor agreement with different seeds
 
-How much, on average, the k nearest neighbours (other variants) in the original distance space agree with the k nearest neighbours by Euclidean distance in 2D. Agreement by random choice is 0.019 at k=10.
+How much, on average, the k nearest neighbors (other variants) in the original distance space agree with the k nearest neighbors by Euclidean distance in 2D. Agreement by random choice is 0.019 at k=10.
 
-| seed | k=3 | k=10 | k=15 | trustworthiness (k=15) | 2D neighbour agreement with seed 42 (k=10) |
+| seed | k=3 | k=10 | k=15 | trustworthiness (k=15) | 2D neighbor agreement with seed 42 (k=10) |
 | --- | --- | --- | --- | --- | --- |
 | 42 (adopted) | 0.287 | 0.345 | 0.356 | 0.843 | 1.000 |
 | 0 | 0.309 | 0.353 | 0.366 | 0.851 | 0.613 |
@@ -720,7 +720,7 @@ Interpretation:
 
 The projection was one large mass not split into clear islands (confirmed by drawing it for the work; the image was not saved). Windows works gather at the top edge. Platform is not in the distances, so this was checked in the original distance space.
 
-| Platform (target version) | Count | Share of top-3 neighbours on the same platform | Random |
+| Platform (target version) | Count | Share of top-3 neighbors on the same platform | Random |
 | --- | --- | --- | --- |
 | Windows | 28 | 0.64 | 0.05 |
 | Flash | 113 | 0.60 | 0.21 |
@@ -736,7 +736,7 @@ The tokens Windows works have more than other platforms are the following (in pa
 
 Interpretation:
 
-- Menu pause is almost limited to Windows works and has become a proxy feature for platform. But recomputing without this token, the same-platform rate of Windows works went only 0.64→0.62, and 95% of the top-3 neighbours of Windows works did not change.
+- Menu pause is almost limited to Windows works and has become a proxy feature for platform. But recomputing without this token, the same-platform rate of Windows works went only 0.64→0.62, and 95% of the top-3 neighbors of Windows works did not change.
 - The gathering of Windows works comes mainly from real mechanics (continuous attack, lives, slowing within the game and so on: the structure of the long shooting games of the Windows period).
 - This fits the exploration goal of showing "biases by era and platform", but whether the cause of a bias is mechanics or how records are written needs checking token by token (question 4).
 
@@ -777,7 +777,7 @@ There are 9 actions (9 variants) called from input mappings but recorded `automa
 
 In trial 1 it was decided that "the clean-up fragments (`trigger_op` and world-side processing with a null actor) are decided after trial 2". The current state (tokens-0.2) was compared with removing them.
 
-| Handling of Interactions | Agreement of top-3 neighbours with current | Interactions d=1 (all pairs) | HOARD SPOUT↔PHASERUN | LEVITATION↔FRACAVE | LONG EDGE WINS↔MAGNETIC ACTION |
+| Handling of Interactions | Agreement of top-3 neighbors with current | Interactions d=1 (all pairs) | HOARD SPOUT↔PHASERUN | LEVITATION↔FRACAVE | LONG EDGE WINS↔MAGNETIC ACTION |
 | --- | --- | --- | --- | --- | --- |
 | Current | — | 0.10 | 0.538 | 0.443 | 0.376 |
 | Remove actor=none fragments | 0.932 | 0.11 | 0.557 | 0.427 | 0.400 |
@@ -799,7 +799,7 @@ Interpretation:
    - (b) Only at display time, spread the points at the same grid point slightly (coordinates not saved)
    - (c) Change the default pair of axes (but every pair has large overlaps)
 3. **The 9 actions with automatic=true called from input**: as KB maintenance, check them in the original sources and, if needed, split them into input-triggered and automatic actions, or leave them as they are? → **The author's instruction: check.** The results of checking the original sources are in the section "Results of checking the 9". → **The author's decision: fix.** The 4 that do not fit the splitting criteria were split ("Reflecting the decisions").
-4. **Tokens that proxy platform**: menu pause (`time_manipulation=pause|menu`) is held almost only by Windows works. Its effect on neighbours is small (95% of the top-3 neighbours of Windows works unchanged). Keep it in tokens, or remove usage=menu from distances in line with the plan's "menu operations are out of scope"? → **The author's decision: remove** (tokens-0.3).
+4. **Tokens that proxy platform**: menu pause (`time_manipulation=pause|menu`) is held almost only by Windows works. Its effect on neighbors is small (95% of the top-3 neighbors of Windows works unchanged). Keep it in tokens, or remove usage=menu from distances in line with the plan's "menu operations are out of scope"? → **The author's decision: remove** (tokens-0.3).
 5. **Clean-up fragments** (carried over from trial 1): is it acceptable to proceed with the current state (tokens-0.2), with ways of writing records like HOARD SPOUT's (making contact with the ship actor=null) becoming a separate candidate for KB maintenance? → **The author's decision: proceed as it is, with reviewing the record as a candidate.** Registered under "Verification and coverage" in the `BACKLOG.md`.
 
 #### Results of checking the 9
@@ -834,12 +834,12 @@ In the canonical survey JSON of THUNDER, CATE P, PIZZA ARROW and M JAMMING, acti
 - Automation became 1.0→2/3 for THUNDER and 2/3→1/2 for CATE P, PIZZA ARROW and M JAMMING.
 
 #### Token definitions (feature `tokens-0.3`)
-No tokens are made from time manipulation with usage=menu (menu pause). 28 variants apply (22 of them Windows works). Pause in the rules (`pause|mechanic`) remains. The share of top-3 neighbours on the same platform for Windows works went 0.64→0.62.
+No tokens are made from time manipulation with usage=menu (menu pause). 28 variants apply (22 of them Windows works). Pause in the rules (`pause|mechanic`) remains. The share of top-3 neighbors on the same platform for Windows works went 0.64→0.62.
 
 #### Projection (projection `umap-precomputed-0.2`)
 n_neighbors=5, min_dist=0.1, random_state=42. All 523 were projected, with only the same 2 warnings as before.
 
-| seed | k=3 | k=10 | k=15 | trustworthiness (k=15) | 2D neighbour agreement with seed 42 (k=10) |
+| seed | k=3 | k=10 | k=15 | trustworthiness (k=15) | 2D neighbor agreement with seed 42 (k=10) |
 | --- | --- | --- | --- | --- | --- |
 | 42 (adopted) | 0.416 | 0.374 | 0.348 | 0.840 | 1.000 |
 | 0 | 0.428 | 0.369 | 0.347 | 0.835 | 0.618 |
@@ -870,7 +870,7 @@ This report is a work record of a viewer derived from the KB, not a source that 
 ### Trial 3: outputs and reproduction
 
 ```sh
-python3 work-star-map/scripts/build-atlas.py           # features, distances, neighbours; removes old layouts/clusters
+python3 work-star-map/scripts/build-atlas.py           # features, distances, neighbors; removes old layouts/clusters
 UV_CACHE_DIR=<a writable place> uv run ... python work-star-map/scripts/build-atlas-layout.py  # projection and Axes (same as trial 2)
 python3 work-star-map/scripts/build-atlas-clusters.py  # groups and trial axes (standard library)
 python3 work-star-map/tests/atlas-build.py
@@ -1099,7 +1099,7 @@ The author took all 5 items as proposed.
 
 7. **Not showing unstable groups** (an additional decision): the "grey areas without names" of 2. were dropped; unstable groups are neither shown nor selectable. They remain in `clusters.json`.
 8. **Removing the retrying in jsgame256 from comparison** (an additional decision): on the author's statement "retrying is not a feature of the games; it is unavoidable because of the constraint of implementing in 256 characters or less", the 9 effects in inoutcar, lineart, snowdrop, boxpress and piyopoyon that reset the score and the frame counter `T` on collision were excluded from the Atlas tokens (feature `tokens-0.4`, `CONSTRAINT_EXCLUSIONS` of generator 0.4.0. The record JSON is unchanged, and the 18 excluded tokens remain in `constraint_exclusions` in the manifest). The end condition "the run ends in failure on collision" was kept.
-   - Effect: the 3 similar works changed for 13 variants (the jsgame256 works and those with them as neighbours, such as SIDE TO SIDE, PILEUP and Suzuri). The group "Scores at a threshold / Point to move / The player changes a timer" (boxpress, lineart, piyopoyon, snowdrop and others) became unstable and is no longer shown.
+   - Effect: the 3 similar works changed for 13 variants (the jsgame256 works and those with them as neighbors, such as SIDE TO SIDE, PILEUP and Suzuri). The group "Scores at a threshold / Point to move / The player changes a timer" (boxpress, lineart, piyopoyon, snowdrop and others) became unstable and is no longer shown.
    - Values after rebuilding: groups at the fine level 34 (27 stable), middle 42 (13), coarse 38 (15). The correlation of rule volume and isolation is ρ=0.070. Consistency with 2D (same group among the 5 nearest points) is 0.43 / 0.47 / 0.53. The figures in the text stay at tokens-0.3.
    - Unsettled: the records of boxpress and piyopoyon have no end conditions, and the result of collision is written only as the retrying effect. After the exclusion, the result of collision does not appear in tokens for these 2 works. Whether to rerecord collision as failure is a separate decision as KB maintenance.
 9. **The wording and names of picking up items** (an additional decision): the records' vocabulary has no pick-up effect, so pick-ups are recorded as "the player removes (destroy) a collectible". `interaction=player|destroy|collectible` is held by 110 of 523 variants, with triggers collision 76, collection 31, proximity 11 and so on, almost all pick-ups of items. 95 of these works also have the resource conversion "A collectible turns into …", recording the same event from 2 sides.

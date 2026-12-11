@@ -22,4 +22,4 @@ The maze shapes of each district, random distributions, rare overlaps in the sam
 
 ## Aligning classifications with precedent
 
-Checked alongside the reclassification of PARALLAXIA, the roles of police cars, dog units and heavy vans were corrected to `enemy` and `hazard`, the same as the chaser roles of PAKU PAKU, Labyracer and HEAD RUSH (all catch the ship on contact). The nearest neighbour in the Atlas did not change, and there is no close work (the closest is Burger Stack at 0.666). This is because no work corresponds to the central rule of chasing the trail the ship has passed.
+Checked alongside the reclassification of PARALLAXIA, the roles of police cars, dog units and heavy vans were corrected to `enemy` and `hazard`, the same as the chaser roles of PAKU PAKU, Labyracer and HEAD RUSH (all catch the ship on contact). The nearest neighbor in the Atlas did not change, and there is no close work (the closest is Burger Stack at 0.666). This is because no work corresponds to the central rule of chasing the trail the ship has passed.

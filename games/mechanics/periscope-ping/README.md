@@ -16,4 +16,4 @@ The trigger of ongoing processing done every update other than scoring was chang
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-830ea2cb-standard.json](web-830ea2cb-standard.json) | draft | Rotation centre relation / ping visualisation / non-consuming bullet hits. |
+| [web-830ea2cb-standard.json](web-830ea2cb-standard.json) | draft | Rotation center relation / ping visualization / non-consuming bullet hits. |

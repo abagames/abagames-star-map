@@ -10,7 +10,7 @@ status: draft
 
 **Deterministic snapshot.** It keeps the original bytes of selected fixed commits, distributions and fetched pages. The same fixed inputs and selected files regenerate an identical JSON. The selection of what to keep is fixed, and no hand-made interpretation of the rules is included.
 
-[mechanics-evidence.json](mechanics-evidence.json) holds inputs (URLs, commits, archive hashes) and files (internal path, SHA-256, base64 of the original bytes). CRLF and encodings are not normalised. Whole distributions are not kept permanently; only the text that was surveyed is kept. The licences are included: PAKU PAKU's LICENSE.txt, rRootage's LICENSE.txt, and the end of TUMIKI Fighters' readme_e.txt. Executables are neither kept nor run.
+[mechanics-evidence.json](mechanics-evidence.json) holds inputs (URLs, commits, archive hashes) and files (internal path, SHA-256, base64 of the original bytes). CRLF and encodings are not normalized. Whole distributions are not kept permanently; only the text that was surveyed is kept. The licences are included: PAKU PAKU's LICENSE.txt, rRootage's LICENSE.txt, and the end of TUMIKI Fighters' readme_e.txt. Executables are neither kept nor run.
 
 ## What was collected
 

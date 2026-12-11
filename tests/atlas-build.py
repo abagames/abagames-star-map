@@ -1,5 +1,5 @@
 """Atlas checks: the plan's fixed synthetic cases and structural checks of the generated data
-(trial 1 features/distances/neighbours, trial 2 layouts, trial 3 groups and trial axes).
+(trial 1 features/distances/neighbors, trial 2 layouts, trial 3 groups and trial axes).
 
 Run: python3 tests/atlas-build.py [--data DIR]
 Synthetic records are used only here; the production build accepts researched records only.
@@ -98,7 +98,7 @@ def test_cases():
     assert atlas.distance(fa, fb)['distance'] == 0
     order, games = ['v1', 'v2', 'x1'], ['example', 'example', 'other']
     matrix = [[0, 0, .5], [0, 0, .5], [.5, .5, 0]]
-    top, same, _ = atlas.rank_neighbours(order, games, matrix, 0)
+    top, same, _ = atlas.rank_neighbors(order, games, matrix, 0)
     assert [o for _, _, o in top] == ['x1'] and [o for _, o in same] == ['v2']
 
     # Within one category {a,b} vs {b,c} gives 2/3; a duplicate token changes nothing.
@@ -375,7 +375,7 @@ def test_outputs(data):
     variants = json.loads((data / 'variants.json').read_text())['variants']
     features = json.loads((data / 'features.json').read_text())['variants']
     distances = json.loads((data / 'distances.json').read_text())
-    neighbours = json.loads((data / 'neighbors.json').read_text())['variants']
+    neighbors = json.loads((data / 'neighbors.json').read_text())['variants']
     order = distances['order']
     assert order == manifest['order'] == [v['variant_id'] for v in variants if v['comparable']]
     n = len(order)
@@ -395,7 +395,7 @@ def test_outputs(data):
             assert abs(round(d, 6) - m[i][j]) < 1e-9
     index = {v: i for i, v in enumerate(order)}
     game = {v['variant_id']: v['game_id'] for v in variants}
-    for vid, entry in neighbours.items():
+    for vid, entry in neighbors.items():
         near = entry['nearest']
         gs = [x['game_id'] for x in near]
         assert len(gs) == len(set(gs)) and game[vid] not in gs and len(near) <= 3
@@ -450,7 +450,7 @@ def test_outputs(data):
         if v['comparable']:
             assert set(v['category_states'].values()) <= {'known_present', 'known_absent'}
             assert v['category_states']['Actions'] == 'known_present'
-    # A neighbour is close only below close_limit (author 2026-11-05); the three nearest are kept either way.
+    # A neighbor is close only below close_limit (author 2026-11-05); the three nearest are kept either way.
     nb_doc = json.loads((data / 'neighbors.json').read_text())
     assert nb_doc['close_limit'] == atlas.CLOSE_LIMIT
     for vid, nb in nb_doc['variants'].items():

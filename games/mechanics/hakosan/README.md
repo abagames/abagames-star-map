@@ -14,7 +14,7 @@ The main TypeScript at the fixed commit is connected to a partial typed record. 
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-99f023af-standard.json](web-99f023af-standard.json) | draft | A partial record of main input, actions, interactions, scoring, progression and termination. Required items confirmed by completion: additionally fetched the vendor bundle at the same commit and connected the input of the UNDO/RESET buttons (press and release). Classified the stage number as level and the box's direction as orientation, and recorded the results of button operations after reaching the goal. The behaviour when the generator's fallback is disabled has not been run. |
+| [web-99f023af-standard.json](web-99f023af-standard.json) | draft | A partial record of main input, actions, interactions, scoring, progression and termination. Required items confirmed by completion: additionally fetched the vendor bundle at the same commit and connected the input of the UNDO/RESET buttons (press and release). Classified the stage number as level and the box's direction as orientation, and recorded the results of button operations after reaching the goal. The behavior when the generator's fallback is disabled has not been run. |
 
 The results and the rerun script are stored in the limited run of slide / UNDO (`sources/hakosan-undo-probe.json`).
 

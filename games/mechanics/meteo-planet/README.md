@@ -8,7 +8,7 @@ status: draft
 
 # METEO PLANET — mechanics record
 
-Pressing adds a target advancing 90 degrees around the planet, collecting yellow rewards while dodging meteors. The ship's screen position is fixed and the world rotates. The size of a reward is the score as it is, and meteors falling into the centre just disappear without ending the game.
+Pressing adds a target advancing 90 degrees around the planet, collecting yellow rewards while dodging meteors. The ship's screen position is fixed and the world rotates. The size of a reward is the score as it is, and meteors falling into the center just disappear without ending the game.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

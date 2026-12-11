@@ -22,4 +22,4 @@ The record keeps, as implemented, the processing that resets the score and the f
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [lineart-web-f75cdd0-standard.json](lineart-web-f75cdd0-standard.json) | draft | A partial record in 17 sections. Input, main actions, interactions, scoring/reset and evidence, with pending classifications and unconnected items. Required items confirmed by completion: classified the boundaries (bounded/wrap), the timing of pressing to pass through, the movement increase by T/999 as increase, and the reinitialisation at T=-1 as run failure termination (the same handling as inoutcar). |
+| [lineart-web-f75cdd0-standard.json](lineart-web-f75cdd0-standard.json) | draft | A partial record in 17 sections. Input, main actions, interactions, scoring/reset and evidence, with pending classifications and unconnected items. Required items confirmed by completion: classified the boundaries (bounded/wrap), the timing of pressing to pass through, the movement increase by T/999 as increase, and the reinitialization at T=-1 as run failure termination (the same handling as inoutcar). |

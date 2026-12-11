@@ -8,7 +8,7 @@ status: draft
 
 # ORBIT GRAZER — mechanics record
 
-Tap reverses the direction of automatic circular motion, scoring every frame from nearby asteroids. A normal hit shrinks the radius, contact while invincible destroys the target, and contact with the centre ends the game.
+Tap reverses the direction of automatic circular motion, scoring every frame from nearby asteroids. A normal hit shrinks the radius, contact while invincible destroys the target, and contact with the center ends the game.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

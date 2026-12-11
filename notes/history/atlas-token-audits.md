@@ -146,7 +146,7 @@ From these 4 angles all tokens were listed mechanically, and starting from the m
 - "A loss does not end the run" (282 variants, 54%): continuing after losing a life, only the multiplier dropping, and so on. All were rules of play.
 - The main interactions of scoring and destruction by collision, collection and proximity ("The player scores", "A projectile destroys a target" and so on, the top 40 by count): the display matched the content of the record rows, apart from the display problems of 2 and 3.
 - "The game destroys a target / hazard" (cleaning up things that left the screen): an item the author judged to stay as it is in trial 2, unchanged this time too.
-- Rows containing words of retrying and initialising (51 variants): apart from the 5 jsgame256 works, they were rules of play, such as returning with a life system (restart-life, 36 rows), resetting stages and resetting multipliers.
+- Rows containing words of retrying and initializing (51 variants): apart from the 5 jsgame256 works, they were rules of play, such as returning with a life system (restart-life, 36 rows), resetting stages and resetting multipliers.
 
 ### List of decisions
 
@@ -162,10 +162,10 @@ The tallying scripts were made temporarily for the work and are not in the repos
 
 - Counted the occurrence rate of all tokens.
 - Extracted pairs of tokens of different categories where 95% or more of works with one also have the other, with counts of 15 or more (76 pairs).
-- Searched for words of retrying and initialising, and for effects that set the score to 0.
+- Searched for words of retrying and initializing, and for effects that set the score to 0.
 - Classified the `timing` descriptions by words of processing order (before/after, →, update order and so on).
 - For the top 40 interaction tokens by count, checked record rows of randomly chosen works.
-- The effect of removing tokens was estimated using the generator's distance function and neighbour ranking as they are.
+- The effect of removing tokens was estimated using the generator's distance function and neighbor ranking as they are.
 
 ### Reflecting the decisions
 
@@ -187,7 +187,7 @@ The author took all 5 items as recommended ("1. remove 2. yes 3. add 4. yes 5. y
 **Values after rebuilding**
 - Groups: fine level 36 (26 stable), middle 46 (15), coarse 38 (16)
 - Correlation of rule volume and isolation: ρ=0.088
-- Neighbour agreement of the projection (seed 42): 0.419 at k=3, 0.364 at k=10
+- Neighbor agreement of the projection (seed 42): 0.419 at k=3, 0.364 at k=10
 - The figures in the reports of trials 1–3 stay as in the version of their time.
 
 **Tests**
@@ -250,30 +250,30 @@ The author's question: "It is surprising that Labyracer is near noiz2sa; is that
   - Closer to presentation as warnings: PINCER ATTACK, DIE IN EXTENDING, PARALLAXIA, the ripening of PARSEC47's bullets, Blasnake's blinking on appearing.
   - Labyracer's enemy row is "appearing 120 ticks, or stunned by smoke", mixing grace and a play mechanism (smoke) in one row.
 
-**Estimated effect** (using the generator's distance function and neighbour ranking as they are, excluding by row, the same method as for retrying in jsgame256)
+**Estimated effect** (using the generator's distance function and neighbor ranking as they are, excluding by row, the same method as for retrying in jsgame256)
 - Removing the 20 rows of A: the 3 similar works change for 24 of 521 (average overlap 0.98). Labyracer–Noiz2sa becomes 0.64, and Noiz2sa drops out of Labyracer's 3. Including Titanion's 6 rows gave the same change in the 3.
 - Instead Labyracer and PARSEC47 come closer (0.524→0.445). This time matches of B tokens take effect (Labyracer's enemy appearing / stunning, and PARSEC47's bullets ripening / being erased).
-- Removing both A and B (29 rows): the 3 change for 39 (average overlap 0.97). Even so, Labyracer's nearest neighbour stayed PARSEC47 (0.524), because general matches in scoring (chain-type multiplier and scoring on destruction, distance 0 to PARSEC47), progression and input remain.
+- Removing both A and B (29 rows): the 3 change for 39 (average overlap 0.97). Even so, Labyracer's nearest neighbor stayed PARSEC47 (0.524), because general matches in scoring (chain-type multiplier and scoring on destruction, distance 0 to PARSEC47), progression and input remain.
 
 **Interpretation**
 - A, like retrying in jsgame256 and the processing order (`timing=sequence`), is not play design but a convention to make things fair after a miss. As a rare token it pulls the works that have it strongly together. The reason to remove it matches the earlier decisions.
 - For B, there are works where grace that reads as a warning is part of play, and it cannot be separated mechanically from either the token or the rows.
-- Labyracer's closeness cannot be fully explained by the convention. No work corresponds to its central interactions, and it is 0.5–0.6 away from all works, so general matches decide its nearest neighbour. Even with the convention removed, its "similar works" stay shooting games.
+- Labyracer's closeness cannot be fully explained by the convention. No work corresponds to its central interactions, and it is 0.5–0.6 away from all works, so general matches decide its nearest neighbor. Even with the convention removed, its "similar works" stay shooting games.
 
 **Decisions**
 1. Whether to remove the 20 rows of A from the Atlas tokens (recommended: remove. Records unchanged. Added by row to the generator's exclusion table, feature `tokens-0.7`). Whether to split Titanion's 6 rows in the record into "invincibility on respawn" and "invincibility of CLASSIC's beam", then remove only the returning side (recommended: split and remove).
 2. Whether to keep B as it is (recommended: as it is. Whether to split Labyracer's enemy row into grace on appearing and stunning by smoke in the record becomes a candidate for KB maintenance).
-3. How to treat works with no close works. For works whose nearest-neighbour distance is large (for example 0.5 or more), whether to show "no close works (what is shared are general elements)" in the details' "similar works" and on group cards. Works that belong weakly to groups can be treated in the same way.
+3. How to treat works with no close works. For works whose nearest-neighbor distance is large (for example 0.5 or more), whether to show "no close works (what is shared are general elements)" in the details' "similar works" and on group cards. Works that belong weakly to groups can be treated in the same way.
 
 **The author's decision**: "Proceed as recommended. If there are no close works, show no close works. The note that what is shared are general elements is unnecessary"
 
 1. **Removed A**: generator 0.8.0, feature `tokens-0.7`. 13 variants / 26 rows are excluded by row as `RECOVERY_INVULNERABILITY` and kept in the manifest's exclusion list (records unchanged).
    - Titanion's record was fixed first. In the original source (player.d), absence after being shot down and 240 frames of invincibility after returning are common to the 3 modes, and only in CLASSIC is the ship also invincible during B's capture beam and for 120 frames after returning the beam. 2 rows of beam invincibility (beam-target-off/on) were added to CLASSIC, and the original 2 rows were corrected to describe the invincibility of returning in all 3 modes. Only the returning rows are removed; CLASSIC's beam rows remain.
-   - After rebuilding: the 3 similar works changed for 24 of 521. Noiz2sa's neighbours became PARSEC47, Titanion and rRootage. Labyracer left the group of Noiz2sa and PARSEC47 at the middle level and entered a stable group with BOUNCY BALLS, Blasnake and DIE IN EXTENDING. Groups: fine level 33 (26 stable), middle 43 (13), coarse 39 (14).
+   - After rebuilding: the 3 similar works changed for 24 of 521. Noiz2sa's neighbors became PARSEC47, Titanion and rRootage. Labyracer left the group of Noiz2sa and PARSEC47 at the middle level and entered a stable group with BOUNCY BALLS, Blasnake and DIE IN EXTENDING. Groups: fine level 33 (26 stable), middle 43 (13), coarse 39 (14).
 2. **B stays as it is**. Whether to split Labyracer's enemy row (grace on appearing and stunning by smoke) in the record became a candidate for KB maintenance (BACKLOG).
-3. **Showing "no close works"**: the generator now outputs `close` per neighbour (whether the distance is under `close_limit`). The threshold was undecided (below), and the viewer was not changed yet.
-   - In an estimate, 0.5, the example given, would make 208 of 521 (40%) "no close works". The median nearest-neighbour distance is 0.467. 114 (22%) at 0.55, 54 (10%) at 0.6, 16 (3%) at 0.65, 6 (1%) at 0.7.
-   - After removing A, Labyracer's nearest neighbour is PARSEC47 (0.445), closer than the median. At any threshold, Labyracer does not become "no close works".
+3. **Showing "no close works"**: the generator now outputs `close` per neighbor (whether the distance is under `close_limit`). The threshold was undecided (below), and the viewer was not changed yet.
+   - In an estimate, 0.5, the example given, would make 208 of 521 (40%) "no close works". The median nearest-neighbor distance is 0.467. 114 (22%) at 0.55, 54 (10%) at 0.6, 16 (3%) at 0.65, 6 (1%) at 0.7.
+   - After removing A, Labyracer's nearest neighbor is PARSEC47 (0.445), closer than the median. At any threshold, Labyracer does not become "no close works".
    - **Threshold**: the author chose 0.6 ("0.6"). `CLOSE_LIMIT = 0.6`. 54 of 521 (10%) are "No close games", and 1,309 of the 3 per work are shown. Features, distances, layout and groups do not change. The viewer shows only close works in the details and the lines on the map, and if there are none, shows only "No close games" (with no supplement such as "what is shared are general elements").
 
 
@@ -342,13 +342,13 @@ The 37 tags not expressed were divided by the content of the tags (the division 
 | --- | --- |
 | Action types (10) | on_holding_stop (7), on_holding_thrust (10), on_holding_avoid (3), on_pressed_reverse_state (13), on_pressed_fall (3), on_pressed_attack (4), on_pressed_jump_into_another (4), on_got_item_spawn (4), on_got_item_power_up (6), on_tapped_location_locate (3) |
 | Rules (7) | rule_physics (14), rule_chain (7), rule_time_limit (8), rule_geometry (3), rule_pass_through_gap (5), rule_proximity_bonus (5), rule_classify (3) |
-| Behaviour of player, enemies and weapons (6) | obstacle_chase (4), player_automatic (4), player_reflect (7), player_scaffold (3), weapon_auto_aiming (4), weapon_ray (3) |
+| Behavior of player, enemies and weapons (6) | obstacle_chase (4), player_automatic (4), player_reflect (7), player_scaffold (3), weapon_auto_aiming (4), weapon_ray (3) |
 | Space and shape (11) | field_1D (8), field_lanes (7), field_pins (8), field_connected (4), field_press (3), field_rotate (3), field_gravity (5), player_bar (5), player_limited_vision (4), obstacle_fall (5), obstacle_well_up (5) |
 | Subject matter (3) | field_space (5), field_weather (5), field_water (4) |
 
 The 35 expressed tags, from easiest to guess, are on_sliding_move, on_pressed_shoot, on_pressed_jump, on_holding_shoot, field_bottomless, weapon_explosion and so on. All are guessed by a pair of input and action (for example `signal>action=press>attack`) or a rare interaction.
 
-`on_holding_extend` falls on the expressed side in the judgement, but in substance is not expressed. pb is 0.02, but only the 3 `transform` works (GROWTH, PIN CLIMB, T PUNCH) contribute, and by closeness (pw 0.20) it cannot be told from chance. In only 1 of the 10 works does a work with the same tag appear among the 3 neighbours.
+`on_holding_extend` falls on the expressed side in the judgement, but in substance is not expressed. pb is 0.02, but only the 3 `transform` works (GROWTH, PIN CLIMB, T PUNCH) contribute, and by closeness (pw 0.20) it cannot be told from chance. In only 1 of the 10 works does a work with the same tag appear among the 3 neighbors.
 
 #### Variation in classification of action types
 
@@ -385,7 +385,7 @@ One work has several actions, so totals can exceed the number of works. on_holdi
 
 ### Decisions
 
-1. **The range of tags the Atlas should express**. Whether action types, rules and behaviour (23 tags) are omissions to express and subject matter (3 tags) is out of scope. What to do with space and shape (11 tags).
+1. **The range of tags the Atlas should express**. Whether action types, rules and behavior (23 tags) are omissions to express and subject matter (3 tags) is out of scope. What to do with space and shape (11 tags).
 2. **How to express them**. There are these options.
    - (a) Make the author's tags a new Atlas category as they are. Reliable as the author's own classification, but the 362 variants without tags have no values and cannot be compared.
    - (b) Add an axis of the purpose of actions (thrust, stop, extend and so on) to the records' vocabulary, and fix the records. Works for all works, but requires rereading 521 records.
@@ -397,7 +397,7 @@ One work has several actions, so totals can exceed the number of works. on_holdi
 
 The author said "1. follow the proposal 2. b 3. yes 4. record them".
 
-1. **Range**: the 23 tags of action types, rules and behaviour are omissions the Atlas should express. The 3 subject-matter tags (space, weather, water) are out of scope. The 11 tags of space and shape remain pending, as the proposal had not decided their handling.
+1. **Range**: the 23 tags of action types, rules and behavior are omissions the Atlas should express. The 3 subject-matter tags (space, weather, water) are out of scope. The 11 tags of space and shape remain pending, as the proposal had not decided their handling.
 2. **How to express**: (b). Add an axis of the purpose of actions to the records' vocabulary, and fix the records. The design proposal is below. Records and vocabulary are not changed yet.
 3. **field_1D**: checking the `gameplay_dimensions` of the 6 works and clarifying the record policy were added to "Verification and coverage" in the BACKLOG.
 4. **Recording the tags**: a fixed copy of the tags' source data was recorded in [sources/mechanic-tags-2023.md](../../sources/mechanic-tags-2023.md) and [sources/mechanic-tags-2023.json](../../sources/mechanic-tags-2023.json). It is generated by `scripts/collect-mechanic-tags.py`. The audit script now reads this copy instead of fetching the repository. The results did not change before and after introducing the copy (the swaying at the boundary of the judgement was removed by fixing the handling of random numbers, as above).
@@ -413,7 +413,7 @@ The author said "1. follow the proposal 2. b 3. yes 4. record them".
 1. Add the **purpose of actions, `purpose`**, to each actions row (for effects caused by pick-ups, to the effects of interactions). The value vocabulary uses the author's 31 verbs as they are. If several apply, an array. The existing `category` remains as the kind of movement.
    - Atlas tokens add `purpose=<value>` and the pair with input `signal>purpose=<signal>><value>`.
    - For actions that fit none of the 31 words, values are added by the author's decision, as with earlier vocabulary additions.
-2. **The 13 tags of rules and behaviour** are not actions and cannot be expressed by 1. As a receptacle, there is a proposal to record, as vocabulary in a per-game field (for example `game.data.mechanic_tags`), the author's tags of the player, weapon, obstacle and rule groups (54 tags). This goes beyond the scope of (b), so it needs a separate decision.
+2. **The 13 tags of rules and behavior** are not actions and cannot be expressed by 1. As a receptacle, there is a proposal to record, as vocabulary in a per-game field (for example `game.data.mechanic_tags`), the author's tags of the player, weapon, obstacle and rule groups (54 tags). This goes beyond the scope of (b), so it needs a separate decision.
 3. **How to proceed**:
    - First, as a trial, add `purpose` to about 16 records: the 10 on_holding_extend works and the works found in the survey of extension (BOX SNAKE, CLEANER, TR BEAM, TROJAN DEFENSE, COUNTER B, TONGUE HUNTER), and rerun this audit to measure the effect.
    - If effective, extend to all 521 records.
@@ -422,7 +422,7 @@ The author said "1. follow the proposal 2. b 3. yes 4. record them".
 
 **Decisions**
 1. Whether the `purpose` vocabulary is the author's 31 verbs.
-2. Whether to create a per-game field for the 13 tags of rules and behaviour (outside the scope of (b)).
+2. Whether to create a per-game field for the 13 tags of rules and behavior (outside the scope of (b)).
 3. Whether to start with the trial of about 16 records.
 
 ### Trial
@@ -504,7 +504,7 @@ The author's decision: "1. separate. Set the weights appropriately along the est
 - Mechanic tags are compared only when both works have tags, because the absence of a tag does not mean the absence of the mechanism.
 - **Choosing the weights**: in estimates with varying weights, the following were compared, and Purpose 1.5, Mechanic tags 0.5 were chosen.
 
-| Purpose / Mechanic tags | Works whose 3 similar works change | Of the 25 extending works, those with an extending work among neighbours | TAPE J→BOX SNAKE |
+| Purpose / Mechanic tags | Works whose 3 similar works change | Of the 25 extending works, those with an extending work among neighbors | TAPE J→BOX SNAKE |
 | --- | --- | --- | --- |
 | 0 / 0 (previous) | — | 7 | 0.900 (195th) |
 | 1 / 0.5 | 355 | 15 | 0.811 (27th) |
@@ -517,22 +517,22 @@ The author's decision: "1. separate. Set the weights appropriately along the est
 - Values after rebuilding:
   - The 3 similar works changed for 402 of 521 (average overlap 0.61).
   - "No close works" went from 51 to 56. `CLOSE_LIMIT` 0.7 was not changed.
-  - Neighbour agreement of the projection (seed 42) at k=3 went 0.429→0.443, trustworthiness 0.845→0.863.
+  - Neighbor agreement of the projection (seed 42) at k=3 went 0.429→0.443, trustworthiness 0.845→0.863.
   - Groups: fine level 38 (stable groups 31→23), middle 55 (25→31), coarse 56→54 (25→26).
-- Examples of neighbours: the 3 of BOX SNAKE (no author tags) are CIRCLE W, CLEANER and SQUARE BAR, works found in the survey of extension. TAPE J's are MAGNETIC PENDULUM, GRAVELER and BALL TOUR.
+- Examples of neighbors: the 3 of BOX SNAKE (no author tags) are CIRCLE W, CLEANER and SQUARE BAR, works found in the survey of extension. TAPE J's are MAGNETIC PENDULUM, GRAVELER and BALL TOUR.
 - Matching against the author's tags: tags not expressed went from 37 to 10. The remaining 10 are all field tags, a group not included in `mechanic_tags`.
 
 **Interpretation**
 - The improvement in matching is circular. For tagged works, both `purpose` and `mechanic_tags` were made from the author's tags. So 37→10 confirms that the author's tags entered the records; it is not independent evidence that the Atlas can now read mechanisms.
-- The independent clue is the neighbours of works without the author's tags (BOX SNAKE and others). But those values come from the surveyor's judgement.
-- Neighbours changed greatly. At a scale close to the previous tokens-0.9 (clean-up of common tokens, 477 of 521), the 2 new categories swapped the nearest works of many works.
+- The independent clue is the neighbors of works without the author's tags (BOX SNAKE and others). But those values come from the surveyor's judgement.
+- Neighbors changed greatly. At a scale close to the previous tokens-0.9 (clean-up of common tokens, 477 of 521), the 2 new categories swapped the nearest works of many works.
 
 **Tests**: `tests/atlas-build.py` got fixed examples of Purpose tokens, Mechanic tags accepting inferences, and the rule of comparing only when both have tags. All 9 browser tests exit 0 (external image fetching was blocked, so `tests/*.png` were restored).
 
 #### Decisions
 1. How to handle the 12 disagreements above: confirm with the author and fix the records or vocabulary, or keep them as they are.
 2. Whether to add the 19 field tags (including 3 subject-matter and 11 space and shape) to `mechanic_tags`.
-3. Whether to accept the large swap of similar works. Please judge by looking at the actual neighbours in the viewer.
+3. Whether to accept the large swap of similar works. Please judge by looking at the actual neighbors in the viewer.
 
 ### Decisions on the disagreements and the field tags
 
@@ -555,12 +555,12 @@ The author's decision: "1. the record's reading 2. add space but not subject mat
 
 #### Atlas
 **Facts** (still tokens-1.0, Mechanic tags weight 0.5)
-- Weights of 0–1 were estimated. Of the 25 extending works, those with an extending work among neighbours were 19 at 0, 18 at 0.5 and 17 at 1. Raising it increases the swapping of neighbours (counted as in the estimate, compared with before adding the field tags: 131 at 0.5, 207 at 1), so it stayed 0.5.
+- Weights of 0–1 were estimated. Of the 25 extending works, those with an extending work among neighbors were 19 at 0, 18 at 0.5 and 17 at 1. Raising it increases the swapping of neighbors (counted as in the estimate, compared with before adding the field tags: 131 at 0.5, 207 at 1), so it stayed 0.5.
 - Compared with before adding the field tags, the 3 similar works changed for 113 of 521 (average overlap 0.92). Compared with before tokens-1.0, 406 (0.60).
 - "No close works" went from 56 to 62. `CLOSE_LIMIT` 0.7 was not changed.
-- Neighbour agreement of the projection (seed 42, k=3) went 0.443→0.434, trustworthiness 0.863→0.877.
+- Neighbor agreement of the projection (seed 42, k=3) went 0.443→0.434, trustworthiness 0.863→0.877.
 - Groups: fine level 35 (27 stable), middle 54 (29), coarse 52 (24).
-- Examples of neighbours: BOX SNAKE stays CIRCLE W, CLEANER, SQUARE BAR. TAPE J became MAGNETIC PENDULUM, BALL TOUR, GRAVELER.
+- Examples of neighbors: BOX SNAKE stays CIRCLE W, CLEANER, SQUARE BAR. TAPE J became MAGNETIC PENDULUM, BALL TOUR, GRAVELER.
 - Matching against the author's tags: tags not expressed went from 10 to 3. The remaining 3 are subject-matter tags (weather, water, space), a group put out of scope.
 
 **Interpretation**
@@ -591,9 +591,9 @@ From the author's question "check whether this token addition has created tokens
 - Purpose tokens went from 1,776 to 1,285 overall.
 
 **Facts** (after rebuilding)
-- Weights were estimated. At Purpose 1.5 the extending works' neighbours were 18, at 2 21, at 2.5 23. The swapping of neighbours (compared with before the clean-up) was 197 at 1.5 and 288 at 2. This measure improves the more the weight is raised, so what counts as good is circular. So it stayed 1.5.
+- Weights were estimated. At Purpose 1.5 the extending works' neighbors were 18, at 2 21, at 2.5 23. The swapping of neighbors (compared with before the clean-up) was 197 at 1.5 and 288 at 2. This measure improves the more the weight is raised, so what counts as good is circular. So it stayed 1.5.
 - Compared with before the clean-up, the 3 similar works changed for 183 of 521 (average overlap 0.86). "No close works" went from 62 to 58.
-- Neighbour agreement of the projection (seed 42, k=3) went 0.434→0.427, trustworthiness 0.877→0.873. Groups: fine level 37 (26 stable), middle 55 (35), coarse 54 (29).
+- Neighbor agreement of the projection (seed 42, k=3) went 0.434→0.427, trustworthiness 0.877→0.873. Groups: fine level 37 (26 stable), middle 55 (35), coarse 54 (29).
 - The 3 of BOX SNAKE, TAPE J and rRootage did not change.
 - Matching against the author's tags: tags not expressed went from 3 to 4. The one added is "place at the pointed position" (on tapped location: locate, 3 works). MAKE MAZE and VH WALLS have the action classification place, so "input→purpose" is no longer output (Input's "pointed position→place" remains). T HANOI, on the other hand, has the classification manipulate, so its "input→purpose" remains. The only token joining the 3 works is now "purpose: locate".
 
@@ -612,7 +612,7 @@ From the author's question "aren't the two METEORITEs similar?" and the followin
   - Inconsistent judgements by the surveyor: the Zaurus version lacked `field:outpost` (the interaction `impact`, where a meteorite reaching the ground reduces lives, was overlooked), and the purpose was shoot for the Zaurus version and attack for the PC-6001 version.
   - Real differences: 3D or a grid of characters, whether there is scoring and success after 15 stages, a laser from the sight or a blast directly in the area, whether damage to the town remains and heals over time.
 - By the author's decision, `field:outpost` (basis=survey) was added to the Zaurus version, and the PC-6001 version's purpose was aligned to shoot. After rebuilding the distance is 0.757, 9th from the Zaurus version and 12th from the PC-6001 version. It is further than the estimate (0.692, 2nd) because the PC-6001 version's action classification is attack, so in tokens-1.1 "input→purpose" (press→shoot) is not output as a restatement. The 3 similar works changed for 3 of 521.
-- Current neighbours: the Zaurus version has Laser Command, typingcommand and BOUNCY BALLS; the PC-6001 version typingcommand, CIRCLE TRIANGLE CROSS and Sensya.
+- Current neighbors: the Zaurus version has Laser Command, typingcommand and BOUNCY BALLS; the PC-6001 version typingcommand, CIRCLE TRIANGLE CROSS and Sensya.
 
 #### Input using the whole keyboard (considered)
 **Facts**: 114 records have keyboard as an input device. Most are arrow keys (arrows, WASD) and a few buttons. The records where choosing the key is itself the content of the operation are the following 6 works, all with the signal `press`.
@@ -631,7 +631,7 @@ The author's decision: "1. B 2. into 0.6 3. the 6 works".
 - An optional `key_range` (value `whole_keyboard`) was added to signals in vocabulary 0.6 ([the data plan](../../games/mechanics-data-plan.md)). category stays `press`. Whether position or letters is written in the signal's notes. The evidence claim is explicit and cites the location in the original sources the signal already cites.
 - It was given to the signals of the 6 works above.
 - Generator 0.9.2, feature `tokens-1.2`: `key_range=whole_keyboard` was added to Input. The viewer shows "Uses the whole keyboard (the key chosen matters)".
-- After rebuilding, the 3 similar works changed for 5 of 521 (sort-war, soniper, MAZTIC, BLINK SCOPE, MOLE N; in each, one of the 6 works dropped out of the neighbours). The distance between the METEORITEs went 0.757→0.752.
+- After rebuilding, the 3 similar works changed for 5 of 521 (sort-war, soniper, MAZTIC, BLINK SCOPE, MOLE N; in each, one of the 6 works dropped out of the neighbors). The distance between the METEORITEs went 0.757→0.752.
 - `tests/atlas-build.py` got a fixed example where this token is given only to the 6 works. The 4 checks, the Atlas test and all 10 browser tests exit 0.
 
 ### Checking mistaken purposes of actions
@@ -708,7 +708,7 @@ SIN CAR's set-frequency was given the purpose extend. All are inferred by the su
 
 The author's question: "Are ball blast and b blast far apart?"
 
-**Facts**: the distance was 0.778; from BallBlast, B BLAST was 3rd, and the reverse 11th. They share the purpose erase, absolute position and press input, destroying obstacles with a weapon, points for the number erased, and ending on failure of the objective. The large differences are B BLAST's "press to place the centre → hold to widen → release to erase" (Purpose, Input, Actions) and the ball behaviour that fills B BLAST's record (Interactions), judged reasonable as differences of rules.
+**Facts**: the distance was 0.778; from BallBlast, B BLAST was 3rd, and the reverse 11th. They share the purpose erase, absolute position and press input, destroying obstacles with a weapon, points for the number erased, and ending on failure of the objective. The large differences are B BLAST's "press to place the center → hold to widen → release to erase" (Purpose, Input, Actions) and the ball behavior that fills B BLAST's record (Interactions), judged reasonable as differences of rules.
 
 **Facts**: the representative work of the author's tag `obstacle:well up` is B BLAST, but it was not given to BallBlast, where white balls well up from below and pile up. The surveyor's judgement had given only `field:outpost`. Conversely B BLAST has no `field:outpost` (it ends when the balls reach the ceiling), but for works the author tagged, the rule is to copy the author's tags, so it is not added.
 

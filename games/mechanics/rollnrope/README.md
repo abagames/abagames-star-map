@@ -8,7 +8,7 @@ status: draft
 
 # ROLLNROPE — mechanics record
 
-Tap runs into the centre, and holding jumps. When the rope passes a specific angle cross while in jump mode, it reduces the count and scores by height. Finishing the required count moves on to the next rope, but contact with the old rope's hitbox in the same frame also remains in the termination check.
+Tap runs into the center, and holding jumps. When the rope passes a specific angle cross while in jump mode, it reduces the count and scores by height. Finishing the required count moves on to the next rope, but contact with the old rope's hitbox in the same frame also remains in the termination check.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

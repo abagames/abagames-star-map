@@ -8,7 +8,7 @@ status: draft
 
 # PUMP PRESS — mechanics record
 
-Fire a single shot that inflates enemies with Tap, and holding raises forward speed. Triggering the rocket with a shot compresses and carries enemies, and leaving past the left threshold settles points of the triangular number of the compressed count. Ship contact with the centre line of a non-inflated enemy ends the game.
+Fire a single shot that inflates enemies with Tap, and holding raises forward speed. Triggering the rocket with a shot compresses and carries enemies, and leaving past the left threshold settles points of the triangular number of the compressed count. Ship contact with the center line of a non-inflated enemy ends the game.
 
 The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 

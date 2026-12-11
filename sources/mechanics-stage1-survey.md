@@ -70,7 +70,7 @@ In the next continued survey, 6 individual mgl.js files of BUBBLE CONNECTION, CR
 
 The stored sources of SPIKE SIDE, DOCKING, BOARD SURF and PSEUDO COLLISION were read additionally. Nothing was fetched; still 1,371 files. The continued notes cover 28 candidates. For the first 3 works the common processing at the fixed commit was also checked, and for the last, the unread mgl is stated in the note.
 
-The stored fixed-commit sources of thread, Inf-regex-q and folmura were read additionally, and the continued notes reached 31 candidates. Nothing was fetched; still 1,371 files. Points to recheck about target classification are recorded in the interpretation-side notes, keeping fetching sources apart from recognising a game.
+The stored fixed-commit sources of thread, Inf-regex-q and folmura were read additionally, and the continued notes reached 31 candidates. Nothing was fetched; still 1,371 files. Points to recheck about target classification are recorded in the interpretation-side notes, keeping fetching sources apart from recognizing a game.
 
 The stored main.js of ITEMS FOR YOU AND ME, TRIPLE TRAPLE and POKER ASSORTMENT were read additionally. The continued notes cover 34 candidates; nothing was fetched, still 1,371 files. The unconfirmed common dependency and the unknown commit are kept in the notes.
 
