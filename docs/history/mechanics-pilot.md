@@ -9,9 +9,9 @@ updated: 2026-10-07
 
 # ゲームメカニクス初期試行結果
 
-[拡充方針](mechanics-data-plan.md)の初期試行を2026-10-07に実施した。**3作品・6 variantを構造化し、0.1のSchema・初期語彙・ID台帳・validatorを実装した。** [記録guide](mechanics/README.md)から全JSONへ辿れる。全522カタログ行を調査した結果ではなく、Atlas配置やSimilarity計算も今回の対象ではない。
+[拡充方針](../../games/mechanics-data-plan.md)の初期試行を2026-10-07に実施した。**3作品・6 variantを構造化し、0.1のSchema・初期語彙・ID台帳・validatorを実装した。** [記録guide](../../games/mechanics/README.md)から全JSONへ辿れる。全522カタログ行を調査した結果ではなく、Atlas配置やSimilarity計算も今回の対象ではない。
 
-既存カタログ、個別ページ、関連するprinciples/libraries/writingsを横断検索し、既存draftの説明を確定事実として転記しなかった。原資料の[固定snapshot](../sources/mechanics-evidence.md)から対象コードと公式文書を読んだ。新しいMarkdownはdraftを維持し、著者に代わるdoneへの昇格は行っていない。
+既存カタログ、個別ページ、関連するprinciples/libraries/writingsを横断検索し、既存draftの説明を確定事実として転記しなかった。原資料の[固定snapshot](../../sources/mechanics-evidence.md)から対象コードと公式文書を読んだ。新しいMarkdownはdraftを維持し、著者に代わるdoneへの昇格は行っていない。
 
 ## 対象と検証範囲
 
@@ -40,37 +40,37 @@ updated: 2026-10-07
 
 押下で自動移動の向きを反転し、通常点とpower dotの回収、ghostの追跡・逃走・eyes復帰を繰り返す。自機だけが端をwarpし、power中の接触が終了から報酬へ変わる。比較には入力と自動行動の分離、境界の非対称、条件付き接触効果が使える。固定コードを確認し、外部ライブラリ内部・実プレイ・全体戦略は未調査。
 
-根拠：[PAKU PAKUの記録](mechanics/paku-paku/web-5f2086b-standard.json)のevidenceとsurvey_scope。
+根拠：[PAKU PAKUの記録](../../games/mechanics/paku-paku/web-5f2086b-standard.json)のevidenceとsurvey_scope。
 
 ### TUMIKI Fighters
 
 敵partを壊すと別の破片が生じ、回収で別の付着武器を生成する。EXTRAの低速キーは向き固定と引き込みを兼ね、付着物の被弾・回収・攻撃を止め、周期bonusを1/5にする。比較にはinstance生成、継続関係、同一入力の複数効果が使える。公式0.21の主要コードを確認し、全敵設定・実プレイ・全体戦略は未調査。
 
-根拠：[TUMIKI Fightersの記録](mechanics/tumiki-fighters/windows-0-21-extra.json)のevidenceとsurvey_scope。
+根拠：[TUMIKI Fightersの記録](../../games/mechanics/tumiki-fighters/windows-0-21-extra.json)のevidenceとsurvey_scope。
 
 ### rRootage NORMAL
 
 方向移動とlaser保持でbossを攻撃し、NORMALではlaserが低速移動も起こす。special保持は在庫・再使用gateを満たすとbombを消費して消弾と無敵を開始する。比較には入力の複合効果、在庫を必要とする防御、lifeとrun終了の分離が使える。固定コードを確認し、全stage生成・終了経路・実プレイは未調査。
 
-根拠：[rRootage NORMALの記録](mechanics/rrootage/windows-1a4e316-normal.json)のevidenceとsurvey_scope。
+根拠：[rRootage NORMALの記録](../../games/mechanics/rrootage/windows-1a4e316-normal.json)のevidenceとsurvey_scope。
 
 ### rRootage PSY
 
 special保持でrollingと低速化を行い、graze幅と獲得量を増やす。弾が近接域から出ると加点とchargeが生じ、laser命中もchargeを増やし、閾値で無敵へ変換する。通常無敵中にIKA吸収へ進む分岐もコードにある。比較には近接条件と資源変換が使える。分岐の実プレイ到達頻度・全弾幕・戦略は未調査。
 
-根拠：[rRootage PSYの記録](mechanics/rrootage/windows-1a4e316-psy.json)のevidenceとsurvey_scope。
+根拠：[rRootage PSYの記録](../../games/mechanics/rrootage/windows-1a4e316-psy.json)のevidenceとsurvey_scope。
 
 ### rRootage IKA
 
 specialの新しい押下で属性変更timerを開始し、途中で自機属性を切り替える。同属性弾は近接域で消え、energyと得点になり、energyを消費して別のboss向けshotを自動生成する。比較には属性一致という条件と、消去・蓄積・反撃の因果鎖が使える。固定コードを確認し、全弾幕分布・実プレイ・全体戦略は未調査。
 
-根拠：[rRootage IKAの記録](mechanics/rrootage/windows-1a4e316-ika.json)のevidenceとsurvey_scope。
+根拠：[rRootage IKAの記録](../../games/mechanics/rrootage/windows-1a4e316-ika.json)のevidenceとsurvey_scope。
 
 ### rRootage GW
 
 回復meterが満タンの時、specialの連続保持でchargeを積み、閾値で反射と無敵を開始する。範囲内の敵弾を消して別のboss向けshotと得点を生成し、効果終了後にmeterが回復する。比較には保持gate、時間資源、別instanceへの反撃変換が使える。40moveの条件は定数からの推定 (inferred)で、実秒・実プレイ・全体戦略は未調査。
 
-根拠：[rRootage GWの記録](mechanics/rrootage/windows-1a4e316-gw.json)のevidenceとsurvey_scope。
+根拠：[rRootage GWの記録](../../games/mechanics/rrootage/windows-1a4e316-gw.json)のevidenceとsurvey_scope。
 
 
 ## 試行で確かめた比較
@@ -95,7 +95,7 @@ specialの新しい押下で属性変更timerを開始し、途中で自機属�
 - 自機属性colorはvisibilityと異なるため、category=null、classification_status=pending、proposed_value=attributeにした。語彙へその場で追加しない。
 - 原案の架空例にあったno_termination_scopesの空配列はJSONファイル側でclaim c4へ接続し、原案本文の記述は保存した。
 
-以上の根拠は各JSONのclaim.referencesと[原bytes](../sources/mechanics-evidence.json)。確認していない領域はgaps/excludedに残る。
+以上の根拠は各JSONのclaim.referencesと[原bytes](../../sources/mechanics-evidence.json)。確認していない領域はgaps/excludedに残る。
 
 ## 検証結果
 
@@ -107,8 +107,8 @@ specialの新しい押下で属性変更timerを開始し、途中で自機属�
 
 今回の入力は2配布archiveと公式ページ1件、既存ローカルGit1件。外部取得は既存cacheにない固定入力だけに限定した。保存した一次資料は35ファイル、255406 bytes。snapshotから再計数できる。調査工数はSchema/validatorの初回整備を含むため、作品当たりの定常費用として見積もらない。担当者別の時間計測をしていないので全作の費用は未確定。
 
-試行直後は、次の少数作品で語彙・構造を試し、既存6 variantの詳細を必要に応じ補完する案だった。著者の2026-10-07の指示により、現在は[共通チェック表](mechanics-data-plan.md#第1段階atlas共通チェック表)に従う全ゲームの第1段階調査を優先する。全敵・全stage・全弾幕の網羅は全対象一巡まで要求せず、その後も具体的な検討で必要な領域だけを深掘りする。
+試行直後は、次の少数作品で語彙・構造を試し、既存6 variantの詳細を必要に応じ補完する案だった。著者の2026-10-07の指示により、現在は[共通チェック表](../../games/mechanics-data-plan.md#第1段階atlas共通チェック表)に従う全ゲームの第1段階調査を優先する。全敵・全stage・全弾幕の網羅は全対象一巡まで要求せず、その後も具体的な検討で必要な領域だけを深掘りする。
 
-方針改訂時にはTUMIKI/rRootageのmove.effectsが空など、主要ルールの記録欠落があった。その後の[第1段階着手](mechanics-stage1.md)で5 variantの移動効果と座標state、TUMIKIの該当行番号参照を補修した。他の第1段階必要slotの第二読は未完了。今回の21種類の破損検出は形式・参照等の検証であり、主要効果の意味的な網羅を保証したものではない。初期6 variantを新profile成立済みとして扱わない。
+方針改訂時にはTUMIKI/rRootageのmove.effectsが空など、主要ルールの記録欠落があった。その後の[第1段階着手](../../games/mechanics-stage1.md)で5 variantの移動効果と座標state、TUMIKIの該当行番号参照を補修した。他の第1段階必要slotの第二読は未完了。今回の21種類の破損検出は形式・参照等の検証であり、主要効果の意味的な網羅を保証したものではない。初期6 variantを新profile成立済みとして扱わない。
 
 Atlas初期profileは`stage1-core-sets-v1`とし、主要ルールの8カテゴリだけを比較する。全体戦略としてのscore_survival_relation、可逆性や全敵の数値の未調査だけを配置阻害にしない。必要slotの未知・未分類・推定を既知の不存在へ変換しない。語彙attribute等の保留や異なる構造の検証は、全ゲームの第1段階調査の中で扱う。

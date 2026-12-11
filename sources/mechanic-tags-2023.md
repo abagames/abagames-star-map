@@ -25,7 +25,7 @@ The repository is the author's own index of the mechanics in the author's action
 - This records what the index said at one commit. It is the author's 2023 classification, not a statement about later games or later revisions of the tagged games; games made after the snapshot, such as BOX SNAKE, are absent.
 - Absence of a tag on a game is not evidence that the game lacks the mechanic. The index does not state that its tagging is exhaustive.
 - `src/game_urls.csv` lists 235 titles, more than the 159 tagged ones; the untagged rows are kept in `files` but not interpreted.
-- Interpretation of the tags (what a tag means for a rule record, which tags the Atlas should represent) is outside this page. It is in [the Atlas omission audit](../atlas-omission-audit.md).
+- Interpretation of the tags (what a tag means for a rule record, which tags the Atlas should represent) is outside this page. It is in [the Atlas omission audit](../docs/history/atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし).
 
 ## Regeneration
 

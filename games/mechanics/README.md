@@ -9,7 +9,7 @@ updated: 2026-11-07
 
 # ゲームメカニクス記録
 
-[拡充方針](../mechanics-data-plan.md)に従う、手で検証する構造化記録。全対象の第1段階調査は2026-10-22に完了した。2026-11-07の再集計では、[対象台帳](stage1-targets.json)の539候補のうち510候補が必要15項目確認済み・29候補が対象外、[項目別チェック](stage1-checks.json)の実521 variant（511作品）はすべて必要項目確認済み・第二読済み、型付き記録は実521件と架空例1件。最終の到達状態、範囲と限界は[第1段階調査記録](../mechanics-stage1.md)、初期3作品の試行は[初期試行結果](../mechanics-pilot.md)にある。調査の経過（作業ログ）は[archive/mechanics-stage1-log-2026-11-07.md](../../archive/mechanics-stage1-log-2026-11-07.md)、旧引き継ぎ文書は[archive/mechanics-stage1-handoff-2026-11-07.md](../../archive/mechanics-stage1-handoff-2026-11-07.md)に移した（2026-11-07）。
+[拡充方針](../mechanics-data-plan.md)に従う、手で検証する構造化記録。全対象の第1段階調査は2026-10-22に完了した。2026-11-07の再集計では、[対象台帳](stage1-targets.json)の539候補のうち510候補が必要15項目確認済み・29候補が対象外、[項目別チェック](stage1-checks.json)の実521 variant（511作品）はすべて必要項目確認済み・第二読済み、型付き記録は実521件と架空例1件。最終の到達状態、範囲と限界は[第1段階調査記録](../mechanics-stage1.md)、初期3作品の試行は[初期試行結果](../../docs/history/mechanics-pilot.md)にある。調査の経過（作業ログ）は[archive/mechanics-stage1-log-2026-11-07.md](../../archive/mechanics-stage1-log-2026-11-07.md)、旧引き継ぎ文書は[archive/mechanics-stage1-handoff-2026-11-07.md](../../archive/mechanics-stage1-handoff-2026-11-07.md)に移した（2026-11-07）。
 
 ## Contents
 
@@ -64,7 +64,7 @@ python3 scripts/check-game-chronology.py
 
 stage1検査も読み取り専用。カタログ保持、対象・チェック記録の対応、record hash、必要slot、採用Pointer/claim、分類保留を確認する。原資料の意味的網羅を自動認定しない。対象台帳は手で更新し、再生成で到達状態を消さない。
 
-架空例はvalidatorの対象に含め、研究集計は`record_kind == "researched"`だけを対象にする。要約は[試行結果](../mechanics-pilot.md)にJSONとは別に置く。将来作品が増えたら各作品のguideに要約を置き、結果ページの一覧を全作カタログへ拡張しない。
+架空例はvalidatorの対象に含め、研究集計は`record_kind == "researched"`だけを対象にする。要約は[試行結果](../../docs/history/mechanics-pilot.md)にJSONとは別に置く。将来作品が増えたら各作品のguideに要約を置き、結果ページの一覧を全作カタログへ拡張しない。
 
 Schema・語彙変更はversionを上げ、旧値との対応をvocabulary.changesに保存する。0.1は初期試行の実装版であり、最終分類や著者によるdraft→done承認ではない。
 

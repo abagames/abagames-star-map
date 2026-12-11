@@ -9,7 +9,7 @@ updated: 2026-10-20
 
 # PAKU PAKU — メカニクス記録
 
-[記録規則](../README.md)に従うvariant別JSON。[試行結果・要約](../../mechanics-pilot.md)で比較と調査限界を確認できる。各JSONのcoverageとsurvey_scopeを併読する。
+[記録規則](../README.md)に従うvariant別JSON。[試行結果・要約](../../../docs/history/mechanics-pilot.md)で比較と調査限界を確認できる。各JSONのcoverageとsurvey_scopeを併読する。
 
 2026-10-20に採用主要15slotを原資料第二読し、必要項目を確認した。main.jsの規則に誤りは見つからず、未調査だったcrisp-game-lib 1.1.1側の入力合成（keyboardとpointerの押下）、score初期化（0）、difficulty式（ticks/3600+1、自機・ghostの速さとpower時間に掛かる）を埋めた。根拠はJSONのc-second-core-20261020とr2-*。keyboard/pointerの個々の対応、乱数分布、実行・戦略は未確認。
 

@@ -3,7 +3,7 @@
 
 Python standard library only. Reads the canonical mechanics records and the
 stage-1 check record; never writes to them. The specification is
-atlas-extension-plan.md ("実装用契約案"). The projection and Axes
+docs/atlas-spec.md; the original contract is in docs/history/atlas-plan-and-trials.md ("実装用契約案"). The projection and Axes
 values (layouts.json) are produced afterwards by build-atlas-layout.py; this script
 removes a stale layouts.json (and clusters.json, build-atlas-clusters.py) so old coordinates
 and groups never pair with new distances.
@@ -29,7 +29,7 @@ CATEGORIES = ['Input', 'Actions', 'Interactions', 'Role transitions',
 # Author's provisional weights (plan: 著者原案の重み). Not a settled value.
 WEIGHTS = {'Input': 1, 'Actions': 1, 'Interactions': 1.5, 'Role transitions': 1.5,
            'Resource conversion': 1.5, 'Space/Time': 1, 'Scoring': 1, 'Progression': 1,
-           # tokens-1.0 (author 2026-11-06, atlas-omission-audit.md): operation purpose and game mechanic tags from
+           # tokens-1.0 (author 2026-11-06, docs/history/atlas-token-audits.md): operation purpose and game mechanic tags from
            # the author's 2023 tag index, as their own categories; weights chosen in the audit's trial.
            'Purpose': 1.5, 'Mechanic tags': 0.5}
 # Categories whose tokens may rest on inferred claims only (author 2026-11-06: tags the surveyor judged for games
@@ -38,7 +38,7 @@ INFERRED_ALLOWED = {'Mechanic tags'}
 # Categories compared only when both games have tokens: the tag index is not exhaustive, so a game without tags is
 # not known to lack the mechanics (author 2026-11-06).
 BOTH_REQUIRED = {'Mechanic tags'}
-# tokens-1.1 (author 2026-11-06, atlas-omission-audit.md): a purpose that only restates the action category is
+# tokens-1.1 (author 2026-11-06, docs/history/atlas-token-audits.md): a purpose that only restates the action category is
 # already counted by Input's signal>action token, so signal>purpose is not emitted for these pairs. purpose=<value>
 # stays (it is the one Purpose token shared with actions whose category differs).
 CATEGORY_RESTATED_BY_PURPOSE = {'move': {'move'}, 'aim': {'adjust_angle'}, 'place': {'locate'}, 'rotate': {'rotate'},

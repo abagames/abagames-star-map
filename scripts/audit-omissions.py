@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omission audit for the Atlas tokens (atlas-omission-audit.md).
+"""Omission audit for the Atlas tokens (docs/history/atlas-token-audits.md).
 
 Uses the author's own per-game mechanic tags (sources/mechanic-tags-2023.json, a pinned snapshot of
 github.com/abagames/action-mini-game-mechanic-tags, 2023) as an outside reference for "these games share a mechanic". For every tag with at least --min-size surveyed games it asks

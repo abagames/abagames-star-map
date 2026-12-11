@@ -9,7 +9,8 @@ Python standard library only. Run after build-atlas.py and build-atlas-layout.py
 Reads data/atlas/{manifest,variants,features,distances,neighbors,layouts}.json; writes clusters.json,
 adds the trial axes to layouts.json and records the evaluation in manifest.json (written last).
 Groups are never computed from 2D coordinates; the 2D layout is read only to measure how far the
-groups hold together on screen. The specification is atlas-extension-plan.md (試行3).
+groups hold together on screen. The specification is docs/atlas-spec.md
+(original plan: docs/history/atlas-plan-and-trials.md, 試行3).
 """
 import argparse
 import collections

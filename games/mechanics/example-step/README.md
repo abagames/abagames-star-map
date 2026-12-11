@@ -9,7 +9,7 @@ updated: 2026-10-07
 
 # Example Step（架空） — メカニクス記録
 
-[記録規則](../README.md)に従うvariant別JSON。[試行結果・要約](../../mechanics-pilot.md)で比較と調査限界を確認できる。各JSONのcoverageとsurvey_scopeを併読する。
+[記録規則](../README.md)に従うvariant別JSON。[試行結果・要約](../../../docs/history/mechanics-pilot.md)で比較と調査限界を確認できる。各JSONのcoverageとsurvey_scopeを併読する。
 
 ## Contents
 

@@ -24,7 +24,7 @@ updated: 2026-10-07
 
 初期試行の35ファイルから、第1段階追加後は50ファイル、339,051 bytesへ拡張した（2026-10-07）。既存35ファイルのbytesは維持。ライブラリ・収録リストの追加は既存PAKU PAKU記録の未調査slotを自動的に確認済みへ変更しない。
 
-文書、コード、実プレイは別の確認種別。これは取得資料であり、プレイ観察記録ではない。資料からの解釈は[games/mechanics/](../games/mechanics/README.md)、調査判断は[試行結果](../games/mechanics-pilot.md)と[第1段階調査記録](../games/mechanics-stage1.md)へ置く。
+文書、コード、実プレイは別の確認種別。これは取得資料であり、プレイ観察記録ではない。資料からの解釈は[games/mechanics/](../games/mechanics/README.md)、調査判断は[試行結果](../docs/history/mechanics-pilot.md)と[第1段階調査記録](../games/mechanics-stage1.md)へ置く。
 
 ## 再生成
 

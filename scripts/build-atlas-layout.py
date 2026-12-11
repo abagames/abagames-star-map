@@ -11,7 +11,8 @@ Run after build-atlas.py, with the pinned environment (never pip into the projec
 
 Reads data/atlas/{manifest,variants,features,distances}.json and the canonical records; writes
 layouts.json and adds the projection to manifest.json (written last). The specification is
-atlas-extension-plan.md ("射影条件と配置の更新", "初期Axesの定義").
+docs/atlas-spec.md; the original contract is in docs/history/atlas-plan-and-trials.md
+("射影条件と配置の更新", "初期Axesの定義").
 """
 import argparse
 import hashlib

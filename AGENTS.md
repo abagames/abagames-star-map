@@ -1,6 +1,6 @@
 # エージェント向けの手順
 
-このリポジトリで作業するエージェントの入口。星図アプリの説明・設計判断・経過は [README.md](README.md) と [DESIGN.md](DESIGN.md)、メカニクス記録の規則は [games/mechanics/README.md](games/mechanics/README.md) と [games/mechanics-data-plan.md](games/mechanics-data-plan.md) が正本で、ここは作業の順番と、間違えやすい点だけをまとめる。
+このリポジトリで作業するエージェントの入口。星図アプリの説明と設計判断は [README.md](README.md) と [DESIGN.md](DESIGN.md)、Mechanicsビューの仕様は [docs/atlas-spec.md](docs/atlas-spec.md)、経過の記録は [docs/history/](docs/history/README.md)、メカニクス記録の規則は [games/mechanics/README.md](games/mechanics/README.md) と [games/mechanics-data-plan.md](games/mechanics-data-plan.md) が正本で、ここは作業の順番と、間違えやすい点だけをまとめる。
 
 ## このリポジトリの位置づけ
 
@@ -10,7 +10,7 @@
   - `games/mechanics/`：メカニクス調査記録（Mechanicsビュー）
 - KB側の同じファイルは分離時点の記録で、ここから自動では同期しない。KBへ戻すかどうかは著者が決める。
 - 古い記録が根拠として引くKBのページ（11件）は [sources/kb-origin-paths.json](sources/kb-origin-paths.json) に列挙してあり、検査はこの11件だけを手元にファイルがなくても通す。新しい記録はこのリポジトリ内のファイルかURLを根拠にし、この一覧には足さない。
-- 日付の付いた報告（`atlas-trial-*.md` など）の `work-star-map/X` は、今の `X` に当たる。過去の記録の数字やパスは書き換えない。
+- `docs/history/` の記録（試行の報告、点検、変更の記録）は各時点のまま残す。そこに出てくる `work-star-map/X` は、今の `X` に当たる。過去の記録の数字やパスは書き換えない。
 
 ## 守ること
 
@@ -31,7 +31,7 @@
 ## 環境
 
 - 閲覧とブラウザテストは、リポジトリのルートで `python3 -m http.server 8765 --bind 127.0.0.1` を起動し、`http://127.0.0.1:8765/` を開く。ハッシュの照合に `crypto.subtle` を使うため、`127.0.0.1` で開くこと。
-- Pythonは標準ライブラリだけで動く。例外は射影（`scripts/build-atlas-layout.py`）で、`uv run --no-project` で版を固定して実行する（コマンドはREADMEの「Mechanics / Axesのデータ生成」）。サンドボックスでは `UV_CACHE_DIR` を書ける場所にする。プロジェクトへpipで入れない。
+- Pythonは標準ライブラリだけで動く。例外は射影（`scripts/build-atlas-layout.py`）で、`uv run --no-project` で版を固定して実行する（コマンドはREADMEの「Mechanicsのデータ生成」）。サンドボックスでは `UV_CACHE_DIR` を書ける場所にする。プロジェクトへpipで入れない。
 - ブラウザテストと色の生成にはPlaywrightとChromiumを使う。別の場所に導入済みなら、`STAR_MAP_PLAYWRIGHT` にモジュールのパスを渡す。画像のキャッシュは `STAR_MAP_IMAGE_CACHE`（既定は `/tmp/aba-star-map-image-cache`）。
 - 著者の手元（WSL）での実例：
   - Playwrightは `STAR_MAP_PLAYWRIGHT=/home/cs8k/github/agentic-gamedev-games/node_modules/playwright`。そのchromiumは `~/.cache/ms-playwright` にある。
@@ -128,7 +128,7 @@ python3 scripts/update.py --snapshot YYYY-MM-DD   # YYYY-MM-DD はカタログ�
 
 ### 5. Atlasの再生成
 
-READMEの「Mechanics / Axesのデータ生成」の3コマンドを順に実行し、`tests/atlas-build.py` を通す。
+READMEの「Mechanicsのデータ生成」の3コマンドを順に実行し、`tests/atlas-build.py` を通す。
 
 射影は全体を引き直すので、既存作品の位置も動く。次の変化を数えて報告する。
 
@@ -141,7 +141,7 @@ READMEの「Mechanics / Axesのデータ生成」の3コマンドを順に実行
 
 - テストに書かれた件数を直す。カタログの件数（今は527）とvariantの件数（今は521）は別の数なので、一括で置換しない。
 - 全テストを通す。
-- READMEに、日付付きの節で次を書く。
+- [docs/history/changelog.md](docs/history/changelog.md) に、日付付きの節で次を書く。
   - 何を加えたか
   - 著者の判断（原文を添える）
   - 上の変化の数

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atlas trial 1 checks reported in atlas-trial-1.md.
+"""Atlas trial 1 checks reported in docs/history/atlas-plan-and-trials.md (試行1).
 
 Reads the generated data (default data/atlas) and prints: token and
 distance summaries, per-category behaviour, vocabulary-version mixing, record

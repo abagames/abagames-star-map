@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Candidate pairs for a "should these be close?" review of the Atlas (atlas-omission-audit.md).
+"""Candidate pairs for a "should these be close?" review of the Atlas (docs/history/atlas-token-audits.md).
 
 Finds pairs worth reading with clues that the token distance does not use, or with a weakness of the distance itself:
 

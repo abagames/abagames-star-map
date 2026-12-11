@@ -110,7 +110,7 @@ Starのカテゴリ名の基準を、遠景では星群上端、画像が現れ�
 
 ## Mechanics / Axes ビュー — 2026-10-23
 
-著者の指示で、[拡張案](atlas-extension-plan.md)の初版を既存の星図へ加えた。Star / Timeline はカタログ522項目の点、Mechanics / Axes は第1段階の主要ルールを調査した522 variantの点で、点の集合を置き換えない。距離・近傍・射影・Axesの値はオフライン生成物（`data/atlas/`）を読むだけで、ブラウザでは計算しない。生成物は初めてMechanics / Axesを開いたときに読み、manifestの版と各ファイルのSHA-256を照合する。一致しない場合は新しい2ビューだけを止め、理由を表示する。
+著者の指示で、[拡張案](docs/history/atlas-plan-and-trials.md#aba-games-atlas-ビューア拡張案)の初版を既存の星図へ加えた。Star / Timeline はカタログ522項目の点、Mechanics / Axes は第1段階の主要ルールを調査した522 variantの点で、点の集合を置き換えない。距離・近傍・射影・Axesの値はオフライン生成物（`data/atlas/`）を読むだけで、ブラウザでは計算しない。生成物は初めてMechanics / Axesを開いたときに読み、manifestの版と各ファイルのSHA-256を照合する。一致しない場合は新しい2ビューだけを止め、理由を表示する。
 
 - **切り替え**（2026-10-23に、集合をまたぐ切り替えにも動きを加えた。下の「ビューをまたぐ切り替えの動き」）：同じ点の集合どうし（Star⇄Timeline、Mechanics⇄Axes）は従来どおり基準点を保って補間する。集合が変わる切り替えは、選択中または画面中央近くの点の対応先（カタログ項目⇄variant）を同じ画面位置へ置く。倍率はビューごとに記憶し、初めて開くビューは全体が収まる倍率にする。対応先がない作品は位置を作らない。
 - **選択**：単一variantの作品はそのvariantへ移す。複数variantの作品は、選び直すまで標準版を推定せず選択肢を出す。調査対象外の24項目（ツール・ライブラリ・文章など）は「Not mapped in Mechanics」と記録上の種別を示し、Star / Timelineへの移動ボタンを出す。
@@ -127,7 +127,7 @@ Starのカテゴリ名の基準を、遠景では星群上端、画像が現れ�
 
 ## Mechanics / Axes 第2版：群と似ている理由 — 2026-10-23
 
-[試行3](atlas-trial-3.md)への著者判断（すべて案のとおり）に基づいて加えた。群・群の名前・確かさは`data/atlas/clusters.json`（clusters-0.2）から読み、ブラウザでは計算しない。このファイルがない、または版が違う場合は、群の表示だけを省く。
+[試行3](docs/history/atlas-plan-and-trials.md#atlas-試行3の報告群群の名前規則の量孤立度)への著者判断（すべて案のとおり）に基づいて加えた。群・群の名前・確かさは`data/atlas/clusters.json`（clusters-0.2）から読み、ブラウザでは計算しない。このファイルがない、または版が違う場合は、群の表示だけを省く。
 
 - **群の領域**：Mechanicsで、元の距離から作った群を各メンバーの点を中心とする円の集まりとして薄く塗る。同じ群の円が重なっても濃くならないように、1枚の層に描いてから重ねる。確かな群だけを群ごとの色で塗る。不安定な群は、表示も選択もしない（地図の塗り、領域からの選択、詳細の「Groups」、カードの関連群、Group色、直接リンクのいずれにも出さない。著者判断、2026-10-23）。データの`clusters.json`には残す。
 - **縮尺に応じた段**：全体が収まる倍率に対し、1.8倍未満は粗い段（h0.65）、3.5倍未満は中間（h0.60）、それ以上は細かい段（h0.50）を出す。
@@ -148,7 +148,7 @@ Starのカテゴリ名の基準を、遠景では星群上端、画像が現れ�
 - **色**：Mechanics / AxesにGroup（粗い段の群ごとの色、群なしは灰）を加えた。Axesでは群を領域・名前で重ねず、色だけで示す。
 - **Axes**：Rule count・Isolationを選択肢に加えた（既定は変えない。同日の軸の見直しでRule countは外した。下の「軸の見直し」）。値の種類が多い軸は、値ごとではなく切りのよい数で目盛りを打つ。使っている軸の注記として、規則の量は記録の細かさに左右されること、孤立度は調査済み作品の中での相対値でNoveltyではないことを示す。
 - **実装上の制約による処理の除外**：jsgame256の5作品で、衝突時に得点とフレームカウンターを戻す効果は、256文字の制約によるもので作品の特徴ではない（著者の言明、2026-10-23）。Atlasのtokenから外す（feature `tokens-0.4`。記録は変えない）。
-- **処理順の除外**：`timing_dependencies`の`sequence`は、記録では1フレーム内の処理順なので比較から外す（feature `tokens-0.5`、[token点検](atlas-token-audit.md)、著者判断）。
+- **処理順の除外**：`timing_dependencies`の`sequence`は、記録では1フレーム内の処理順なので比較から外す（feature `tokens-0.5`、[token点検](docs/history/atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)、著者判断）。
 - **カタログ外の作品**：第1段階で補足候補として調査した11作品（zyoukuu、rowcov、crisp-game-lib-12-gamesの3作品、rewindersの2作品、業平、solitaire-forgeの2作品、sample-deep-diver）は、カタログの行がなく画像・リンクを持たない。読み込み失敗と紛らわしくならないよう「Not in the catalog — surveyed from its source. No image or play link is recorded.」と示し、調査で読んだ資料の最初のURLを「Source ↗」として出す（`variants.json`の`source_urls`、生成器0.3.1）。計算からは外さない（著者判断、2026-10-23）。
 - **表記**：tokenは短い英文で示す（例：`signal>action=hold>move`は「Hold to move」、`interaction=player|score|state:score`は「The player scores」、`termination=run|failure|collision`は「The run ends on collision (failure)」）。1行の場所（地図上の群の名前、カードの見出し、ステータス）では「 / 」で区切り、詳細パネルでは1項目1行の箇条書きにする（著者判断、2026-10-23）。旧表記の「·」は要素の内側の「→」と区切りの区別がつきにくかった。プレイヤーがcollectibleを除去する作用は「The player picks up a collectible」と書く（記録の語彙に取得の作用がなく、取得を除去として記録しているため）。resourceの除去は約85%が取得だが例外があるため「The player removes a resource (mostly pickups)」と書く。プレイヤーの実体の別の役割（target等）から作られたtokenには「(the player)」を添える（作品の詳細ではその作品の記録で判定し、群では保持作品の半数以上で判定）。種別がtimeの状態変数（パワーアップの残り時間、待ち時間、フレームカウンターなど）は「a timer」と書き、時間の流れの操作（「Time can slow down」など、`time_manipulation`）と区別する。以前の「The player changes the time」は、jsgame 256の作品（lineart、piyopoyonなど）の「衝突で得点とフレームカウンターを戻す」規則を時間操作のように見せていた。得点の`timeout`は「Scores over time or distance (timeout)」、作用の`timeout`は「A timer (timeout) causes …」と表示する。調査した記録の多くが定期的な加点・処理だったため（語彙の確認はBACKLOGの候補）。
 
@@ -231,7 +231,7 @@ Starのカテゴリ名の基準を、遠景では星群上端、画像が現れ�
 
 ## 時間の難度変化の表記とtarget役 — 2026-10-24
 
-著者判断（[点検の追補](atlas-token-audit.md)）。time分類の難度変化は「Waits and durations get shorter / longer over play」と表示する（対象の多くは出現間隔で、タイマーではない）。feature `tokens-0.6`で、他の役も持つ実体の`target`役からtokenを作らない。作り直した後、群は細かい段33（確か26）、中間43（10）、粗い段40（15）。群の番号は変わった。
+著者判断（[点検の追補](docs/history/atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)）。time分類の難度変化は「Waits and durations get shorter / longer over play」と表示する（対象の多くは出現間隔で、タイマーではない）。feature `tokens-0.6`で、他の役も持つ実体の`target`役からtokenを作らない。作り直した後、群は細かい段33（確か26）、中間43（10）、粗い段40（15）。群の番号は変わった。
 
 ## 詳細の簡素化 — 2026-10-24
 

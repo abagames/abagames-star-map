@@ -9,7 +9,7 @@ updated: 2026-11-07
 
 # ゲームメカニクス第1段階調査記録
 
-[調査方針](mechanics-data-plan.md)に従い、全ゲームを一巡するための調査台帳を作り、既存記録の主要効果を補修して未調査作品へ進めた。**全対象の第1段階調査は2026-10-22に完了した。** 対象の508候補（全537候補から対象外29を除く）は全て必要15項目を確認し、記録した実523 variantは全て第二読を終えた。これは採用範囲の必要項目の確認が済んだという意味で、詳細な数値・稀な例外・全敵全stageの網羅、Atlas射影、因果関係・ハードウェアの特徴・派生パターンの調査は含まない（別の工程として残る）。資料の残っていない4作品（PingPongDash、SPRINGING TREE、BOUNCY BALLS、ROBOT SWARM）は著者の言明だけが根拠で実装は未確認、逆コンパイルAS 4作品は(unverified)を付けたまま確定（著者判断）。作品ごとの調査と日付の付いた経過の記録は、2026-11-07に[archive/mechanics-stage1-log-2026-11-07.md](../archive/mechanics-stage1-log-2026-11-07.md)へ移した（当時の件数を含む）。初期3作品の試行結果は[別の記録](mechanics-pilot.md)を維持する。
+[調査方針](mechanics-data-plan.md)に従い、全ゲームを一巡するための調査台帳を作り、既存記録の主要効果を補修して未調査作品へ進めた。**全対象の第1段階調査は2026-10-22に完了した。** 対象の508候補（全537候補から対象外29を除く）は全て必要15項目を確認し、記録した実523 variantは全て第二読を終えた。これは採用範囲の必要項目の確認が済んだという意味で、詳細な数値・稀な例外・全敵全stageの網羅、Atlas射影、因果関係・ハードウェアの特徴・派生パターンの調査は含まない（別の工程として残る）。資料の残っていない4作品（PingPongDash、SPRINGING TREE、BOUNCY BALLS、ROBOT SWARM）は著者の言明だけが根拠で実装は未確認、逆コンパイルAS 4作品は(unverified)を付けたまま確定（著者判断）。作品ごとの調査と日付の付いた経過の記録は、2026-11-07に[archive/mechanics-stage1-log-2026-11-07.md](../archive/mechanics-stage1-log-2026-11-07.md)へ移した（当時の件数を含む）。初期3作品の試行結果は[別の記録](../docs/history/mechanics-pilot.md)を維持する。
 
 ## 最終の到達状態
 
@@ -43,7 +43,7 @@ updated: 2026-11-07
 
 ## 残る工程
 
-詳細な数値・稀な例外・全敵全stageの網羅、因果関係・ハードウェアの特徴・派生パターンの調査は、別の工程として未着手（[BACKLOG](../BACKLOG.md)の「Verification and coverage」）。Atlasの生成とビューアは[拡張案](../atlas-extension-plan.md)に従う別作業。記録の更新方法・検査・正本ファイルは[メカニクス記録の入口](mechanics/README.md)にある。
+詳細な数値・稀な例外・全敵全stageの網羅、因果関係・ハードウェアの特徴・派生パターンの調査は、別の工程として未着手（[BACKLOG](../BACKLOG.md)の「Verification and coverage」）。Atlasの生成とビューアは[拡張案](../docs/history/atlas-plan-and-trials.md#aba-games-atlas-ビューア拡張案)に従う別作業。記録の更新方法・検査・正本ファイルは[メカニクス記録の入口](mechanics/README.md)にある。
 
 ## 経過の記録
 
