@@ -139,3 +139,5 @@ actor・targetがともにnullの相互作用のうち、効果がentity 1つだ
 - **記録**：固定commit 48d3526の`docs/swath/core.js`と`main.js`の入力接続を読み、[記録](../../games/mechanics/swath/README.md)（`swath` / `web-1f7ff56b-standard`）を書いた。主要15項目を原資料との第二読で確認した。42の船、level 0〜5、clear後の継続は同じルールの設定として1つのvariantにした。調査者の判断で、著者のタグ`weapon:auto aiming`を付けた（推定）。
 - **Atlasの変化**：522 variant・512作品。群の数と構成（h0.64は41、h0.73は54、h0.76は54）、確かな群の名前は変わらず、SWATHはどの群にも入らない。似ている作品3本が変わったのは521中1（PARALLAXIAの3位にSWATHが入った）。SWATHから最も近いのはBLASNAKE（0.723）、次にPARALLAXIA（0.724）で、近い作品の閾値0.7より遠いので「近い作品なし」になる。
 - **テスト**：検査、Python 3本、ブラウザ10本が通った。
+
+著者の判断（「2026で良い。同じで良い。auto aiming で良い」）で、公開年を2026年と確定し、年代台帳に`author_reported`の行を足した（推定の行は根拠の履歴として残す）。船・level・継続を1つのvariantにまとめること、`weapon:auto aiming`のタグも、そのままとした。
