@@ -8,7 +8,7 @@ status: draft
 
 # Game mechanics records
 
-Structured records, checked by hand, following [the data plan](../mechanics-data-plan.md). The stage 1 survey of all targets is complete. In the recount, of the 539 candidates of the [target ledger](stage1-targets.json), 510 have the 15 required items confirmed and 29 are out of scope; the 521 real variants (511 works) of the [per-item checks](stage1-checks.json) all have required items confirmed and the second read done; the typed records are 521 real and 1 fictional example. The final state reached, scope and limits are in [the stage 1 survey record](../mechanics-stage1.md), and the pilot on the first 3 works in [the pilot results](../../notes/history/mechanics-pilot.md). The history of the survey (work log) was moved to [archive/mechanics-stage1-log-2026-11-07.md](../../archive/mechanics-stage1-log-2026-11-07.md), and the former handoff document to [archive/mechanics-stage1-handoff-2026-11-07.md](../../archive/mechanics-stage1-handoff-2026-11-07.md).
+Structured records, checked by hand, following [the data plan](../mechanics-data-plan.md). The stage 1 survey of all targets is complete. In the recount, of the 539 candidates of the [target ledger](stage1-targets.json), 510 have the 15 required items confirmed and 29 are out of scope; the 521 real variants (511 works) of the [per-item checks](stage1-checks.json) all have required items confirmed and the second read done; the typed records are 521 real and 1 fictional example. The final state reached, scope and limits are in [the stage 1 survey record](../mechanics-stage1.md), and the pilot on the first 3 works in [the pilot results](../../notes/history/mechanics-pilot.md). The history of the survey (work log) was moved to `archive/mechanics-stage1-log-2026-11-07.md`, and the former handoff document to `archive/mechanics-stage1-handoff-2026-11-07.md`.
 
 ## Contents
 
@@ -76,7 +76,7 @@ The rules still valid were moved from "Points and checks when updating" in the f
 - Connect evidence claims to registered locations in the primary sources. Confirm that the JSON Pointer points at what is actually recorded. When sorting a misclassified state into a relation or input conversion, keep the old record's meaning and correction history, and fix the remaining references. Tell an effect's set and add apart, and do not double-count the same scoring as separate events in interaction and scoring.
 - Keep the Schema and vocabulary versions matched (the current one is the version in [vocabulary.json](vocabulary.json)). Do not add classification vocabulary on your own; if a change is needed, follow the plan and version control. Do not read pending classification or source-not-reached as confirmed. Promoting Markdown from draft to done is the author's decision, and is not automatic because the 15 items are confirmed.
 - When a record changes, update `record_sha256` and the slots' `record_ids`/`claim_ids` in the [per-item checks](stage1-checks.json), and keep the target status, `structured_followups` and related READMEs consistent. Do not rewrite the numbers of past records to match the present values.
-- Write a work log in one place only ("Work logs" in [CONVENTIONS.md](../../CONVENTIONS.md)). This page holds only conclusions and the current state.
+- Write a work log in one place only ("Work logs" in `CONVENTIONS.md`). This page holds only conclusions and the current state.
 
 ## The canonical working files and kept sources
 

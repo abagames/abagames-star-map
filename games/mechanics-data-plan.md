@@ -15,7 +15,7 @@ A design proposal that brings together the survey prompt the author presented an
 Extract inputs, actions, state changes, object relationships, resource conversions, scoring, progression and end conditions from primary sources, so that many games can be compared. Impressions, introductory articles and assessments of historical importance are not the purpose.
 
 - [The game list CSV](../sources/abagames_games.csv): keeps the existing information of titles, categories, links, images and display order.
-- [The chronology ledger](chronology.md): keeps the release, revision and estimated years and their evidence. The mechanics survey does not overwrite years without permission.
+- [The chronology ledger](chronology.csv): keeps the release, revision and estimated years and their evidence. The mechanics survey does not overwrite years without permission.
 - Mechanics JSON: records the structure of games and rules in separate files. Many columns are not added to the CSV.
 - [The viewer extension plan](../notes/history/atlas-plan-and-trials.md#aba-games-atlas-viewer-extension-plan): the specification of display and exploration built from the data above. The survey data can also be used for future questions beyond this viewer.
 

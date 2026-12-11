@@ -10,6 +10,7 @@ The entry point for agents working in this repository. The canonical sources are
   - `games/mechanics/`: the mechanics survey records (the Mechanics view)
 - The same files on the KB side are the record at the time of separation and are not synced from here automatically. Whether to bring changes back to the KB is the author's decision.
 - The KB pages (11) that old records cite as evidence are listed in [sources/kb-origin-paths.json](sources/kb-origin-paths.json), and the checks let only these 11 pass without a local file. New records cite files in this repository or URLs as evidence and are not added to this list.
+- A path written in code without a link in the Markdown (such as `BACKLOG.md` or `archive/...`) names a KB file or a working file that was not brought into this repository.
 - The numbers and paths in the records of `notes/history/` (trial reports, audits, changelog) are not rewritten to match the present state. A `work-star-map/X` there corresponds to today's `X`.
 
 ## Rules

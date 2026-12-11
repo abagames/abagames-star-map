@@ -8,7 +8,7 @@ status: draft
 
 # Game mechanics stage 1 survey record
 
-Following [the survey plan](mechanics-data-plan.md), a survey ledger was built to go through every game once, the main effects of the existing records were repaired, and the survey moved on to the unsurveyed works. **The stage 1 survey of all targets is complete.** All 508 target candidates (537 candidates minus 29 out of scope) have the 15 required items confirmed, and all 523 real variants recorded have had their second read. This means the required items of the adopted scope are confirmed; it does not include detailed numbers, rare exceptions, coverage of every enemy and stage, the Atlas projection, or the survey of causal relations, hardware affordances and derived patterns (these remain as separate steps). For the 4 works with no surviving material (PingPongDash, SPRINGING TREE, BOUNCY BALLS, ROBOT SWARM) the author's statements are the only basis and the implementation is unconfirmed; the 4 decompiled ActionScript works are settled with their (unverified) labels kept (the author's decision). The per-work survey notes and the history were moved to [archive/mechanics-stage1-log-2026-11-07.md](../archive/mechanics-stage1-log-2026-11-07.md) (with the counts of that time). The results of the pilot on the first 3 works stay in [their own record](../notes/history/mechanics-pilot.md).
+Following [the survey plan](mechanics-data-plan.md), a survey ledger was built to go through every game once, the main effects of the existing records were repaired, and the survey moved on to the unsurveyed works. **The stage 1 survey of all targets is complete.** All 508 target candidates (537 candidates minus 29 out of scope) have the 15 required items confirmed, and all 523 real variants recorded have had their second read. This means the required items of the adopted scope are confirmed; it does not include detailed numbers, rare exceptions, coverage of every enemy and stage, the Atlas projection, or the survey of causal relations, hardware affordances and derived patterns (these remain as separate steps). For the 4 works with no surviving material (PingPongDash, SPRINGING TREE, BOUNCY BALLS, ROBOT SWARM) the author's statements are the only basis and the implementation is unconfirmed; the 4 decompiled ActionScript works are settled with their (unverified) labels kept (the author's decision). The per-work survey notes and the history were moved to `archive/mechanics-stage1-log-2026-11-07.md` (with the counts of that time). The results of the pilot on the first 3 works stay in [their own record](../notes/history/mechanics-pilot.md).
 
 ## Final state reached
 
@@ -16,8 +16,8 @@ Following [the survey plan](mechanics-data-plan.md), a survey ledger was built t
 
 Values recounted from the canonical JSON. A candidate is not the same as a work, and is also distinct from the variant counts.
 
-- [Target ledger](mechanics/stage1-targets.json): 539 candidates. required_items_confirmed 510, out_of_scope 29. Incomplete, started and source-unreached: 0. From 537 candidates, catalog additions added 2 ([catalog](catalog.md)).
-- [Per-item checks](mechanics/stage1-checks.json): 521 real variants (511 works). All with required items confirmed, second read completed and profile eligible. 2 fewer than 523 variants. The breakdown of the change is in [the work log](../archive/mechanics-stage1-log-2026-11-07.md), but it has not been reconciled here.
+- [Target ledger](mechanics/stage1-targets.json): 539 candidates. required_items_confirmed 510, out_of_scope 29. Incomplete, started and source-unreached: 0. From 537 candidates, catalog additions added 2 ([catalog](../sources/abagames_games.csv)).
+- [Per-item checks](mechanics/stage1-checks.json): 521 real variants (511 works). All with required items confirmed, second read completed and profile eligible. 2 fewer than 523 variants. The breakdown of the change is in the work log (`archive/mechanics-stage1-log-2026-11-07.md`), but it has not been reconciled here.
 - Typed records: 521 real and 1 fictional example. The [source snapshot](../sources/mechanics-stage1-survey.md) has 527 routes and 2,566 sources.
 
 ### Record at completion
@@ -42,11 +42,11 @@ All 294 targets with a stored main.js have a first-read record of the complete u
 
 ## Remaining steps
 
-Detailed numbers, rare exceptions, coverage of every enemy and stage, and the survey of causal relations, hardware affordances and derived patterns have not been started, as separate steps ("Verification and coverage" in the [BACKLOG](../BACKLOG.md)). The Atlas generation and viewer are separate work following [the extension plan](../notes/history/atlas-plan-and-trials.md#aba-games-atlas-viewer-extension-plan). How to update the records, the checks and the canonical files are in [the mechanics records entry](mechanics/README.md).
+Detailed numbers, rare exceptions, coverage of every enemy and stage, and the survey of causal relations, hardware affordances and derived patterns have not been started, as separate steps ("Verification and coverage" in the `BACKLOG.md`). The Atlas generation and viewer are separate work following [the extension plan](../notes/history/atlas-plan-and-trials.md#aba-games-atlas-viewer-extension-plan). How to update the records, the checks and the canonical files are in [the mechanics records entry](mechanics/README.md).
 
 ## History
 
-- [archive/mechanics-stage1-log-2026-11-07.md](../archive/mechanics-stage1-log-2026-11-07.md): the per-work survey notes and history that were on this page, and the history that had piled up in the mechanics records entry.
-- [archive/mechanics-stage1-handoff-2026-11-07.md](../archive/mechanics-stage1-handoff-2026-11-07.md): the handoff document to another session.
-- [archive/backlog-progress-log-2026-11-05.md](../archive/backlog-progress-log-2026-11-05.md): the history of the same period that was in the BACKLOG.
-- [archive/mechanics-vocabulary-pass-2026-11-05.md](../archive/mechanics-vocabulary-pass-2026-11-05.md): the vocabulary pass.
+- `archive/mechanics-stage1-log-2026-11-07.md`: the per-work survey notes and history that were on this page, and the history that had piled up in the mechanics records entry.
+- `archive/mechanics-stage1-handoff-2026-11-07.md`: the handoff document to another session.
+- `archive/backlog-progress-log-2026-11-05.md`: the history of the same period that was in the BACKLOG.
+- `archive/mechanics-vocabulary-pass-2026-11-05.md`: the vocabulary pass.
