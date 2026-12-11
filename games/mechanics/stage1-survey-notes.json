@@ -528,7 +528,8 @@
     "supplement-narrative-triple-light",
     "catalog-8fba9ee433696021",
     "catalog-cce48e4d55a563f6",
-    "catalog-ff06ffdfa4b70b45"
+    "catalog-ff06ffdfa4b70b45",
+    "catalog-35bbd6ba487ed35d"
   ],
   "source_snapshot": "sources/mechanics-stage1-survey.json",
   "scope": "未着手525候補の資料経路・初期文書調査。共通profile確認と17セクションへの構造化は別の未完了作業。取得のみの行を読解済みと数えない。",
@@ -229688,6 +229689,389 @@
               "execution": "not_attempted",
               "remaining_work": [
                 "船・item・familyの個々の効果、乱数分布、稀な同tick、実行・戦略は後段"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target_id": "catalog-35bbd6ba487ed35d",
+      "reviewed_at": "2026-12-11",
+      "source_ids": [
+        "s-bb17919f441b3e340a7d",
+        "s-e2a0271bbfb6da917544",
+        "s-d087ecb66118680edb31",
+        "s-5f58fdfce94ea5c34b5b"
+      ],
+      "review_scope": "source_acquisition_only",
+      "observations": [],
+      "stage1_status": "started",
+      "required_slot_review": "not_completed",
+      "second_read": "not_completed",
+      "atlas_profile_status": "not_assessed",
+      "execution": "not_attempted",
+      "source_route_problems": [],
+      "remaining_work": [
+        "資料の取得・入口確認まで。8カテゴリ/15slotの主要効果の構造化と第二読は後続のreviewに記録。"
+      ],
+      "subsequent_reviews": [
+        {
+          "reviewed_at": "2026-12-11",
+          "review_scope": "complete_game_update_source_read",
+          "source_ids": [
+            "s-bb17919f441b3e340a7d",
+            "s-e2a0271bbfb6da917544"
+          ],
+          "observation_kind": "implemented",
+          "status": "explicit",
+          "scope": "固定commit 48d3526のdocs/ember-hawk/main.js（入力・自機・ショット・被弾・得点・run制御・難しさ・bossの部品・場所の仕掛けの主要関数）とlevels.jsの面の値を読解。面ごとの敵と仕掛けの個々、描画・音・保存・review道具・実行は範囲外。所見は同じ読解から作る型付き記録の項目を要約したもの。",
+          "required_slots": [
+            {
+              "name": "gameplay_mappings",
+              "status": "read_unstructured",
+              "observation": "run中は方向（矢印/WASD・画面のdrag・gamepadのd-padか左stick）で自機を動かすだけ。撃つ入力はない。CONTINUEの問いではYES/NOを選ぶ。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "functional_actions",
+              "status": "read_unstructured",
+              "observation": "移動と、1/18秒ごとに砲の上限の空きがあれば船の形（5方向の扇など）で撃つ自動の射撃。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "main_interactions",
+              "status": "read_unstructured",
+              "observation": "ショットは空と地上の敵に1ずつ当たり、倒すと点。敵は画面内で狙い・扇の弾を撃つ。弾か空の敵の体で1機失う。bossの部品を壊すと点と本体に90。bossは45秒で去る。氷・油井・森・変電所を壊すと上や周りの敵が沈み・焼け・消え、倍率がつく。地上の敵は画面の外へ去る。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "ongoing_relationships",
+              "status": "read_unstructured",
+              "observation": "部品はbossに付き、狙いの弾は撃った時の自機を狙う。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "same_instance_changes",
+              "status": "read_unstructured",
+              "observation": "隠れた砲は近づくと1.1秒の予告で現れて撃ち・撃たれる。倒れたbossは結果まで自機を撃たない。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "main_state_categories",
+              "status": "read_unstructured",
+              "observation": "得点、残機、次のextend、credits、自機の位置、無敵時間、画面上のショット数、敵のhp、画面に入ってからの時間、面の時刻、runの位置、難しさ、順、船。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "inputs_outputs_consumption",
+              "status": "read_unstructured",
+              "observation": "倒した敵→点、点→extendで1機、creditとそれまでの点→3機。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "space_and_persistence",
+              "status": "read_unstructured",
+              "observation": "240×320の画面にボクセルの地形を斜めから見る強制縦スクロール。場は左右に16px広い。壊れた地形と残骸は面の中で残る。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "time_and_timing",
+              "status": "read_unstructured",
+              "observation": "60tick/秒の実時間。連射1/18秒、後ろからの敵の予告0.8秒、隠れた砲1.1秒、撃たれて1秒後に復帰し2.5秒無敵、bossは45秒（最後の面は130秒）で去る。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "score_triggers",
+              "status": "read_unstructured",
+              "observation": "倒した敵・部品の種類の点×早さ×場所の倍率（10点単位）。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "score_modifiers",
+              "status": "read_unstructured",
+              "observation": "画面に入ってから基準時間の1倍以内×4、1.6倍×3、2.4倍×2、以降×1。氷で一度に沈めた数×1〜×4、油井×2、森の火×3。被弾で点は減らない。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "structure",
+              "status": "read_unstructured",
+              "observation": "7面のrun。通常は農地・雪原・密林・都市・砂漠・港・艦隊、REVERSEは逆順で最後に真のboss。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "advancement",
+              "status": "read_unstructured",
+              "observation": "面は決まった表で進み、bossを倒すか去ってから4秒か打ち切り時刻で次の面。7面目を終えるとALL CLEAR。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "difficulty",
+              "status": "read_unstructured",
+              "observation": "面の中で段1〜3に上がる。runの位置（通常は頻度0.55→1、REVERSEは速さ→1.55）、船、bossの係数を掛け合わせ、上下限あり。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            },
+            {
+              "name": "termination_and_penalties",
+              "status": "read_unstructured",
+              "observation": "0機でcreditsがあればCONTINUE（YESで3機・点0・extendが初めから）、なければGAME OVER。bossは時間内に倒せないと点なしで去る。",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-bb17919f441b3e340a7d",
+                  "location": "docs/ember-hawk/main.js:rules"
+                },
+                {
+                  "source_id": "s-e2a0271bbfb6da917544",
+                  "location": "docs/ember-hawk/levels.js:LEVELS"
+                }
+              ]
+            }
+          ],
+          "second_read": {
+            "status": "not_completed",
+            "scope": "型付き記録との必要slot第二読は後続のstructured_followupsに記録。"
+          },
+          "atlas_profile_status": "not_assessed",
+          "execution": "not_attempted",
+          "remaining_work": [
+            "型付き記録と採用Pointer/claimへ接続",
+            "原資料との必要slot第二読"
+          ],
+          "timing": {
+            "first_read_start_utc": null,
+            "first_read_end_utc": null,
+            "note_writing_start_utc": null,
+            "note_writing_end_utc": null
+          },
+          "structured_followups": [
+            {
+              "reviewed_at": "2026-12-11",
+              "review_scope": "stage1_core_typed_connection",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544",
+                "s-d087ecb66118680edb31",
+                "s-5f58fdfce94ea5c34b5b"
+              ],
+              "scope": "保存source主要15項目型接続。",
+              "structured_record_path": "games/mechanics/ember-hawk/web-de9a338c-standard.json",
+              "stage1_status": "required_items_incomplete",
+              "second_read": {
+                "status": "not_completed",
+                "scope": "原資料Pointer/role/残留照合は継続"
+              },
+              "atlas_profile_status": "incomplete",
+              "execution": "not_attempted",
+              "remaining_work": [
+                "全15slot原資料第二読"
+              ]
+            },
+            {
+              "reviewed_at": "2026-12-11",
+              "review_scope": "stage1_core_typed_second_read",
+              "source_ids": [
+                "s-bb17919f441b3e340a7d",
+                "s-e2a0271bbfb6da917544",
+                "s-d087ecb66118680edb31",
+                "s-5f58fdfce94ea5c34b5b"
+              ],
+              "scope": "保存source主要15項目全15slot第二読。",
+              "structured_record_path": "games/mechanics/ember-hawk/web-de9a338c-standard.json",
+              "stage1_status": "required_items_confirmed",
+              "second_read": {
+                "status": "completed",
+                "scope": "主要15項目Pointer/claim原資料照合"
+              },
+              "atlas_profile_status": "eligible",
+              "execution": "not_attempted",
+              "remaining_work": [
+                "面ごとの敵・boss・仕掛けの個々、乱数分布、実行・戦略は後段"
               ]
             }
           ]

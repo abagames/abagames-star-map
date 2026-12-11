@@ -141,3 +141,12 @@ actor・targetがともにnullの相互作用のうち、効果がentity 1つだ
 - **テスト**：検査、Python 3本、ブラウザ10本が通った。
 
 著者の判断（「2026で良い。同じで良い。auto aiming で良い」）で、公開年を2026年と確定し、年代台帳に`author_reported`の行を足した（推定の行は根拠の履歴として残す）。船・level・継続を1つのvariantにまとめること、`weapon:auto aiming`のタグも、そのままとした。
+
+## EMBER HAWKの追加
+
+著者の指示（「次に以下を同様に追加」）で、agentic-gamedev-gamesのボクセル縦スクロールシューティングEMBER HAWKを、SWATHと同じ手順で加えた。カタログではbrowserの先頭（SWATHの前）に置き、Mechanicsにも載せた。カタログのスナップショット日は2026-12-11。
+
+- **年代**：EMBER HAWKを加えたコミット（c4c9e96）の年から、公開年を2026年と推した（`inferred`）。著者は公開年を個別に述べていない。
+- **記録**：固定commit 48d3526の`docs/ember-hawk/main.js`（rulesの主要関数）と`levels.js`（7面の値）を読み、[記録](../../games/mechanics/ember-hawk/README.md)（`ember-hawk` / `web-de9a338c-standard`）を書いた。主要15項目を原資料との第二読で確認した。3つの船と、通常の順・REVERSEは、同じルールの設定として1つのvariantにした（調査者の案）。ショットは決まった扇で狙わないので、`weapon:auto aiming`のタグは付けていない。
+- **Atlasの変化**：523 variant・513作品。群の数と構成（h0.64は41、h0.73は54、h0.76は54）と確かさは変わらず、EMBER HAWKはどの群にも入らない。確かな群の名前は1つ変わった：h0.64のI'M FRONTLINE・DEADLY BALLS BOUNCE・pongpectorの群で、3つ目の語が`timing=frequency`から`score_modifier=risk`になった。似ている作品3本が変わったのは522中1（SWATHの1位にEMBER HAWKが入った）。EMBER HAWKから最も近いのはComraid（0.624）、次にBlasnake（0.638）、Noiz2sa（0.656）で、3本とも近い作品の閾値0.7より近い。
+- **テスト**：検査、Python 3本、ブラウザ10本が通った。
