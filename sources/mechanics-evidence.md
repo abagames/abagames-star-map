@@ -31,9 +31,9 @@ It uses the existing local Git clones and the fetched archives and pages. The co
 
 ```sh
 python3 scripts/collect-mechanics-evidence.py \
-  --paku-repo /home/cs8k/github/crisp-game-lib-11-games \
-  --cgl-repo /home/cs8k/github/crisp-game-lib \
-  --one-x111-repo /home/cs8k/github/1x111 \
+  --paku-repo <clone of abagames/crisp-game-lib-11-games> \
+  --cgl-repo <clone of abagames/crisp-game-lib> \
+  --one-x111-repo <clone of abagames/1x111> \
   --tf-archive /tmp/mechanics-tf0_21.zip \
   --rr-archive /tmp/mechanics-rrootage.tar.gz \
   --tf-page /tmp/mechanics-tf.html \
@@ -41,6 +41,6 @@ python3 scripts/collect-mechanics-evidence.py \
 cmp sources/mechanics-evidence.json /tmp/mechanics-evidence-reproduced.json
 ```
 
-In another environment, replace the local paths in the arguments. The Git clones must contain the commits above. Without the archives, fetch tf0_21.zip and `https://codeload.github.com/abagames/rrootage/tar.gz/1a4e316f0791b16492597f502426352bcacd1f89`. An HTTP page or a codeload recompression may change, so if an archive or page hash differs from the inputs, stop instead of regenerating it as the same snapshot. A fetch on another day makes a new snapshot.
+Replace the `<clone of ...>` arguments with the paths of local clones. The Git clones must contain the commits above. Without the archives, fetch tf0_21.zip and `https://codeload.github.com/abagames/rrootage/tar.gz/1a4e316f0791b16492597f502426352bcacd1f89`. An HTTP page or a codeload recompression may change, so if an archive or page hash differs from the inputs, stop instead of regenerating it as the same snapshot. A fetch on another day makes a new snapshot.
 
 Even after the temporary inputs are gone, the original text can be restored from the base64 of the stored files. `python3 scripts/check-game-mechanics.py` re-verifies every file hash. Verifying the snapshot alone is distinct from re-collecting from the external inputs and comparing.
