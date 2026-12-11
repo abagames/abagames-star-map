@@ -35,6 +35,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 - `index.html`、`style.css`、`app.js`、`mechanics.js`：依存のないブラウザ実装。`mechanics.js` はMechanicsデータの読込と検証、色、tokenの表記。
 - `scripts/build-data.py`：元CSVを読み、安定したIDとソースハッシュを付けてJSONを生成。
+- `scripts/update.py`、`scripts/sync-ledgers.py`：カタログの更新から星図データまでの処理と、台帳の同期（「CSV更新後のワークフロー」）。
 - `data/works.json`：2026-08-15の原カタログに、指定9作品と指定5作品を追加した527行。元の文字列とURLを保持。
 - `scripts/build-atlas.py`、`scripts/build-atlas-layout.py`、`scripts/build-atlas-clusters.py`、`tests/atlas-build.py`、`data/atlas/`：Mechanicsの生成器（射影は`uv`で版を固定して実行）・検査・生成物。
 - `scripts/analyze-atlas.py`（試行1の集計）、`scripts/audit-omissions.py`（見落としの点検。著者のタグのリポジトリを手元に取得して実行）、`scripts/audit-pair-candidates.py`（近さを点検する組の候補）：点検用の集計。
@@ -98,7 +99,7 @@ node scripts/build-colors.cjs
 python3 scripts/update.py --snapshot YYYY-MM-DD
 ```
 
-更新処理は、一時HTTPサーバーの起動 → CSVからデータ生成 → 代表色の更新 → ID・URL・ハッシュの照合 → JavaScript構文確認までを行います。既存の閲覧サーバーとポートは競合しません。終了後に星図を再読み込みしてください。失敗時は生成JSONを更新前へ戻します。同時更新は拒否します。
+更新処理は、台帳の同期 → 一時HTTPサーバーの起動 → CSVからデータ生成 → 代表色の更新 → ID・URL・ハッシュの照合 → JavaScript構文確認までを行います。既存の閲覧サーバーとポートは競合しません。終了後に星図を再読み込みしてください。失敗時は生成JSONと台帳を更新前へ戻します。同時更新は拒否します。
 
 色生成にはcurl・Node・PlaywrightとChromiumが必要です。この環境では、導入済みPlaywrightを指定して実行できます。
 
@@ -110,6 +111,8 @@ STAR_MAP_PLAYWRIGHT=/home/cs8k/github/agentic-gamedev-games/node_modules/playwri
 収集日は実行日・公開日ではなく、そのCSVを取得した日を指定します。作品数、分類数、Helpの件数、画面の収録日はデータから更新されます。新分類は既存星群の外側へ自動配置します。追加・削除で分類内の配置は変わる場合があります。
 
 同じIDと画像URLの色は再利用し、削除された項目の色は取り除きます。画像URLを変えずに画像の内容だけ更新した場合は `--refresh-colors` を指定すると全画像を再取得・分析します。失敗した色だけ再試行する場合は `--retry-unavailable` を指定します。画像取得の失敗は灰色として記録し、CSVの形式エラーやブラウザ起動失敗とは区別します。
+
+台帳の同期（`scripts/sync-ledgers.py`）は、カタログに加わった作品について、年代台帳に年が未確認の行を、メカニクスの対象台帳に未着手の候補を足し、配置CSVと台帳のハッシュ・行番号を更新します。作品の削除や題名・リンクの変更は「decide:」として報告するだけで、台帳は書き換えません。年を決める作業とメカニクスの調査は、[AGENTS.md](AGENTS.md)の「作品を追加する」の手順で別に行います。
 
 この処理は星図の派生データを更新します。公開先への配信は別の作業です（KBの `games/catalog.md` など、KB側のページはもう更新しません）。
 

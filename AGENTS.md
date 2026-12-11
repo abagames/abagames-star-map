@@ -25,7 +25,7 @@
 
   エージェントは案と根拠を示し、決めない。
 - **variantの規則**（著者）：難度だけが違う設定はvariantにしない。1つのvariantの設定状態として記録する。終了条件・行動・入力などのルールが違うときだけ分ける。
-- 正本のJSON（`stage1-*.json`、`registry.json`、記録）は手で直接直す。作業用の一時スクリプトの出力を正本として再実行しない。JSONは `json.dumps(data, ensure_ascii=False, indent=2) + '\n'` の形式を保つ。
+- 正本のJSON（`stage1-*.json`、`registry.json`、記録）は手で直接直す。作業用の一時スクリプトの出力を正本として再実行しない。例外は `scripts/sync-ledgers.py` で、カタログに合わせた台帳の行の追加・照合値（ハッシュ、行番号、読み直した記録の `record_ids`）の更新だけを行う。JSONは `json.dumps(data, ensure_ascii=False, indent=2) + '\n'` の形式を保つ。
 - 著者に頼まれない限り、push・公開・タグ付けはしない。
 - **Markdownに日付を書かない**（著者の方針）：作業日、判断の日付、`updated:` を書かない。いつ変えたかはgitの履歴に残る。ゲームの公開年、資料の日付、カタログのスナップショット日（`--snapshot`）は書いてよい。年代台帳（CSV）や記録（JSON）の日付の欄は、これまでどおり埋める。
 
@@ -48,7 +48,9 @@ python3 scripts/check-game-chronology.py
 python3 scripts/check-stage1-survey.py
 python3 scripts/check-game-mechanics.py --self-test
 python3 scripts/check-stage1-research.py --self-test
+python3 scripts/sync-ledgers.py   # 書き込まずに照合する。「in step」以外なら対処する
 python3 tests/data-update.py
+python3 tests/ledger-sync.py
 python3 tests/atlas-build.py
 # 下はHTTPサーバーを同じシェルで起動してから実行する
 for t in tests/*.cjs; do node "$t" || echo "FAIL $t"; done
@@ -57,6 +59,14 @@ for t in tests/*.cjs; do node "$t" || echo "FAIL $t"; done
 ## 作品を追加する
 
 新しいゲームを1つ加える手順。複数を加えるときも、作品ごとに1〜3を済ませてから4〜6を1回だけ行う。
+
+カタログに行を足して `update.py` を実行すれば、Categories・Timelineには出る。台帳の決まった更新は `scripts/sync-ledgers.py` が行う（`update.py` から呼ばれる）。
+
+- 年代台帳に、年が未確認の行を足す。
+- 対象台帳に未着手の候補と追加の履歴を足す。
+- 配置CSV、台帳の行番号、`seed_files` のハッシュを更新する。
+
+作品の削除、題名・リンクの変更（work IDが変わる）は、報告するだけで書き換えない（「decide:」の行）。どう扱うかは著者に確かめる。
 
 ### 1. カタログ
 
@@ -67,39 +77,38 @@ for t in tests/*.cjs; do node "$t" || echo "FAIL $t"; done
    - 並び順は上流に合わせる。
 3. work IDは `sha256(title + "\0" + link_url)` の先頭16桁。題名かリンクを変えるとIDが変わる。
 
-### 2. 年代
-
-1. `games/chronology.csv` に、その作品の行を加える。追加したPARALLAXIAなどの行が手本になる。
-   - `record_id` は `<work_id>:<出来事>`。
-   - `catalog_member` は `true`。
-   - 根拠は `source_url` に書く（ソースを追加したコミットなど）。
-   - `kb_path` と `kb_status` は空にする。
-   - コミット日から推した年は `certainty=inferred` とし、`basis` に `(inferred)` を書く。著者が年を述べたときは、日付と原文を添えて `author_reported` の行を別に加える。推定の行は根拠の履歴として残す。
-2. 配置CSVを作り直す。
-
-   ```sh
-   python3 scripts/export-game-chronology-placement.py --output sources/game-chronology-placement.csv
-   python3 scripts/check-game-chronology.py
-   ```
-
-### 3. 星図データと色
+### 2. 星図データと色
 
 ```sh
 python3 scripts/update.py --snapshot YYYY-MM-DD   # YYYY-MM-DD はカタログを更新した日
 ```
 
-- `data/works.json` と `data/colors.json` が更新される。
+- `sync-ledgers.py` で台帳をそろえてから、`data/works.json` と `data/colors.json` を作る。失敗したら、台帳も含めて元に戻す。
 - 画像の取得にネットワークが要る。
-- この時点で、Categories・Timelineに新しい作品が出る。Mechanicsには、調査済みでない作品として出る。
+- この時点で、Categories・Timelineに新しい作品が出る（年は未確認）。Mechanicsには、調査済みでない作品として出る。
+
+### 3. 年代
+
+1. 自動で足された行（`<work_id>:release`、`certainty=unknown`）は残し、根拠のある年の行を別に加える。追加したPARALLAXIAなどの行が手本になる。
+   - `record_id` は `<work_id>:<出来事>`。
+   - `catalog_member` は `true`。
+   - 根拠は `source_url` に書く（ソースを追加したコミットなど）。
+   - `kb_path` と `kb_status` は空にする。
+   - コミット日から推した年は `certainty=inferred` とし、`basis` に `(inferred)` を書く。著者が年を述べたときは、原文を添えて `author_reported` の行を別に加える。推定の行は根拠の履歴として残す。
+   - 資料から年が分からなければ、行を足さずに著者に確かめる。
+2. 台帳と星図データを作り直す。
+
+   ```sh
+   python3 scripts/sync-ledgers.py --write
+   python3 scripts/check-game-chronology.py
+   python3 scripts/build-data.py --snapshot YYYY-MM-DD
+   ```
 
 ### 4. メカニクス調査（Mechanicsビューに載せる場合）
 
 調査範囲は [第1段階・Atlas共通チェック表](games/mechanics-data-plan.md#第1段階atlas共通チェック表) の15項目。手順は同じ文書の「調査手順」に従う。手本には最近の記録 [PARALLAXIA](games/mechanics/parallaxia/README.md) を使い、`parallaxia` / `catalog-cce48e4d55a563f6` で各ファイルを検索すると、同じ形の項目が見つかる。
 
-1. **対象台帳** `games/mechanics/stage1-targets.json`：
-   - `candidates` に `target_id: "catalog-<work_id>"` の項目を加える。最初は `stage1_status: "started"`。
-   - `addition_history` に、日付・作業・理由・`target_ids` を加える。
-   - カタログと配置CSVを変えたので、`seed_files` の2つの `sha256` を新しい値にする。
+1. **対象台帳** `games/mechanics/stage1-targets.json`：`sync-ledgers.py` が足した候補（`target_id: "catalog-<work_id>"`、`not_started`）の `stage1_status` を `started` にする。
 2. **資料の保存**：ゲームのリポジトリをローカルにクローンし、記録の根拠にするファイルを固定コミットで保存する。
 
    ```sh
@@ -121,8 +130,14 @@ python3 scripts/update.py --snapshot YYYY-MM-DD   # YYYY-MM-DD はカタログ�
    - `registry.json` の `works` に、作品・variant・`catalog_work_ids`・同一性の根拠を加える。
    - 語彙は `vocabulary.json` の現行版だけを使う。足りない分類があれば、作業を止めて著者に提案する。
 5. **項目別チェック** `games/mechanics/stage1-checks.json`：
-   - `variants` に、`record_path`・`record_sha256`・8カテゴリ15 slotの採用Pointer・`record_ids`・`claim_ids`・第二読を書く。
-   - 記録を直したら、`record_sha256` とslotの `record_ids` を必ず更新する。`record_ids` が欠けると、検査は通るのにAtlasがそのvariantを `check_selection_mismatch` として落とす。
+   - `variants` に、`record_path`・8カテゴリ15 slotの採用Pointer・`record_ids`・`claim_ids`・第二読を書く。
+   - 記録を書いた後や直した後は、原資料と読み比べてから、照合値を更新する。`record_sha256` と、slotの `record_ids` が記録の項目と合うように書き直される。
+
+     ```sh
+     python3 scripts/sync-ledgers.py --write --reviewed games/mechanics/<game_id>/<variant_id>.json
+     ```
+
+   - `--reviewed` を付けない限り、変わった記録は「decide:」として報告されるだけで、照合値は変わらない。`record_ids` が記録と食い違うと、Atlasはそのvariantを `check_selection_mismatch` として落とす。`check-stage1-research.py` もこれを検出する。
    - role_transitionsの除外は行番号で指定されているので、記録の行は末尾に足す。
 6. **台帳の更新**：原資料との第二読を終えたら、対象の `stage1_status` を `required_items_confirmed` にし、`record_paths` と `stop_reason`（確認した範囲と残した範囲）を書く。
 7. 検査の4本を通す。
@@ -140,7 +155,7 @@ READMEの「Mechanicsのデータ生成」の3コマンドを順に実行し、`
 
 ### 6. テストと記録
 
-- テストに書かれた件数を直す。カタログの件数（今は527）とvariantの件数（今は521）は別の数なので、一括で置換しない。
+- テストの件数は、データから読む（`tests/expected.cjs`）ので直さない。
 - 全テストを通す。
 - [docs/history/changelog.md](docs/history/changelog.md) の末尾に節を足し、次を書く。
   - 何を加えたか

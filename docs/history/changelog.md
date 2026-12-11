@@ -118,3 +118,15 @@ actor・targetがともにnullの相互作用のうち、効果がentity 1つだ
 続けて、著者の判断でFROM FOUR SIDESにタグを足し、FROM TWO SIDESの記録の書き方を揃えた。2作は0.640から0.408になり、互いの1位になった。似ている作品3本が変わったのは521中10。経過は[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)。
 
 続けて、近さの点検の試行で出た3件を原資料で確かめ、Noiz2の2記録の星の仕組みの書き方をNoiz2saに揃え、WIPE BLADEの目的にreverse_stateを加えた（RPSは著者のタグどおりで変えない）。Noiz2—Noiz2saは0.742から0.613、WIPE BLADEの1位はWIPER（0.672）になった。似ている作品3本が変わったのは521中7。経過は[見落としの点検](atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)。
+
+## 作品の追加と台帳の同期
+
+カタログに作品を足すたびに手で直していた台帳を、`scripts/sync-ledgers.py` がそろえるようにした。`update.py` は、データを作る前にこれを呼ぶ。
+
+- **カタログに加わった作品**：年代台帳に年が未確認の行（`certainty=unknown`、年は著者が決める）を、対象台帳に未着手（`not_started`）の候補と追加の履歴を足す。配置CSV、台帳の「data row」の行番号、`seed_files` のハッシュを更新する。
+- **カタログから消えた作品、題名・リンクが変わった作品**：「decide:」として報告するだけで、台帳は書き換えない。
+- **変わった記録**：照合値（`record_sha256`、slotの `record_ids`）は、`--reviewed` で読み直したと示した記録だけを更新する。それ以外は報告する。`check-stage1-research.py` は、`record_ids` と記録の項目の食い違いも検出するようになった（これまではAtlasがそのvariantを黙って落としていた）。
+
+ブラウザテストの件数（作品数、カテゴリ数、`play` の数、variant数）は、`tests/expected.cjs` がデータから読む。年が未確認の作品と、Atlasを作った後に加わった作品も、テストで扱えるようにした。
+
+作業用のコピーで、カタログに1行足して `update.py` を実行した。年代台帳・対象台帳・配置CSVの差分はそれぞれ追加の行だけで、検査と全ブラウザテストが通った。台帳の同期は `tests/ledger-sync.py` で確かめる（追加、削除の報告、記録の変更の報告と更新）。

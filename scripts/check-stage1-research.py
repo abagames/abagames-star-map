@@ -102,6 +102,11 @@ def check(ledger, checks):
             assert status in {'confirmed', 'known_absent', 'incomplete', 'not_reviewed'}, 'wrong slot status'
             assert slot['scope'] and slot['reason'] and slot['selection'], 'missing scope/selection'
             values = [pointer(record, p) for p in slot['selection']]
+            # The Atlas drops a variant whose listed record_ids differ from the selected items
+            # (check_selection_mismatch); catch it here. An empty record_ids lists nothing and is not compared.
+            items = values[0] if len(values) == 1 else None
+            if slot['record_ids'] and isinstance(items, list) and all(isinstance(x, dict) and 'id' in x for x in items):
+                assert set(slot['record_ids']) == {x['id'] for x in items}, 'record_ids differ from the record'
             for eid in slot['claim_ids']:
                 assert eid in claims, 'dangling claim'
                 assert any(p == t or p.startswith(t + '/') or t.startswith(p + '/')
@@ -144,6 +149,7 @@ def main():
             lambda l, d: slot(d).update(claim_ids=['missing']),
             lambda l, d: slot(d).update(status='not_reviewed'),
             lambda l, d: d['variants'][0]['groups'].pop(),
+            lambda l, d: next(s for g in d['variants'][0]['groups'] for s in g['slots'] if s['record_ids'])['record_ids'].append('missing-item'),
         ]
         for mutate in mutations:
             a, b = copy.deepcopy(ledger), copy.deepcopy(reviews)

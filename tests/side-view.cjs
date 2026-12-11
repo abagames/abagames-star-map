@@ -1,16 +1,17 @@
 const assert=require('node:assert/strict');
+const E=require('./expected.cjs');
 const {chromium}=require(process.env.STAR_MAP_PLAYWRIGHT||'playwright');
 (async()=>{
  const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  // Test the local interface without sending screenshot requests to external sites.
  await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
- await page.goto('http://127.0.0.1:8765/');await page.waitForFunction(()=>window.starMap?.count===527);
- const original=await page.evaluate(()=>window.starMap.positions),dates=await page.evaluate(()=>window.starMap.dates);assert.ok(dates.every(d=>d.date_start));
+ await page.goto('http://127.0.0.1:8765/');await page.waitForFunction(n=>window.starMap?.count===n,E.entries);
+ const original=await page.evaluate(()=>window.starMap.positions),dates=await page.evaluate(()=>window.starMap.dates);assert.ok(dates.every(d=>d.date_start||d.placement_basis==='unknown'),'every entry has a date or is marked unknown (a work just added to the catalog)');
  await page.locator('#projection').click();await page.waitForFunction(()=>window.starMap.sideMode&&!window.starMap.transitioning);const side=await page.evaluate(()=>window.starMap.positions);
  const groupOrder=points=>{const means=new Map();for(const p of points){const value=means.get(p.group)||{sum:0,count:0};value.sum+=p.y+14.5;value.count++;means.set(p.group,value);}return [...means].sort((a,b)=>a[1].sum/a[1].count-b[1].sum/b[1].count||a[0].localeCompare(b[0])).map(([key])=>key);};
  assert.deepEqual(groupOrder(side),groupOrder(original));
  const byId=new Map(dates.map(d=>[d.id,d]));for(let i=0;i<side.length;i++)for(let j=i+1;j<side.length;j++){
-  const a=side[i],b=side[j],ya=+byId.get(a.id).date_start.slice(0,4),yb=+byId.get(b.id).date_start.slice(0,4);assert.ok(Math.abs((a.x-b.x)-(ya-yb)*150)<=80);if(ya!==yb)assert.equal(Math.sign(a.x-b.x),Math.sign(ya-yb));if(a.group===b.group)assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=39.99);
+  const a=side[i],b=side[j],da=byId.get(a.id).date_start,db=byId.get(b.id).date_start,ya=+da?.slice(0,4),yb=+db?.slice(0,4);if(da&&db){assert.ok(Math.abs((a.x-b.x)-(ya-yb)*150)<=80);if(ya!==yb)assert.equal(Math.sign(a.x-b.x),Math.sign(ya-yb));}if(a.group===b.group)assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=39.99);
  }
  await page.keyboard.press('0');await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  const labelCheck=await page.evaluate(()=>{const positions=window.starMap.positions,camera=window.starMap.camera,scale=window.starMap.scale;return [...document.querySelectorAll('.region')].filter(b=>!b.hidden).map(b=>{const group=b.firstChild.textContent.trim();const names={WINDOWS:'windows','ONE BUTTON':'one_button',BROWSER:'browser',FLASH:'flash',MISC:'misc',PALM:'palm','P/ECE':'piece',JAVA:'java',iAPPLI:'i_appli',WONDERWITCH:'wonder_witch',PETITCOM:'petitcom','PC-98':'pc_98',UNITY:'unity','POCKET COSMO':'pocket_cosmo',RUPUTER:'ruputer',ZAURUS:'zaurus','PC-6001':'pc_60'};const stars=positions.filter(p=>p.group===names[group]);const mean=stars.reduce((sum,p)=>sum+p.y+14.5,0)/stars.length*scale+camera.y;const box=b.getBoundingClientRect(),canvas=document.querySelector('#map').getBoundingClientRect();return {mean,target:+b.dataset.meanY,display:+b.dataset.displayY,center:box.y+box.height/2-canvas.y,height:box.height};});});
@@ -19,7 +20,7 @@ const {chromium}=require(process.env.STAR_MAP_PLAYWRIGHT||'playwright');
  await page.screenshot({path:'tests/side-overview.png'});
  await page.keyboard.press('/');await page.locator('#query').fill('BulletML');await page.locator('#results button').click();await page.waitForFunction(()=>!window.starMap.transitioning);assert.match(await page.locator('#detail-date').textContent(),/2001.*Revised edition/);await page.locator('#close').click();await page.waitForFunction(()=>!window.starMap.transitioning);await page.keyboard.press('/');await page.locator('#query').fill('');await page.keyboard.press('Escape');
  await page.keyboard.press('c');await page.waitForFunction(()=>!window.starMap.transitioning);assert.deepEqual(await page.evaluate(()=>window.starMap.positions),original);await page.keyboard.press('t');await page.waitForFunction(()=>!window.starMap.transitioning);assert.deepEqual(await page.evaluate(()=>window.starMap.positions),side);
- await page.keyboard.press('/');await page.locator('#query').fill('');assert.equal(await page.locator('#results button').count(),527);await page.keyboard.press('Escape');assert.equal(await page.locator('#time-key').isVisible(),true);
+ await page.keyboard.press('/');await page.locator('#query').fill('');assert.equal(await page.locator('#results button').count(),E.entries);await page.keyboard.press('Escape');assert.equal(await page.locator('#time-key').isVisible(),true);
  for(const [width,height]of [[390,844],[320,568]]){await page.setViewportSize({width,height});await page.keyboard.press('0');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.locator('#about-open').click();assert.ok(await page.locator('#about').evaluate(e=>e.scrollHeight<=e.clientHeight));await page.keyboard.press('Escape');if(width===390)await page.screenshot({path:'tests/side-mobile.png'});}
  await page.setViewportSize({width:1440,height:1000});await page.keyboard.press('/');await page.locator('#query').fill('BulletML');await page.locator('#results button').click();await page.waitForFunction(()=>!window.starMap.transitioning);
  const capture=()=>page.evaluate(()=>{const id=new URLSearchParams(location.hash.slice(1)).get('work'),w=window.starMap.positions.find(w=>w.id===id),c=window.starMap.camera;return {scale:window.starMap.scale,x:(w.x+14.5)*window.starMap.scale+c.x,y:(w.y+14.5)*window.starMap.scale+c.y,worldX:w.x,worldY:w.y};});
@@ -29,5 +30,5 @@ const {chromium}=require(process.env.STAR_MAP_PLAYWRIGHT||'playwright');
  // Reverse while in flight: continuous movement and no stale animation endpoint.
  await other();await page.waitForFunction(()=>!window.starMap.transitioning);const returned=await capture();assert.equal(returned.scale,before.scale);assert.ok(Math.hypot(returned.x-before.x,returned.y-before.y)<.01);assert.ok(Math.hypot(returned.worldX-before.worldX,returned.worldY-before.worldY)<.01);
  await page.emulateMedia({reducedMotion:'reduce'});await other();assert.equal(await page.evaluate(()=>window.starMap.transitioning),false);const reduced=await capture();assert.equal(reduced.scale,before.scale);assert.ok(Math.hypot(reduced.x-before.x,reduced.y-before.y)<.01);
- assert.deepEqual(errors,[]);await browser.close();console.log('PASS: 527 dates, chronological x positions, spacing, reversible layout, detail annotations, list, mobile, no errors');
+ assert.deepEqual(errors,[]);await browser.close();console.log(`PASS: ${E.entries} dates, chronological x positions, spacing, reversible layout, detail annotations, list, mobile, no errors`);
 })().catch(e=>{console.error(e);process.exit(1)});

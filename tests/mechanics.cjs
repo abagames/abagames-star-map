@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict');
+const E=require('./expected.cjs');
 const {chromium}=require(process.env.STAR_MAP_PLAYWRIGHT||'playwright');
 const base='http://127.0.0.1:8765/';
 (async()=>{
@@ -6,7 +7,7 @@ const base='http://127.0.0.1:8765/';
  const settle=()=>page.waitForFunction(()=>!window.starMap.transitioning);
  const search=async q=>{await page.keyboard.press('/');await page.locator('#query').fill(q);await page.locator('#results button').first().click();await settle();};
  const clearSearch=async()=>{await page.keyboard.press('/');await page.locator('#query').fill('');await page.keyboard.press('Escape');};
- await page.goto(base);await page.waitForFunction(()=>window.starMap?.count===527);
+ await page.goto(base);await page.waitForFunction(n=>window.starMap?.count===n,E.entries);
  assert.equal(await page.evaluate(()=>window.starMap.atlasReady),false,'mechanics data must load only on first use');
  // The three views are peers: exactly one is pressed, and pressing it again changes nothing.
  const pressed=()=>page.evaluate(()=>[...document.querySelectorAll('.views button')].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.id));
@@ -16,12 +17,12 @@ const base='http://127.0.0.1:8765/';
  // Categories → Mechanics animates the catalog points into the surveyed variants: one-to-one moves, several
  // variants split from one entry, entries outside the survey fade out, works outside the catalog fade in.
  {const crossPage=await browser.newPage({viewport:{width:1440,height:1000}});const crossErrors=[];crossPage.on('pageerror',e=>crossErrors.push(e.message));
-  await crossPage.goto(base);await crossPage.waitForFunction(()=>window.starMap?.count===527);
+  await crossPage.goto(base);await crossPage.waitForFunction(n=>window.starMap?.count===n,E.entries);
   await crossPage.keyboard.press('m');await crossPage.waitForFunction(()=>window.starMap.crossing);
   const vd=JSON.parse(await (await crossPage.request.get(base+'data/atlas/variants.json')).text());
   const compared=Object.values(vd.catalog_coverage).filter(c=>c.status==='compared');
   assert.deepEqual(await crossPage.evaluate(()=>window.starMap.crossSummary),{moves:compared.reduce((n,c)=>n+c.variant_ids.length,0),sources:compared.length,
-   fadeOut:Object.values(vd.catalog_coverage).filter(c=>c.status!=='compared').length,fadeIn:vd.variants.filter(v=>!v.catalog_work_ids.length).length});
+   fadeOut:E.entries-compared.length,fadeIn:vd.variants.filter(v=>!v.catalog_work_ids.length).length});
   await crossPage.waitForFunction(()=>!window.starMap.transitioning);assert.equal(await crossPage.evaluate(()=>window.starMap.view),'mechanics');
   await crossPage.keyboard.press('c');await crossPage.waitForFunction(()=>window.starMap.crossing);await crossPage.waitForFunction(()=>!window.starMap.transitioning);
   // A view change during the motion settles the old one first.
@@ -105,11 +106,11 @@ const base='http://127.0.0.1:8765/';
  // The Find panel is the list (List view merged 2026-11-05). In Mechanics it sorts by a measure, highest first,
  // showing each value; Default keeps the original order. It follows the view and returns after a detail closes.
  await page.keyboard.press('/');await page.locator('#query').fill('');assert.equal(await page.locator('#sort-pick').isVisible(),true);
- const rowCount=await page.locator('#results button').count();assert.ok(rowCount>=521,'every variant (and entries outside the survey) is listed');
+ const rowCount=await page.locator('#results button').count();assert.ok(rowCount>=E.variants,'every variant (and entries outside the survey) is listed');
  const defaultFirst=await page.locator('#results button span').first().textContent();
  await page.locator('#list-sort').selectOption('role_swaps');assert.match(await page.locator('#results-count').textContent(),/by Role swaps, highest first/);
  const swaps=Object.values(layouts.variants).map(v=>v.axes.role_swaps.value);assert.match(await page.locator('#results button').first().textContent(),new RegExp('Role swaps: '+Math.max(...swaps)));
- const measureTexts=await page.locator('#results small.measure').allTextContents();const nums=measureTexts.map(t=>+t.split(': ')[1]);assert.equal(nums.length,521);assert.deepEqual(nums,[...nums].sort((a,b)=>b-a),'sorted highest first');
+ const measureTexts=await page.locator('#results small.measure').allTextContents();const nums=measureTexts.map(t=>+t.split(': ')[1]);assert.equal(nums.length,E.variants);assert.deepEqual(nums,[...nums].sort((a,b)=>b-a),'sorted highest first');
  assert.equal(nums.filter(n=>n>0).length,swaps.filter(n=>n>0).length);
  // Discrete input is split by Signal variety: the most varied discrete game reads "several kinds" in the status.
  await page.locator('#list-sort').selectOption('signal_variety');await page.locator('#results button').first().focus();assert.match(await page.locator('#count').textContent(),/Input: (Discrete, several kinds|Mixed)/);
@@ -118,7 +119,7 @@ const base='http://127.0.0.1:8765/';
  assert.equal(await page.evaluate(()=>document.activeElement===document.querySelector('#results button')),true,'focus returns to the chosen row');
  await page.locator('#list-sort').selectOption('default');assert.equal(await page.locator('#results button span').first().textContent(),defaultFirst);assert.equal(await page.locator('#results small.measure').count(),0);
  // The list follows the view: Categories lists the catalog, without the sort.
- await page.locator('#categories').click();await settle();assert.equal(await page.locator('#search-panel').isVisible(),true);assert.equal(await page.locator('#results button').count(),527);assert.equal(await page.locator('#sort-pick').isVisible(),false);
+ await page.locator('#categories').click();await settle();assert.equal(await page.locator('#search-panel').isVisible(),true);assert.equal(await page.locator('#results button').count(),E.entries);assert.equal(await page.locator('#sort-pick').isVisible(),false);
  await page.locator('#mechanics').click();await settle();await page.keyboard.press('Escape');assert.equal(await page.locator('#search-panel').isVisible(),false);
 
  // Deep link to a variant.
@@ -133,12 +134,12 @@ const base='http://127.0.0.1:8765/';
  // Groups (trial 3 decisions): coarse names at the overview, finer when zoomed, only stable groups named.
  const groups=await browser.newPage({viewport:{width:1440,height:1000}});const groupErrors=[];groups.on('pageerror',e=>groupErrors.push(e.message));
  const gsettle=()=>groups.waitForFunction(()=>!window.starMap.transitioning);
- await groups.goto(base);await groups.waitForFunction(()=>window.starMap?.count===527);
+ await groups.goto(base);await groups.waitForFunction(n=>window.starMap?.count===n,E.entries);
  // Group is no longer a colour (author 2026-11-05); a measure colour chosen in Categories loads the Mechanics data on demand.
  assert.equal(await groups.locator('#color-mode option[value="group"]').count(),0);assert.equal(await groups.locator('#color-mode option[value="none"]').count(),0);
  assert.deepEqual(await groups.locator('#color-mode option').evaluateAll(o=>o.map(x=>x.value)),['image','year','platform','input','automation','isolation']);
  await groups.locator('#color-mode').selectOption('automation');await groups.waitForFunction(()=>window.starMap.atlasReady&&window.starMap.colorMode==='automation');
- assert.match(await groups.locator('#legend').textContent(),/Automation.*variants differ.*not compared/);assert.match(await groups.locator('#count').textContent(),/527 entries/,'status returns after loading');await groups.locator('#color-mode').selectOption('year');
+ assert.match(await groups.locator('#legend').textContent(),/Automation.*variants differ.*not compared/);assert.match(await groups.locator('#count').textContent(),new RegExp(`${E.entries} entries`),'status returns after loading');await groups.locator('#color-mode').selectOption('year');
  await groups.keyboard.press('m');await groups.waitForFunction(()=>window.starMap.view==='mechanics');await gsettle();await groups.waitForTimeout(100);
  const clusterDoc=JSON.parse(await (await groups.request.get(base+'data/atlas/clusters.json')).text());
  const stable=new Set(clusterDoc.levels.flatMap(l=>l.clusters.filter(c=>c.stability.stable).map(c=>c.id)));
@@ -176,7 +177,7 @@ const base='http://127.0.0.1:8765/';
  const feats=JSON.parse(await (await groups.request.get(base+'data/atlas/features.json')).text()).variants;
  const holders=Object.values(feats).filter(f=>Object.values(f.categories).some(c=>token in c)).length;
  await groups.locator('#mech .nearest .token').first().focus();await groups.waitForFunction(()=>window.starMap.highlightCount!==null);
- assert.equal(await groups.evaluate(()=>window.starMap.highlightCount),holders);assert.match(await groups.locator('#count').textContent(),new RegExp(`${holders} of 521`));
+ assert.equal(await groups.evaluate(()=>window.starMap.highlightCount),holders);assert.match(await groups.locator('#count').textContent(),new RegExp(`${holders} of ${E.variants}`));
  await groups.locator('#close').focus();await groups.waitForFunction(()=>window.starMap.highlightCount===null);
  // PAKU PAKU's shown groups follow clusters.json (only stable groups are shown, smallest first).
  {const cl=JSON.parse(await (await groups.request.get(base+'data/atlas/clusters.json')).text());const sizes=cl.levels.flatMap(l=>l.clusters).filter(c=>c.stability.stable&&c.members.includes('web-5f2086b-standard')).map(c=>c.size_games).sort((x,y)=>x-y);assert.match(await groups.locator('#mech').textContent(),sizes.length?new RegExp('Groups.*'+sizes.join(' games.*')+' games','s'):/GroupsNot in a group/);}
@@ -237,7 +238,7 @@ const base='http://127.0.0.1:8765/';
  // A generated file that does not match its manifest is refused; Star and Timeline keep working.
  const tampered=await browser.newPage({viewport:{width:1440,height:1000}});const tamperedErrors=[];tampered.on('pageerror',e=>tamperedErrors.push(e.message));
  await tampered.route('**/data/atlas/manifest.json',async r=>{const res=await r.fetch();const m=await res.json();m.outputs_sha256['layouts.json']='0'.repeat(64);await r.fulfill({response:res,json:m});});
- await tampered.goto(base);await tampered.bringToFront();await tampered.waitForFunction(()=>window.starMap?.count===527);await tampered.locator('#mechanics').click();
+ await tampered.goto(base);await tampered.bringToFront();await tampered.waitForFunction(n=>window.starMap?.count===n,E.entries);await tampered.locator('#mechanics').click();
  await tampered.waitForFunction(()=>document.querySelector('#count').textContent.includes('Mechanics unavailable'));assert.equal(await tampered.evaluate(()=>window.starMap.view),'star');
  await tampered.locator('#projection').click();await tampered.waitForFunction(()=>window.starMap.sideMode);assert.deepEqual(tamperedErrors,[]);
 
