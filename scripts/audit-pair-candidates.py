@@ -39,7 +39,7 @@ def load_builder():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--data', default=str(ROOT / 'data/atlas'))
+    ap.add_argument('--data', default=str(ROOT / 'docs/data/atlas'))
     ap.add_argument('--far', type=int, default=10)
     ap.add_argument('--max-word-titles', type=int, default=4)
     ap.add_argument('--max-tag-games', type=int, default=8)

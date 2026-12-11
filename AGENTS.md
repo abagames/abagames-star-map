@@ -1,6 +1,6 @@
 # Instructions for agents
 
-The entry point for agents working in this repository. The canonical sources are: [README.md](README.md) and [DESIGN.md](DESIGN.md) for the star map app and its design decisions, [docs/atlas-spec.md](docs/atlas-spec.md) for the specification of the Mechanics view, [docs/history/](docs/history/README.md) for the history, and [games/mechanics/README.md](games/mechanics/README.md) and [games/mechanics-data-plan.md](games/mechanics-data-plan.md) for the rules of the mechanics records. This page only sums up the order of work and the points that are easy to get wrong.
+The entry point for agents working in this repository. The canonical sources are: [README.md](README.md) and [DESIGN.md](DESIGN.md) for the star map app and its design decisions, [notes/atlas-spec.md](notes/atlas-spec.md) for the specification of the Mechanics view, [notes/history/](notes/history/README.md) for the history, and [games/mechanics/README.md](games/mechanics/README.md) and [games/mechanics-data-plan.md](games/mechanics-data-plan.md) for the rules of the mechanics records. This page only sums up the order of work and the points that are easy to get wrong.
 
 ## What this repository is
 
@@ -10,7 +10,7 @@ The entry point for agents working in this repository. The canonical sources are
   - `games/mechanics/`: the mechanics survey records (the Mechanics view)
 - The same files on the KB side are the record at the time of separation and are not synced from here automatically. Whether to bring changes back to the KB is the author's decision.
 - The KB pages (11) that old records cite as evidence are listed in [sources/kb-origin-paths.json](sources/kb-origin-paths.json), and the checks let only these 11 pass without a local file. New records cite files in this repository or URLs as evidence and are not added to this list.
-- The numbers and paths in the records of `docs/history/` (trial reports, audits, changelog) are not rewritten to match the present state. A `work-star-map/X` there corresponds to today's `X`.
+- The numbers and paths in the records of `notes/history/` (trial reports, audits, changelog) are not rewritten to match the present state. A `work-star-map/X` there corresponds to today's `X`.
 
 ## Rules
 
@@ -32,7 +32,7 @@ The entry point for agents working in this repository. The canonical sources are
 
 ## Environment
 
-- For viewing and browser tests, start `python3 -m http.server 8765 --bind 127.0.0.1` at the repository root and open `http://127.0.0.1:8765/`. Hash checks use `crypto.subtle`, so open it at `127.0.0.1`.
+- For viewing and browser tests, start `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` at the repository root and open `http://127.0.0.1:8765/`. Hash checks use `crypto.subtle`, so open it at `127.0.0.1`.
 - Python runs on the standard library only. The exception is the projection (`scripts/build-atlas-layout.py`), run with pinned versions by `uv run --no-project` (the command is in the README's "Generating the Mechanics data"). In a sandbox, point `UV_CACHE_DIR` to a writable place. Do not pip-install into the project.
 - Browser tests and colour generation use Playwright and Chromium. If they are installed elsewhere, pass the module path in `STAR_MAP_PLAYWRIGHT`. The image cache is `STAR_MAP_IMAGE_CACHE` (default `/tmp/aba-star-map-image-cache`).
 - An example from the author's machine (WSL):
@@ -84,7 +84,7 @@ Removing a work, or changing a title or link (which changes the work ID), is onl
 python3 scripts/update.py --snapshot YYYY-MM-DD   # YYYY-MM-DD is the day the catalog was updated
 ```
 
-- It aligns the ledgers with `sync-ledgers.py`, then builds `data/works.json` and `data/colors.json`. On failure it rolls back, ledgers included.
+- It aligns the ledgers with `sync-ledgers.py`, then builds `docs/data/works.json` and `docs/data/colors.json`. On failure it rolls back, ledgers included.
 - Fetching images needs the network.
 - At this point the new work appears in Categories and Timeline (year unconfirmed). In Mechanics it appears as a work not yet surveyed.
 
@@ -158,7 +158,7 @@ The projection is redrawn as a whole, so the positions of existing works move to
 
 - The test counts are read from the data (`tests/expected.cjs`), so do not edit them.
 - Pass all tests.
-- Add a section to the end of [docs/history/changelog.md](docs/history/changelog.md) with:
+- Add a section to the end of [notes/history/changelog.md](notes/history/changelog.md) with:
   - what was added
   - the author's decisions (with the author's words)
   - the counts of change above

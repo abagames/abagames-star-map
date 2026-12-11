@@ -16,7 +16,7 @@ Read the TS at the fixed commit and the HTML for individual distribution. Connec
 >
 > — The author's direct statement (about the jsgame256 works, during the checks of Atlas trial 3)
 
-The record keeps, as implemented, the processing that resets the score and the frame counter `T` on collision. This processing is not designed play but an implementation result of the character limit. Whether comparisons and analyses treat it as a feature of the work is to be judged in the light of the statement above. In the Atlas, the tokens made from this processing were removed from comparison (the author's decision; [the Atlas trial 3 report](../../../docs/history/atlas-plan-and-trials.md#trial-3-reflecting-the-decisions)).
+The record keeps, as implemented, the processing that resets the score and the frame counter `T` on collision. This processing is not designed play but an implementation result of the character limit. Whether comparisons and analyses treat it as a feature of the work is to be judged in the light of the statement above. In the Atlas, the tokens made from this processing were removed from comparison (the author's decision; [the Atlas trial 3 report](../../../notes/history/atlas-plan-and-trials.md#trial-3-reflecting-the-decisions)).
 
 The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 

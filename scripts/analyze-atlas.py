@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Atlas trial 1 checks reported in docs/history/atlas-plan-and-trials.md (試行1).
 
-Reads the generated data (default data/atlas) and prints: token and
+Reads the generated data (default docs/data/atlas) and prints: token and
 distance summaries, per-category behaviour, vocabulary-version mixing, record
 granularity, and top-3 neighbour overlap under +/-20% category weights.
 Python standard library only; writes nothing.
@@ -160,5 +160,5 @@ def main(data):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data', type=Path, default=project / 'data/atlas')
+    parser.add_argument('--data', type=Path, default=project / 'docs/data/atlas')
     main(parser.parse_args().data)

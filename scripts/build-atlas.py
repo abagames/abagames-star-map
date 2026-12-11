@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MECHANICS = ROOT / 'games/mechanics'
-OUT = ROOT / 'data/atlas'
+OUT = ROOT / 'docs/data/atlas'
 
 FORMAT_VERSION = 'atlas-0.1'
 GENERATOR_VERSION = '0.9.2'
@@ -657,7 +657,7 @@ AXES = {
         'label': 'Year',
         'definition': 'First year of the catalog entry (or the earliest of several). Estimates are included and '
                       'marked; works outside the catalog have no year. Not the year of the surveyed version.',
-        'source': 'data/works.json chronology.date_start via variants.json catalog',
+        'source': 'docs/data/works.json chronology.date_start via variants.json catalog',
     },
 }
 DEFAULT_AXES = ['signal_variety', 'automation']
@@ -846,7 +846,7 @@ def build(out=OUT, checks_path=MECHANICS / 'stage1-checks.json', allow_synthetic
     checks = checker.load(checks_path)
     if checks['profile'] != PROFILE:
         raise SystemExit('check record profile %s is not %s' % (checks['profile'], PROFILE))
-    works = {w['id']: w for w in json.loads((ROOT / 'data/works.json').read_text())['works']}
+    works = {w['id']: w for w in json.loads((ROOT / 'docs/data/works.json').read_text())['works']}
     registry_games = {w['game_id']: w for w in registry['works']}
 
     hash_errors = []
@@ -862,7 +862,7 @@ def build(out=OUT, checks_path=MECHANICS / 'stage1-checks.json', allow_synthetic
     if hash_errors:
         raise SystemExit('record_sha256 mismatch; stopping:\n' + '\n'.join(hash_errors))
     for rel in ('games/mechanics/stage1-checks.json', 'games/mechanics/vocabulary.json',
-                'games/mechanics/registry.json', 'games/mechanics/schema.json', 'data/works.json',
+                'games/mechanics/registry.json', 'games/mechanics/schema.json', 'docs/data/works.json',
                 'games/mechanics/stage1-targets.json'):
         inputs[rel] = sha256(ROOT / rel)
 

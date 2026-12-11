@@ -8,7 +8,7 @@ status: draft
 
 # TUMIKI Fighters — mechanics record
 
-Per-variant JSON following [the record rules](../README.md). Comparisons and the limits of the survey can be seen in [the pilot results and summary](../../../docs/history/mechanics-pilot.md). Read each JSON's coverage and survey_scope alongside.
+Per-variant JSON following [the record rules](../README.md). Comparisons and the limits of the survey can be seen in [the pilot results and summary](../../../notes/history/mechanics-pilot.md). Read each JSON's coverage and survey_scope alongside.
 
 Second-read the adopted main 15 slots against the original sources and confirmed the required items. No errors were found in the existing record, and the following were added: falling fragments erase enemy bullets (the fragments remain); while pulling in with slow held, attached objects do not fire and do not take enemy bullets (the weapon and shielding roles of the same instance are removed and return); slow held fixes the firing direction; and continue after GAME OVER (credit 2, from the start of the same stage with score 0 and left 2). Evidence is c-second-core-20261020 and r2-* in the JSON. All enemies, all barrages, stage spawn tables, running and strategy are unconfirmed.
 

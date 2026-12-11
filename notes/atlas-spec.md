@@ -2,7 +2,7 @@
 
 The current specification of how the Mechanics view's data is made and shown. The original extension plan (implementation contract draft 0.2-draft) was rewritten into the current content, reflecting the later trials, audits and the author's decisions. The history and the decisions are in [Atlas plan and trials](history/atlas-plan-and-trials.md), [the token audits](history/atlas-token-audits.md) and [the changelog](history/changelog.md); the display decisions are in [DESIGN.md](../DESIGN.md).
 
-The canonical values are the generators (`scripts/build-atlas*.py`) and the output `data/atlas/manifest.json`. When they disagree with this document, the generators are right, and this document is fixed.
+The canonical values are the generators (`scripts/build-atlas*.py`) and the output `docs/data/atlas/manifest.json`. When they disagree with this document, the generators are right, and this document is fixed.
 
 Versions at this point:
 
@@ -40,11 +40,11 @@ The commands are in [the README's "Generating the Mechanics data"](../README.md#
 - Running an earlier stage removes the stale outputs of the later stages, so that old coordinates or groups are not combined with new distances.
 - The canonical survey records are only read, never rewritten.
 - If a record's `record_sha256` differs from the value in the per-item checks, generation stops.
-- After changing the survey records, check records, vocabulary or catalog (`data/works.json`), re-run all three in order.
+- After changing the survey records, check records, vocabulary or catalog (`docs/data/works.json`), re-run all three in order.
 
 ## Outputs
 
-The 7 files of `data/atlas/`. The key is `variant_id`; the link to the work is `game_id`, and to the catalog (Categories / Timeline) `catalog_work_ids`.
+The 7 files of `docs/data/atlas/`. The key is `variant_id`; the link to the work is `game_id`, and to the catalog (Categories / Timeline) `catalog_work_ids`.
 
 | File | Contents |
 | --- | --- |

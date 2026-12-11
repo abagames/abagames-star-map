@@ -6,7 +6,7 @@ Python standard library only. Run after build-atlas.py and build-atlas-layout.py
 
   python3 scripts/build-atlas-clusters.py
 
-Reads data/atlas/{manifest,variants,features,distances,neighbors,layouts}.json; writes clusters.json,
+Reads docs/data/atlas/{manifest,variants,features,distances,neighbors,layouts}.json; writes clusters.json,
 adds the trial axes to layouts.json and records the evaluation in manifest.json (written last).
 Groups are never computed from 2D coordinates; the 2D layout is read only to measure how far the
 groups hold together on screen. The specification is docs/atlas-spec.md
@@ -404,5 +404,5 @@ def main(data):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--data', type=Path, default=project / 'data/atlas')
+    parser.add_argument('--data', type=Path, default=project / 'docs/data/atlas')
     main(parser.parse_args().data)

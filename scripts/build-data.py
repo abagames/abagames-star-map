@@ -36,6 +36,6 @@ def build(source,output,snapshot):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--source',type=Path,default=root/'sources/abagames_games.csv')
-    parser.add_argument('--output',type=Path,default=root/'data/works.json')
+    parser.add_argument('--output',type=Path,default=root/'docs/data/works.json')
     parser.add_argument('--snapshot',required=True,help='CSV collection date, YYYY-MM-DD')
     args=parser.parse_args();build(args.source.resolve(),args.output.resolve(),args.snapshot)

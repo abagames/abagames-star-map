@@ -172,3 +172,14 @@ On the author's instruction ("I want to translate all the documents into English
 - Translated headings changed their anchors. Links inside the repository were pointed at the new English anchors, and a check of all relative links and anchors in the tracked Markdown found no broken anchors. The links to files that exist only in the KB (such as `BACKLOG.md`, `CONVENTIONS.md` and `archive/`) were already unresolved before the translation and were left as they were.
 - Not translated: some script docstrings and comments still name the old Japanese section headings (`scripts/build-atlas.py`, `scripts/build-atlas-layout.py`, `scripts/build-atlas-clusters.py` and `scripts/analyze-atlas.py`), because the scripts were out of scope.
 - Tests: the 4 checks, `sync-ledgers.py` ("in step"), `tests/data-update.py`, `tests/ledger-sync.py`, `tests/atlas-build.py` and all 11 browser tests passed.
+
+## Publishing the map with GitHub Pages
+
+On the author's instruction ("I want to publish the map with Pages under docs"), the repository was rearranged so that GitHub Pages can serve `docs/` from the `main` branch.
+
+- `docs/` now holds only the published site: the app (`index.html`, `style.css`, `app.js`, `mechanics.js`, `layout.js`, `colors.js`), the generated data (`docs/data/`) and `.nojekyll`. The canonical inputs, scripts, tests and documents stay outside it and are not published.
+- The documents formerly in `docs/` moved to `notes/` (`notes/atlas-spec.md`, `notes/history/`), at the same depth, so relative links from the history keep working. The folder name is the author's decision ("notes is fine").
+- The help links in `index.html` (catalog, DESIGN.md, the Mechanics specification) now point to `https://github.com/abagames/abagames-star-map/blob/main/…`, since those files are not on the published site.
+- Generators, checks and tests read and write `docs/data/`; `update.py` serves `docs/`. The viewing and test server is now `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs`.
+- The Atlas data was regenerated only to record the new input path (`docs/data/works.json`) in the manifest; coordinates, neighbours and groups did not change.
+- Tests: the 4 checks, `sync-ledgers.py` ("in step"), `tests/data-update.py`, `tests/ledger-sync.py`, `tests/atlas-build.py`, all 11 browser tests, and a full `update.py` run passed.

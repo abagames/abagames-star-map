@@ -14,7 +14,7 @@ whether the Atlas can see the tag:
 A tag that is not better than random on both counts (pw > .05 and pb > .05) is something the tokens do not represent.
 Pass --tag NAME to list one tag's games and the spread of their action categories.
 
-Reads the tag snapshot, data/works.json and the generated Atlas data. A tagged game is matched to a
+Reads the tag snapshot, docs/data/works.json and the generated Atlas data. A tagged game is matched to a
 catalog work by its exact play URL, then by its exact title. Python standard library only; writes nothing.
 
     python3 scripts/audit-omissions.py
@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--tags', default=str(ROOT / 'sources/mechanic-tags-2023.json'))
-    ap.add_argument('--data', default=str(ROOT / 'data/atlas'))
+    ap.add_argument('--data', default=str(ROOT / 'docs/data/atlas'))
     ap.add_argument('--min-size', type=int, default=3)
     ap.add_argument('--draws', type=int, default=2000)
     ap.add_argument('--tag', help='list one tag in detail and stop')
@@ -42,7 +42,7 @@ def main():
     snapshot = json.loads(Path(args.tags).read_text())
     commit = snapshot['commit']
 
-    works = json.loads((ROOT / 'data/works.json').read_text())['works']
+    works = json.loads((ROOT / 'docs/data/works.json').read_text())['works']
     variants = [v for v in json.loads((data / 'variants.json').read_text())['variants'] if v.get('comparable')]
     feats = json.loads((data / 'features.json').read_text())['variants']
     dist = json.loads((data / 'distances.json').read_text())

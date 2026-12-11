@@ -8,7 +8,7 @@ status: draft
 
 # Example Step (fictional) — mechanics record
 
-Per-variant JSON following [the record rules](../README.md). Comparisons and the limits of the survey can be seen in [the pilot results and summary](../../../docs/history/mechanics-pilot.md). Read each JSON's coverage and survey_scope alongside.
+Per-variant JSON following [the record rules](../README.md). Comparisons and the limits of the survey can be seen in [the pilot results and summary](../../../notes/history/mechanics-pilot.md). Read each JSON's coverage and survey_scope alongside.
 
 ## Contents
 

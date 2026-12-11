@@ -3,8 +3,8 @@ const {execFile}=require('node:child_process');const {promisify}=require('node:u
 const {chromium}=require(process.env.STAR_MAP_PLAYWRIGHT||'playwright');
 const root=path.resolve(__dirname,'..'),cache=process.env.STAR_MAP_IMAGE_CACHE||'/tmp/aba-star-map-image-cache';
 (async()=>{
- await fs.mkdir(cache,{recursive:true});const data=JSON.parse(await fs.readFile(path.join(root,'data/works.json'),'utf8'));
- let colors={};try{const prev=JSON.parse(await fs.readFile(path.join(root,'data/colors.json'),'utf8'));if(prev.method==='hue-mode-v1'&&!process.argv.includes('--refresh'))colors=prev.colors;}catch{}
+ await fs.mkdir(cache,{recursive:true});const data=JSON.parse(await fs.readFile(path.join(root,'docs/data/works.json'),'utf8'));
+ let colors={};try{const prev=JSON.parse(await fs.readFile(path.join(root,'docs/data/colors.json'),'utf8'));if(prev.method==='hue-mode-v1'&&!process.argv.includes('--refresh'))colors=prev.colors;}catch{}
  const currentIds=new Set(data.works.map(w=>w.id));for(const id of Object.keys(colors))if(!currentIds.has(id))delete colors[id];
  const browser=await chromium.launch({headless:true});let cursor=0,finished=0;
  async function worker(){const page=await browser.newPage();await page.goto(process.env.STAR_MAP_URL||'http://127.0.0.1:8765/');
@@ -21,6 +21,6 @@ const root=path.resolve(__dirname,'..'),cache=process.env.STAR_MAP_IMAGE_CACHE||
  }catch(e){record.reason=(e.stderr||e.message).trim().slice(0,220);}
  colors[w.id]=record;finished++;if(finished%40===0){console.log(`${finished}/${data.works.length}`);}
  }await page.close();}
- async function save(){await fs.writeFile(path.join(root,'data/colors.json.tmp'),JSON.stringify({method:'hue-mode-v1',generated:new Date().toISOString().slice(0,10),catalog_sha256:data.sha256,colors},null,2)+'\n');await fs.rename(path.join(root,'data/colors.json.tmp'),path.join(root,'data/colors.json'));}
+ async function save(){await fs.writeFile(path.join(root,'docs/data/colors.json.tmp'),JSON.stringify({method:'hue-mode-v1',generated:new Date().toISOString().slice(0,10),catalog_sha256:data.sha256,colors},null,2)+'\n');await fs.rename(path.join(root,'docs/data/colors.json.tmp'),path.join(root,'docs/data/colors.json'));}
  await Promise.all(Array.from({length:8},worker));await save();await browser.close();console.log(JSON.stringify(Object.values(colors).reduce((a,c)=>(a[c.status]=(a[c.status]||0)+1,a),{})));
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -23,7 +23,7 @@ status: draft
 
 From the pilot's 35 files it grew, after the stage 1 additions, to 50 files and 339,051 bytes. The bytes of the existing 35 files are unchanged. Adding the library and the collection list does not by itself turn the unsurveyed slots of the existing PAKU PAKU record into confirmed ones.
 
-Documents, code and actual play are different kinds of confirmation. This is fetched material, not a record of observed play. Interpretations of the material go in [games/mechanics/](../games/mechanics/README.md), and survey decisions in [the pilot results](../docs/history/mechanics-pilot.md) and [the stage 1 survey record](../games/mechanics-stage1.md).
+Documents, code and actual play are different kinds of confirmation. This is fetched material, not a record of observed play. Interpretations of the material go in [games/mechanics/](../games/mechanics/README.md), and survey decisions in [the pilot results](../notes/history/mechanics-pilot.md) and [the stage 1 survey record](../games/mechanics-stage1.md).
 
 ## Regeneration
 

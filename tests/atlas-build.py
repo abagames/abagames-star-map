@@ -533,7 +533,7 @@ def test_outputs(data):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--data', type=Path, default=project / 'data/atlas')
+    parser.add_argument('--data', type=Path, default=project / 'docs/data/atlas')
     args = parser.parse_args()
     test_cases()
     test_clusters()

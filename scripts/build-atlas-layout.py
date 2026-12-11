@@ -9,7 +9,7 @@ Run after build-atlas.py, with the pinned environment (never pip into the projec
     --with joblib==1.4.2 --with threadpoolctl==3.5.0 --with tqdm==4.66.5 \\
     python scripts/build-atlas-layout.py
 
-Reads data/atlas/{manifest,variants,features,distances}.json and the canonical records; writes
+Reads docs/data/atlas/{manifest,variants,features,distances}.json and the canonical records; writes
 layouts.json and adds the projection to manifest.json (written last). The specification is
 docs/atlas-spec.md; the original contract is in docs/history/atlas-plan-and-trials.md
 ("射影条件と配置の更新", "初期Axesの定義").
@@ -178,5 +178,5 @@ def main(data):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--data', type=Path, default=project / 'data/atlas')
+    parser.add_argument('--data', type=Path, default=project / 'docs/data/atlas')
     main(parser.parse_args().data)

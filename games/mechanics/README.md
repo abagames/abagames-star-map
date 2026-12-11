@@ -8,7 +8,7 @@ status: draft
 
 # Game mechanics records
 
-Structured records, checked by hand, following [the data plan](../mechanics-data-plan.md). The stage 1 survey of all targets is complete. In the recount, of the 539 candidates of the [target ledger](stage1-targets.json), 510 have the 15 required items confirmed and 29 are out of scope; the 521 real variants (511 works) of the [per-item checks](stage1-checks.json) all have required items confirmed and the second read done; the typed records are 521 real and 1 fictional example. The final state reached, scope and limits are in [the stage 1 survey record](../mechanics-stage1.md), and the pilot on the first 3 works in [the pilot results](../../docs/history/mechanics-pilot.md). The history of the survey (work log) was moved to [archive/mechanics-stage1-log-2026-11-07.md](../../archive/mechanics-stage1-log-2026-11-07.md), and the former handoff document to [archive/mechanics-stage1-handoff-2026-11-07.md](../../archive/mechanics-stage1-handoff-2026-11-07.md).
+Structured records, checked by hand, following [the data plan](../mechanics-data-plan.md). The stage 1 survey of all targets is complete. In the recount, of the 539 candidates of the [target ledger](stage1-targets.json), 510 have the 15 required items confirmed and 29 are out of scope; the 521 real variants (511 works) of the [per-item checks](stage1-checks.json) all have required items confirmed and the second read done; the typed records are 521 real and 1 fictional example. The final state reached, scope and limits are in [the stage 1 survey record](../mechanics-stage1.md), and the pilot on the first 3 works in [the pilot results](../../notes/history/mechanics-pilot.md). The history of the survey (work log) was moved to [archive/mechanics-stage1-log-2026-11-07.md](../../archive/mechanics-stage1-log-2026-11-07.md), and the former handoff document to [archive/mechanics-stage1-handoff-2026-11-07.md](../../archive/mechanics-stage1-handoff-2026-11-07.md).
 
 ## Contents
 
@@ -63,7 +63,7 @@ The former is read-only and uses only the Python standard library. It evaluates 
 
 The stage 1 check is read-only too. It confirms that the catalog is kept, the correspondence of targets and check records, record hashes, required slots, adopted Pointers/claims and pending classifications. It does not certify semantic coverage of the primary sources automatically. The target ledger is updated by hand, and regeneration does not erase the states reached.
 
-The fictional example is included in the validator's targets, and research counts take only `record_kind == "researched"`. Summaries are kept in [the pilot results](../../docs/history/mechanics-pilot.md), apart from the JSON. As works increase, summaries go in each work's guide, and the list on the results page is not extended to the whole catalog.
+The fictional example is included in the validator's targets, and research counts take only `record_kind == "researched"`. Summaries are kept in [the pilot results](../../notes/history/mechanics-pilot.md), apart from the JSON. As works increase, summaries go in each work's guide, and the list on the results page is not extended to the whole catalog.
 
 Schema and vocabulary changes raise the version and keep the mapping from the old values in vocabulary.changes. 0.1 is the implementation version of the pilot, not the final classification nor the author's approval of draft→done.
 

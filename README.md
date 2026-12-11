@@ -23,7 +23,7 @@ Things to know when reading the map:
 Run at the repository root:
 
 ```sh
-python3 -m http.server 8765 --bind 127.0.0.1
+python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
 Open `http://127.0.0.1:8765/`. Mechanics checks its data with `crypto.subtle`, so open it at `127.0.0.1` (a secure context). If the check fails, Mechanics states the reason and Categories / Timeline stay usable.
@@ -50,19 +50,22 @@ Inputs (canonical, edited by hand):
 - `games/chronology.csv`: the chronology ledger (the years in Timeline).
 - `games/mechanics/`: the mechanics survey records (the Mechanics view).
 
-Generated data and the app:
+The published site (`docs/`, served by GitHub Pages from the `main` branch's `/docs` folder):
 
-- `data/`: the data the browser reads (`works.json`, `colors.json`, `atlas/`).
-- `index.html`, `style.css`, `app.js`, `mechanics.js`: the app.
+- `docs/index.html`, `style.css`, `app.js`, `mechanics.js`, `layout.js`, `colors.js`: the app.
+- `docs/data/`: the generated data the browser reads (`works.json`, `colors.json`, `atlas/`).
+
+Tools:
+
 - `scripts/`: generators and checks. `tests/`: checks and browser tests.
 
 Documents:
 
 - [AGENTS.md](AGENTS.md): working procedures, such as adding a work, and the checks to run.
 - [DESIGN.md](DESIGN.md): design decisions and how the views behave.
-- [docs/atlas-spec.md](docs/atlas-spec.md): the specification of the Mechanics view.
+- [notes/atlas-spec.md](notes/atlas-spec.md): the specification of the Mechanics view.
 - [games/mechanics-data-plan.md](games/mechanics-data-plan.md), [games/mechanics/README.md](games/mechanics/README.md), [games/mechanics-stage1.md](games/mechanics-stage1.md): the mechanics survey plan, the rules of the records, and the stage 1 survey.
-- [docs/history/](docs/history/README.md): trial reports, audits and the changelog.
+- [notes/history/](notes/history/README.md): trial reports, audits and the changelog.
 
 ## Updating the data
 
@@ -72,13 +75,13 @@ After editing the catalog, run the following with the date the CSV was obtained:
 python3 scripts/update.py --snapshot YYYY-MM-DD
 ```
 
-It syncs the ledgers, generates `data/works.json`, updates the colours and checks the result. On failure it puts the data and ledgers back. Colour generation needs the network, curl, Node, Playwright and Chromium; give the path of an installed Playwright module in `STAR_MAP_PLAYWRIGHT` if needed. Useful options: `--retry-unavailable` retries images that failed, and `--refresh-colors` re-analyses every image.
+It syncs the ledgers, generates `docs/data/works.json`, updates the colours and checks the result. On failure it puts the data and ledgers back. Colour generation needs the network, curl, Node, Playwright and Chromium; give the path of an installed Playwright module in `STAR_MAP_PLAYWRIGHT` if needed. Useful options: `--retry-unavailable` retries images that failed, and `--refresh-colors` re-analyses every image.
 
 A new work appears in Categories and Timeline with an unknown year. Settling its year and surveying its mechanics follow "Adding a work" in [AGENTS.md](AGENTS.md).
 
 ## Generating the Mechanics data
 
-The files in `data/atlas/` are built from the survey records and the per-item checks; the browser computes no distances or projections. Run the three steps in order after changing the records or the catalog:
+The files in `docs/data/atlas/` are built from the survey records and the per-item checks; the browser computes no distances or projections. Run the three steps in order after changing the records or the catalog:
 
 ```sh
 python3 scripts/build-atlas.py        # features, distances, neighbors (standard library)
@@ -91,7 +94,7 @@ python3 scripts/build-atlas-clusters.py # groups and Isolation (standard library
 python3 tests/atlas-build.py
 ```
 
-What each file holds and the generation rules are in [the Atlas specification](docs/atlas-spec.md).
+What each file holds and the generation rules are in [the Atlas specification](notes/atlas-spec.md).
 
 ## Checks
 
