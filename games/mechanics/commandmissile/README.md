@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=kqI2"]
 status: draft
-updated: 2026-10-12
 ---
 
 # commandmissile — メカニクス記録

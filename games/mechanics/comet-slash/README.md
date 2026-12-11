@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.github.io/crisp-game-lib-12-games/comet-slash/"]
 status: draft
-updated: 2026-10-13
 ---
 
 # COMET SLASH — メカニクス記録

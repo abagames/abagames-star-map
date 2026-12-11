@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/ai-builds-games-humans-refine"]
 status: draft
-updated: 2026-10-20
 ---
 
 # Polarity Lasso Chain — メカニクス記録
@@ -13,6 +12,6 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-f407d303-standard.json](web-f407d303-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 2026-10-20著者判断の語彙0.3でbeaconの列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [web-f407d303-standard.json](web-f407d303-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 著者判断の語彙0.3でbeaconの列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
 
 [上位の入口](../README.md)

@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/eds/"]
 status: draft
-updated: 2026-10-12
 ---
 
 # EARTH DEFENSE STICKS — メカニクス記録

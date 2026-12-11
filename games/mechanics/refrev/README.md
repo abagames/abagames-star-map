@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/one-button-for-all"]
 status: draft
-updated: 2026-10-11
 ---
 
 # REFREV — メカニクス記録

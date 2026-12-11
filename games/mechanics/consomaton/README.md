@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/16/consomaton/"]
 status: draft
-updated: 2026-10-13
 ---
 
 # CONSOMATON — メカニクス記録

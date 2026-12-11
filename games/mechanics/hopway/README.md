@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/vibe-game-coding-testbed"]
 status: draft
-updated: 2026-10-12
 ---
 
 # Hopway — メカニクス記録

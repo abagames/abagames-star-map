@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-08
 ---
 
 # LIGHT DARK — メカニクス記録
@@ -17,4 +16,4 @@ updated: 2026-10-08
 | --- | --- | --- |
 | [web-6b0a6b5a-standard.json](web-6b0a6b5a-standard.json) | draft | 17セクションの主要ルール部分記録。 |
 
-全15項目第二読（2026-10-08）。coin消費→score/倍率、missの非終了倍率損失とside切替を接続。spike end後もfilter/加点は続くコード経路。
+全15項目第二読。coin消費→score/倍率、missの非終了倍率損失とside切替を接続。spike end後もfilter/加点は続くコード経路。

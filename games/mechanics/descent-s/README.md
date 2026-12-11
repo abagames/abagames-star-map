@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # DESCENT S — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-05e0ad30-standard.json](web-05e0ad30-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：上下の推力と予告を語彙0.3のforceに分類し、次のdeckが先頭になって的と危険を得る役の変化を記録。縦の追従と同時接触の順を記録。 |
+| [web-05e0ad30-standard.json](web-05e0ad30-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：上下の推力と予告を語彙0.3のforceに分類し、次のdeckが先頭になって的と危険を得る役の変化を記録。縦の追従と同時接触の順を記録。 |

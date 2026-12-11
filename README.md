@@ -2,9 +2,9 @@
 
 ABA Gamesの作品を星図として並べる、英語UIの静的Webアプリ。
 
-2026-12-11に著者のナレッジベース（KB）の `work-star-map/` から独立させました（KB `main` の be47ee6 時点）。同日以降、このリポジトリが星図の入力（作品カタログ `sources/abagames_games.csv`、年代台帳 `games/chronology.csv`、メカニクス調査記録 `games/mechanics/`）の正本です。KB側の同じファイルは分離時点の記録として残り、更新されません。作品の追加などエージェントが作業するときの手順は [AGENTS.md](AGENTS.md) にあります。
+著者のナレッジベース（KB）の `work-star-map/` から独立させました（KB `main` の be47ee6 時点）。分離以降、このリポジトリが星図の入力（作品カタログ `sources/abagames_games.csv`、年代台帳 `games/chronology.csv`、メカニクス調査記録 `games/mechanics/`）の正本です。KB側の同じファイルは分離時点の記録として残り、更新されません。作品の追加などエージェントが作業するときの手順は [AGENTS.md](AGENTS.md) にあります。
 
-経過の記録（試行の報告、点検、日付付きの変更の記録）は [docs/history/](docs/history/README.md) にまとめてあります（2026-12-11）。KB内にあった時期の記録に出てくるパス `work-star-map/X` は、このリポジトリの `X` に当たります。KBにだけあるページへのリンク（BACKLOG.md、archive/ など）は、分離時点の参照として残しています。
+経過の記録（試行の報告、点検、変更の記録）は [docs/history/](docs/history/README.md) にまとめてあります。KB内にあった時期の記録に出てくるパス `work-star-map/X` は、このリポジトリの `X` に当たります。KBにだけあるページへのリンク（BACKLOG.md、archive/ など）は、分離時点の参照として残しています。
 
 ## 起動
 
@@ -19,7 +19,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 分類名を選択して拡大、ドラッグして移動、ホイール・ピンチ・＋−で拡大縮小します。作品選択で詳細が開きます。ヘッダーの Search は作品の一覧を兼ね、検索語が空なら現在のビューの全作品を並べます。題名・プレイ先リンクで絞り込めます。キーボードでは分類ボタンと Search の一覧からアクセスします。全体ボタンで元の地図に戻ります。
 
-ヘッダーの Categories / Timeline / Mechanics でビューを選びます（C・T・M）。3つは並んだ同格のボタンで、選択中のビューのボタンが押された状態になります。Categories は、以前の Star（カタログ分類ごとの星群）です。Categories / Timeline と Mechanics の間で切り替えると、カタログ項目の点が対応する調査variantの位置へ動きます（複数variantなら分かれ、対応がなければ薄れて消えるか現れます）。Mechanics は、第1段階の主要ルールを調査した521 variantを点にした図です。詳細には似ている作品（元の距離による最大3本と共有する規則の骨格）、比較、規則の構造を表示します。色はフッターの Color で Image / Year / Platform / Input / Automation / Isolation を選べ、選んだ色は全ビュー共通です（作品はビューを替えても同じ色のまま）。Mechanicsでは、Search の一覧を Sort で各指標（Signal variety・Automation・Role swaps・Year・Isolation）の大きい順に並べ替えられます。Axesビューは2026-11-05に廃止しました（[DESIGN.md](DESIGN.md#axesビューの廃止--2026-11-05)）。
+ヘッダーの Categories / Timeline / Mechanics でビューを選びます（C・T・M）。3つは並んだ同格のボタンで、選択中のビューのボタンが押された状態になります。Categories は、以前の Star（カタログ分類ごとの星群）です。Categories / Timeline と Mechanics の間で切り替えると、カタログ項目の点が対応する調査variantの位置へ動きます（複数variantなら分かれ、対応がなければ薄れて消えるか現れます）。Mechanics は、第1段階の主要ルールを調査した521 variantを点にした図です。詳細には似ている作品（元の距離による最大3本と共有する規則の骨格）、比較、規則の構造を表示します。色はフッターの Color で Image / Year / Platform / Input / Automation / Isolation を選べ、選んだ色は全ビュー共通です（作品はビューを替えても同じ色のまま）。Mechanicsでは、Search の一覧を Sort で各指標（Signal variety・Automation・Role swaps・Year・Isolation）の大きい順に並べ替えられます。Axesビューは2026-11-05に廃止しました（[DESIGN.md](DESIGN.md#axesビューの廃止)）。
 
 ## 構成
 
@@ -28,14 +28,14 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - [AGENTS.md](AGENTS.md)：エージェントの作業手順（作品の追加、検査）。
 - [DESIGN.md](DESIGN.md)：設計判断、参考資料、未検証事項。
 - [docs/atlas-spec.md](docs/atlas-spec.md)：Mechanicsビューの仕様（token、距離、近傍、群、射影、指標、表示、再生成）。
-- [docs/history/](docs/history/README.md)：経過の記録。Atlasの拡張案と試行1〜3、tokenの点検、メカニクスの初期試行、日付付きの変更の記録と年表。
+- [docs/history/](docs/history/README.md)：経過の記録。Atlasの拡張案と試行1〜3、tokenの点検、メカニクスの初期試行、変更の記録と経過の順。
 - [games/mechanics-data-plan.md](games/mechanics-data-plan.md)、[games/mechanics/README.md](games/mechanics/README.md)、[games/mechanics-stage1.md](games/mechanics-stage1.md)：メカニクス調査の方針、記録の規則、第1段階の到達状態。
 
 コードとデータ：
 
 - `index.html`、`style.css`、`app.js`、`mechanics.js`：依存のないブラウザ実装。`mechanics.js` はMechanicsデータの読込と検証、色、tokenの表記。
 - `scripts/build-data.py`：元CSVを読み、安定したIDとソースハッシュを付けてJSONを生成。
-- `data/works.json`：2026-08-15の原カタログに、2026-10-06の指定9作品と2026-11-05の指定5作品を追加した527行。元の文字列とURLを保持。
+- `data/works.json`：2026-08-15の原カタログに、指定9作品と指定5作品を追加した527行。元の文字列とURLを保持。
 - `scripts/build-atlas.py`、`scripts/build-atlas-layout.py`、`scripts/build-atlas-clusters.py`、`tests/atlas-build.py`、`data/atlas/`：Mechanicsの生成器（射影は`uv`で版を固定して実行）・検査・生成物。
 - `scripts/analyze-atlas.py`（試行1の集計）、`scripts/audit-omissions.py`（見落としの点検。著者のタグのリポジトリを手元に取得して実行）、`scripts/audit-pair-candidates.py`（近さを点検する組の候補）：点検用の集計。
 - `tests/browser.cjs` ほか：Playwrightによる操作・データ・表示確認。`tests/mechanics.cjs` はMechanics（色・一覧の並べ替えを含む）。
@@ -44,7 +44,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 遠景は星群、拡大時は作品画像を表示します。星の色は作品画像の特徴色です（白：有彩色が少ない、灰：未取得）。星の大小は人気や重要性を表しません。Starの初期全景では小分類を含む全17カテゴリ名を表示します。ラベルは星群の上端の近くに置き、重なる場合だけ近傍へ調整して線で対応を示します。Timelineの小分類名は拡大時に現れます。
 
-527件はゲームとツールを含むカタログ収録数であり、生涯作品数ではありません。著者指定のagentic-gamedev-gamesの9作品（2026-10-06）と5作品（2026-11-05）を追加済みです。公開先が `undefined` の5件も残し、リンクボタンを表示しません。画像未設定・取得失敗はタイトルで代替します。
+527件はゲームとツールを含むカタログ収録数であり、生涯作品数ではありません。著者指定のagentic-gamedev-gamesの9作品と5作品を追加済みです。公開先が `undefined` の5件も残し、リンクボタンを表示しません。画像未設定・取得失敗はタイトルで代替します。
 
 画像は元サイトから取得します。ネットワーク状況や外部サイトの状態で表示できない場合があります。画像のローカル保存はしていません。`play` はCSVのリンク分類であり、現行ブラウザで遊べることの保証ではありません。KB記録はローカルサーバーのMarkdownへのリンクです。公開版ではその閲覧方法を別途整備します。
 
@@ -52,9 +52,9 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Playwrightが使える環境で `node tests/browser.cjs` を実行します。別の場所に導入済みの場合は、`STAR_MAP_PLAYWRIGHT` にそのモジュールへのパスを指定します。HTTPサーバーを先に起動してください。
 
-2026-10-23のChromium（ヘッドレス）で、既存7検査に加えて `tests/mechanics.cjs` を確認した。対象は、初回だけのデータ読込とハッシュ照合、選択を保ったビュー切替（基準点の画面位置が1px以内）、似ている作品3本と比較・Escapeでの復帰、複数variantの選択、対象外作品の説明と位置を作らないこと、色のビュー別記憶、重なった点の候補一覧、Axesの値と並べ方・軸の変更、モーション低減、一覧のキーボード操作、variantへの直接リンク、390px・320pxのヘッダー、ハッシュ不一致時の拒否。第2版で加えた群（縮尺による段、確かな群だけの名前、群のカード、直接リンク）、寄与バー、共有点を光らせる件数、Group色、Rule count・Isolationの目盛りと注記、`timeout`の表記も確認した。同環境の連続パンのフレーム間隔p95は約17ms、点の選択から詳細表示までp95は約30ms（Star・Mechanics・Axes）。この環境では外部画像の取得が遮断されていたため、`tests/` の既存PNGは更新していない（`mechanics.png` は画像なしの状態）。実機・人間による探索評価は未実施。
+Chromium（ヘッドレス）で、既存7検査に加えて `tests/mechanics.cjs` を確認した。対象は、初回だけのデータ読込とハッシュ照合、選択を保ったビュー切替（基準点の画面位置が1px以内）、似ている作品3本と比較・Escapeでの復帰、複数variantの選択、対象外作品の説明と位置を作らないこと、色のビュー別記憶、重なった点の候補一覧、Axesの値と並べ方・軸の変更、モーション低減、一覧のキーボード操作、variantへの直接リンク、390px・320pxのヘッダー、ハッシュ不一致時の拒否。第2版で加えた群（縮尺による段、確かな群だけの名前、群のカード、直接リンク）、寄与バー、共有点を光らせる件数、Group色、Rule count・Isolationの目盛りと注記、`timeout`の表記も確認した。同環境の連続パンのフレーム間隔p95は約17ms、点の選択から詳細表示までp95は約30ms（Star・Mechanics・Axes）。この環境では外部画像の取得が遮断されていたため、`tests/` の既存PNGは更新していない（`mechanics.png` は画像なしの状態）。実機・人間による探索評価は未実施。
 
-2026-10-06のChromiumで522件・17分類、検索、作品選択、個別URLからの復元、340件への絞り込み、公開先未設定、一覧、390px幅の詳細表示、未捕捉例外なしを確認。全景・PC・モバイルのPNGは `tests/` に保存。外部画像は一部の取得を確認し、全画像の可用性は検証していません。実機での操作感・人間による探索評価は未実施です。
+Chromiumで522件・17分類、検索、作品選択、個別URLからの復元、340件への絞り込み、公開先未設定、一覧、390px幅の詳細表示、未捕捉例外なしを確認。全景・PC・モバイルのPNGは `tests/` に保存。外部画像は一部の取得を確認し、全画像の可用性は検証していません。実機での操作感・人間による探索評価は未実施です。
 
 ## Mechanicsのデータ生成
 
@@ -119,7 +119,7 @@ STAR_MAP_PLAYWRIGHT=/home/cs8k/github/agentic-gamedev-games/node_modules/playwri
 
 527作品すべての配置年をgames/chronology.csvから取り込みます。公開年代候補382、改訂版17、仮配置128を含み、全作品の初公開年が確定したという意味ではありません。詳細に年・範囲と英語の推定注記を表示します。
 
-年代台帳の更新後は `python3 scripts/build-data.py --snapshot 2026-11-05` で年代を再取り込みできます。このsnapshotは現在のカタログ更新日（2026-11-05）です。原513行の収集日は2026-08-15です。通常のupdate.pyにも同じ取り込み処理が含まれます。配置の優先順位・矛盾検出は配置エクスポーター（`scripts/export-game-chronology-placement.py`、KBから移した）を再利用し、正規CSVを変更しません。新規作品の年が未登録ならUnknownの帯へ置きます。
+年代台帳の更新後は `python3 scripts/build-data.py --snapshot 2026-11-05` で年代を再取り込みできます。このsnapshotは現在のカタログ更新日です。原513行の収集日は2026-08-15です。通常のupdate.pyにも同じ取り込み処理が含まれます。配置の優先順位・矛盾検出は配置エクスポーター（`scripts/export-game-chronology-placement.py`、KBから移した）を再利用し、正規CSVを変更しません。新規作品の年が未登録ならUnknownの帯へ置きます。
 
 `tests/side-view.cjs`で527件の年代・年順・星間隔・切り替え時の位置復元・注記・一覧・モバイル・Helpの収まりを検証します。外部画像へのアクセスを遮断したテストです。スクリーンショットはtests/side-overview.pngとtests/side-mobile.png。
 

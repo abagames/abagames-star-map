@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/cola/"]
 status: draft
-updated: 2026-10-12
 ---
 
 # COT OFF LINE AMEBA — メカニクス記録

@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/chat-craft-click"]
 status: draft
-updated: 2026-10-11
 ---
 
 # Burger Stack — メカニクス記録

@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/hic/main.js"]
 status: draft
-updated: 2026-10-20
 ---
 
 # HAVE IT COMING — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-90d44d0b-standard.json](web-90d44d0b-standard.json) | draft | 主要因果の部分記録、未調査sectionを維持。 2026-10-20補完で必要項目確認：同時処理の順を確認して自弾接触を相互作用に追記し、砲台の向きをorientation（語彙0.2）、境界boundedに分類。 |
+| [web-90d44d0b-standard.json](web-90d44d0b-standard.json) | draft | 主要因果の部分記録、未調査sectionを維持。 補完で必要項目確認：同時処理の順を確認して自弾接触を相互作用に追記し、砲台の向きをorientation（語彙0.2）、境界boundedに分類。 |

@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/rr/main.js", "https://abagames.sakura.ne.jp/html5/rr/mgl.js"]
 status: draft
-updated: 2026-10-08
 ---
 
 # REFLECRED — メカニクス記録

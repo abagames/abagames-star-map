@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/petit-game-lib"]
 status: draft
-updated: 2026-10-13
 ---
 
 # SINE CIRCUS — メカニクス記録

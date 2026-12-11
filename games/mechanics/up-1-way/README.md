@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games/blob/5f2086b6d8bab3a544d5b4e244c29da451e0389c/docs/up1way/main.js", "https://github.com/abagames/crisp-game-lib/tree/4042498623a174c30dc553acfcb11487eb888f51"]
 status: draft
-updated: 2026-10-07
 ---
 
 # UP 1 WAY — メカニクス記録

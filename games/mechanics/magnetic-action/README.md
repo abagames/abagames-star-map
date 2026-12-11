@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/ma/"]
 status: draft
-updated: 2026-10-12
 ---
 
 # MAGNETIC ACTION — メカニクス記録

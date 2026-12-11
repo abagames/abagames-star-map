@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # TAPE J — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-00b9c29b-standard.json](web-00b9c29b-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：巻き付くrectへの参照を語彙0.3のlinked_to、溜める距離をcharge、段階をmode、巻き付くrectをconfigurationに分類。折れ目ごとのtape、巻き取り、fireとの接触を相互作用へ補った。 |
+| [web-00b9c29b-standard.json](web-00b9c29b-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：巻き付くrectへの参照を語彙0.3のlinked_to、溜める距離をcharge、段階をmode、巻き付くrectをconfigurationに分類。折れ目ごとのtape、巻き取り、fireとの接触を相互作用へ補った。 |

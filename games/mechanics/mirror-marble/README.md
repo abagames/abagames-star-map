@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=kDtv"]
 status: draft
-updated: 2026-10-13
 ---
 
 # MIRROR MARBLE — メカニクス記録

@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/bulletml/narihira/index.html"]
 status: draft
-updated: 2026-10-13
 ---
 
 # 業平 / Narihira — メカニクス記録

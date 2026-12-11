@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # M RIDER — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3bf6cbbb-standard.json](web-3bf6cbbb-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：乗っているmissileをmode、連鎖の時計の元をtime、scroll量をspeedに分類。乗り換え・降り方・連鎖の渡し方と、古いmissile参照が1 updateでendに至ることを記録。 |
+| [web-3bf6cbbb-standard.json](web-3bf6cbbb-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：乗っているmissileをmode、連鎖の時計の元をtime、scroll量をspeedに分類。乗り換え・降り方・連鎖の渡し方と、古いmissile参照が1 updateでendに至ることを記録。 |

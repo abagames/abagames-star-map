@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/inf-regex-q"]
 status: draft
-updated: 2026-10-13
 ---
 
 # Inf-regex-q — メカニクス記録

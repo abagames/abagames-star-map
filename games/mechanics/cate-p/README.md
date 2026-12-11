@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-23
 ---
 
 # CATE P — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-23
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ce385692-standard.json](web-ce385692-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：前の毛虫による生成の待ちを語彙0.3のlinked_to、向きをorientation、生成待ちと入場中をmodeに分類。弾の貫通と同時接触の扱いを記録。 2026-10-23（著者指示、Atlas試行2）：入力と自動の両方で発動していた`turn`を、入力の`turn`（automatic=false）と範囲外での自動turnの`turn-at-wall`（automatic=true）へ分割した。 |
+| [web-ce385692-standard.json](web-ce385692-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：前の毛虫による生成の待ちを語彙0.3のlinked_to、向きをorientation、生成待ちと入場中をmodeに分類。弾の貫通と同時接触の扱いを記録。 （著者指示、Atlas試行2）：入力と自動の両方で発動していた`turn`を、入力の`turn`（automatic=false）と範囲外での自動turnの`turn-at-wall`（automatic=true）へ分割した。 |

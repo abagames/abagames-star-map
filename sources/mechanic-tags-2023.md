@@ -4,12 +4,11 @@ type: source
 tags: [sources, games, mechanics]
 sources: ["https://github.com/abagames/action-mini-game-mechanic-tags", "https://github.com/abagames/action-mini-game-mechanic-tags/tree/f2a12bdf2b75bfdb5f1424af9edf9bc653432170", "https://abagames.github.io/action-mini-game-mechanic-tags/"]
 status: draft
-updated: 2026-11-06
 ---
 
 # Mechanic Tags 2023 Snapshot
 
-**Deterministic snapshot**, collected 2026-11-06 from commit `f2a12bdf2b75bfdb5f1424af9edf9bc653432170` (committed 2023-03-04T10:22:48+09:00, the latest of the repository's 34 commits; no later commit exists on the default branch as of 2026-11-06). [mechanic-tags-2023.json](mechanic-tags-2023.json) is regenerated from a local clone at that commit by [collect-mechanic-tags.py](../scripts/collect-mechanic-tags.py); the same commit and catalog CSV give the same file.
+**Deterministic snapshot**, collected  from commit `f2a12bdf2b75bfdb5f1424af9edf9bc653432170` (committed 2023-03-04T10:22:48+09:00, the latest of the repository's 34 commits; no later commit exists on the default branch as of ). [mechanic-tags-2023.json](mechanic-tags-2023.json) is regenerated from a local clone at that commit by [collect-mechanic-tags.py](../scripts/collect-mechanic-tags.py); the same commit and catalog CSV give the same file.
 
 The repository is the author's own index of the mechanics in the author's action mini-games. Its README states the classification as the author's: "I have sorted the games that I have created up to this point into tags for each category". The published pages at `abagames.github.io/action-mini-game-mechanic-tags/` are generated from the `src/*.csv` files by `src/generator.js`. This snapshot keeps those data files, not the generated HTML.
 

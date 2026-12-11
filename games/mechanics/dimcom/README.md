@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=fmrf"]
 status: draft
-updated: 2026-10-12
 ---
 
 # dimcom — メカニクス記録

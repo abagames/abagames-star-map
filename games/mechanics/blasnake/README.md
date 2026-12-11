@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/vibe-game-coding-testbed"]
 status: draft
-updated: 2026-10-20
 ---
 
 # Blasnake — メカニクス記録
@@ -13,6 +12,6 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-f7179497-standard.json](web-f7179497-standard.json) | draft | 通常browser主要15項目、全15項目第二読済み。 2026-10-20著者判断の語彙0.3で順序付き座標配列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [web-f7179497-standard.json](web-f7179497-standard.json) | draft | 通常browser主要15項目、全15項目第二読済み。 著者判断の語彙0.3で順序付き座標配列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
 
 [上位の入口](../README.md)

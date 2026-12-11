@@ -4,29 +4,28 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games/tree/5f2086b6d8bab3a544d5b4e244c29da451e0389c", "https://abagames.sakura.ne.jp/windows/tf0_21.zip", "https://github.com/abagames/rrootage/tree/1a4e316f0791b16492597f502426352bcacd1f89"]
 status: draft
-updated: 2026-11-07
 ---
 
 # ゲームメカニクス記録
 
-[拡充方針](../mechanics-data-plan.md)に従う、手で検証する構造化記録。全対象の第1段階調査は2026-10-22に完了した。2026-11-07の再集計では、[対象台帳](stage1-targets.json)の539候補のうち510候補が必要15項目確認済み・29候補が対象外、[項目別チェック](stage1-checks.json)の実521 variant（511作品）はすべて必要項目確認済み・第二読済み、型付き記録は実521件と架空例1件。最終の到達状態、範囲と限界は[第1段階調査記録](../mechanics-stage1.md)、初期3作品の試行は[初期試行結果](../../docs/history/mechanics-pilot.md)にある。調査の経過（作業ログ）は[archive/mechanics-stage1-log-2026-11-07.md](../../archive/mechanics-stage1-log-2026-11-07.md)、旧引き継ぎ文書は[archive/mechanics-stage1-handoff-2026-11-07.md](../../archive/mechanics-stage1-handoff-2026-11-07.md)に移した（2026-11-07）。
+[拡充方針](../mechanics-data-plan.md)に従う、手で検証する構造化記録。全対象の第1段階調査は完了した。再集計では、[対象台帳](stage1-targets.json)の539候補のうち510候補が必要15項目確認済み・29候補が対象外、[項目別チェック](stage1-checks.json)の実521 variant（511作品）はすべて必要項目確認済み・第二読済み、型付き記録は実521件と架空例1件。最終の到達状態、範囲と限界は[第1段階調査記録](../mechanics-stage1.md)、初期3作品の試行は[初期試行結果](../../docs/history/mechanics-pilot.md)にある。調査の経過（作業ログ）は[archive/mechanics-stage1-log-2026-11-07.md](../../archive/mechanics-stage1-log-2026-11-07.md)、旧引き継ぎ文書は[archive/mechanics-stage1-handoff-2026-11-07.md](../../archive/mechanics-stage1-handoff-2026-11-07.md)に移した。
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
 | [schema.json](schema.json) | draft | JSON Schema Draft 2020-12、schema_version 0.1。17セクション、型・初期語彙・必須フィールド。 |
-| [vocabulary.json](vocabulary.json) | draft | vocabulary_version 0.6。0.1〜0.5対応を保持。0.6（2026-11-06著者判断）で操作の目的purposeとゲーム単位のmechanic_tags（著者の2023年のタグのうち自機・武器・障害物・規則と場の空間・形の70タグ）を追加。0.2で状態4分類、0.3（2026-10-20著者判断）で役・関係・状態・修飾・値型sequence、0.4（2026-11-05著者判断）でtriggerのperiodic、0.5（同日）でstateのdistanceを追加。版別検査、原資料確認後のみ移行。未採用分類はpending。 |
+| [vocabulary.json](vocabulary.json) | draft | vocabulary_version 0.6。0.1〜0.5対応を保持。0.6（著者判断）で操作の目的purposeとゲーム単位のmechanic_tags（著者の2023年のタグのうち自機・武器・障害物・規則と場の空間・形の70タグ）を追加。0.2で状態4分類、0.3（著者判断）で役・関係・状態・修飾・値型sequence、0.4（著者判断）でtriggerのperiodic、0.5でstateのdistanceを追加。版別検査、原資料確認後のみ移行。未採用分類はpending。 |
 | [registry.json](registry.json) | draft | 明示的に割り当てた恒久作品ID、variant ID、既存catalog work IDの対応。 |
-| [stage1-targets.json](stage1-targets.json) | draft | 全527カタログ行（2026-11-05に5行追加、うち3行は既存の補足候補と結んだ）と既知の追加候補。型・同一性・到達状態・追加履歴と1x111の題名照合。 |
-| [stage1-survey-notes.json](stage1-survey-notes.json) | draft | 新規527候補（2026-11-05にPARALLAXIA・PILEUPを追加）の資料取得・初期文書読解・対象分類。初回履歴と継続ソース読解268候補・文書読解9候補。496実variant中490は全slot第二読済み、399は必要項目確認済み。他作品の型付き接続/第二読は残る。 2026-10-20：公式紹介pageだけの22候補にcode読解（Suzuriは文書読解）を追加。 |
+| [stage1-targets.json](stage1-targets.json) | draft | 全527カタログ行（5行追加、うち3行は既存の補足候補と結んだ）と既知の追加候補。型・同一性・到達状態・追加履歴と1x111の題名照合。 |
+| [stage1-survey-notes.json](stage1-survey-notes.json) | draft | 新規527候補（PARALLAXIA・PILEUPを追加）の資料取得・初期文書読解・対象分類。初回履歴と継続ソース読解268候補・文書読解9候補。496実variant中490は全slot第二読済み、399は必要項目確認済み。他作品の型付き接続/第二読は残る。 公式紹介pageだけの22候補にcode読解（Suzuriは文書読解）を追加。 |
 | [stage1-checks.json](stage1-checks.json) | draft | 共通profileの必要slot、採用Pointer/record ID/claim、scope、第二読と不足。射影とは別。 |
 
 作品別の入口：[PAKU PAKU](paku-paku/README.md)、[TUMIKI Fighters](tumiki-fighters/README.md)、[rRootage](rrootage/README.md)、[GROWTH](growth/README.md)、[UP 1 WAY](up-1-way/README.md)、[THUNDER](thunder/README.md)、[FLIP O](flip-o/README.md)。[架空例](example-step/README.md)はrecord_kindで実記録と区別する。
 
 ## 第1段階の調査とAtlasへの接続
 
-2026-10-07の著者指示により、全ゲームの第1段階調査を優先する。[調査範囲と共通チェック表](../mechanics-data-plan.md#第1段階atlas共通チェック表)を正本とし、Atlas初期profileは`stage1-core-sets-v1`。全敵・全stage・全弾幕調査は要求しない。
+著者指示により、全ゲームの第1段階調査を優先する。[調査範囲と共通チェック表](../mechanics-data-plan.md#第1段階atlas共通チェック表)を正本とし、Atlas初期profileは`stage1-core-sets-v1`。全敵・全stage・全弾幕調査は要求しない。
 
 17セクションは維持するが、主要ルールの範囲内の必要slotを確認し、範囲外の詳細はgaps/excludedへ残す。入力・行動・状態変化・得点/進行/終了の既知の因果経路を構造化し、move.effects等の記録欠落を放置しない。snapshot再生成とJSON検査合格は、第1段階の必要項目確認済みやAtlas配置可能を自動的に意味しない。
 
@@ -68,11 +67,11 @@ stage1検査も読み取り専用。カタログ保持、対象・チェック�
 
 Schema・語彙変更はversionを上げ、旧値との対応をvocabulary.changesに保存する。0.1は初期試行の実装版であり、最終分類や著者によるdraft→done承認ではない。
 
-4本とも終了コードを確認する（KB内にあった時期の4本目は `check-kb.sh` だった。独立リポジトリでは年代台帳の検査に替えた。2026-12-11）。検査が非同期で実行中なら、返されたプロセスhandleを最後まで追い、途中の出力だけで合格としない。これらは構造・参照・根拠hash・台帳等の整合検査であり、意味的網羅は原資料との確認が必要（旧引き継ぎ文書から移した。2026-10-13時点で4本の合計は2分を超えた）。
+4本とも終了コードを確認する（KB内にあった時期の4本目は `check-kb.sh` だった。独立リポジトリでは年代台帳の検査に替えた。）。検査が非同期で実行中なら、返されたプロセスhandleを最後まで追い、途中の出力だけで合格としない。これらは構造・参照・根拠hash・台帳等の整合検査であり、意味的網羅は原資料との確認が必要（旧引き継ぎ文書から移した。で4本の合計は2分を超えた）。
 
 ## 記録を更新するときの注意
 
-旧引き継ぎ文書の「更新時の注意と検査」から、現在も有効な規則を移した（2026-11-07）。
+旧引き継ぎ文書の「更新時の注意と検査」から、現在も有効な規則を移した。
 
 - 根拠claimは原資料の登録済み位置に接続する。JSON Pointerが実際の記録対象を指すことを確認する。stateの誤分類を関係や入力変換へ整理する場合は、旧記録の意味・訂正履歴を保存し、残った参照を修正する。effectのsetとaddを区別し、interactionとscoringの同じ加点を別イベントとして二重計上しない。
 - Schemaと語彙の版の対応を守る（現行は[vocabulary.json](vocabulary.json)の版）。独断で分類語彙を増やさず、変更が必要なら計画と版管理に従う。分類保留・資料未到達を確認済みへ読み替えない。Markdownのdraftからdoneへの昇格は著者の判断であり、15項目確認済みを理由に自動昇格しない。
@@ -111,7 +110,7 @@ Schema・語彙変更はversionを上げ、旧値との対応をvocabulary.chang
 
 ## 作品別入口
 
-全512作品の入口（`<game_id>/README.md`）。題名の順。各入口から型付き記録（`<variant_id>.json`）と根拠へ進む。2026-11-07に、それまで経過ログの中に散らばっていたリンクをこの索引にまとめた。
+全512作品の入口（`<game_id>/README.md`）。題名の順。各入口から型付き記録（`<variant_id>.json`）と根拠へ進む。それまで経過ログの中に散らばっていたリンクをこの索引にまとめた。
 
 **A**：[A7Xpg](a7xpg/README.md)、[ACCEL B](accel-b/README.md)、[AERIAL BAR](aerial-bar/README.md)、[ALPINE ZONE](alpine-zone/README.md)、[AmidaDaMida](amidadamida/README.md)、[ANT LION](ant-lion/README.md)、[ARC SPIN](arc-spin/README.md)、[ARCFIRE](arcfire/README.md)、[astball](astball/README.md)、[ATTT](attt/README.md)
 

@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=5EuJ"]
 status: draft
-updated: 2026-10-13
 ---
 
 # NO BULLET NO DEATH — メカニクス記録

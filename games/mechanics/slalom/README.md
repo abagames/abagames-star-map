@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # SLALOM — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-e2099c59-standard.json](web-e2099c59-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：次に回る壁への参照をtargets、向きをorientation、scroll量をspeed、最短距離をposition、目標の壁をconfigurationに分類。1 update内の順を記録。 |
+| [web-e2099c59-standard.json](web-e2099c59-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：次に回る壁への参照をtargets、向きをorientation、scroll量をspeed、最短距離をposition、目標の壁をconfigurationに分類。1 update内の順を記録。 |

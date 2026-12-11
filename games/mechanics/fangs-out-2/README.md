@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2.html"]
 status: draft
-updated: 2026-10-13
 ---
 
 # Fangs Out 2 — メカニクス記録

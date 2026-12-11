@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
-updated: 2026-10-08
 ---
 
 # SURVIVOR — メカニクス記録
@@ -17,4 +16,4 @@ updated: 2026-10-08
 | --- | --- | --- |
 | [web-b55352bd-standard.json](web-b55352bd-standard.json) | draft | 17セクションの主要ルール部分記録。 |
 
-全15項目第二読（2026-10-08）。stack linkとjump flagの確定順、樽pass得点と次wave補充を接続。全員消失end後の同frame処理継続を保持。
+全15項目第二読。stack linkとjump flagの確定順、樽pass得点と次wave補充を接続。全員消失end後の同frame処理継続を保持。

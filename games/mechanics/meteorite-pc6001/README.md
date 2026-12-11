@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://p6ers.net/hashi/bm198909.html", "http://p6ers.net/hashi/archive/meteorite.lzh"]
 status: draft
-updated: 2026-10-22
 ---
 
 # METEORITE（PC-6001） — メカニクス記録
@@ -13,19 +12,19 @@ updated: 2026-10-22
 
 資料の経路は著者が示した。PC-6001の第三者archive（Hashi）の紹介pageから、同siteの配布archive meteorite.lzhを取得し、listing（meteorite.txt、2005年にarchiveの管理者が追加）、readme（雑誌記事の本文を含む）、テープイメージ（meteorite.p6）を保存した。listingのDATA行10本（machine code・爆風の形・keyの表・動きの表）と画面の文字列はテープイメージと一致した。machine code（約90 byte）は手で逆アセンブルした。VRAMの配置は番地からの推定（inferred）で、ROMの処理（EXEC &H1058）・TIMEの単位・実行・戦略は未確認。
 
-### 著者による直接の言明（2026-10-22）
+### 著者による直接の言明
 
 資料が残っているかという問いに対する、METEORITE（PC-6001）についての答え：
 
 > 3. http://p6ers.net/hashi/bm198909.html
 >
-> — 著者による直接の言明, 2026-10-22
+> — 著者による直接の言明
 
 game_idについての確認（エージェントがZaurus版METEORITEとは別のgame_id meteorite-pc6001にしてよいかを尋ねた）：
 
 > pc-6001 は 別id
 >
-> — 著者による直接の言明, 2026-10-22
+> — 著者による直接の言明
 
 ## Contents
 

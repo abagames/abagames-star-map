@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: []
 status: draft
-updated: 2026-10-07
 ---
 
 # Example Step（架空） — メカニクス記録

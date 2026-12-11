@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # BAMBOO — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ddbb9d05-standard.json](web-ddbb9d05-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：押している間の通り抜けをmodeに分類。竹が高さで的→障害物に変わる役の変化と、縮んだ竹の無得点除去・成長の鈍りを記録。 |
+| [web-ddbb9d05-standard.json](web-ddbb9d05-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：押している間の通り抜けをmodeに分類。竹が高さで的→障害物に変わる役の変化と、縮んだ竹の無得点除去・成長の鈍りを記録。 |

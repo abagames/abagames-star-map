@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/spr/main.js", "https://abagames.sakura.ne.jp/html5/spr/mgl.js"]
 status: draft
-updated: 2026-10-20
 ---
 
 # SPRINGING — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-da2c9fba-standard.json](web-da2c9fba-standard.json) | draft | 17セクションの型付き部分記録。未接続/分類保留を維持。 2026-10-20補完で必要項目確認：bonus連続回収をchain、境界を下端bounded/上端unboundedに分類。 |
+| [web-da2c9fba-standard.json](web-da2c9fba-standard.json) | draft | 17セクションの型付き部分記録。未接続/分類保留を維持。 補完で必要項目確認：bonus連続回収をchain、境界を下端bounded/上端unboundedに分類。 |

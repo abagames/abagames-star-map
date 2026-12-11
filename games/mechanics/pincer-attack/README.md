@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/pa/"]
 status: draft
-updated: 2026-10-12
 ---
 
 # PINCER ATTACK — メカニクス記録

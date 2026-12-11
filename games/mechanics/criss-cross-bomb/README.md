@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/ccb/"]
 status: draft
-updated: 2026-10-12
 ---
 
 # CRISS CROSS BOMB — メカニクス記録

@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/sc/"]
 status: draft
-updated: 2026-10-12
 ---
 
 # SATELLITE CATCH — メカニクス記録

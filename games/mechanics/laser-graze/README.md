@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=oIg8"]
 status: draft
-updated: 2026-10-13
 ---
 
 # LASER GRAZE — メカニクス記録

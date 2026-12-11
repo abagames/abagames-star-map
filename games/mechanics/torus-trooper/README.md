@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/windows/tt0_22.zip"]
 status: draft
-updated: 2026-10-11
 ---
 
 # Torus Trooper — メカニクス記録

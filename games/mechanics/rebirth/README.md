@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-08
 ---
 
 # REBIRTH — メカニクス記録
@@ -17,4 +16,4 @@ updated: 2026-10-08
 | --- | --- | --- |
 | [web-66b1ca28-standard.json](web-66b1ca28-standard.json) | draft | 17セクションの主要ルール部分記録。 |
 
-全15項目第二読（2026-10-08）。diamond消費→score/倍率、track impactの非終了損失を補完。world/phase分類とmiss後の重要typed効果接続は不足。
+全15項目第二読。diamond消費→score/倍率、track impactの非終了損失を補完。world/phase分類とmiss後の重要typed効果接続は不足。

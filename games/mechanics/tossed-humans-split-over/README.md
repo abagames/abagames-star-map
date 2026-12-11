@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=d8Rm"]
 status: draft
-updated: 2026-10-13
 ---
 
 # TOSSED HUMANS SPLIT OVER — メカニクス記録

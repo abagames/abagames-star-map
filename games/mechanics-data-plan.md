@@ -4,12 +4,11 @@ type: game
 tags: [game, game-design, workflow]
 sources: []
 status: draft
-updated: 2026-11-05
 ---
 
 # ゲームメカニクスデータ拡充方針
 
-2026-10-07に著者が提示した調査プロンプトと、そのレビューをまとめた設計案。既存ゲームのメカニクスを確認した記録ではない。著者案の調査原則と17項目を維持し、以下の参照・不明値・版管理はエージェントからの修正提案として記録する。当初は実装・語彙の確定・個別調査が未着手だった。2026-10-07の実施依頼により、[初期試行結果](../docs/history/mechanics-pilot.md)と[記録基盤](mechanics/README.md)を実装した。以下の0.1-draft案と架空例は提案時の記録として維持する。
+著者が提示した調査プロンプトと、そのレビューをまとめた設計案。既存ゲームのメカニクスを確認した記録ではない。著者案の調査原則と17項目を維持し、以下の参照・不明値・版管理はエージェントからの修正提案として記録する。当初は実装・語彙の確定・個別調査が未着手だった。実施依頼により、[初期試行結果](../docs/history/mechanics-pilot.md)と[記録基盤](mechanics/README.md)を実装した。以下の0.1-draft案と架空例は提案時の記録として維持する。
 
 ## 目的と既存データとの分担
 
@@ -20,17 +19,17 @@ updated: 2026-11-05
 - メカニクスJSON：別ファイルでゲームとルールの構造を記録する。CSVへ多数の列を追加しない。
 - [ビューア拡張案](../docs/history/atlas-plan-and-trials.md#aba-games-atlas-ビューア拡張案)：上記データから作る表示・探索の仕様。調査データはこのビューア以外の将来の問い合わせにも利用できる。
 
-JSONの保存先は `games/mechanics/<game_id>/<variant_id>.json` を候補とする。これは提案段階の保留だった。2026-10-07の実施依頼でこの保存先を採用した。生の取得資料と、手で検証した構造化データを分離し、後者を一括再生成で上書きしない。
+JSONの保存先は `games/mechanics/<game_id>/<variant_id>.json` を候補とする。これは提案段階の保留だった。実施依頼でこの保存先を採用した。生の取得資料と、手で検証した構造化データを分離し、後者を一括再生成で上書きしない。
 
-## 第1段階の優先順位と完了条件 — 2026-10-07改訂
+## 第1段階の優先順位と完了条件 — 改訂
 
-初期試行後、著者は「少なくとも全ゲームに対して1段階の調査を行うまでは」全敵・全stageの調査は不要と述べ、その方針とAtlas初期版の必要情報を揃える改訂を指示した（2026-10-07）。**既存試行の記録欠落を補修した後、全ゲームの第1段階調査を優先する。全敵・全stage・全弾幕の網羅は第1段階の完了条件にしない。**
+初期試行後、著者は「少なくとも全ゲームに対して1段階の調査を行うまでは」全敵・全stageの調査は不要と述べ、その方針とAtlas初期版の必要情報を揃える改訂を指示した。**既存試行の記録欠落を補修した後、全ゲームの第1段階調査を優先する。全敵・全stage・全弾幕の網羅は第1段階の完了条件にしない。**
 
 対象母集団は現在のカタログのゲームと、KBですでに把握したカタログ外のゲーム。カタログのツール・コレクションと個々のゲームを区別し、既知の漏れを対象から消さない。調査開始時に対象一覧とその版を固定し、新たに見つかったゲームは追加履歴を残す。「全ゲーム」はこの明示した対象集合についての到達状況であり、未知の作品まで網羅したという意味ではない。
 
 第1段階は各ゲームの主要な操作・報酬・危険・進行の仕組みを同じ基準で記録する。各作品について着手、必要項目確認済み、必要項目に不足あり、資料取得不能、対象外を区別し、不足と停止理由を残す。全対象を一巡したことと、全variantがAtlas配置可能なことは別に集計する。確認できない作品だけを深掘りし続けて他作品への着手を止めない。
 
-### 再開時の調査優先順位 — 2026-10-09
+### 再開時の調査優先順位
 
 著者は既存goalの再開に際し、全作品の共通15 slotと根拠の収集・確認を優先し、未分類の主要状態・役割・関係と記録不足を解消するよう指示した。初期比較に不要な詳細数値・式・稀な例外、全敵・全stageの網羅は後回しにする。既存の詳細記録は保存する。
 
@@ -157,7 +156,7 @@ confidenceの0〜1値は判定基準が未定のため初期版では任意と�
 
 `chronology_refs` は台帳のレコードを特定する参照配列（work ID、出典・日付等の照合キー）。台帳の行番号だけを恒久参照にしない。表示用 `year` は整数またはnull、範囲なら `year_start` / `year_end`。`date_basis` は `release` / `revision` / `provisional`（固定）またはnull。台帳の推定注記と根拠を引き継ぐ。
 
-2026-11-06、著者判断で語彙0.6に、ゲーム全体が持つ仕組み `mechanic_tags` を追加した。`{tag, basis, notes, evidence_ids}` の配列で、tagは著者の2023年のメカニクスタグ（[写し](../sources/mechanic-tags-2023.md)）のうち、自機（player）・武器（weapon）・障害物（obstacle）・規則（rule）の54タグと、場（field）のうち空間・形の16タグ（計70）。意味はそのタグの説明に従う。basisは、著者がその作品に付けたタグなら `author_index_2023`（claimはexplicit、写しを出典にする）、調査者が原資料から判断したものなら `survey`（claimはinferred）。fieldの題材の3タグ（space、water、weather）は、規則を比べる範囲外として含めない（著者判断、2026-11-06）。fieldの空間・形のタグは、`space`欄（`gameplay_dimensions`など）と重なっても別に付ける。`space`欄は記録の読み、タグは著者の分類である。著者のタグがある作品でも、著者が付けていないタグを調査者が加えてよい（basis=survey）。著者のタグが記録の読みと食い違う場合は、記録の読みに従って値を付ける（著者判断、2026-11-06。[見落としの点検](../docs/history/atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)の12件）。ゲーム単位の著者のタグは消さずに写し、食い違いはclaimのreasoningに書く。
+著者判断で語彙0.6に、ゲーム全体が持つ仕組み `mechanic_tags` を追加した。`{tag, basis, notes, evidence_ids}` の配列で、tagは著者の2023年のメカニクスタグ（[写し](../sources/mechanic-tags-2023.md)）のうち、自機（player）・武器（weapon）・障害物（obstacle）・規則（rule）の54タグと、場（field）のうち空間・形の16タグ（計70）。意味はそのタグの説明に従う。basisは、著者がその作品に付けたタグなら `author_index_2023`（claimはexplicit、写しを出典にする）、調査者が原資料から判断したものなら `survey`（claimはinferred）。fieldの題材の3タグ（space、water、weather）は、規則を比べる範囲外として含めない（著者判断）。fieldの空間・形のタグは、`space`欄（`gameplay_dimensions`など）と重なっても別に付ける。`space`欄は記録の読み、タグは著者の分類である。著者のタグがある作品でも、著者が付けていないタグを調査者が加えてよい（basis=survey）。著者のタグが記録の読みと食い違う場合は、記録の読みに従って値を付ける（著者判断。[見落としの点検](../docs/history/atlas-token-audits.md#atlas-token点検特徴的な要素の見落とし)の12件）。ゲーム単位の著者のタグは消さずに写し、食い違いはclaimのreasoningに書く。
 
 ### 2. input
 
@@ -165,7 +164,7 @@ confidenceの0〜1値は判定基準が未定のため初期版では任意と�
 
 `signals` は `{id, device_id, category}` の配列。category初期語彙は `press` / `release` / `hold` / `discrete_direction` / `absolute_position` / `relative_motion` / `analog_value` / `path` / `gesture` / `tap_frequency`。pathやfrequency等の集約信号は `derived_from` で元signal型付き参照を指定できる。
 
-2026-11-06、著者判断で語彙0.6に、信号の任意の `key_range` を加えた。値は `whole_keyboard` だけで、押すキーの選び方そのものが操作の内容になる信号に付ける（キーの配置が画面の位置に対応する、文字や数字のキーを打つ）。方向キーや決まった数個のボタンには付けない。categoryは押した瞬間ならpressのまま残す。位置か文字かはsignalのnotesに書く。根拠は、そのキーの使い方を書いた原資料の位置を引くclaim（explicit）。
+著者判断で語彙0.6に、信号の任意の `key_range` を加えた。値は `whole_keyboard` だけで、押すキーの選び方そのものが操作の内容になる信号に付ける（キーの配置が画面の位置に対応する、文字や数字のキーを打つ）。方向キーや決まった数個のボタンには付けない。categoryは押した瞬間ならpressのまま残す。位置か文字かはsignalのnotesに書く。根拠は、そのキーの使い方を書いた原資料の位置を引くclaim（explicit）。
 
 `mappings` は `{id, signal_ids, action_ids, temporal_mode, conditions, notes, evidence_ids}`。device_id、signal_idsとaction_idsは型付き参照（後二者は配列）で、ひとつの入力が複数行動を起こす場合も保存する。temporal_mode初期語彙は `instantaneous` / `continuous` / `duration_sensitive` / `release_triggered` / `timing_sensitive` / `sequence_sensitive`。複数該当なら配列にし、互いに異なる条件ならmappingを分ける。
 
@@ -173,11 +172,11 @@ confidenceの0〜1値は判定基準が未定のため初期版では任意と�
 
 `id`、`category`、`continuous`、`automatic`、`conditions`、`effects`、`notes`、`evidence_ids` を持つ。effectsはinteractionと同形式で、移動量等の直接の結果を記録する。category初期語彙は `move` / `aim` / `attack` / `defend` / `evade` / `capture` / `release` / `transform` / `place` / `manipulate` / `select` / `accelerate` / `rotate` / `attach` / `detach`。
 
-`transform` と `manipulate` の境目（著者判断、2026-11-06）：`transform` は自機や物体の体（付いた腕・舌・紐・線を含む）の大きさ・長さ・形・色・相（実体/すり抜け、形態）を変える操作、`manipulate` はそれ以外の状態（道筋、重力、場のマス、速さ、時間、視点、倍率、進行）を変える操作とする。効果の届く範囲（選択範囲、妨害範囲、探知の輪、ビームの射程、反撃の弧）は体ではないので `manipulate`。形の変化が別の働き（溜め、減速、押し込み）の副産物にすぎない操作は、purposeが示す主な働きに従って `manipulate` のままとする。この境目で22の操作の分類を直した（全てinferred、理由はclaimのreasoning）。
+`transform` と `manipulate` の境目（著者判断）：`transform` は自機や物体の体（付いた腕・舌・紐・線を含む）の大きさ・長さ・形・色・相（実体/すり抜け、形態）を変える操作、`manipulate` はそれ以外の状態（道筋、重力、場のマス、速さ、時間、視点、倍率、進行）を変える操作とする。効果の届く範囲（選択範囲、妨害範囲、探知の輪、ビームの射程、反撃の弧）は体ではないので `manipulate`。形の変化が別の働き（溜め、減速、押し込み）の副産物にすぎない操作は、purposeが示す主な働きに従って `manipulate` のままとする。この境目で22の操作の分類を直した（全てinferred、理由はclaimのreasoning）。
 
 continuousとautomaticはbooleanまたはnull。automaticは毎フレーム実行されるという意味ではなく、当該行動が直接の入力なしに発動するという意味。条件によって変わる場合は条件別の記録にする。
 
-2026-11-06、著者判断で語彙0.6に、操作の目的 `purpose`（任意の配列）を追加した。categoryが動きの種類（動かす、加速する、操作する）を表すのに対し、purposeは何のための操作か（伸ばす、推進する、止まる）を表す。値は著者の2023年のメカニクスタグ（[写し](../sources/mechanic-tags-2023.md)）の操作タグの動詞31語で、意味はそのタグの説明に従う：`adjust_angle` / `attack` / `avoid` / `change_field` / `charge` / `defend` / `defenseless` / `detach` / `erase` / `extend` / `fall` / `flap` / `go_forward` / `inhale` / `jump` / `jump_into_another` / `locate` / `move` / `pierce` / `power_up` / `reverse_state` / `rotate` / `select` / `select_route` / `shoot` / `spawn` / `split` / `stop` / `throw` / `thrust` / `turn`。
+著者判断で語彙0.6に、操作の目的 `purpose`（任意の配列）を追加した。categoryが動きの種類（動かす、加速する、操作する）を表すのに対し、purposeは何のための操作か（伸ばす、推進する、止まる）を表す。値は著者の2023年のメカニクスタグ（[写し](../sources/mechanic-tags-2023.md)）の操作タグの動詞31語で、意味はそのタグの説明に従う：`adjust_angle` / `attack` / `avoid` / `change_field` / `charge` / `defend` / `defenseless` / `detach` / `erase` / `extend` / `fall` / `flap` / `go_forward` / `inhale` / `jump` / `jump_into_another` / `locate` / `move` / `pierce` / `power_up` / `reverse_state` / `rotate` / `select` / `select_route` / `shoot` / `spawn` / `split` / `stop` / `throw` / `thrust` / `turn`。
 - プレイヤーの入力で起きる操作（automatic=false）に付ける。入力をやめると自動で戻る操作（伸びた物が縮む、上がった物が落ちる）が独立した操作として記録されていれば、それにも同じ目的を付ける。戻る処理が自動の移動など別の処理と同じ操作にまとめられている場合は、その操作には付けない（その操作の目的を誤って表すため）。入力と無関係な自動の操作（自動の前進、自動の射撃）には付けない。
 - 著者がその作品に操作タグを付けている場合は、そのタグの動詞を対応する操作に付け、claimのstatusはexplicitとし、写しを出典にする。どの操作に対応するかの判断はreasoningに書く。著者のタグがない作品・操作では、調査者が原資料から判断し、statusをinferredとする。
 - 著者のタグ（`on got item:`）のうち、アイテムの取得で起きるもの（power up、spawn、reverse state）は、取得の相互作用（interactions）の `purpose` に付ける。
@@ -199,7 +198,7 @@ triggerは後述のtriggerオブジェクト。同一instanceの変化か不明�
 
 `id`、`actor`、`target`（entity参照またはnull）、`trigger`、`conditions`、`effects`、`notes`、`evidence_ids`。
 
-triggerは `{category, refs, description}`。category初期語彙は `collision` / `proximity` / `alignment` / `attack` / `timeout` / `input` / `destruction` / `collection` / `state_threshold`。語彙0.4で `periodic` を追加した（著者判断、2026-11-05）。periodicは、update（または一定のupdate数・一定のscroll量）が来ること自体をきっかけに、続いている状態（生存・距離・速さ・大きさ・乗っている・保持している等）に応じて繰り返し加点・置き直し・減点するもの（例：毎frameの生存点、scroll量に比例する加点、30 tickごとに大きさの点）。timeoutは、時間切れ・制限時間の満了・精算と、時計で起きる世界側の出来事（一定間隔の投球、遅れて起きる爆発、演出の終了など）に使う。接近・接触・入力が原因で毎frame加点されるもの（かすり点など）は、原因の分類（proximity等）のままとする。periodicは得点のきっかけに使う。得点以外で毎updateに行う継続処理（スクロールで物を動かす、毎update難度を上げる等）はきっかけを持たないものとし、trigger.categoryをnullにする。timeoutは時間切れ・期限に限る（著者判断、2026-11-05）。refsはentity/action/state/event等への参照配列。世界全体のイベント等でactorが適用不能ならnullとし、理由を明記する。時計・進行で起きる世界側の処理（trigger.categoryがtimeout・periodic・state_threshold、またはきっかけを持たない継続処理のnull）では、actorがnullであることの理由はtriggerの分類で足り、行ごとのnotesは要らない。効果がentity 1つだけに作用するなら、targetをそのentityにする（著者判断、2026-11-05）。入力・接触・破壊などのtriggerでnullにする場合は、引き続き理由をnotesに書く。
+triggerは `{category, refs, description}`。category初期語彙は `collision` / `proximity` / `alignment` / `attack` / `timeout` / `input` / `destruction` / `collection` / `state_threshold`。語彙0.4で `periodic` を追加した（著者判断）。periodicは、update（または一定のupdate数・一定のscroll量）が来ること自体をきっかけに、続いている状態（生存・距離・速さ・大きさ・乗っている・保持している等）に応じて繰り返し加点・置き直し・減点するもの（例：毎frameの生存点、scroll量に比例する加点、30 tickごとに大きさの点）。timeoutは、時間切れ・制限時間の満了・精算と、時計で起きる世界側の出来事（一定間隔の投球、遅れて起きる爆発、演出の終了など）に使う。接近・接触・入力が原因で毎frame加点されるもの（かすり点など）は、原因の分類（proximity等）のままとする。periodicは得点のきっかけに使う。得点以外で毎updateに行う継続処理（スクロールで物を動かす、毎update難度を上げる等）はきっかけを持たないものとし、trigger.categoryをnullにする。timeoutは時間切れ・期限に限る（著者判断）。refsはentity/action/state/event等への参照配列。世界全体のイベント等でactorが適用不能ならnullとし、理由を明記する。時計・進行で起きる世界側の処理（trigger.categoryがtimeout・periodic・state_threshold、またはきっかけを持たない継続処理のnull）では、actorがnullであることの理由はtriggerの分類で足り、行ごとのnotesは要らない。効果がentity 1つだけに作用するなら、targetをそのentityにする（著者判断）。入力・接触・破壊などのtriggerでnullにする場合は、引き続き理由をnotesに書く。
 
 conditionsは `{refs, expression, description}` の配列。expressionは確認した式の文字列またはnullであり、実行するコードではない。適用範囲・例外・処理順序が重要ならdescriptionに残す。条件が確認できていない場合は配列をnullにする。
 
@@ -213,11 +212,11 @@ effectsは `{operation, target, value, expression, notes}` の配列。operation
 
 category初期語彙は `health` / `time` / `energy` / `score` / `multiplier` / `charge` / `inventory` / `body_size` / `speed` / `visibility` / `difficulty` / `position`。scope固定値は `entity` / `world` / `session`。元案のplayer/enemyはscopeではなくownerのentity参照とrolesで表す。
 
-2026-10-09の調査中改訂で語彙0.2に `orientation` / `mode` / `level` / `configuration` を追加した。schema_versionは0.1のまま。角度・射出方向等はorientation、能力/処理分岐を切り替える機能状態はmode、world/step等の進行段階はlevel、色・属性・順序配置等の照合内容はconfigurationとする。数量/消費する保持物はinventory、時間はtime、難易度係数はdifficultyを維持し、level番号を無条件にdifficultyとみなさない。姿勢変化だけから役変更を作らない。
+調査中改訂で語彙0.2に `orientation` / `mode` / `level` / `configuration` を追加した。schema_versionは0.1のまま。角度・射出方向等はorientation、能力/処理分岐を切り替える機能状態はmode、world/step等の進行段階はlevel、色・属性・順序配置等の照合内容はconfigurationとする。数量/消費する保持物はinventory、時間はtime、難易度係数はdifficultyを維持し、level番号を無条件にdifficultyとみなさない。姿勢変化だけから役変更を作らない。
 
-2026-11-05、著者判断で語彙0.5のstate分類に `distance` を追加した。スクロール量・移動量で減っていき、0を下回ると出現・解禁などが起きる残り距離（次の出現まで、曲がれるまで、起爆できるまで等）に使い（数え上げて閾値で起きる同じ形も含む）、難度変化のdirectionはその長さの向きとする。時間で数える待ちはtime、物どうしの距離・長さ・範囲は従来どおりposition・body_size・configuration等とする。
+著者判断で語彙0.5のstate分類に `distance` を追加した。スクロール量・移動量で減っていき、0を下回ると出現・解禁などが起きる残り距離（次の出現まで、曲がれるまで、起爆できるまで等）に使い（数え上げて閾値で起きる同じ形も含む）、難度変化のdirectionはその長さの向きとする。時間で数える待ちはtime、物どうしの距離・長さ・範囲は従来どおりposition・body_size・configuration等とする。
 
-2026-10-20、著者判断で語彙0.3を追加した。既存の語彙に当てはまらず保留していた分類のための追加で、役に `source`（物・資源を生み出す/近くへ供給する）/ `force_field`（範囲内へ力を及ぼす）/ `shield`（他への攻撃を遮る）/ `breaker`（壁・地形を壊す）、関係に `linked_to`（参照・距離・ばね等で結ばれ一方の処理が他方に及ぶ）/ `follows`（他の物の過去の位置・軌跡をたどる）、state分類に `force`（加わる力）/ `load`（溜まって上限で行動を縛る負荷・熱）、得点修飾に `visibility`、value_typeに `sequence`（順序付きの列）を加えた。定義は[語彙表](mechanics/vocabulary.json)のchangesに保存する。追加値は0.3を宣言した記録でだけ使え、検査が版を確かめる。
+著者判断で語彙0.3を追加した。既存の語彙に当てはまらず保留していた分類のための追加で、役に `source`（物・資源を生み出す/近くへ供給する）/ `force_field`（範囲内へ力を及ぼす）/ `shield`（他への攻撃を遮る）/ `breaker`（壁・地形を壊す）、関係に `linked_to`（参照・距離・ばね等で結ばれ一方の処理が他方に及ぶ）/ `follows`（他の物の過去の位置・軌跡をたどる）、state分類に `force`（加わる力）/ `load`（溜まって上限で行動を縛る負荷・熱）、得点修飾に `visibility`、value_typeに `sequence`（順序付きの列）を加えた。定義は[語彙表](mechanics/vocabulary.json)のchangesに保存する。追加値は0.3を宣言した記録でだけ使え、検査が版を確かめる。
 
 旧分類の対応はidentity、新4分類は追加であり、旧pendingを一括置換しない。[語彙表](mechanics/vocabulary.json)に版別state一覧と対応表を保持し、検査は記録が宣言した版で使えない分類を拒否する。原資料で対応を確認した記録だけ語彙0.2へ移行し、claim/採用Pointer/レビューhashを更新する。初期profileの必要15 slotを減らした改訂ではない。
 
@@ -255,7 +254,7 @@ reversibleはbooleanまたはnull。逆変換が確認できる場合は `revers
 
 `manipulation` は `{category, initiator, conditions, scope, evidence_ids}` の配列。category初期語彙は `pause` / `slow` / `accelerate` / `reverse`。initiator固定値は `player` / `system`。単なるpauseメニューとルール上の時間操作を `usage: menu / mechanic`（固定）とnotesで区別する。
 
-`timing_dependencies` は `{category, refs, window, description, evidence_ids}` の配列。category初期語彙は `duration` / `release_timing` / `reaction_window` / `synchronization` / `sequence` / `frequency`。windowは確認した時間・単位またはnull。`duration` は、時間の長さが規則に効くもの（制限時間・期限、時間で減る報酬、溜めや保持の長さ、無敵や効果の継続時間、受付の窓など）に使い、1 update内の処理順の説明はsequence、発射・生成の待ちのような周期はfrequencyに記録する（著者判断、2026-11-05）。`sequence` は実装の処理順（例：1 update内でstage→field→ship→shotの順に更新する、接触判定が移動より先、など）を表す（著者判断、2026-11-05）。プレイヤーに入力や行動の順番を問う規則はここに入れず、入力のmappingの `temporal_mode: sequence_sensitive` や、行動・相互作用・進行のconditionsへ記録する。
+`timing_dependencies` は `{category, refs, window, description, evidence_ids}` の配列。category初期語彙は `duration` / `release_timing` / `reaction_window` / `synchronization` / `sequence` / `frequency`。windowは確認した時間・単位またはnull。`duration` は、時間の長さが規則に効くもの（制限時間・期限、時間で減る報酬、溜めや保持の長さ、無敵や効果の継続時間、受付の窓など）に使い、1 update内の処理順の説明はsequence、発射・生成の待ちのような周期はfrequencyに記録する（著者判断）。`sequence` は実装の処理順（例：1 update内でstage→field→ship→shotの順に更新する、接触判定が移動より先、など）を表す（著者判断）。プレイヤーに入力や行動の順番を問う規則はここに入れず、入力のmappingの `temporal_mode: sequence_sensitive` や、行動・相互作用・進行のconditionsへ記録する。
 
 ### 12. progression
 
@@ -263,7 +262,7 @@ reversibleはbooleanまたはnull。逆変換が確認できる場合は `revers
 
 `advancement_conditions` は `{id, category, refs, conditions, scope, evidence_ids}` の配列。category初期語彙は `score` / `survival_time` / `destruction` / `collection` / `distance` / `objective_completion`。scopeは対象段階の名前を記録する。
 
-`difficulty_changes` は `{id, target, direction, trigger, expression, description, evidence_ids}` の配列。targetはstateまたはrule参照、direction固定値は `increase` / `decrease` / `cycle` / `adaptive`。何が変化するか確認できなければ「難しくなる」とだけ確定しない。directionは、targetが指す値の向きとする（難しさの向きではない）。time分類のtarget（待ち時間・出現間隔・効果の継続時間・時間制限）では、それが表す時間の長さの向きとする。速く減らされる残り時間や、速く閾値へ達するcounterは、待ちが短くなるのでdecrease。経過時間そのものを難しさの源として使う場合は、経過時間ではなく、それで変わる値（間隔・数・速さ）をtargetにする（著者判断、2026-10-24）。位置（position分類）に難度を掛けた移動量を足す場合、変わるのは位置の値ではなく1 updateあたりの移動量なので、その移動量を表すspeed分類の算出状態（`<物>-move-rate`、変数として保持されなくてよい）を足してtargetにし、向きはその量の向きとする。難度が値を変えない既存の速度状態はtargetにしない（著者判断、2026-11-05）。
+`difficulty_changes` は `{id, target, direction, trigger, expression, description, evidence_ids}` の配列。targetはstateまたはrule参照、direction固定値は `increase` / `decrease` / `cycle` / `adaptive`。何が変化するか確認できなければ「難しくなる」とだけ確定しない。directionは、targetが指す値の向きとする（難しさの向きではない）。time分類のtarget（待ち時間・出現間隔・効果の継続時間・時間制限）では、それが表す時間の長さの向きとする。速く減らされる残り時間や、速く閾値へ達するcounterは、待ちが短くなるのでdecrease。経過時間そのものを難しさの源として使う場合は、経過時間ではなく、それで変わる値（間隔・数・速さ）をtargetにする（著者判断）。位置（position分類）に難度を掛けた移動量を足す場合、変わるのは位置の値ではなく1 updateあたりの移動量なので、その移動量を表すspeed分類の算出状態（`<物>-move-rate`、変数として保持されなくてよい）を足してtargetにし、向きはその量の向きとする。難度が値を変えない既存の速度状態はtargetにしない（著者判断）。
 
 ### 13. termination
 
@@ -378,7 +377,7 @@ absence claimの対象は項目またはJSON Pointerとし、何をどの範囲�
 
 初期の試行は3〜5本。候補はPAKU PAKU（少入力）、TUMIKI Fighters（役割・関係）、rRootage（mode差）など。これは選定案であり、全作の調査済みを意味しない。既存ページの状態と資料を再確認する。
 
-提案時は、試行後にJSON Schema・語彙・粒度・費用を確定してから対象を増やす案だった。初期試行で0.1の記録基盤は実装したが、費用や全構造への適用は未確定。2026-10-07改訂では上記の共通チェック表に従って全ゲームの第1段階を進め、語彙・粒度の不足は調査中に版管理して解決する。主要ルールの説明とAtlas用の関係骨格の比較を分け、初期距離で条件の同一性を主張しない。Atlasの実装は[拡張案](../docs/history/atlas-plan-and-trials.md#aba-games-atlas-ビューア拡張案)の受入条件に従う。
+提案時は、試行後にJSON Schema・語彙・粒度・費用を確定してから対象を増やす案だった。初期試行で0.1の記録基盤は実装したが、費用や全構造への適用は未確定。改訂では上記の共通チェック表に従って全ゲームの第1段階を進め、語彙・粒度の不足は調査中に版管理して解決する。主要ルールの説明とAtlas用の関係骨格の比較を分け、初期距離で条件の同一性を主張しない。Atlasの実装は[拡張案](../docs/history/atlas-plan-and-trials.md#aba-games-atlas-ビューア拡張案)の受入条件に従う。
 
 ## 架空ゲームの完全な記録例
 
@@ -395,6 +394,6 @@ absence claimの対象は項目またはJSON Pointerとし、何をどの範囲�
 
 この例のconfirmedは架空ルール内での確認状態だけを表す。partialは既知の得点規則と未調査の関係分類が混在する場合、not_investigatedはpattern抽出に未着手の場合を示す。後二者を「該当特徴なし」に変換しない。
 
-記録の全文は[example-step-standard.json](mechanics/example-step/example-step-standard.json)にある（schema_version・vocabulary_version 0.1）。この文書には2026-12-11まで0.1-draft版の全文（約840行）を載せていたが、ファイル版と重なるため除いた。ファイル版との違いは、版の表記（0.1-draftと0.1）、`variant_split_reason`の追加、根拠1件の`targets`に1項目を足したことだけである。draft版の全文は、コミット56c5339のこの文書に残っている。
+記録の全文は[example-step-standard.json](mechanics/example-step/example-step-standard.json)にある（schema_version・vocabulary_version 0.1）。この文書には以前0.1-draft版の全文（約840行）を載せていたが、ファイル版と重なるため除いた。ファイル版との違いは、版の表記（0.1-draftと0.1）、`variant_split_reason`の追加、根拠1件の`targets`に1項目を足したことだけである。draft版の全文は、コミット56c5339のこの文書に残っている。
 
 要約例：押下で位置を進め、回収で加点し、危険物への接触が体力減少とrun終了を引き起こす。比較には入力駆動の移動、接触による報酬、体力による終了が使える。資料は架空ルールのみで、実装・プレイ確認、得点と生存の戦略的関係、解釈パターンは未調査である。

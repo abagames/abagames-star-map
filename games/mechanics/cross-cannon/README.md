@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/cc/main.js"]
 status: draft
-updated: 2026-10-20
 ---
 
 # CROSS CANNON — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-9182b423-standard.json](web-9182b423-standard.json) | draft | 主要因果の部分記録、未調査sectionを維持。 2026-10-20補完で必要項目確認：向き未設定の射撃枝と同時処理の順を確認し、出現済みmode・進入方向orientation（語彙0.2）、境界bounded、反応の窓、進入距離の点をriskに分類。 |
+| [web-9182b423-standard.json](web-9182b423-standard.json) | draft | 主要因果の部分記録、未調査sectionを維持。 補完で必要項目確認：向き未設定の射撃枝と同時処理の順を確認し、出現済みmode・進入方向orientation（語彙0.2）、境界bounded、反応の窓、進入距離の点をriskに分類。 |

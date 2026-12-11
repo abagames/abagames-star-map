@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
-updated: 2026-10-11
 ---
 
 # SHINY — メカニクス記録

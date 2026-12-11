@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/jsgame256", "https://github.com/abagames/jsgame256/blob/f75cdd083296d06810a994a3954648a55cae6d47/docs/sinebomb.html"]
 status: draft
-updated: 2026-10-08
 ---
 
 # sinebomb — メカニクス記録

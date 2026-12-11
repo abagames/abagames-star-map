@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # LADDER DROP — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-6b27c854-standard.json](web-6b27c854-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：panelとplayerの段階をmode、詰まりの数えをtime、scroll量をspeed、累計をpositionに分類。panelがdropで危険・fixで地形になる役の変化と、2つのwhileが到達しない枝にあることを記録。 |
+| [web-6b27c854-standard.json](web-6b27c854-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：panelとplayerの段階をmode、詰まりの数えをtime、scroll量をspeed、累計をpositionに分類。panelがdropで危険・fixで地形になる役の変化と、2つのwhileが到達しない枝にあることを記録。 |

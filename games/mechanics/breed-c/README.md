@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # BREED C — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-d9eee26c-standard.json](web-d9eee26c-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：盤面と消す印をconfiguration、消した回数の偶奇をmodeに分類。cellは配列の値で役の変化は無いとし、4未満の罰と詰める処理を相互作用へ補った。 |
+| [web-d9eee26c-standard.json](web-d9eee26c-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：盤面と消す印をconfiguration、消した回数の偶奇をmodeに分類。cellは配列の値で役の変化は無いとし、4未満の罰と詰める処理を相互作用へ補った。 |

@@ -4,14 +4,13 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/gpp/main.js"]
 status: draft
-updated: 2026-11-05
 ---
 
 # GRAVITY PUSHPULL — メカニクス記録
 
 保存main.jsのhash版から主要ルールを型付き部分接続した。全15 slotを第二読した。分類/同時処理の不足を残し、実行は未実施。分類と依存処理の未確認を記録内に維持する。
 
-2026-11-05：スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
 
 ## Contents
 

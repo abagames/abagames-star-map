@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-12
 ---
 
 # P FIT — メカニクス記録
@@ -19,4 +18,4 @@ updated: 2026-10-12
 | --- | --- | --- |
 | [web-8eda6cbc-standard.json](web-8eda6cbc-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
 
-2026-10-12：game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。

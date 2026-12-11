@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/ww/nametry.html"]
 status: draft
-updated: 2026-10-20
 ---
 
 # Nametry — メカニクス記録

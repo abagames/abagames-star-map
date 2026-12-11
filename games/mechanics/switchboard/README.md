@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://html-classic.itch.zone/html/14743911/main.js"]
 status: draft
-updated: 2026-10-08
 ---
 
 # SWITCHBOARD — メカニクス記録

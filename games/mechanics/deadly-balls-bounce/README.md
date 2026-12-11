@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=umZP"]
 status: draft
-updated: 2026-10-13
 ---
 
 # DEADLY BALLS BOUNCE — メカニクス記録

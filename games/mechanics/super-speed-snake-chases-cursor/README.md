@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=xUSx"]
 status: draft
-updated: 2026-10-20
 ---
 
 # SUPER SPEED SNAKE CHASES CURSOR — メカニクス記録
@@ -13,6 +12,6 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-fae1c3c9-standard.json](flash-fae1c3c9-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 2026-10-20著者判断の語彙0.3で胴の列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [flash-fae1c3c9-standard.json](flash-fae1c3c9-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 著者判断の語彙0.3で胴の列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
 
 [上位の入口](../README.md)

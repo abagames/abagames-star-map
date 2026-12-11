@@ -4,17 +4,17 @@
 
 ## このリポジトリの位置づけ
 
-- 2026-12-11に著者のナレッジベース（KB、`abagames-knowledge-base` の `main` be47ee6）の `work-star-map/` から独立した。星図の入力は、同日以降ここが正本である。
+- 著者のナレッジベース（KB、`abagames-knowledge-base` の `main` be47ee6）の `work-star-map/` から独立した。星図の入力は、分離以降ここが正本である。
   - `sources/abagames_games.csv`：作品カタログ（星図の作品一覧）
   - `games/chronology.csv`：年代台帳（Timelineの年）
   - `games/mechanics/`：メカニクス調査記録（Mechanicsビュー）
 - KB側の同じファイルは分離時点の記録で、ここから自動では同期しない。KBへ戻すかどうかは著者が決める。
 - 古い記録が根拠として引くKBのページ（11件）は [sources/kb-origin-paths.json](sources/kb-origin-paths.json) に列挙してあり、検査はこの11件だけを手元にファイルがなくても通す。新しい記録はこのリポジトリ内のファイルかURLを根拠にし、この一覧には足さない。
-- `docs/history/` の記録（試行の報告、点検、変更の記録）は各時点のまま残す。そこに出てくる `work-star-map/X` は、今の `X` に当たる。過去の記録の数字やパスは書き換えない。
+- `docs/history/` の記録（試行の報告、点検、変更の記録）の数字やパスは、今の状態に合わせて書き換えない。そこに出てくる `work-star-map/X` は、今の `X` に当たる。
 
 ## 守ること
 
-- **根拠と解釈を分ける。** 確認した事実、著者の言明（日付と原文の引用）、推定を区別する。`(inferred)`・`(unverified)` のラベルは外さない。分からないことは埋めずに「不明」「未確認」と書く。
+- **根拠と解釈を分ける。** 確認した事実、著者の言明（原文の引用）、推定を区別する。`(inferred)`・`(unverified)` のラベルは外さない。分からないことは埋めずに「不明」「未確認」と書く。
 - **著者が決めること**：
   - 語彙（`vocabulary.json`）の追加・変更
   - variantを分けるかどうか
@@ -24,9 +24,10 @@
   - KBへ戻すかどうか
 
   エージェントは案と根拠を示し、決めない。
-- **variantの規則**（著者、2026-11-05）：難度だけが違う設定はvariantにしない。1つのvariantの設定状態として記録する。終了条件・行動・入力などのルールが違うときだけ分ける。
+- **variantの規則**（著者）：難度だけが違う設定はvariantにしない。1つのvariantの設定状態として記録する。終了条件・行動・入力などのルールが違うときだけ分ける。
 - 正本のJSON（`stage1-*.json`、`registry.json`、記録）は手で直接直す。作業用の一時スクリプトの出力を正本として再実行しない。JSONは `json.dumps(data, ensure_ascii=False, indent=2) + '\n'` の形式を保つ。
 - 著者に頼まれない限り、push・公開・タグ付けはしない。
+- **Markdownに日付を書かない**（著者の方針）：作業日、判断の日付、`updated:` を書かない。いつ変えたかはgitの履歴に残る。ゲームの公開年、資料の日付、カタログのスナップショット日（`--snapshot`）は書いてよい。年代台帳（CSV）や記録（JSON）の日付の欄は、これまでどおり埋める。
 
 ## 環境
 
@@ -68,7 +69,7 @@ for t in tests/*.cjs; do node "$t" || echo "FAIL $t"; done
 
 ### 2. 年代
 
-1. `games/chronology.csv` に、その作品の行を加える。2026-11-05に追加したPARALLAXIAなどの行が手本になる。
+1. `games/chronology.csv` に、その作品の行を加える。追加したPARALLAXIAなどの行が手本になる。
    - `record_id` は `<work_id>:<出来事>`。
    - `catalog_member` は `true`。
    - 根拠は `source_url` に書く（ソースを追加したコミットなど）。
@@ -141,7 +142,7 @@ READMEの「Mechanicsのデータ生成」の3コマンドを順に実行し、`
 
 - テストに書かれた件数を直す。カタログの件数（今は527）とvariantの件数（今は521）は別の数なので、一括で置換しない。
 - 全テストを通す。
-- [docs/history/changelog.md](docs/history/changelog.md) に、日付付きの節で次を書く。
+- [docs/history/changelog.md](docs/history/changelog.md) の末尾に節を足し、次を書く。
   - 何を加えたか
   - 著者の判断（原文を添える）
   - 上の変化の数

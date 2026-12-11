@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
-updated: 2026-10-11
 ---
 
 # TONGUE HUNTER — メカニクス記録
@@ -19,4 +18,4 @@ updated: 2026-10-11
 | --- | --- | --- |
 | [web-ce5fb6c6-standard.json](web-ce5fb6c6-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
 
-採用engineは保存SHA256 dcd691df35c1b1ad7fdef449aa8f9b6bd8fc189ba39db782138df034d4ebcb63。固定revised entryの@latestを2026-10-09に解決/保存した1.5.0 bytesであり、公開当時のlatest内容は未確定。 実プレイは未実施。
+採用engineは保存SHA256 dcd691df35c1b1ad7fdef449aa8f9b6bd8fc189ba39db782138df034d4ebcb63。固定revised entryの@latestを取得時に解決/保存した1.5.0 bytesであり、公開当時のlatest内容は未確定。 実プレイは未実施。

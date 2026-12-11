@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/solitaire-forge/tree/90ce1174b2ac488324dd569e1910b75923853cbf/src/games/cartographers-expedition"]
 status: draft
-updated: 2026-10-13
 ---
 
 # Cartographer's Expedition — メカニクス記録

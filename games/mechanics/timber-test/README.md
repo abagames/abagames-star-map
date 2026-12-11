@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
-updated: 2026-10-08
 ---
 
 # TIMBER TEST — メカニクス記録
@@ -17,4 +16,4 @@ updated: 2026-10-08
 | --- | --- | --- |
 | [web-37299c23-standard.json](web-37299c23-standard.json) | draft | 17セクションの主要ルール部分記録。 |
 
-全15項目第二読（2026-10-08）。切断pieceはturn内比較対象として保持しnextTimberでclear。直接score変更とreplay復元、幅差penalty/非負次turn条件を接続。
+全15項目第二読。切断pieceはturn内比較対象として保持しnextTimberでclear。直接score変更とreplay復元、幅差penalty/非負次turn条件を接続。

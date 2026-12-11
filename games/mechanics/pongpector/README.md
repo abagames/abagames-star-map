@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/pongpector"]
 status: draft
-updated: 2026-10-13
 ---
 
 # pongpector — メカニクス記録

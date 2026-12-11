@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.github.io/crisp-game-lib-12-games/chain-drift/"]
 status: draft
-updated: 2026-10-13
 ---
 
 # CHAIN DRIFT — メカニクス記録

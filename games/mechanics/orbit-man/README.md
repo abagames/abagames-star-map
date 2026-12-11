@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-08
 ---
 
 # ORBIT MAN — メカニクス記録
@@ -17,4 +16,4 @@ updated: 2026-10-08
 | --- | --- | --- |
 | [web-b7ae7be8-standard.json](web-b7ae7be8-standard.json) | draft | 17セクションの主要ルール部分記録。 |
 
-全15項目第二読（2026-10-08）。man→planetのorbit center参照とplanet破壊→score・倍率を接続。ray描画/planet scroll/候補選択/破壊flag加点/翌update除去の順を保持。主要状態カテゴリと最遠候補/overlap/遅延除去のtyped補完を残す。
+全15項目第二読。man→planetのorbit center参照とplanet破壊→score・倍率を接続。ray描画/planet scroll/候補選択/破壊flag加点/翌update除去の順を保持。主要状態カテゴリと最遠候補/overlap/遅延除去のtyped補完を残す。

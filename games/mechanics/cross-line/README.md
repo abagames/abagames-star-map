@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # CROSS LINE — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-67295f2e-standard.json](web-67295f2e-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：選んだpointとの関係をattached_to、選択中のpointをposition、lineの古さをtime、向きをorientationに分類。lineが的になる変化とpointがplayerの位置になる変化、交差の加点の順を記録。 |
+| [web-67295f2e-standard.json](web-67295f2e-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：選んだpointとの関係をattached_to、選択中のpointをposition、lineの古さをtime、向きをorientationに分類。lineが的になる変化とpointがplayerの位置になる変化、交差の加点の順を記録。 |

@@ -1,27 +1,27 @@
-# Atlasの拡張案と試行（2026-10-07〜2026-10-24）
+# Atlasの拡張案と試行
 
-2026-12-11に、ルートにあった4つの文書（`atlas-extension-plan.md`、`atlas-trial-1.md`〜`atlas-trial-3.md`）を1つにまとめた。本文は各時点のままで、数字・パス・「次の作業」「計画」などの言い方も当時のもの。見出しは1段下げ、文書の間で重なる見出しには「試行1：」などを付けた。今の仕様は[Atlasの仕様](../atlas-spec.md)にある。
+ルートにあった4つの文書（`atlas-extension-plan.md`、`atlas-trial-1.md`〜`atlas-trial-3.md`）を1つにまとめた。本文は日付を除いて元のままで、数字・パス・「次の作業」「計画」などの言い方も当時のもの。見出しは1段下げ、文書の間で重なる見出しには「試行1：」などを付けた。今の仕様は[Atlasの仕様](../atlas-spec.md)にある。
 
-| 章 | 日付 | 内容 | 主な著者の判断 |
-| --- | --- | --- | --- |
-| [拡張案](#aba-games-atlas-ビューア拡張案) | 2026-10-07〜2026-11-05 | 2D Visualization Specificationとレビューをまとめた設計案、試行の指示、実装用契約案（0.2-draft） | 根拠の種類と確定していない値の扱い（10-22） |
-| [試行1](#atlas-試行1の報告特徴距離近傍) | 2026-10-22 | 特徴token・距離・近傍（523 variant） | Interactionsを単独の役に分ける（tokens-0.2）、生成物をリポジトリに入れる |
-| [試行2](#atlas-試行2の報告射影とaxes) | 2026-10-22〜10-23 | UMAPの射影と初期Axes | n_neighbors=5（umap-precomputed-0.2）、メニューの一時停止を外す（tokens-0.3） |
-| [試行3](#atlas-試行3の報告群群の名前規則の量孤立度) | 2026-10-23 | 群・群の名前・規則の量×孤立度 | 確認事項5つを案どおり、jsgame256のやり直しを外す（tokens-0.4）、不安定な群を出さない |
+| 章 | 内容 | 主な著者の判断 |
+| --- | --- | --- |
+| [拡張案](#aba-games-atlas-ビューア拡張案) | 2D Visualization Specificationとレビューをまとめた設計案、試行の指示、実装用契約案（0.2-draft） | 根拠の種類と確定していない値の扱い |
+| [試行1](#atlas-試行1の報告特徴距離近傍) | 特徴token・距離・近傍（523 variant） | Interactionsを単独の役に分ける（tokens-0.2）、生成物をリポジトリに入れる |
+| [試行2](#atlas-試行2の報告射影とaxes) | UMAPの射影と初期Axes | n_neighbors=5（umap-precomputed-0.2）、メニューの一時停止を外す（tokens-0.3） |
+| [試行3](#atlas-試行3の報告群群の名前規則の量孤立度) | 群・群の名前・規則の量×孤立度 | 確認事項5つを案どおり、jsgame256のやり直しを外す（tokens-0.4）、不安定な群を出さない |
 
 ## ABA Games Atlas ビューア拡張案
 
-2026-10-07の著者による2D Visualization Specificationとレビューをまとめた設計案。同日の初期調査後の指示に基づき、全ゲームの第1段階調査と初期比較profileの必要項目を揃えた。第1段階は2026-10-22に完了した（対象508候補の必要15項目確認、実523 variantの第二読。[第1段階調査記録](../../games/mechanics-stage1.md#最終の到達状態)）。2026-10-22に、完了後の状態と著者判断（根拠の種類と確定していない値の扱い）をこの案へ反映した。2026-10-22〜23に試行1（特徴・距離・近傍）と試行2（射影・Axes）を終え、2026-10-23にMechanics / Axesビューの初版を実装した。同日、類似の理由と群の見せ方、規則の量×孤立度の軸を試す試行3を計画・実施し、著者の判断を受けてビューア第2版を実装した（[次の作業](#試行3群似ている理由規則の量孤立度2026-10-23計画)）。著者案の探索体験を維持し、未調査の扱い・射影の解釈・既存ビューとの統合はレビューからの修正提案として記録する。
+著者による2D Visualization Specificationとレビューをまとめた設計案。続く初期調査後の指示に基づき、全ゲームの第1段階調査と初期比較profileの必要項目を揃えた。第1段階は完了した（対象508候補の必要15項目確認、実523 variantの第二読。[第1段階調査記録](../../games/mechanics-stage1.md#最終の到達状態)）。完了後の状態と著者判断（根拠の種類と確定していない値の扱い）をこの案へ反映した。試行1（特徴・距離・近傍）と試行2（射影・Axes）を終え、Mechanics / Axesビューの初版を実装した。続けて、類似の理由と群の見せ方、規則の量×孤立度の軸を試す試行3を計画・実施し、著者の判断を受けてビューア第2版を実装した（[次の作業](#試行3群似ている理由規則の量孤立度計画)）。著者案の探索体験を維持し、未調査の扱い・射影の解釈・既存ビューとの統合はレビューからの修正提案として記録する。
 
 調査方法と正規データは[ゲームメカニクスデータ拡充方針](../../games/mechanics-data-plan.md)を参照する。このファイルはKBから派生したビューアの設計文書であり、個別ゲームのメカニクスを確定する資料ではない。
 
-### 次の作業（2026-10-22、別セッションはここから読む）
+### 次の作業（別セッションはここから読む）
 
-著者は2026-10-22にこの案を進めることを指示した。作業は試行1→試行2→ビューア実装→試行3→ビューア第2版の順で、各試行の終わりに報告して著者の判断を受けてから次へ進む。以下の各節（契約案を含む）は仕様であり、この節が作業の範囲と順序を決める。
+著者はこの案を進めることを指示した。作業は試行1→試行2→ビューア実装→試行3→ビューア第2版の順で、各試行の終わりに報告して著者の判断を受けてから次へ進む。以下の各節（契約案を含む）は仕様であり、この節が作業の範囲と順序を決める。
 
-#### 試行1：特徴・距離・近傍（2026-10-22完了）
+#### 試行1：特徴・距離・近傍（完了）
 
-2026-10-22に生成器・検査・生成物を作り、[試行1の報告](#atlas-試行1の報告特徴距離近傍)を書いた。同日の著者判断で、Interactionsのtokenを案(d)（単独の役、`actor役|operation|target`と`trigger|operation`の2断片、feature版tokens-0.2）へ変え、チェック記録のID取り違え2件を原資料で再確認して修正し、別game_idの移植版はregistryの区分のままとした。523/523 variantが配置候補。残りの確認事項も同日に著者判断済み（カテゴリをまたぐ要約・語彙版・分類値nullの行は現行のまま、生成物はリポジトリに入れる、後始末の断片は試行2の後に判断）。以下は試行1の指示（当初の範囲）。
+生成器・検査・生成物を作り、[試行1の報告](#atlas-試行1の報告特徴距離近傍)を書いた。続く著者判断で、Interactionsのtokenを案(d)（単独の役、`actor役|operation|target`と`trigger|operation`の2断片、feature版tokens-0.2）へ変え、チェック記録のID取り違え2件を原資料で再確認して修正し、別game_idの移植版はregistryの区分のままとした。523/523 variantが配置候補。残りの確認事項も続けて著者判断済み（カテゴリをまたぐ要約・語彙版・分類値nullの行は現行のまま、生成物はリポジトリに入れる、後始末の断片は試行2の後に判断）。以下は試行1の指示（当初の範囲）。
 
 - **範囲**：`stage1-core-sets-v1` profileで、実523 variantの特徴token、距離、近傍を生成する。射影（UMAP）、Axes、ビューアのUI変更は含めない。
 - **入力**：正規調査JSON（`games/mechanics/*/*.json`、researchedのみ）、[項目別チェック](../../games/mechanics/stage1-checks.json)のslot判定と採用Pointer（`selection`）、[語彙](../../games/mechanics/vocabulary.json)、[registry](../../games/mechanics/registry.json)。チェック記録の`record_sha256`と記録の実hashが一致しないvariantは生成を止めて報告する。正規データは書き換えない。
@@ -35,29 +35,29 @@
   - 重みを±20%変えたときの上位3近傍の重なり
 - **著者に判断を仰いで止まる所**：重み・profile・token定義を案から変える前、語彙版の対策を選ぶ前、規則の文言だけで外すか決まらないtokenがあるとき。
 
-#### 試行2：射影とAxes（2026-10-23完了）
+#### 試行2：射影とAxes（完了）
 
-2026-10-22に射影・Axesの生成器と`layouts.json`を作り、[試行2の報告](#atlas-試行2の報告射影とaxes)を書いた。2026-10-23の著者判断で、射影はn_neighbors=5とし（projection `umap-precomputed-0.2`）、メニューの一時停止をtokenから外し（feature `tokens-0.3`）、入力と自動の両方で発動していた4作品のactionを記録側で分割し、Axesの重なりは同点候補の一覧と表示時の並べ方を併用することにした。後始末の断片は現行のまま進め、HOARD SPOUTの記録の見直しをBACKLOGの候補とした。523/523 variantを射影済み。以下は試行2の指示（当初の範囲）。
+射影・Axesの生成器と`layouts.json`を作り、[試行2の報告](#atlas-試行2の報告射影とaxes)を書いた。著者判断で、射影はn_neighbors=5とし（projection `umap-precomputed-0.2`）、メニューの一時停止をtokenから外し（feature `tokens-0.3`）、入力と自動の両方で発動していた4作品のactionを記録側で分割し、Axesの重なりは同点候補の一覧と表示時の並べ方を併用することにした。後始末の断片は現行のまま進め、HOARD SPOUTの記録の見直しをBACKLOGの候補とした。523/523 variantを射影済み。以下は試行2の指示（当初の範囲）。
 
-試行1の結果を著者が確認してから行う。UMAP等の外部moduleは`uv`で導入してよい（著者、2026-10-22）。projectのPythonへ直接pip installせず、`uv run --with <package>==<version>` 等で版を固定して実行し、使った版をmanifestへ記録する。「射影条件と配置の更新」「初期Axesの定義」に従ってlayouts.jsonを作り、複数seedでの元空間近傍と2D近傍の一致率を報告する。
+試行1の結果を著者が確認してから行う。UMAP等の外部moduleは`uv`で導入してよい（著者）。projectのPythonへ直接pip installせず、`uv run --with <package>==<version>` 等で版を固定して実行し、使った版をmanifestへ記録する。「射影条件と配置の更新」「初期Axesの定義」に従ってlayouts.jsonを作り、複数seedでの元空間近傍と2D近傍の一致率を報告する。
 
-#### ビューア実装（2026-10-23初版）
+#### ビューア実装（初版）
 
-2026-10-23に、著者の指示でStar / Timelineを残したままMechanics / Axesを加えた。実装した範囲と判断は[DESIGN.md](../../DESIGN.md#mechanics--axes-ビュー--2026-10-23)、検証結果は[README](../../README.md#検証)。実機・利用者による探索評価は未実施。以下は当初の指示。
+著者の指示でStar / Timelineを残したままMechanics / Axesを加えた。実装した範囲と判断は[DESIGN.md](../../DESIGN.md#mechanics--axes-ビュー)、検証結果は[README](../../README.md#検証)。実機・利用者による探索評価は未実施。以下は当初の指示。
 
 「既存星図との統合案」「UI状態と遷移」以降に従い、既存のStar/Timelineを壊さずにMechanics/Axesを加える。ブラウザ側は依存のない静的実装という既存方針（[README](../../README.md)）を保つ。
 
-#### 試行3：群・似ている理由・規則の量×孤立度（2026-10-23計画）
+#### 試行3：群・似ている理由・規則の量×孤立度（計画）
 
-2026-10-23に生成器・検査・生成物を作り、[試行3の報告](#atlas-試行3の報告群群の名前規則の量孤立度)を書いた。同日、著者は確認事項5つをすべて案のとおりとした（群の名前ではInputとActionsを1つの観点にする、不安定な群は名前なし、得点の`timeout`は表示を変えて語彙の確認をBACKLOGへ、Rule count・Isolationを選択肢に出す、境界はsilhouette）。同日の追加判断で、ありふれた要素を群の名前から外し、不安定な群を表示しないことにし、jsgame256のやり直し処理を比較から外した（feature `tokens-0.4`）。続く[token点検](atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)の判断で、処理順の`timing=sequence`を外した（feature `tokens-0.5`）。これを反映し、ビューア第2版を実装した（[DESIGN.md](../../DESIGN.md#mechanics--axes-第2版群と似ている理由--2026-10-23)）。以下は試行3の指示。
+生成器・検査・生成物を作り、[試行3の報告](#atlas-試行3の報告群群の名前規則の量孤立度)を書いた。続けて、著者は確認事項5つをすべて案のとおりとした（群の名前ではInputとActionsを1つの観点にする、不安定な群は名前なし、得点の`timeout`は表示を変えて語彙の確認をBACKLOGへ、Rule count・Isolationを選択肢に出す、境界はsilhouette）。続く追加判断で、ありふれた要素を群の名前から外し、不安定な群を表示しないことにし、jsgame256のやり直し処理を比較から外した（feature `tokens-0.4`）。続く[token点検](atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)の判断で、処理順の`timing=sequence`を外した（feature `tokens-0.5`）。これを反映し、ビューア第2版を実装した（[DESIGN.md](../../DESIGN.md#mechanics--axes-第2版群と似ている理由)）。以下は試行3の指示。
 
-著者は2026-10-23に、全体図で「ある作品の近くの作品がなぜ似ていると判断されたか」「ある固まりがどういう理由で固まっているか」が分かる見せ方を求め、次の形で試行3を計画することを指示した。
+著者は、全体図で「ある作品の近くの作品がなぜ似ていると判断されたか」「ある固まりがどういう理由で固まっているか」が分かる見せ方を求め、次の形で試行3を計画することを指示した。
 
 - 似かたの地図（Mechanics）には、元の距離から作った群の領域と、その特徴tokenによる名前、近傍線を載せる。
 - Axesに「規則の量 × 孤立度」を加える。群は色で示し、共有点から地図を光らせる操作は両ビューで使う。
 - 試作では両軸の相関を測り、十分に低くなってから軸として採用する。
 
-背景：2D配置の近傍再現は低い（試行2、10近傍の一致0.374）。このため、近さ・固まりの説明は画面上の位置ではなく、元の距離とtokenから作る。また当初の珍しさの案（持つtokenの平均希少度）は、2026-10-23の集計で規則の量との相関が0.64あった。1作品だけが持つtoken 793/1874種の多くは組み合わせ型のtoken（conversion 260、interaction 245、relation 153、transition 67）で、記録の組み合わせの細かさを反映している。そのため珍しさは元の距離による孤立度に置き換える。
+背景：2D配置の近傍再現は低い（試行2、10近傍の一致0.374）。このため、近さ・固まりの説明は画面上の位置ではなく、元の距離とtokenから作る。また当初の珍しさの案（持つtokenの平均希少度）は、集計で規則の量との相関が0.64あった。1作品だけが持つtoken 793/1874種の多くは組み合わせ型のtoken（conversion 260、interaction 245、relation 153、transition 67）で、記録の組み合わせの細かさを反映している。そのため珍しさは元の距離による孤立度に置き換える。
 
 進め方は試行1・2と同じ：オフラインの生成と報告を先に行い、著者の判断を受けてからビューア第2版へ進む。
 
@@ -195,7 +195,7 @@ UMAP等の座標は探索用。軸名を付けず、近傍候補の発見に使�
 
 重なりは選択候補一覧や一時展開で解決する。表示の微小なずらしは分析距離に反映しない。特徴量が同一なら距離ゼロを許容し、別作品であることを保持する。
 
-群を表示する場合は、射影上の密集からではなく元の距離から作った群だけを使い、名前には群に偏るtokenとその出現率を示す（試行3、2026-10-23計画）。群はジャンルではない。
+群を表示する場合は、射影上の密集からではなく元の距離から作った群だけを使い、名前には群に偏るtokenとその出現率を示す（試行3、計画）。群はジャンルではない。
 
 ### Axes
 
@@ -231,7 +231,7 @@ Coverageには母集団や参照設計空間の定義が必要。DiversityとDen
 
 ### 実装前の試行と受入条件
 
-1. 第1段階の共通チェック表とprofile判定を照合する。初期3作品・6 variantを含む実523 variantは全slot第二読を終え、[項目別チェック](../../games/mechanics/stage1-checks.json)で全件eligible（2026-10-22）。生成器はこのチェック記録のslot判定と採用Pointerを読み、JSON検査合格だけで配置可能としない。
+1. 第1段階の共通チェック表とprofile判定を照合する。初期3作品・6 variantを含む実523 variantは全slot第二読を終え、[項目別チェック](../../games/mechanics/stage1-checks.json)で全件eligible。生成器はこのチェック記録のslot判定と採用Pointerを読み、JSON検査合格だけで配置可能としない。
 2. 複数の比較ペアで距離の寄与を説明できるか確認する。特定の作品群だけの射影を全体の設計空間として解釈しない。
 3. UIより先に、523 variant全体の特徴・距離・近傍をオフラインで一度生成し、代表ペアの類似理由を原資料へ戻って点検する。語彙版の混在と記録の粒度差の影響（後述の検証）を確かめてから、重み・seed・パラメータ変更時の近傍と射影の変化を確認する。全敵・全stage調査はこの試行の前提にしない。
 4. 固定データ版で距離・近傍・座標をオフライン生成し、既存ビューアへ追加する。
@@ -259,14 +259,14 @@ Coverageには母集団や参照設計空間の定義が必要。DiversityとDen
 | --- | --- | --- |
 | Input | input.data.signals / mappings、actions.items | signal category、temporal_mode、signal category→action category。物理device名は初期距離から除外。 |
 | Actions | actions.items | action category、categoryとcontinuous/automaticの確認済み組み合わせ。 |
-| Interactions | interactions.data.items / object_relationships、entities.items | effectごとに、actorの各役→operation→targetの各役またはstate categoryの有向断片と、trigger category→operationの断片（2026-10-22著者判断、tokens-0.2。当初案の4要素を1語にする定義は役集合の不一致で全ペアの81%がd=1になったため変更）。継続関係はsubjectの各役→relation→objectの各役。 |
+| Interactions | interactions.data.items / object_relationships、entities.items | effectごとに、actorの各役→operation→targetの各役またはstate categoryの有向断片と、trigger category→operationの断片（著者判断、tokens-0.2。当初案の4要素を1語にする定義は役集合の不一致で全ペアの81%がd=1になったため変更）。継続関係はsubjectの各役→relation→objectの各役。 |
 | Role transitions | role_transitions.items | remove_roles集合→add_roles集合。役割の単なる共存とは別token。 |
 | Resource conversion | state_variables.items / conversions.items | state category、入力のcategory/roles→出力のcategory/roles、消費有無。可逆性は詳細用とし初期距離へ加算しない。必要条件だけの資源を変換入力へ足さない。 |
-| Space/Time | space.data / time.data | gameplay_dimensions、boundary/connectivity、scrolling、camera、残留物のkind/scope、時間進行、入力依存、時間操作category/usage、timing category。renderingは表示属性のみ。usage=menuの時間操作（メニューの一時停止）はメニュー操作でplatformの代理特徴になっていたため距離に入れない（2026-10-23著者判断、tokens-0.3）。 |
+| Space/Time | space.data / time.data | gameplay_dimensions、boundary/connectivity、scrolling、camera、残留物のkind/scope、時間進行、入力依存、時間操作category/usage、timing category。renderingは表示属性のみ。usage=menuの時間操作（メニューの一時停止）はメニュー操作でplatformの代理特徴になっていたため距離に入れない（著者判断、tokens-0.3）。 |
 | Scoring | scoring.data | 主要trigger category→score、主要modifier category。score_survival_relationは初期距離と配置条件から除外し、確認状態付きで詳細へ残す。 |
 | Progression | progression.data / termination.data | structure、advancement category、difficulty directionとtarget category、termination scope/outcome/category。lifeとrunを区別。 |
 
-初期feature profileは `stage1-core-sets-v1`。共通チェック表の8カテゴリ内に「分類」「関係」等のslotを定義し、対象パス・必要属性・有効語彙・採用レコードの範囲をmanifestへ記録する。Role transitionsのroleの複数値は辞書順に整列した集合としてtoken化する。Interactionsは2026-10-22の著者判断（tokens-0.2）で単独の役に分け、actorの役×targetの役の組だけを作る（1 entityの役は最大5で、1 variantのtoken中央値は52）。それ以上の直積は作らない。ID、原名、platform、年代、実装名はtokenへ入れない。
+初期feature profileは `stage1-core-sets-v1`。共通チェック表の8カテゴリ内に「分類」「関係」等のslotを定義し、対象パス・必要属性・有効語彙・採用レコードの範囲をmanifestへ記録する。Role transitionsのroleの複数値は辞書順に整列した集合としてtoken化する。Interactionsは著者判断（tokens-0.2）で単独の役に分け、actorの役×targetの役の組だけを作る（1 entityの役は最大5で、1 variantのtoken中央値は52）。それ以上の直積は作らない。ID、原名、platform、年代、実装名はtokenへ入れない。
 
 数値量、式、確率、cooldownの実数、自由文条件、可逆性、score_survival_relation、derived_patterns、hardware_affordancesは初期距離に入れず、詳細・比較に残す。これは量や条件が重要でないという意味ではなく、単位・条件の共通比較が未確定なためである。
 
@@ -284,11 +284,11 @@ causal_relationsは構造説明の根拠に使う。interaction等をdescribes�
 
 各slotに必要なclaimは初期はexplicitに限る。inferredは説明欄で推定と明示して利用できるが、距離用の不足を埋めない。セクションcoverage=confirmedだけでは採用しない。field_coverage、claim対象、調査scopeと必要属性を照合する。詳細説明用の属性が不明でも、profileで採用しない属性なら配置条件に影響しない。特にscore_survival_relation、全敵の得点量、乱数分布、可逆性の未調査だけを理由に除外しない。重要なactionの既知の効果が自由文にしかない等の記録欠落は、profile判定前に補修する。
 
-##### 根拠の種類と確定していない値（2026-10-22著者判断）
+##### 根拠の種類と確定していない値（著者判断）
 
 - 資料が残らず著者の言明だけを根拠にした記録（PingPongDash、SPRINGING TREE、BOUNCY BALLS、ROBOT SWARM。根拠はsource type `author_commentary`、observation_kind `reported`）は、他の記録と同じ条件で配置に含める（著者：「配置に含める」）。実装は未確認なので、詳細に根拠の種類を表示する。
-- tokenは根拠単位でも判定する。tokenを生む行のevidence_idsが推定（inferred/uncertain）のclaimだけなら、そのtokenを距離へ入れない（2026-10-22時点ではrRootageのtiming 1件）。明示claimを1件以上含む行はtokenにし、推定の部分は詳細に表示する（METEORITE（PC-6001）のVRAM state、BOOMERANG DEFENSE）。
-- `(unverified)`/`(inferred)` は記録の自由文（expression・notes・boundary_scope等）にだけ書かれている。自由文は初期tokenに入らないので、ラベル自体は距離へ影響しない。同じ行の分類欄（operation・target等）は、ラベルが数量・付随する値・変数名の不確かさを述べるだけならtokenにする。ラベルが効く対象そのもの（targetの参照先）を確定できないと述べる場合だけ、そのeffect由来のtokenを外す。2026-10-22時点で外れるのはYOU HAVE ONE SHOTのshot中の敵の速さ（`interaction:time-freeze`のeffect、逆コンパイル上の受け手が`_temp_`）1件。
+- tokenは根拠単位でも判定する。tokenを生む行のevidence_idsが推定（inferred/uncertain）のclaimだけなら、そのtokenを距離へ入れない（rRootageのtiming 1件）。明示claimを1件以上含む行はtokenにし、推定の部分は詳細に表示する（METEORITE（PC-6001）のVRAM state、BOOMERANG DEFENSE）。
+- `(unverified)`/`(inferred)` は記録の自由文（expression・notes・boundary_scope等）にだけ書かれている。自由文は初期tokenに入らないので、ラベル自体は距離へ影響しない。同じ行の分類欄（operation・target等）は、ラベルが数量・付随する値・変数名の不確かさを述べるだけならtokenにする。ラベルが効く対象そのもの（targetの参照先）を確定できないと述べる場合だけ、そのeffect由来のtokenを外す。で外れるのはYOU HAVE ONE SHOTのshot中の敵の速さ（`interaction:time-freeze`のeffect、逆コンパイル上の受け手が`_temp_`）1件。
 - 生成器は記録のschemaを変えず、token化する行と同じ行の自由文からラベルを拾い、上の規則で外したtokenと使ったtokenを、JSON Pointer・理由とともにmanifestへ書き出す。外すかどうかの判定が規則の文言だけで決まらない行は、生成器が自動で決めず一覧に出して確認する。
 
 配置候補はresearchedのゲームvariant、参照検査に合格、8カテゴリすべてknown_presentまたはknown_absent、Actionsに1件以上の確認済み行動があるもの。synthetic_example、ツール、対象版不明でclaimの適用範囲が定まらないものは除外する。excluded理由をコードと説明で保持する。
@@ -317,7 +317,7 @@ NearestはD昇順、同距離ならgame_id、variant_idの辞書順。同一game
 
 #### 射影条件と配置の更新
 
-初期UMAPはprecomputed距離、2成分、random_state=42、min_dist=0.1、n_neighbors=min(5,N−1)とする（2026-10-23著者判断。当初の試行値15より近い3作品の一致が高い。試行2の報告に比較を記録）。使用ライブラリ版、全パラメータ、候補ID順序をmanifestへ固定する。これらは見た目の正解を意味しない。
+初期UMAPはprecomputed距離、2成分、random_state=42、min_dist=0.1、n_neighbors=min(5,N−1)とする（著者判断。当初の試行値15より近い3作品の一致が高い。試行2の報告に比較を記録）。使用ライブラリ版、全パラメータ、候補ID順序をmanifestへ固定する。これらは見た目の正解を意味しない。
 
 N<5または異なるgameが3本未満なら射影を実行せず、Mechanicsに `Not enough comparable variants` を表示してAxes・一覧へ誘導する。少数の試行は距離・説明の確認に使う。条件を満たしても独立した距離構造が乏しい場合は重なりを隠さず説明する。
 
@@ -329,9 +329,9 @@ N<5または異なるgameが3本未満なら射影を実行せず、Mechanicsに
 
 #### 初期Axesの定義
 
-2026-11-05、著者の判断でAxesビューを廃止した。指標は色（Automation・Isolation）、InputのDiscreteの分割（Signal variety）、Mechanicsの一覧の並べ替え（全指標）に移した。経緯は[DESIGN.md](../../DESIGN.md#axesビューの廃止--2026-11-05)。以下は当時の記録。
+著者の判断でAxesビューを廃止した。指標は色（Automation・Isolation）、InputのDiscreteの分割（Signal variety）、Mechanicsの一覧の並べ替え（全指標）に移した。経緯は[DESIGN.md](../../DESIGN.md#axesビューの廃止)。以下は当時の記録。
 
-2026-10-23の軸の見直し（著者判断）で、Role transformation typesは、両側に役割がある変化だけを数えるRole swapsに置き換えた。Year（カタログ項目の最初の年）を加え、Rule countを外した。Isolationは残した。経緯は[DESIGN.md](../../DESIGN.md#軸の見直し--2026-10-23)。下の表は当初の定義。
+軸の見直し（著者判断）で、Role transformation typesは、両側に役割がある変化だけを数えるRole swapsに置き換えた。Year（カタログ項目の最初の年）を加え、Rule countを外した。Isolationは残した。経緯は[DESIGN.md](../../DESIGN.md#軸の見直し)。下の表は当初の定義。
 
 初期候補を以下の3軸に絞る。元案の主観的なInput complexityを、そのまま数値化せずSignal varietyへ言い換える。デフォルトはSignal variety × Automation。軸値は射影可能かとは独立して算出する。
 
@@ -343,7 +343,7 @@ N<5または異なるgameが3本未満なら射影を実行せず、Mechanicsに
 
 値ごとにscope・採用record IDと根拠参照を保存し、軸名の補足に「第1段階の主要ルール」を示す。軸の必要slotだけ満たせばMechanics未配置でもAxesへ表示できる。Automationは記録粒度に依存するためデータ仕様の分割基準を固定し、試行で感度を確認する。数値の大きさを優秀さ・複雑さと解釈しない。他の候補軸は定義待ちとして選択肢へ出さない。規則の量（rule_count）と孤立度（isolation）は試行3で試作し、相関の確認と著者の判断の後に選択肢へ出すかを決める。
 
-初期3軸は値が少数の段階に集中し、既定の2軸では523点が26か所に積み重なる（最大128点）。このため、同じ位置の点は表示時だけ小さな円・格子に並べて全点を見せ（並べ方は表示専用で保存せず、値の差ではないことを凡例で示す）、点を選ぶと同じ位置の候補一覧を出す（2026-10-23著者判断）。Axesで値が揃わない点は描画せず、件数と理由を一覧で見せる。範囲は確認済みの値から決め、全点同値ならその値を中心に余白を取る。表示範囲が版間で変わったことを記録する。選択中の軸を同じものにする操作は許容し、同点候補選択を提供する。
+初期3軸は値が少数の段階に集中し、既定の2軸では523点が26か所に積み重なる（最大128点）。このため、同じ位置の点は表示時だけ小さな円・格子に並べて全点を見せ（並べ方は表示専用で保存せず、値の差ではないことを凡例で示す）、点を選ぶと同じ位置の候補一覧を出す（著者判断）。Axesで値が揃わない点は描画せず、件数と理由を一覧で見せる。範囲は確認済みの値から決め、全点同値ならその値を中心に余白を取る。表示範囲が版間で変わったことを記録する。選択中の軸を同じものにする操作は許容し、同点候補選択を提供する。
 
 #### 生成データの契約
 
@@ -435,7 +435,7 @@ Imageは既存のpaletteを利用し、画像の有彩色不足の白と未取�
 
 構造検査はJSON、参照、根拠targets、語彙、manifest/hash、行列対称性・値域、近傍のgame重複除去、軸算出。ブラウザ検査はPC/モバイル、密集点、未配置、キーボード、選択の連鎖・途中切替・閉じる・モーション低減を含む。
 
-記録ごとのvocabulary_versionは混在する（2026-10-22時点で0.2が471、0.3が39、0.1が13記録）。0.3で追加した値（役source/force_field/shield/breaker、関係linked_to/follows、state分類force/load、修飾visibility）は0.3で再確認した記録にしか現れないため、同じ構造が版の違いで別tokenや欠落になっていないかを試行で点検する。対策（追加値を上位の値へ寄せて比較する、該当記録を再確認する等）は点検結果を見て決め、manifestに記録する。
+記録ごとのvocabulary_versionは混在する（で0.2が471、0.3が39、0.1が13記録）。0.3で追加した値（役source/force_field/shield/breaker、関係linked_to/follows、state分類force/load、修飾visibility）は0.3で再確認した記録にしか現れないため、同じ構造が版の違いで別tokenや欠落になっていないかを試行で点検する。対策（追加値を上位の値へ寄せて比較する、該当記録を再確認する等）は点検結果を見て決め、manifestに記録する。
 
 記録の粒度も作品により大きく違う（主要な行の数は中央値約22、最大93）。集合Jaccardは粗い記録どうしを近く出しやすいので、行数の少ない記録どうしの近傍が類似理由で説明できるかを点検する。
 
@@ -450,18 +450,18 @@ Imageは既存のpaletteを利用し、画像の有彩色不足の白と未取�
 
 ## Atlas 試行1の報告：特徴・距離・近傍
 
-2026-10-22。[拡張案](#aba-games-atlas-ビューア拡張案)の「次の作業」試行1の報告。`stage1-core-sets-v1` profileで実523 variantの特徴token・距離・近傍をオフライン生成した。射影・Axes・UIは含めない。確認事項はすべて著者判断済み（2026-10-22、末尾「著者に判断を仰ぐ事項」）。
+[拡張案](#aba-games-atlas-ビューア拡張案)の「次の作業」試行1の報告。`stage1-core-sets-v1` profileで実523 variantの特徴token・距離・近傍をオフライン生成した。射影・Axes・UIは含めない。確認事項はすべて著者判断済み（末尾「著者に判断を仰ぐ事項」）。
 
 この報告はKBから派生したビューアの作業記録であり、個別ゲームのメカニクスを確定する資料ではない。以下、「事実」は生成物と記録から数えた値、「解釈」はエージェントの読み、「未確定」は決まっていない点を示す。
 
 ### 経過
 
 1. 初回生成（feature版 `tokens-0.1`）で、Interactionsの役集合をまるごと1語にする定義では、最も重いカテゴリがほぼ一律の罰点になることが分かった。また、チェック記録のID取り違えで2件が除外された。
-2. 著者判断（2026-10-22）：
+2. 著者判断：
    - **Interactionsのtoken定義を案(d)へ変更する。** 役集合を単独の役に分け、actor・trigger・operation・targetの組を2つの骨格の断片（`actor役|operation|target`、`trigger|operation`）に分ける。feature版を `tokens-0.2` に上げた。
    - **チェック記録のID取り違えを修正する。** BREED CとCATAPULTの該当slotを原資料で再確認してから、[項目別チェック](../../games/mechanics/stage1-checks.json)のrecord_idsを直した。
    - **別game_idの移植版（Noiz・Noiz2）はregistryの区分のまま扱う。**
-3. 以下の数値は、判断を反映した `tokens-0.2` の生成物によるもの。初回の値は「初回（tokens-0.1）との比較」にまとめた。その後、試行2の著者判断（2026-10-23）でメニューの一時停止をtokenから外し（`tokens-0.3`）、4作品のactionを記録側で分割した。現在の生成物はtokens-0.3で、変化は[試行2の報告](#試行2判断の反映2026-10-23)に記録した。
+3. 以下の数値は、判断を反映した `tokens-0.2` の生成物によるもの。初回の値は「初回（tokens-0.1）との比較」にまとめた。その後、試行2の著者判断でメニューの一時停止をtokenから外し（`tokens-0.3`）、4作品のactionを記録側で分割した。現在の生成物はtokens-0.3で、変化は[試行2の報告](#試行2判断の反映)に記録した。
 
 重み・profile・他カテゴリのtoken定義は、案から変えていない。
 
@@ -485,9 +485,9 @@ python3 work-star-map/scripts/analyze-atlas.py    # この報告の集計（カ�
 | variant（チェック記録の全件） | 523（509 game） |
 | 配置候補（8カテゴリがknown_present/known_absent、Actionsに確認済み行動、参照検査合格） | **523**（509 game） |
 | 除外 | 0 |
-| 著者の言明だけの記録（PingPongDash、SPRINGING TREE、BOUNCY BALLS、ROBOT SWARM） | 4件とも配置候補（2026-10-22著者判断どおり）。variants.jsonの`author_statement_only`で区別 |
+| 著者の言明だけの記録（PingPongDash、SPRINGING TREE、BOUNCY BALLS、ROBOT SWARM） | 4件とも配置候補（著者判断どおり）。variants.jsonの`author_statement_only`で区別 |
 
-#### チェック記録の修正（2026-10-22、著者指示）
+#### チェック記録の修正（著者指示）
 
 | variant | slot | 修正前 | 修正後 | 原資料での再確認 |
 | --- | --- | --- | --- | --- |
@@ -501,12 +501,12 @@ python3 work-star-map/scripts/analyze-atlas.py    # この報告の集計（カ�
 | 規則 | 対象 | 外したtoken |
 | --- | --- | --- |
 | 行の根拠が推定claimだけ | rRootage GW `/time/data/timing_dependencies/0`（claim c32 inferred） | `timing=duration` |
-| 自由文のラベルが効く対象そのものを確定できない（著者判断2026-10-22） | YOU HAVE ONE SHOT `/interactions/data/items/4/effects/0`（time-freeze、受け手が`_temp_`） | この効果から出る`interaction=projectile\|modify_state\|state:speed`、`interaction=weapon\|modify_state\|state:speed`、`trigger_op=timeout\|modify_state` |
+| 自由文のラベルが効く対象そのものを確定できない（著者判断） | YOU HAVE ONE SHOT `/interactions/data/items/4/effects/0`（time-freeze、受け手が`_temp_`） | この効果から出る`interaction=projectile\|modify_state\|state:speed`、`interaction=weapon\|modify_state\|state:speed`、`trigger_op=timeout\|modify_state` |
 | 分類値がnull（未知値はtoken化しない） | lineart persistence scope、difficulty direction（UD CAVE、HEAD RUSH、Suzuri、Comraid、METEORITE） | 6 token |
 
 - 拡張案が挙げた件数（rRootageのtiming 1行、YOU HAVE ONE SHOT 1効果）と一致した。METEORITE（PC-6001）のVRAM stateとBOOMERANG DEFENSEは、明示claimを含むため残った。
 - 自由文のラベルは、REV GRAV・VISITAN・YOU HAVE ONE SHOTのactionの効果式、rRootage PSYのnotes、REV GRAVのboundary_scopeにある。外したのは上の1効果だけ。
-  - rRootage PSYのnotes（意図・発生頻度が未確認）とREV GRAVのboundary_scope（流れた物体が循環するかが未確認）は、2026-10-22の判断（外すのは1件だけ）に合わせて、生成器の判断表に保持と明記した。
+  - rRootage PSYのnotes（意図・発生頻度が未確認）とREV GRAVのboundary_scope（流れた物体が循環するかが未確認）は、判断（外すのは1件だけ）に合わせて、生成器の判断表に保持と明記した。
   - actionの効果式にあるラベルは、action tokenが効果を使わないので、規則の文言どおり保持した。
   - 判断表にない新しいラベルが現れたら、生成器は止まる。
 - 分類値nullの6件は、方向が「対象ごとに異なる」「run中に変わるか不明」等と書かれた行で、未知値として外した。各variantのProgression/Space-Timeには他のtokenが残るので、配置は維持した（問3）。
@@ -636,13 +636,13 @@ tokens-0.1の時点で、役集合の扱いについて(a)〜(d)の4案を作業
 
 ### 試行1：著者に判断を仰ぐ事項
 
-1. **カテゴリをまたぐ要約**：得点event・変換がinteractionを要約する場合も、ScoringとResource conversionに別tokenとして入れる現行の扱いでよいか。→ **著者判断（2026-10-22）：現行のまま（案A）。** 試算では、要約の行を外すと69 variantのScoringが空になり（不存在の捏造）、Interactionsから加点の断片を外しても上位3近傍の入れ替えは5%程度だった。
-2. **語彙版の対策**：0.3の追加値の影響は、29件中7件で1本ずつ入れ替わる程度。現状のまま（manifestに記録）とするか、追加値を寄せた比較を採るか、0.1/0.2記録の再確認をするか。0.1の偏りは、調査バッチ・共通ライブラリと分離できていない。→ **著者判断（2026-10-22）：現状のまま（案A）。** 補足の試算：jsgame256の作品群は0.2の記録でも上位3近傍の89%が同じ作品群で、0.1の偏りの主因は語彙版より作品群の構造の類似と読める。html5/mglの作品群の0.1の偏りは、版とバッチの癖を区別できない（未確定）。
-3. **分類値がnullの行**：difficulty direction等がnullの6行を外し、配置を維持した扱いでよいか。→ **著者判断（2026-10-22）：現行のまま（案A）。** 6行を原資料で再分類する案（HEAD RUSH・METEORITEのcycle候補、UD CAVEの行分割、Suzuriの開始時設定の扱い、Comraidの方向、lineartのscope）は採らなかった。
-4. **生成物のサイズ**：計約20MB。生成物をリポジトリに入れるか、生成手順だけを残すか。→ **著者判断（2026-10-22）：リポジトリに入れる。**
-5. **後始末の断片**（新しい観察、急ぎではない）：Interactionsの共有のうち`trigger_op`とactor=noneの断片が6割を占め、遊びの違う組を近づける例がある。いまは定義を変えず、試行2で近傍と射影を見てから対策の要否を判断する、という順でよいか。→ **著者判断（2026-10-22）：その順でよい**（試行2の報告で判断材料を出す）。
+1. **カテゴリをまたぐ要約**：得点event・変換がinteractionを要約する場合も、ScoringとResource conversionに別tokenとして入れる現行の扱いでよいか。→ **著者判断：現行のまま（案A）。** 試算では、要約の行を外すと69 variantのScoringが空になり（不存在の捏造）、Interactionsから加点の断片を外しても上位3近傍の入れ替えは5%程度だった。
+2. **語彙版の対策**：0.3の追加値の影響は、29件中7件で1本ずつ入れ替わる程度。現状のまま（manifestに記録）とするか、追加値を寄せた比較を採るか、0.1/0.2記録の再確認をするか。0.1の偏りは、調査バッチ・共通ライブラリと分離できていない。→ **著者判断：現状のまま（案A）。** 補足の試算：jsgame256の作品群は0.2の記録でも上位3近傍の89%が同じ作品群で、0.1の偏りの主因は語彙版より作品群の構造の類似と読める。html5/mglの作品群の0.1の偏りは、版とバッチの癖を区別できない（未確定）。
+3. **分類値がnullの行**：difficulty direction等がnullの6行を外し、配置を維持した扱いでよいか。→ **著者判断：現行のまま（案A）。** 6行を原資料で再分類する案（HEAD RUSH・METEORITEのcycle候補、UD CAVEの行分割、Suzuriの開始時設定の扱い、Comraidの方向、lineartのscope）は採らなかった。
+4. **生成物のサイズ**：計約20MB。生成物をリポジトリに入れるか、生成手順だけを残すか。→ **著者判断：リポジトリに入れる。**
+5. **後始末の断片**（新しい観察、急ぎではない）：Interactionsの共有のうち`trigger_op`とactor=noneの断片が6割を占め、遊びの違う組を近づける例がある。いまは定義を変えず、試行2で近傍と射影を見てから対策の要否を判断する、という順でよいか。→ **著者判断：その順でよい**（試行2の報告で判断材料を出す）。
 
-以上で試行1の確認事項はすべて決まった（2026-10-22）。tokens-0.2の生成物を試行1の結果とし、試行2（射影・Axes）へ進む。
+以上で試行1の確認事項はすべて決まった。tokens-0.2の生成物を試行1の結果とし、試行2（射影・Axes）へ進む。
 
 ### 試行1：ファイル
 
@@ -659,7 +659,7 @@ tokens-0.1の時点で、役集合の扱いについて(a)〜(d)の4案を作業
 
 ## Atlas 試行2の報告：射影とAxes
 
-2026-10-22。[拡張案](#aba-games-atlas-ビューア拡張案)の「次の作業」試行2の報告。[試行1](#atlas-試行1の報告特徴距離近傍)の結果（feature版 `stage1-core-sets-v1/tokens-0.2`、523 variant）からMechanicsの2D射影（UMAP）と初期Axesの値を作り、`layouts.json` に保存した。ビューアのUI変更は含めない。確認事項はすべて著者判断済み（2026-10-23、末尾「著者に判断を仰ぐ事項」と「判断の反映」）。本文の数値のうち、射影・platform・後始末の断片の節は判断前（tokens-0.2、n_neighbors=15）の値で、判断後の値は「判断の反映」にまとめた。
+[拡張案](#aba-games-atlas-ビューア拡張案)の「次の作業」試行2の報告。[試行1](#atlas-試行1の報告特徴距離近傍)の結果（feature版 `stage1-core-sets-v1/tokens-0.2`、523 variant）からMechanicsの2D射影（UMAP）と初期Axesの値を作り、`layouts.json` に保存した。ビューアのUI変更は含めない。確認事項はすべて著者判断済み（末尾「著者に判断を仰ぐ事項」と「判断の反映」）。本文の数値のうち、射影・platform・後始末の断片の節は判断前（tokens-0.2、n_neighbors=15）の値で、判断後の値は「判断の反映」にまとめた。
 
 この報告はKBから派生したビューアの作業記録であり、個別ゲームのメカニクスを確定する資料ではない。「事実」は生成物から数えた値、「解釈」はエージェントの読み、「未確定」は決まっていない点を示す。
 
@@ -675,7 +675,7 @@ UV_CACHE_DIR=<書き込める場所> uv run --no-project --python 3.12 \
 python3 work-star-map/tests/atlas-build.py            # 固定例・生成物・layoutsの検査
 ```
 
-- 外部moduleは、2026-10-22の著者許可どおり`uv`で版を固定して実行した。projectのPythonには何もインストールしていない。使った版はmanifestの`projection.packages`に記録した。
+- 外部moduleは、著者許可どおり`uv`で版を固定して実行した。projectのPythonには何もインストールしていない。使った版はmanifestの`projection.packages`に記録した。
 - 同じ入力から2回生成して、`layouts.json`が一致することを確認した（決定的）。
 - `build-atlas.py`は、特徴を作り直すときに古い`layouts.json`を消す。古い座標が新しい距離と組になることはない（案：配置の更新）。
 - 生成物・変更はコミットしていない。生成物はリポジトリに入れる方針（試行1の著者判断）。
@@ -794,16 +794,16 @@ Windows作品が他のplatformより多く持つtokenは次のとおり（括弧
 
 ### 試行2：著者に判断を仰ぐ事項
 
-1. **射影パラメータ**：案の試行値（n_neighbors=15、min_dist=0.1、seed 42）のままでよいか。局所の一致を優先するなら、n_neighbors=5またはmin_dist=0.0が上回る（k=3で0.414 / 0.328、現行0.287）。どれでも、2Dの隣り合いはseedで半分入れ替わる。→ **著者判断（2026-10-23）：n_neighbors=5、min_dist=0.1（案B）。**
-2. **Axesの重なり**：既定の2軸では523点が26か所に重なる（最大127点）。ビューア実装で、次のどれを採るか。→ **著者判断（2026-10-23）：(a)と(b)の併用。** 表示時だけ同じ位置の点を並べて全点を見せ、点を選ぶと同じ位置の候補一覧を出す。
+1. **射影パラメータ**：案の試行値（n_neighbors=15、min_dist=0.1、seed 42）のままでよいか。局所の一致を優先するなら、n_neighbors=5またはmin_dist=0.0が上回る（k=3で0.414 / 0.328、現行0.287）。どれでも、2Dの隣り合いはseedで半分入れ替わる。→ **著者判断：n_neighbors=5、min_dist=0.1（案B）。**
+2. **Axesの重なり**：既定の2軸では523点が26か所に重なる（最大127点）。ビューア実装で、次のどれを採るか。→ **著者判断：(a)と(b)の併用。** 表示時だけ同じ位置の点を並べて全点を見せ、点を選ぶと同じ位置の候補一覧を出す。
    - (a) 案どおり同点候補の一覧と一時展開で扱う
    - (b) 表示時だけ、同じ格子点の点を小さく広げて見せる（座標は保存しない）
    - (c) 既定の軸の組を変える（ただし、どの組でも重なりは大きい）
-3. **automatic=trueかつ入力から呼ばれるaction 9件**：KB保守として原資料で確認し、必要なら入力発動と自動発動のactionに分けるか、このままにするか。→ **著者指示（2026-10-23）：確認。** 原資料で確認した結果は「9件の確認結果」の節。→ **著者判断（2026-10-23）：直す。** 分割基準に合わない4件を分割した（「判断の反映」）。
-4. **platformの代理になるtoken**：メニューのpause（`time_manipulation=pause|menu`）は、ほぼWindows作品だけが持つ。近傍への影響は小さい（Windows作品の上位3近傍の95%は不変）。tokenに残すか、案の「メニュー操作は対象外」に合わせてusage=menuを距離から外すか。→ **著者判断（2026-10-23）：外す**（tokens-0.3）。
-5. **後始末の断片**（試行1からの持ち越し）：現行（tokens-0.2）のまま進め、HOARD SPOUTのような記録の書き方（自機との接触をactor=nullとする）は、別途KB保守の候補とする、でよいか。→ **著者判断（2026-10-23）：現行のまま進め、記録の見直しは候補とする。** [BACKLOG](../../../BACKLOG.md)の「Verification and coverage」に登録した。
+3. **automatic=trueかつ入力から呼ばれるaction 9件**：KB保守として原資料で確認し、必要なら入力発動と自動発動のactionに分けるか、このままにするか。→ **著者指示：確認。** 原資料で確認した結果は「9件の確認結果」の節。→ **著者判断：直す。** 分割基準に合わない4件を分割した（「判断の反映」）。
+4. **platformの代理になるtoken**：メニューのpause（`time_manipulation=pause|menu`）は、ほぼWindows作品だけが持つ。近傍への影響は小さい（Windows作品の上位3近傍の95%は不変）。tokenに残すか、案の「メニュー操作は対象外」に合わせてusage=menuを距離から外すか。→ **著者判断：外す**（tokens-0.3）。
+5. **後始末の断片**（試行1からの持ち越し）：現行（tokens-0.2）のまま進め、HOARD SPOUTのような記録の書き方（自機との接触をactor=nullとする）は、別途KB保守の候補とする、でよいか。→ **著者判断：現行のまま進め、記録の見直しは候補とする。** [BACKLOG](../../../BACKLOG.md)の「Verification and coverage」に登録した。
 
-#### 9件の確認結果（2026-10-23）
+#### 9件の確認結果
 
 原資料の発動条件で、2種類に分かれた。
 
@@ -823,7 +823,7 @@ Windows作品が他のplatformより多く持つtokenは次のとおり（括弧
 
 これらの判断を受けてから、ビューア実装（Mechanics/Axesビューの追加）へ進む。
 
-### 試行2：判断の反映（2026-10-23）
+### 試行2：判断の反映
 
 #### 記録の補修（KB保守）
 THUNDER・CATE P・PIZZA ARROW・M JAMMINGの正規調査JSONで、入力でも自動でも発動していたactionを分割した。
@@ -864,7 +864,7 @@ n_neighbors=5、min_dist=0.1、random_state=42。523件すべてを射影し、�
 
 ## Atlas 試行3の報告：群・群の名前・規則の量×孤立度
 
-2026-10-23。[拡張案](#aba-games-atlas-ビューア拡張案)の「次の作業」試行3の報告。試行2までの生成物（feature `stage1-core-sets-v1/tokens-0.3`、projection `umap-precomputed-0.2`、523 variant）は変えていない。元の距離から群（クラスタ）を作り、群ごとに偏っているtokenで群の名前を付け、Axesの候補として規則の量と孤立度を計算した。報告の時点ではビューアのUIを変えていない。確認事項は2026-10-23にすべて案のとおり著者判断を受けた（末尾「判断の反映」）。本文の数値は判断前（clusters-0.1）の値で、群の分け方・確かさ・軸の値は判断後も変わらない。
+[拡張案](#aba-games-atlas-ビューア拡張案)の「次の作業」試行3の報告。試行2までの生成物（feature `stage1-core-sets-v1/tokens-0.3`、projection `umap-precomputed-0.2`、523 variant）は変えていない。元の距離から群（クラスタ）を作り、群ごとに偏っているtokenで群の名前を付け、Axesの候補として規則の量と孤立度を計算した。報告の時点ではビューアのUIを変えていない。確認事項はすべて案のとおり著者判断を受けた（末尾「判断の反映」）。本文の数値は判断前（clusters-0.1）の値で、群の分け方・確かさ・軸の値は判断後も変わらない。
 
 この報告はKBから派生したビューアの作業記録であり、個別ゲームのメカニクスを確定する資料ではない。「事実」は生成物から数えた値、「解釈」はエージェントの読み、「未確定」はまだ決まっていない点を示す。
 
@@ -1077,7 +1077,7 @@ python3 work-star-map/tests/atlas-build.py
    - 案：出す。既定の軸は今のまま（Signal variety × Automation）。
 5. **境界の作品の定義**：試行中に、平均距離の比較（silhouette）に変えた。この定義でよいか。
 
-### 試行3：判断の反映（2026-10-23）
+### 試行3：判断の反映
 
 著者は5項目すべてを案のとおりとした。
 
@@ -1086,31 +1086,31 @@ python3 work-star-map/tests/atlas-build.py
 3. **名前の書き方**：
    - (i) 生成器でInputとActionsを1つの観点として扱うようにした（clusters `clusters-0.2`）。名前の残りに得点・終了・作用などが入る。例：h0.60-03は「長押しで動く／プレイヤーが得点を変える／衝突で終わる」。群の分け方・確かさは変わらない。
    - 残る重複：得点の`score_trigger`と作用の`trigger_op=…|score`も、同じ事実を別カテゴリで述べる。例えばh0.65-01・h0.65-05では、名前の3件中2件がこの組になる。今回の判断の範囲外なので変えていない。
-   - (ii) ビューアの表示を変えた。得点の`timeout`は「Scores over time or distance (timeout)」、作用の`timeout`は「A timer (timeout) causes …」（同日、tokenの表示全体を短い英文に改めた。DESIGN.md「表記」）。語彙の確認は、[BACKLOG](../../../BACKLOG.md)の「Verification and coverage」に候補として加えた。記録は変えていない。
+   - (ii) ビューアの表示を変えた。得点の`timeout`は「Scores over time or distance (timeout)」、作用の`timeout`は「A timer (timeout) causes …」（tokenの表示全体を短い英文に改めた。DESIGN.md「表記」）。語彙の確認は、[BACKLOG](../../../BACKLOG.md)の「Verification and coverage」に候補として加えた。記録は変えていない。
 4. **規則の量×孤立度**：`layouts.json`の`axes`にRule count・Isolationを加え、ビューアの選択肢に出した。既定は今のまま。
    - 採用は相関の目安に連動する。生成時に|ρ|が0.3以上になった場合は、生成器が自動で選択肢から外す（manifest `trial_axes.selectable`）。
    - 軸を使っている間は、Axesの注記と詳細に、規則の量と孤立度の注意書きを示す。
 5. **境界の作品**：平均距離の比較（silhouetteが負）のまま。
 
-6. **ありふれた要素を名前から外す**（同日の追加判断）：全体のgameの30%以上が持つtokenは、名前の候補にしない（clusters `clusters-0.3`、`share_all`を各tokenに保存）。群のメンバー・領域・色・確かさは変わらない。
+6. **ありふれた要素を名前から外す**（追加の判断）：全体のgameの30%以上が持つtokenは、名前の候補にしない（clusters `clusters-0.3`、`share_all`を各tokenに保存）。群のメンバー・領域・色・確かさは変わらない。
    - 名前が短くなった群：h0.65-02（44作品）は「Point to move」の1件だけになった。
    - 名前の要素が減ったり入れ替わったりした例：h0.60-03は「Hold to move / The player scores / The run ends on collision (failure)」から「Hold to move / Collision has no direct effect」に変わった。
    - 未確定：「Collision has no direct effect」（`trigger_op=collision|-`、触れても直接の作用がない接触）や「The game moves things」のように、偏りはあるが意味の伝わりにくい要素が名前に出るようになった。
    - 未確定：得点のきっかけ（例：「Reaching a threshold causes scoring / Scores at a threshold」）の重複は残る（h0.50-08、h0.60-28、h0.65-18・25・33）。
 
-7. **不安定な群を表示しない**（同日の追加判断）：2.の「名前なしの灰色の領域」をやめ、不安定な群は表示も選択もしない。`clusters.json`には残す。
-8. **jsgame256のやり直し処理を比較から外す**（同日の追加判断）：著者の言明「やり直しはゲームの特徴ではなく、256文字以内で実装するための制約でやむなくなっている」（2026-10-23）を受け、inoutcar、lineart、snowdrop、boxpress、piyopoyonの衝突時に得点とフレームカウンター`T`を戻す効果9件を、Atlasのtokenから除外した（feature `tokens-0.4`、生成器0.4.0の`CONSTRAINT_EXCLUSIONS`。記録のJSONは変えず、除外したtoken 18件はmanifestの`constraint_exclusions`に残す）。「衝突でrunが失敗として終わる」終了条件は残した。
+7. **不安定な群を表示しない**（追加の判断）：2.の「名前なしの灰色の領域」をやめ、不安定な群は表示も選択もしない。`clusters.json`には残す。
+8. **jsgame256のやり直し処理を比較から外す**（追加の判断）：著者の言明「やり直しはゲームの特徴ではなく、256文字以内で実装するための制約でやむなくなっている」を受け、inoutcar、lineart、snowdrop、boxpress、piyopoyonの衝突時に得点とフレームカウンター`T`を戻す効果9件を、Atlasのtokenから除外した（feature `tokens-0.4`、生成器0.4.0の`CONSTRAINT_EXCLUSIONS`。記録のJSONは変えず、除外したtoken 18件はmanifestの`constraint_exclusions`に残す）。「衝突でrunが失敗として終わる」終了条件は残した。
    - 影響：似ている作品3本が変わったのは13 variant（jsgame256の作品と、それを近傍に持つSIDE TO SIDE・PILEUP・Suzuriなど）。群「Scores at a threshold / Point to move / The player changes a timer」（boxpress・lineart・piyopoyon・snowdropなど）は不安定になり、表示されなくなった。
    - 作り直し後の値：群は細かい段34（確か27）、中間42（13）、粗い段38（15）。規則の量と孤立度の相関はρ=0.070。2Dとの整合（近い5点のうち同じ群）は0.43 / 0.47 / 0.53。本文の数値はtokens-0.3のまま。
    - 未確定：boxpressとpiyopoyonの記録には終了条件がなく、衝突の結果がやり直しの効果としてしか書かれていない。除外後、この2作品では衝突の結果がtokenに現れない。衝突を失敗として記録し直すかは、KB保守として別に判断する。
-9. **アイテムの取得の表記と名前**（同日の追加判断）：記録の語彙に取得の作用がないため、取得は「プレイヤーがcollectibleを除去する（destroy）」と記録されている。`interaction=player|destroy|collectible`は523 variant中110が持ち、きっかけは衝突76・回収31・接近11などで、ほぼすべてがアイテムの取得だった。そのうち95作品は「A collectible turns into …」の資源変換も持ち、同じ出来事を2つの面から記録している。
+9. **アイテムの取得の表記と名前**（追加の判断）：記録の語彙に取得の作用がないため、取得は「プレイヤーがcollectibleを除去する（destroy）」と記録されている。`interaction=player|destroy|collectible`は523 variant中110が持ち、きっかけは衝突76・回収31・接近11などで、ほぼすべてがアイテムの取得だった。そのうち95作品は「A collectible turns into …」の資源変換も持ち、同じ出来事を2つの面から記録している。
    - 表示を「The player picks up a collectible」に改めた。
    - 名前を選ぶとき、2つを1つの観点として扱う（clusters `clusters-0.4`）。h0.50-21は「A collectible turns into score (used up) / Point to move / Speed increases over play」になった。群の分け方は変わらない。
    - 距離では、今も同じ出来事を2つのtokenとして数えている（tokenの定義は変えていない）。
    - 未確定：得点のきっかけ（「Scores by collecting」）と資源変換（「turns into score」）が並ぶ重複は残る（例：h0.50-20）。
-10. **token点検**（同日）：不適切な要素・自明な要素を全体で点検した。判断と反映（`timing=sequence`の除外、feature `tokens-0.5`など）は[token点検](atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)に記録した。
+10. **token点検**：不適切な要素・自明な要素を全体で点検した。判断と反映（`timing=sequence`の除外、feature `tokens-0.5`など）は[token点検](atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)に記録した。
 
-ビューア第2版も同日に実装した。詳細は[DESIGN.md](../../DESIGN.md#mechanics--axes-第2版群と似ている理由--2026-10-23)。
+ビューア第2版も続けて実装した。詳細は[DESIGN.md](../../DESIGN.md#mechanics--axes-第2版群と似ている理由)。
 
 - 検査：`tests/mechanics.cjs`に次を加えた。既存7検査と`tests/atlas-build.py`も合格した。
   - 群の段の切り替えと、確かな群だけに名前が付くこと

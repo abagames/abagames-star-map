@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # UP DOWN PRESS — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3c43873a-standard.json](web-3c43873a-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：道に載る関係をattached_to、段階をmode、車体の向きをorientation、道の高さと角度をposition、scroll量をspeedに分類。道が自機の範囲を常に覆うこと、左から出る車の消え方を記録。 |
+| [web-3c43873a-standard.json](web-3c43873a-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：道に載る関係をattached_to、段階をmode、車体の向きをorientation、道の高さと角度をposition、scroll量をspeedに分類。道が自機の範囲を常に覆うこと、左から出る車の消え方を記録。 |

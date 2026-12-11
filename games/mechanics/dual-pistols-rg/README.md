@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=ilHX"]
 status: draft
-updated: 2026-10-13
 ---
 
 # DUAL PISTOLS RG — メカニクス記録

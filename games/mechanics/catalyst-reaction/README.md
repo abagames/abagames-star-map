@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/solitaire-forge/tree/90ce1174b2ac488324dd569e1910b75923853cbf/src/games/catalyst-reaction"]
 status: draft
-updated: 2026-10-20
 ---
 
 # Catalyst Reaction — メカニクス記録
@@ -13,6 +12,6 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-26a712e0-standard.json](web-26a712e0-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 2026-10-20著者判断の語彙0.3で場のcardの列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [web-26a712e0-standard.json](web-26a712e0-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 著者判断の語彙0.3で場のcardの列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
 
 [上位の入口](../README.md)

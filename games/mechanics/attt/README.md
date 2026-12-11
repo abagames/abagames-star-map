@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/palm/attt.html"]
 status: draft
-updated: 2026-10-20
 ---
 
 # ATTT — メカニクス記録

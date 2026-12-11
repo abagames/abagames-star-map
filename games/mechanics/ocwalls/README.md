@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=tB4v"]
 status: draft
-updated: 2026-10-12
 ---
 
 # ocwalls — メカニクス記録

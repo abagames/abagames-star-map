@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/windows/a7xpg0_11.zip"]
 status: draft
-updated: 2026-10-12
 ---
 
 # A7Xpg — メカニクス記録

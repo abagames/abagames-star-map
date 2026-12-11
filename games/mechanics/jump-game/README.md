@@ -4,16 +4,15 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=pgP7"]
 status: draft
-updated: 2026-11-05
 ---
 
 # JUMP GAME — メカニクス記録
 
 保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。文字gridの床が左へ流れ、縁を回ってくる穴をjumpで越える。buttonを押し続けるほど高く長く跳ぶ。接地中のscroll 1 stepごとに1点。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
 
-2026-11-05：定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
 
-2026-11-05：得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
 
 | Path | Status | Summary |
 | --- | --- | --- |

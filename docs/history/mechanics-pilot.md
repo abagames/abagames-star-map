@@ -4,12 +4,11 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games/tree/5f2086b6d8bab3a544d5b4e244c29da451e0389c", "https://abagames.sakura.ne.jp/windows/tf0_21.zip", "https://github.com/abagames/rrootage/tree/1a4e316f0791b16492597f502426352bcacd1f89"]
 status: draft
-updated: 2026-10-07
 ---
 
 # ゲームメカニクス初期試行結果
 
-[拡充方針](../../games/mechanics-data-plan.md)の初期試行を2026-10-07に実施した。**3作品・6 variantを構造化し、0.1のSchema・初期語彙・ID台帳・validatorを実装した。** [記録guide](../../games/mechanics/README.md)から全JSONへ辿れる。全522カタログ行を調査した結果ではなく、Atlas配置やSimilarity計算も今回の対象ではない。
+[拡充方針](../../games/mechanics-data-plan.md)の初期試行を実施した。**3作品・6 variantを構造化し、0.1のSchema・初期語彙・ID台帳・validatorを実装した。** [記録guide](../../games/mechanics/README.md)から全JSONへ辿れる。全522カタログ行を調査した結果ではなく、Atlas配置やSimilarity計算も今回の対象ではない。
 
 既存カタログ、個別ページ、関連するprinciples/libraries/writingsを横断検索し、既存draftの説明を確定事実として転記しなかった。原資料の[固定snapshot](../../sources/mechanics-evidence.md)から対象コードと公式文書を読んだ。新しいMarkdownはdraftを維持し、著者に代わるdoneへの昇格は行っていない。
 

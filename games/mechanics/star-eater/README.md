@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
-updated: 2026-10-11
 ---
 
 # STAR EATER — メカニクス記録

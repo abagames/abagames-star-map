@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/foe/main.js"]
 status: draft
-updated: 2026-10-20
 ---
 
 # FIGURE OF EIGHT — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-fcbaf83b-standard.json](web-fcbaf83b-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-20補完で必要項目確認：同時処理の順（displayPriority）を確認し、軌道位相position・吸引カウンタtime・弾数difficulty・扇の角度幅orientation、境界bounded、bonus価値chainに分類（語彙0.2へ移行）。 |
+| [web-fcbaf83b-standard.json](web-fcbaf83b-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：同時処理の順（displayPriority）を確認し、軌道位相position・吸引カウンタtime・弾数difficulty・扇の角度幅orientation、境界bounded、bonus価値chainに分類（語彙0.2へ移行）。 |

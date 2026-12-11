@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # CAST N — メカニクス記録
@@ -15,6 +14,6 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0cf8a3eb-standard.json](web-0cf8a3eb-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：水面の高さをposition、糸の段階をmodeに分類し、castをplayerの行動（上限での投げは条件）とした。岸での停止と糸・針に触れた魚の扱いを記録。 |
+| [web-0cf8a3eb-standard.json](web-0cf8a3eb-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：水面の高さをposition、糸の段階をmodeに分類し、castをplayerの行動（上限での投げは条件）とした。岸での停止と糸・針に触れた魚の扱いを記録。 |
 
-全15項目第二読（2026-10-08）。20node nextNode参照と魚消費→score/倍率/waterYを接続。魚は保存capture参照を持たない。手動release/上限auto castのautomaticフラグ、水位/phase分類と重要typed効果補完を残す。
+全15項目第二読。20node nextNode参照と魚消費→score/倍率/waterYを接続。魚は保存capture参照を持たない。手動release/上限auto castのautomaticフラグ、水位/phase分類と重要typed効果補完を残す。

@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
-updated: 2026-10-22
 ---
 
 # MIRROR FLOOR — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-22
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-03708aa5-standard.json](web-03708aa5-standard.json) | draft | 17セクションの主要ルール部分記録。 2026-10-22補完で必要項目確認：鏡像の結び付きを語彙0.3のlinked_to、側をorientation、段階をmode、scroll量をspeedに分類。coinがplayerと鏡像の両方に反応すること、古いmyでの移動が起きないことを記録。 |
+| [web-03708aa5-standard.json](web-03708aa5-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：鏡像の結び付きを語彙0.3のlinked_to、側をorientation、段階をmode、scroll量をspeedに分類。coinがplayerと鏡像の両方に反応すること、古いmyでの移動が起きないことを記録。 |

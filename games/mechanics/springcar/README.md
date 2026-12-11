@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/jsgame256", "https://github.com/abagames/jsgame256/blob/f75cdd083296d06810a994a3954648a55cae6d47/docs/springcar.html"]
 status: draft
-updated: 2026-10-20
 ---
 
 # springcar — メカニクス記録
@@ -15,4 +14,4 @@ updated: 2026-10-20
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [springcar-web-f75cdd0-standard.json](springcar-web-f75cdd0-standard.json) | draft | 17セクションの部分記録。入力・主要行動・相互作用・得点/resetと根拠、分類保留・未接続項目。 2026-10-20補完で必要項目確認：境界（bounded/unbounded/wrap）、押す長さと跳ぶ窓のtiming、T=0のresetをrun継続の罰（boxpress/sinebombと同じ扱い）に分類。 |
+| [springcar-web-f75cdd0-standard.json](springcar-web-f75cdd0-standard.json) | draft | 17セクションの部分記録。入力・主要行動・相互作用・得点/resetと根拠、分類保留・未接続項目。 補完で必要項目確認：境界（bounded/unbounded/wrap）、押す長さと跳ぶ窓のtiming、T=0のresetをrun継続の罰（boxpress/sinebombと同じ扱い）に分類。 |

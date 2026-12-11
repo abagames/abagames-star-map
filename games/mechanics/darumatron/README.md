@@ -4,7 +4,6 @@ type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/darumatron"]
 status: draft
-updated: 2026-10-13
 ---
 
 # DARUMATRON — メカニクス記録
