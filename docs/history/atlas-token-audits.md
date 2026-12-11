@@ -1,108 +1,108 @@
-# Atlasのtoken点検
+# Atlas token audits
 
-ルートにあった2つの点検（`atlas-token-audit.md`、`atlas-omission-audit.md`）を1つにまとめた。本文は日付を除いて元のまま。見出しは1段下げた。今の仕様は[Atlasの仕様](../atlas-spec.md)にある。
+The two audits that were at the root (`atlas-token-audit.md`, `atlas-omission-audit.md`) were merged into one. The text is unchanged apart from dates, and headings were moved down one level. The current specification is in [the Atlas specification](../atlas-spec.md).
 
-| 章 | 内容 | 主な著者の判断 |
+| Chapter | Content | Main decisions of the author |
 | --- | --- | --- |
-| [不適切な要素と自明な要素](#atlas-token点検不適切な要素と自明な要素) | 実装の都合・自明な重複・ありふれた要素を含むtoken | 処理順の`timing=sequence`を外す（tokens-0.5）、他の役を持つ実体のtarget役（tokens-0.6）、回復・やり直しの慣習を外す（tokens-0.7） |
-| [特徴的な要素の見落とし](#atlas-token点検特徴的な要素の見落とし) | 著者のメカニクスタグ（2023年）を基準に、tokenが表せていない要素 | 操作の目的とMechanic tags（tokens-1.0）、目的の言い直しを数えない（tokens-1.1）、`key_range`（tokens-1.2）、個別の記録の直し |
+| [Unsuitable and self-evident elements](#atlas-token-audit-unsuitable-and-self-evident-elements) | Tokens containing implementation convenience, self-evident duplication and commonplace elements | Remove the processing order `timing=sequence` (tokens-0.5), the target role of entities with other roles (tokens-0.6), remove conventions of recovery and retrying (tokens-0.7) |
+| [Omitted characteristic elements](#atlas-token-audit-omitted-characteristic-elements) | Elements the tokens cannot express, measured against the author's mechanic tags (2023) | Action purposes and Mechanic tags (tokens-1.0), not counting restatements of purpose (tokens-1.1), `key_range` (tokens-1.2), fixes to individual records |
 
-## Atlas token点検：不適切な要素と自明な要素
+## Atlas token audit: unsuitable and self-evident elements
 
-著者の依頼（「今まで議論してきたような、不適切な要素、自明な要素の問題が無いか、KB全体を確認できるか」）で、Atlasが比較に使う第1段階の記録とtoken（feature `stage1-core-sets-v1/tokens-0.4`、523 variant）を点検した。KBの文章ページ（原則・著作など）は範囲外とした。
+At the author's request ("can you check across the whole KB whether there are problems with unsuitable or self-evident elements like the ones we have been discussing?"), the stage 1 records and tokens the Atlas uses for comparison (feature `stage1-core-sets-v1/tokens-0.4`, 523 variants) were audited. The KB's prose pages (principles, writings and so on) were out of scope.
 
-試行3の確認中に見つかった問題は4種類だった。
+The problems found while checking trial 3 were of 4 kinds.
 
-1. 実装上の都合：jsgame256のやり直し
-2. 自明・重複：入力と操作、アイテムの取得と資源変換
-3. ありふれた要素
-4. 語彙の意味のずれ：`timeout`、種別timeの状態、取得を表す`destroy`
+1. Implementation convenience: retrying in jsgame256
+2. Self-evident and duplicated: input and action, picking up items and resource conversion
+3. Commonplace elements
+4. Shifts in the meaning of vocabulary: `timeout`, states of kind time, `destroy` expressing pick-up
 
-この4つの観点で、全tokenを機械的に洗い出し、件数の多いものから原資料の記録の行を読んで確かめた。記録・生成物・ビューアは、この点検では変えていない。
+From these 4 angles all tokens were listed mechanically, and starting from the most frequent, the record rows were read against the original sources. Records, outputs and the viewer were not changed in this audit.
 
-「事実」は記録と生成物から数えた値、「解釈」はエージェントの読み、「判断事項」は著者に決めてもらう点を示す。
+"Fact" marks values counted from records and outputs, "Interpretation" the agent's reading, and "Decision" points for the author to decide.
 
-### まとめ
+### Summary
 
-| # | 問題 | 規模 | 推奨 |
+| # | Problem | Scale | Recommendation |
 | --- | --- | --- | --- |
-| 1 | `timing=sequence`（表示「Order matters」）の中身が1フレーム内のプログラムの処理順 | 254 variant（49%）。記述255行中252行が処理順 | Atlasのtokenから外す（記録は変えない） |
-| 2 | プレイヤーが取得するアイテムの役割がresourceのとき、「The player destroys a resource」になる | 60 variant | 表示と名前の扱いを、collectibleの取得と同じにする（原資料の確認つき） |
-| 3 | プレイヤーの実体が持つtarget役から「A hazard destroys a target」などが生じる | 「A hazard destroys a target」だけで125 variant | 表示の改善を検討。token定義（案d）は変えない |
-| 4 | 自明な重複（操作の種類、状態の存在、得点のきっかけ） | 構造的に全体 | 名前では対処済み・一部残り。距離での二重の数え方は現行のまま |
-| 5 | ほぼ全作品が持つ要素 | 90%以上が7種類 | 現行のまま（名前からは除外済み） |
-| 6 | `timing=duration`に、遊びの時間と内部カウンターが混在 | 189行 | 記録側の見直し候補（BACKLOG） |
-| 7 | 内部の計時（敵の出現間隔など）が「The game changes a timer」に入る | 111 variant | 現行のまま（実際の制限時間と区別できない） |
+| 1 | The content of `timing=sequence` (shown as "Order matters") is the program's processing order within one frame | 254 variants (49%). 252 of 255 described rows are processing order | Remove from the Atlas tokens (records unchanged) |
+| 2 | When an item the player picks up has the resource role, it becomes "The player destroys a resource" | 60 variants | Treat its display and naming the same as picking up a collectible (with a check of the original sources) |
+| 3 | The target role held by the player's entity produces "A hazard destroys a target" and the like | 125 variants for "A hazard destroys a target" alone | Consider improving the display. Do not change the token definition (option d) |
+| 4 | Self-evident duplication (kinds of action, existence of states, triggers of scoring) | Structurally everywhere | Handled in names, partly remaining. Double counting in distances stays as it is |
+| 5 | Elements nearly all works have | 7 kinds at 90% or more | Stays as it is (already excluded from names) |
+| 6 | `timing=duration` mixes play time and internal counters | 189 rows | Candidate for review on the record side (BACKLOG) |
+| 7 | Internal timing (enemy spawn intervals and the like) falls under "The game changes a timer" | 111 variants | Stays as it is (cannot be told apart from real time limits) |
 
-### 1. 実装上の都合：`timing=sequence`（推奨：Atlasから外す）
+### 1. Implementation convenience: `timing=sequence` (recommended: remove from the Atlas)
 
-**事実**
-- Space/Timeの`timing=sequence`は、記録の`time.data.timing_dependencies`のうち、categoryが`sequence`の行から作られる。
-- 523 variant中254が持つ。
-- 記述255行のうち252行が、1フレーム内の処理順の説明だった。例：
-  - 「stage→field→ship→bonus→shotの更新順」（2作品）
-  - 「壁生成/先行加点→壁移動/描画→player移動/…→倍率表示」（UD CAVE）
-  - 「floors match before balls transition」
-  - 「point movement/new red draw before all line endpoint scroll and collision」（CROSS LINE）
-- [データ方針](../../games/mechanics-data-plan.md)は、`timing_dependencies`のcategoryの語彙に`sequence`を挙げるだけで、プレイヤーに順番が問われる規則か、処理の順かを定めていない。
-- 調査では、同じフレームに起きる出来事の前後を確かめた結果を、この欄に記録してきた。
+**Facts**
+- `timing=sequence` in Space/Time is made from the rows of the record's `time.data.timing_dependencies` whose category is `sequence`.
+- 254 of 523 variants have it.
+- Of the 255 described rows, 252 described processing order within one frame. Examples:
+  - "update order stage→field→ship→bonus→shot" (2 works)
+  - "wall spawn / advance scoring → wall movement / drawing → player movement / … → multiplier display" (UD CAVE)
+  - "floors match before balls transition"
+  - "point movement/new red draw before all line endpoint scroll and collision" (CROSS LINE)
+- [The data plan](../../games/mechanics-data-plan.md) only lists `sequence` in the category vocabulary of `timing_dependencies`, without defining whether it is a rule where the player is asked for an order or the order of processing.
+- In the survey, the results of checking which of the events in the same frame came first have been recorded in this field.
 
-**解釈**
-- 処理順は、記録の正確さを支える情報として有用である。しかし、プレイヤーが体験する規則の特徴ではない。jsgame256のやり直しと同じく、実装の都合が比較に入っている。
-- 49%の作品が持つため、名前には出ない（全体の30%以上の要素は名前から除外）。距離では、これを持つ作品どうしを少し近づけている。
+**Interpretation**
+- Processing order is useful as information that supports the accuracy of the records. But it is not a feature of the rules the player experiences. As with retrying in jsgame256, implementation convenience has entered the comparison.
+- 49% of works have it, so it does not appear in names (elements held by 30% or more of all are excluded from names). In distances, it brings the works that have it slightly closer.
 
-**影響の試算**
-- このtokenを外すと、似ている作品3本が変わるのは523中64（12%）。3本の重なりの平均は0.96。
+**Estimated effect**
+- Removing this token changes the 3 similar works for 64 of 523 (12%). The average overlap of the 3 is 0.96.
 
-**判断事項**：Atlasのtokenから外すか（feature `tokens-0.5`、記録は変えない）。プレイヤーに順番が問われる規則（例：入力の順番、`temporal_mode`の`sequence_sensitive`）は別の欄にあり、影響しない。データ方針で`sequence`の意味を明確にするかは、KB保守として別に判断する。
+**Decision**: whether to remove it from the Atlas tokens (feature `tokens-0.5`, records unchanged). Rules where the player is asked for an order (for example input order, `sequence_sensitive` in `temporal_mode`) are in another field and are not affected. Whether to clarify the meaning of `sequence` in the data plan is a separate decision as KB maintenance.
 
-### 2. resource役の取得（推奨：表示と名前をcollectibleと同様に）
+### 2. Picking up the resource role (recommended: display and naming as for collectible)
 
-**事実**
-- 「The player destroys a resource」は60 variantが持つ。
-- 抜き出した行は、コイン・ドット・ボーナスの取得だった（GRAVELER: coin-recovery、MONJUM: coin-collect、ZOOM IO: bonus-contact、CLEAN ROBO: collect-garbage、LEFT RIGHT HAND RULE: collect-dot）。
-- きっかけは衝突45、回収5、接近4。
+**Facts**
+- 60 variants have "The player destroys a resource".
+- The rows extracted were pick-ups of coins, dots and bonuses (GRAVELER: coin-recovery, MONJUM: coin-collect, ZOOM IO: bonus-contact, CLEAN ROBO: collect-garbage, LEFT RIGHT HAND RULE: collect-dot).
+- Triggers: collision 45, collection 5, proximity 4.
 
-**解釈**：取ったものが、collectibleではなくresourceの役割で記録されている場合で、試行3の判断9と同じ問題である。ただし、resourceの除去には、取得以外（資源の消費・破壊）も含まれうる。
+**Interpretation**: these are cases where the thing taken is recorded with the resource role rather than collectible, the same problem as decision 9 of trial 3. However, removal of a resource can also include things other than pick-ups (consuming or destroying resources).
 
-**判断事項**：
-- 60件の行を原資料で確かめた上で、取得であれば表示を「The player picks up a resource」にする。
-- 名前を選ぶとき、取得の観点に含める。
+**Decision**:
+- After checking the 60 rows against the original sources, if they are pick-ups, display them as "The player picks up a resource".
+- When choosing names, include them in the pick-up aspect.
 
-### 3. 役割の分割による誤解（推奨：表示の改善を検討）
+### 3. Misreadings from splitting roles (recommended: consider improving the display)
 
-**事実**
-- 1つの実体が複数の役割（例：player＋target）を持つと、役割ごとにtokenを作る（試行1の著者判断、案d）。
-- 「A hazard destroys a target」（125 variant）は、行の多くが「危険物がプレイヤーを倒す」だった（DRUNK TILT: wall-hit、YOU HAVE ONE SHOT: bullet-hits-player、Blasnake: head-fatal）。
-- 同じ行から「A hazard destroys the player」も作られる。
+**Facts**
+- When one entity has several roles (for example player + target), tokens are made per role (the author's decision in trial 1, option d).
+- In "A hazard destroys a target" (125 variants), most rows were "a hazard defeats the player" (DRUNK TILT: wall-hit, YOU HAVE ONE SHOT: bullet-hits-player, Blasnake: head-fatal).
+- The same rows also produce "A hazard destroys the player".
 
-**解釈**：tokenの定義としては意図どおりである。ただ表示だけを見ると、プレイヤー以外の標的が壊されるように読める。
+**Interpretation**: as a token definition this is as intended. But from the display alone, it reads as if a target other than the player is destroyed.
 
-**判断事項**：表示で役割の重なりを示すか。例えば、プレイヤーと同じ実体から作られたtarget役のtokenには「(the player as a target)」を添える。token定義は変えない。
+**Decision**: whether to show the overlap of roles in the display. For example, add "(the player as a target)" to tokens of the target role made from the same entity as the player. The token definition is not changed.
 
-### 4. 自明な重複（現行のまま、一部は名前で対処済み）
+### 4. Self-evident duplication (stays as it is, partly handled in names)
 
-**事実**（記録の作り方から構造的に生じるもの）
-- 入力の対応（例：「Hold to attack」）を持つ作品は、操作の種類（「Can attack」と「Attack by input, …」）も必ず持つ。
-- 「〜が状態Xを変える」相互作用を持つ作品は、必ず「Tracks X」を持つ。例：multiplierを変える103作品はすべて「Tracks multiplier」を持つ。
-- 得点のきっかけ（「Scores by collecting」）と作用（「Collecting causes scoring」）は、29作品で同時に現れる。
-- アイテムの取得と資源変換は、110作品中95作品で同時に現れる。
+**Facts** (arising structurally from how records are made)
+- Works with an input mapping (for example "Hold to attack") always also have the kind of action ("Can attack" and "Attack by input, …").
+- Works with an interaction "… changes state X" always have "Tracks X". For example, all 103 works that change multiplier have "Tracks multiplier".
+- Triggers of scoring ("Scores by collecting") and effects ("Collecting causes scoring") appear together in 29 works.
+- Picking up items and resource conversion appear together in 95 of 110 works.
 
-**対処済み**：名前では、入力と操作、取得と資源変換を、それぞれ1つの観点として扱う（試行3の判断の反映3・9）。
+**Handled**: in names, input and action, and pick-up and resource conversion, are each treated as one aspect (reflections 3 and 9 of the decisions of trial 3).
 
-**残り**
-- 名前では、得点のきっかけと作用の重複が残る（例：「Reaching a threshold causes scoring / Scores at a threshold」）。
-- 距離では、同じ出来事を2つ以上のtokenとして数えている。
+**Remaining**
+- In names, the duplication of triggers of scoring and effects remains (for example "Reaching a threshold causes scoring / Scores at a threshold").
+- In distances, the same event is counted as 2 or more tokens.
 
-**解釈**：距離での重複は試行1で定めたtoken定義の性質で、全作品に同じように効く。「Tracks X」の要素をまとめて外すと、似ている作品3本が69%の作品で変わる（試算）。「Tracks multiplier」（44%）のように意味のある要素も含まれるため、まとめて外すのは勧めない。
+**Interpretation**: duplication in distances is a property of the token definition set in trial 1, and works the same way for all works. Removing the "Tracks X" elements altogether changes the 3 similar works for 69% of works (estimate). They include meaningful elements such as "Tracks multiplier" (44%), so removing them altogether is not recommended.
 
-**判断事項**：名前で、得点のきっかけ（Scoring）と、`trigger_op=…|score`（Interactions）を1つの観点として扱うか。
+**Decision**: whether names should treat triggers of scoring (Scoring) and `trigger_op=…|score` (Interactions) as one aspect.
 
-### 5. ありふれた要素（現行のまま）
+### 5. Commonplace elements (stays as it is)
 
-**事実**：90%以上の作品が持つ要素は7種類。
+**Facts**: 7 kinds of elements are held by 90% or more of works.
 
-| 要素 | 割合 |
+| Element | Share |
 | --- | --- |
 | Real time | 99% |
 | Time runs without input | 98% |
@@ -110,686 +110,685 @@
 | Tracks score | 95% |
 | The playfield has edges | 94% |
 | Tracks position | 93% |
-| Continuous space | 89%（参考） |
+| Continuous space | 89% (for reference) |
 
-- 名前では、全体の30%以上の要素を除外済み。
-- 距離から9割以上の要素を外すと、似ている作品3本が37%の作品で変わる（試算）。
-  - Space/Timeのカテゴリがほぼ空になり、比較に参加するカテゴリの数が変わるためである。
+- In names, elements held by 30% or more of all are already excluded.
+- Removing elements held by 90% or more from distances changes the 3 similar works for 37% of works (estimate).
+  - This is because the Space/Time category becomes nearly empty, changing the number of categories that take part in the comparison.
 
-**解釈**：これらは、ほとんどの作品で同じ値の共通部分として距離を一様に縮めている。並びへの影響は、上の試算の大きさほど本質的ではない。外すと、まれな値（ターン制、3Dなど）の作品を区別する手がかりも失う。
+**Interpretation**: these shrink distances uniformly as a common part with the same value in almost all works. Their effect on the ordering is not as essential as the size of the estimate above suggests. Removing them would also lose the clues that distinguish works with rare values (turn-based, 3D and so on).
 
-**推奨**：現行のまま。
+**Recommendation**: stays as it is.
 
-### 6. `timing=duration`（記録側の見直し候補）
+### 6. `timing=duration` (candidate for review on the record side)
 
-**事実**
-- 189行のうち、処理順の語を含む記述は62行。
-- 遊びの時間を述べる行がある：「早く拾うほど点が大きい」（downward）、「この間に別の色を壊すと倍率が上がる」（SPEED BARRIER）。
-- 内部カウンターを述べる行もある：「被弾60、毎frame描画前--」（ORBIT GRAZER）、「shotは2 tickごと」（SIDE SHOT BOOSTER）。
+**Facts**
+- Of 189 rows, 62 contain words of processing order.
+- Some rows describe play time: "the sooner you pick it up the bigger the points" (downward), "breaking another colour during this time raises the multiplier" (SPEED BARRIER).
+- Some rows describe internal counters: "hit 60, -- every frame before drawing" (ORBIT GRAZER), "shot every 2 ticks" (SIDE SHOT BOOSTER).
 
-**解釈**：内部カウンターの多くは、無敵時間・連射間隔などプレイヤーが感じる時間でもあり、一律には外せない。
+**Interpretation**: many internal counters are also times the player feels, such as invincibility time and firing intervals, so they cannot be removed uniformly.
 
-**推奨**：KB保守の候補として、durationの行を「遊びの時間」と「実装の計時」に分けるかを判断する。Atlasは現行のまま。
+**Recommendation**: as a candidate for KB maintenance, decide whether to split the duration rows into "play time" and "implementation timing". The Atlas stays as it is.
 
-### 7. 内部の計時（現行のまま）
+### 7. Internal timing (stays as it is)
 
-**事実**
-- 「The game changes a timer」（`interaction=none|modify_state|state:time`）は111 variant。
-- 敵の出現間隔（DARK SORT: spawn-timer、JUMP ON: enemy-spawn-clock）や爆発までの時間（FLIPBOMB）のほか、実際の制限時間（CircleCycle: time-left 5000）も含む。
+**Facts**
+- "The game changes a timer" (`interaction=none|modify_state|state:time`) has 111 variants.
+- Besides enemy spawn intervals (DARK SORT: spawn-timer, JUMP ON: enemy-spawn-clock) and time until an explosion (FLIPBOMB), it includes real time limits (CircleCycle: time-left 5000).
 
-**解釈**：tokenからは区別できない。出現の間隔は難易度・テンポを決める規則でもある。
+**Interpretation**: they cannot be told apart from the token. Spawn intervals are also rules that set difficulty and tempo.
 
-**推奨**：現行のまま。
+**Recommendation**: stays as it is.
 
-### 問題がなかったもの
+### What had no problems
 
-- 「A loss does not end the run」（282 variant、54%）：残機を失っても続く、倍率が下がるだけ、など。いずれも遊びの規則だった。
-- 衝突・回収・接近による得点・破壊の主要な相互作用（「The player scores」「A projectile destroys a target」など、件数上位40種）：表示と記録の行の内容は一致していた。ただし2・3の表示上の問題は除く。
-- 「The game destroys a target / hazard」（画面外に出た物の後始末）：試行2で著者が現行のままと判断した項目で、今回も変えない。
-- やり直し・初期化の語を含む行（51 variant）：jsgame256の5作品以外は、残機制の復帰（restart-life 36行）、ステージの再設定、倍率のリセットなど、遊びの規則だった。
+- "A loss does not end the run" (282 variants, 54%): continuing after losing a life, only the multiplier dropping, and so on. All were rules of play.
+- The main interactions of scoring and destruction by collision, collection and proximity ("The player scores", "A projectile destroys a target" and so on, the top 40 by count): the display matched the content of the record rows, apart from the display problems of 2 and 3.
+- "The game destroys a target / hazard" (cleaning up things that left the screen): an item the author judged to stay as it is in trial 2, unchanged this time too.
+- Rows containing words of retrying and initialising (51 variants): apart from the 5 jsgame256 works, they were rules of play, such as returning with a life system (restart-life, 36 rows), resetting stages and resetting multipliers.
 
-### 判断事項の一覧
+### List of decisions
 
-1. `timing=sequence`をAtlasから外すか（推奨：外す）。
-2. resource役の取得60件を原資料で確かめ、表示と名前の扱いをcollectibleと同じにするか（推奨：する）。
-3. 役割の分割から生じたtarget役のtokenに、表示で注記を付けるか。
-4. 名前で、得点のきっかけと得点の作用を1つの観点にするか。
-5. `timing=duration`の行の分け方と、データ方針での`sequence`の意味を、KB保守の候補（BACKLOG）にするか。
+1. Whether to remove `timing=sequence` from the Atlas (recommended: remove).
+2. Whether to check the 60 resource-role pick-ups in the original sources and treat their display and naming the same as collectible (recommended: yes).
+3. Whether to add a note in the display to target-role tokens arising from split roles.
+4. Whether names should treat triggers of scoring and effects of scoring as one aspect.
+5. Whether to make the split of `timing=duration` rows and the meaning of `sequence` in the data plan candidates for KB maintenance (BACKLOG).
 
-### 不適切・自明：方法
+### Unsuitable and self-evident: method
 
-集計スクリプトは作業用に一時的に作ったもので、リポジトリには入れていない。
+The tallying scripts were made temporarily for the work and are not in the repository.
 
-- 全tokenの出現率を数えた。
-- 異なるカテゴリのtokenの組で、一方を持つ作品の95%以上が他方も持つ組を、件数15以上で抜き出した（76組）。
-- やり直し・初期化の語、得点を0にする効果を検索した。
-- `timing`の記述を、処理順の語（before/after、→、更新順など）で分類した。
-- 件数上位40種の相互作用tokenについて、作品をランダムに選んで記録の行を確かめた。
-- tokenを外したときの影響は、生成器の距離関数と近傍の順位付けをそのまま使って試算した。
+- Counted the occurrence rate of all tokens.
+- Extracted pairs of tokens of different categories where 95% or more of works with one also have the other, with counts of 15 or more (76 pairs).
+- Searched for words of retrying and initialising, and for effects that set the score to 0.
+- Classified the `timing` descriptions by words of processing order (before/after, →, update order and so on).
+- For the top 40 interaction tokens by count, checked record rows of randomly chosen works.
+- The effect of removing tokens was estimated using the generator's distance function and neighbour ranking as they are.
 
-### 判断の反映
+### Reflecting the decisions
 
-著者は5項目すべてを推奨どおりとした（「1. 外す 2. する 3. 付ける 4. する 5. する」）。
+The author took all 5 items as recommended ("1. remove 2. yes 3. add 4. yes 5. yes").
 
-1. **`timing=sequence`を外した**：生成器0.5.0、feature `tokens-0.5`。記録の255行はtokenにせず、manifestの`timing_sequence_rows_excluded`に数を残す。
-2. **resource役の取得**：65行（60 variant）を記録で確かめた。
-   - 約85%（55行）は取得だった（コイン・ゴールド・ボーナス・ドット・空気タンクなど）。
-   - 残りは取得ではなかった：復帰時の後始末（ZIG SABER）、体当たり・切断（NO BULLET NO DEATH、COMET SLASH、Mu-cade）、着地（Burger Stack、TEETER）、爆破（TT FENCE）など。
-   - tokenからは区別できないため、表示は「The player removes a resource (mostly pickups)」とした。名前を選ぶときは取得の観点に含める（clusters `clusters-0.5`）。
-   - 取得の多くは対象がcollectibleとresourceの両方の役割を持ち、同じ行から両方のtokenが作られている（3と同じ、役割の分割による）。
-3. **「(the player)」の注記**：生成器が、プレイヤーの実体の別の役割から作ったtokenに印を付けるようにした（`features.json`の根拠に`player_entity`、`variants.json`に`player_entity_tokens`）。
-   - 該当は155 variant、748 token。多い順に「A hazard destroys a target」57、「A target scores」52、「A target destroys a target」32、「A target picks up…」31。
-   - ビューアは、詳細の似ている理由・規則の構造・Compareで、その作品の記録でこの印だけのtokenに「(the player)」を添える。
-   - 群の名前とカードでは、群内の保持作品の半数以上が該当するとき添える（例：「A target scores (the player)」）。
-4. **得点のきっかけ**：名前を選ぶとき、`score_trigger`と`trigger_op=…|score`を1つの観点として扱う。
-5. **BACKLOG**：`sequence`の意味の明確化と、`duration`の分け方を、「Verification and coverage」に候補として加えた。
+1. **Removed `timing=sequence`**: generator 0.5.0, feature `tokens-0.5`. The 255 record rows are not made into tokens, and their number is kept in the manifest's `timing_sequence_rows_excluded`.
+2. **Picking up the resource role**: 65 rows (60 variants) were checked in the records.
+   - About 85% (55 rows) were pick-ups (coins, gold, bonuses, dots, air tanks and so on).
+   - The rest were not pick-ups: cleaning up on returning (ZIG SABER), ramming and cutting (NO BULLET NO DEATH, COMET SLASH, Mu-cade), landing (Burger Stack, TEETER), blasting (TT FENCE) and so on.
+   - They cannot be told apart from the token, so the display became "The player removes a resource (mostly pickups)". When choosing names they are included in the pick-up aspect (clusters `clusters-0.5`).
+   - In many pick-ups the target has both the collectible and resource roles, and both tokens are made from the same row (the same as 3, from split roles).
+3. **The "(the player)" note**: the generator now marks tokens made from another role of the player's entity (`player_entity` in the basis of `features.json`, `player_entity_tokens` in `variants.json`).
+   - 155 variants and 748 tokens apply. By count: "A hazard destroys a target" 57, "A target scores" 52, "A target destroys a target" 32, "A target picks up…" 31.
+   - In the details' reasons for similarity, rule structure and Compare, the viewer adds "(the player)" to tokens that have only this mark in that work's record.
+   - In group names and cards, it is added when half or more of the holding works in the group apply (for example "A target scores (the player)").
+4. **Triggers of scoring**: when choosing names, `score_trigger` and `trigger_op=…|score` are treated as one aspect.
+5. **BACKLOG**: clarifying the meaning of `sequence` and how to split `duration` were added as candidates under "Verification and coverage".
 
-**作り直し後の値**
-- 群：細かい段36（確か26）、中間46（15）、粗い段38（16）
-- 規則の量と孤立度の相関：ρ=0.088
-- 射影の近傍一致（seed 42）：k=3で0.419、k=10で0.364
-- 試行1〜3の報告の数値は、それぞれの時点の版のまま。
+**Values after rebuilding**
+- Groups: fine level 36 (26 stable), middle 46 (15), coarse 38 (16)
+- Correlation of rule volume and isolation: ρ=0.088
+- Neighbour agreement of the projection (seed 42): 0.419 at k=3, 0.364 at k=10
+- The figures in the reports of trials 1–3 stay as in the version of their time.
 
-**検査**
-- `tests/atlas-build.py`に、`sequence`行の除外、`player_entity`の印、得点のきっかけの観点の固定例を加えた。
-- `tests/mechanics.cjs`に、詳細での「(the player)」の表示と、resourceの表記を加えた。群のIDに依存していた直接リンクの検査は、確かな群をデータから選ぶようにした。
+**Tests**
+- `tests/atlas-build.py` got fixed examples for excluding `sequence` rows, the `player_entity` mark, and the aspect of triggers of scoring.
+- `tests/mechanics.cjs` got the display of "(the player)" in the details and the resource wording. The direct-link test that depended on group IDs now chooses a stable group from the data.
 
+### Addendum: removing the player by rules
 
-### 追補：規則によるプレイヤーの除去
+**Facts**
+- "The game destroys the player" (`interaction=none|destroy|player`) was in 24 works. 23 rows were triggered by state_threshold (falling or going off screen, losing footing, being boxed in, running out of fuel or energy, failing a match).
+- All 24 works also had end conditions ending in failure. The breakdown is player_exit 16, collision 10, objective_failure 5, resource_depleted 4; one work may have several.
+- In the records, there were 0 cases where an end-condition row referred to this removal row. The two are recorded as separate rules.
+- Exception: the Burger Stack row (serve-burger) removes the stacked things when a burger completed as ordered is served; it is not a failure.
 
-**事実**
-- 「The game destroys the player」（`interaction=none|destroy|player`）は24作品にあった。23行がstate_thresholdをきっかけとしていた（画面外に落ちる・出る、足場を失う、囲まれる、燃料・エネルギーが切れる、照合に失敗する）。
-- 24作品はすべて、失敗で終わる終了条件も持っていた。内訳はplayer_exit 16、collision 10、objective_failure 5、resource_depleted 4で、1作品が複数を持つことがある。
-- 記録の上では、終了条件の行がこの除去の行を参照している例は0件だった。2つは別々の規則として記録されている。
-- 例外：Burger Stackの行（serve-burger）は、注文どおりに完成させて出したときに積み上げた物を除去する処理で、失敗ではない。
+**The author's decision**: "Fix it" (both proposals adopted)
 
-**著者の判断**：「修正せよ」（2つの案を両方とも採用）
+1. **Display**: "The player is removed by a rule (falling out, being boxed in, …)". To fit the Burger Stack case too, "removed" rather than "lost".
+2. **Names**: when choosing names, this element and end conditions ending in failure (`termination=…|failure|…`) are treated as one aspect (clusters `clusters-0.6`).
+   - After rebuilding, the composition and names of groups did not change. In h0.50-16, which uses this element in its name, end conditions ending in failure were not in the name to begin with.
+   - In distances, both are still counted.
 
-1. **表示**：「The player is removed by a rule (falling out, being boxed in, …)」とした。Burger Stackの例にも合うよう、「lost」ではなく「removed」にした。
-2. **名前**：名前を選ぶとき、この要素と失敗で終わる終了条件（`termination=…|failure|…`）を1つの観点として扱う（clusters `clusters-0.6`）。
-   - 作り直した後、群の構成と名前に変化はなかった。この要素を名前に使うh0.50-16では、失敗で終わる終了条件が、もともと名前に入っていなかった。
-   - 距離では、これまでどおり両方を数える。
+**Tests**: `tests/atlas-build.py` got a fixed example of this aspect.
 
-**検査**：`tests/atlas-build.py`に、この観点の固定例を加えた。
+### Addendum: time difficulty changes and the target role
 
-### 追補：時間の難度変化とtarget役
+The author's question: "Do the games with Timer decreases over play really decrease a timer? And isn't A weapon destroys a target self-evident?". 3 proposals were shown with the results of the investigation, and the author took them as recommended: "(a)(b)(c)".
 
-著者の問い：「Timer decreases over play が付与されているゲームは本当にタイマーを減らしているか？ また A weapon destroys a target は当たり前では？」。調べた結果に3案を示し、著者は推奨どおり「(a)(b)(c)」とした。
+**Facts (before fixing)**
+- Of the targets of "Timer decreases over play" (`difficulty=decrease|state:time`, 72 variants), about 80% were waits until the next spawn (spawn intervals). The rest were effect durations (invincibility, power, explosions), time limits (B MATH, DRAFT LINE) and so on. No timer decreases.
+- On the "increase" side (26 variants) too, 25 of 27 rows were changes that make waits shorter (the recorder used increase in the sense of "frequency rises"). The same phenomenon was split into 2 tokens. 2 rows had the elapsed ticks themselves as the target.
+- For "A weapon destroys a target" (99 variants), in 95 variants the same row also produced "A weapon destroys an enemy / a hazard" and the like. The `target` role is an auxiliary role given broadly to things acted on (557 entities, 82% also with other roles), and the rule of making tokens per role (trial 1, option d) created duplicates. 1,684 target-role tokens were duplicates overall.
 
-**事実（直す前）**
-- 「Timer decreases over play」（`difficulty=decrease|state:time`、72 variant）の対象は、約8割が次の出現までの待ち（出現間隔）だった。残りは効果の継続時間（無敵・power・爆発）、時間制限（B MATH、DRAFT LINE）など。タイマーが減るのではない。
-- 「increase」側（26 variant）も、27行のうち25行は待ちが短くなる変化だった（記録者が「頻度が上がる」の意味でincreaseとしていた）。同じ現象が2つのtokenに分かれていた。2行は経過時間ticksそのものをtargetにしていた。
-- 「A weapon destroys a target」（99 variant）は、95 variantで同じ行から「A weapon destroys an enemy / a hazard」なども作られていた。`target`役は作用を受ける物に広く付く補助の役で（557実体、82%は他の役も持つ）、役ごとにtokenを作る規則（試行1、案d）が重複を生んでいた。target役のtokenは全体で1,684件が重複していた。
+**Reflected**
+1. **(b) Records**: [the record policy](../../games/mechanics-data-plan.md) defines direction as the direction of the target's value (for class time, the direction of the length of the wait, interval or duration). The original sources were reread, 25 rows were made decrease, and the 2 rows with ticks as the target were re-pointed to the value that changes (COMMANDMISSILE adds the computed firing interval as a state, with decrease; PONGPECTOR is an increase of the ball count). The interval of DANCE ON RADAR shortens and then returns, so it was made cycle. The list is the relevant item of [the mechanics records index](../../games/mechanics/README.md).
+2. **(a) Display**: difficulty changes of class time are shown as "Waits and durations get shorter over play" (longer, cycle and adapt in the same form).
+3. **(c) Tokens**: when splitting roles into single roles, `target` is dropped if the entity also has other roles (generator 0.7.0, feature `tokens-0.6`). Entities with only target keep it. Tokens that use the set of roles as is (resource conversion, role changes) were not changed.
 
-**反映**
-1. **(b) 記録**：[記録方針](../../games/mechanics-data-plan.md)に、directionはtargetの値の向き（time分類では、待ち・間隔・継続時間の長さの向き）と定義した。原資料を読み直し、25行をdecreaseにし、ticksをtargetにしていた2行を変わる値へ付け替えた（COMMANDMISSILEは算出値の発射間隔を状態に加えてdecrease、PONGPECTORはball数のincrease）。DANCE ON RADARの間隔は詰まっては戻るのでcycleにした。一覧は[メカニクス記録の索引](../../games/mechanics/README.md)の該当の項。
-2. **(a) 表示**：time分類の難度変化を「Waits and durations get shorter over play」（longer、cycle、adaptも同じ形）と表示する。
-3. **(c) token**：役を単独の役に分けるとき、実体が他の役も持つなら`target`を外す（生成器0.7.0、feature `tokens-0.6`）。targetだけの実体は残す。役の集合をそのまま使うtoken（資源変換・役の変化）は変えていない。
+**After rebuilding**
+- `difficulty=decrease|state:time` 94 variants, `increase|state:time` 0, `cycle|state:time` 1.
+- "A weapon destroys a target": 4 variants (entities with only target).
+- Tokens with the "(the player)" mark went from 155 variants / 748 to 34 variants / 201. Many became direct forms such as "A hazard destroys the player".
+- 3 similar works: changed for 88 of 522 (average overlap 0.94).
+- Groups: fine level 33 (26 stable), middle 43 (10), coarse 40 (15). The stable groups of the middle level went from 15 to 10.
 
-**作り直し後**
-- `difficulty=decrease|state:time` 94 variant、`increase|state:time` 0、`cycle|state:time` 1。
-- 「A weapon destroys a target」は4 variant（targetだけの実体）。
-- 「(the player)」の印が付くtokenは155 variant・748件から34 variant・201件に減った。多くは「A hazard destroys the player」など、直接の形になった。
-- 似ている作品3本：522中88で変わった（重なりの平均0.94）。
-- 群：細かい段33（確か26）、中間43（10）、粗い段40（15）。中間の段の確かな群が15から10に減った。
+**Tests**: `tests/atlas-build.py` got a fixed example of the handling of the target role, and the fixed example of the "(the player)" mark was rebuilt with another role (shield). `tests/mechanics.cjs` got the wording of time difficulty changes, and the check of the "(the player)" display is now done on the rule structure.
 
-**検査**：`tests/atlas-build.py`にtarget役の扱いの固定例を加え、「(the player)」の印の固定例を別の役（shield）で作り直した。`tests/mechanics.cjs`に時間の難度変化の表記を加え、「(the player)」の表示の検査を規則の構造で行うようにした。
+### Addendum: conventions of recovery and retrying
 
-### 追補：回復・やり直しの慣習
+The author's question: "It is surprising that Labyracer is near noiz2sa; is that reasonable?". The agent showed that the main cause of the closeness was the tokens of "temporary invincibility after a miss", and recommended listing tokens of the same kind. The author said "proceed as recommended". The generator, outputs and records were not changed in this audit.
 
-著者の問い：「noiz2sa の近くに Labyracer があるのが意外だが、これは妥当？」。エージェントは、近さの主な原因が「ミスの後の一時的な無敵」のtokenであることを示し、同じ種類のtokenの洗い出しを勧めた。著者は「おすすめで進めよ」とした。生成器・生成物・記録は、この点検では変えていない。
+**Facts (feature `tokens-0.6`, 521 variants)**
+- The distance of Labyracer–Noiz2sa (endless) is 0.561. The interaction distance is 0.886, not much different from the median 0.929 between Labyracer and all other works. The closeness came from role changes (0.5; Labyracer's median 1.0), scoring (0.5; median 1.0), progression (0.33) and input (0.5).
+- What they shared in role changes were the 2 tokens `transition=-{target}+{}` and `-{}+{target}`. These rare tokens are held by only 25–26 of 521 variants, and were made from rows where the ship cannot be hit: for 90 ticks after a miss in Labyracer, and for invCnt after being hit in Noiz2sa.
+- For all tokens, the share of basis rows whose text has words such as invincibility, return, restart or respawn was counted. The tokens where rows of this kind make up 40% or more of the basis were only the 2 above (about half each) and 4 small ones with counts of 3–5. The convention is concentrated in these 2 tokens.
+- **A: the player's invincibility after a miss or appearing**. Of the rows of the 2 tokens, 29 rows are of the player's entity. Of these, the following 10 variants / 20 rows apply: Noiz2sa (2 variants), Gunroar (4), A7Xpg, Labyracer, Hopway (including while dead and while showing the score), BADDALION (60 ticks after appearing).
+  - The Titanion rows (3 variants / 6 rows) are "invincible on respawn or CLASSIC beam", mixing the invincibility of returning and a play mechanism (CLASSIC's beam) in one row.
+  - The 2 LaserShield rows are a play mechanism, a shield put up with a button, so they do not apply.
+- **B: grace right after enemies or bullets appear or fire** (`transition=-{}+{hazard}`). 9 rows, mixing play mechanisms and presentation.
+  - Closer to mechanisms: the flight of SIDE SHOT BOOSTER's bombs, the spread of CRISS CROSS BOMB's explosions, the ripening of HOARD SPOUT's sparks.
+  - Closer to presentation as warnings: PINCER ATTACK, DIE IN EXTENDING, PARALLAXIA, the ripening of PARSEC47's bullets, Blasnake's blinking on appearing.
+  - Labyracer's enemy row is "appearing 120 ticks, or stunned by smoke", mixing grace and a play mechanism (smoke) in one row.
 
-**事実（feature `tokens-0.6`、521 variant）**
-- Labyracer–Noiz2sa（endless）の距離は0.561。相互作用の距離は0.886で、Labyracerと他の全作品の中央値0.929と大差がない。近さを作っているのは、役の変化（0.5、Labyracerの中央値1.0）、得点（0.5、中央値1.0）、進行（0.33）、入力（0.5）だった。
-- 役の変化で共有していたのは`transition=-{target}+{}`と`-{}+{target}`の2つ。521 variant中25〜26しか持たない珍しいtokenで、Labyracerではミスの後90 tickの間、Noiz2saでは被弾の後invCntの間、自機が当たらなくなる行から作られていた。
-- 全tokenについて、根拠の行の文章に無敵・復帰・再開・再出現などの語がある割合を数えた。この種類の行が根拠の4割以上を占めるtokenは、上の2つ（各約半数）と、件数3〜5の小さな4つだけだった。慣習はこの2つのtokenに集まっている。
-- **A：プレイヤーの、ミス・出現の後の無敵**。2つのtokenの行のうち、プレイヤーの実体の行は29行。そのうち次の10 variant・20行が該当する：Noiz2sa（2 variant）、Gunroar（4）、A7Xpg、Labyracer、Hopway（死亡中と得点表示中を含む）、BADDALION（出現後60 tick）。
-  - Titanion（3 variant・6行）の行は「respawn又はCLASSIC beam無敵」で、復帰の無敵と遊びの仕組み（CLASSICのbeam）が1行に混ざっている。
-  - LaserShieldの2行は、ボタンで張る盾という遊びの仕組みなので該当しない。
-- **B：敵・弾の出現や発射の直後の猶予**（`transition=-{}+{hazard}`）。9行あり、遊びの仕組みと演出が混ざっている。
-  - 仕組みに近いもの：SIDE SHOT BOOSTERの爆弾の飛行、CRISS CROSS BOMBの爆発の広がり、HOARD SPOUTの火花の成熟。
-  - 予兆の演出に近いもの：PINCER ATTACK、DIE IN EXTENDING、PARALLAXIA、PARSEC47の弾の成熟、Blasnakeの出現の点滅。
-  - Labyracerの敵の行は「出現120 tick、または煙による気絶」で、猶予と遊びの仕組み（煙）が1行に混ざっている。
+**Estimated effect** (using the generator's distance function and neighbour ranking as they are, excluding by row, the same method as for retrying in jsgame256)
+- Removing the 20 rows of A: the 3 similar works change for 24 of 521 (average overlap 0.98). Labyracer–Noiz2sa becomes 0.64, and Noiz2sa drops out of Labyracer's 3. Including Titanion's 6 rows gave the same change in the 3.
+- Instead Labyracer and PARSEC47 come closer (0.524→0.445). This time matches of B tokens take effect (Labyracer's enemy appearing / stunning, and PARSEC47's bullets ripening / being erased).
+- Removing both A and B (29 rows): the 3 change for 39 (average overlap 0.97). Even so, Labyracer's nearest neighbour stayed PARSEC47 (0.524), because general matches in scoring (chain-type multiplier and scoring on destruction, distance 0 to PARSEC47), progression and input remain.
 
-**影響の試算**（生成器の距離関数と近傍の順位付けをそのまま使い、行単位で除外した。jsgame256のやり直しと同じ方式）
-- Aの20行を外す：似ている作品3本が変わるのは521中24（重なりの平均0.98）。Labyracer–Noiz2saは0.64になり、Noiz2saはLabyracerの3本から外れる。Titanionの6行を含めても、3本の変化は同じだった。
-- 代わりにLabyracerとPARSEC47が近づく（0.524→0.445）。今度はBのtokenの一致が効く（Labyracerの敵の出現・気絶と、PARSEC47の弾の成熟・消去）。
-- AとBの両方（29行）を外す：3本が変わるのは39（重なりの平均0.97）。それでもLabyracerの最近傍はPARSEC47（0.524）のままだった。得点（chain型の倍率と破壊での得点、PARSEC47とは距離0）・進行・入力の一般的な一致が残るため。
+**Interpretation**
+- A, like retrying in jsgame256 and the processing order (`timing=sequence`), is not play design but a convention to make things fair after a miss. As a rare token it pulls the works that have it strongly together. The reason to remove it matches the earlier decisions.
+- For B, there are works where grace that reads as a warning is part of play, and it cannot be separated mechanically from either the token or the rows.
+- Labyracer's closeness cannot be fully explained by the convention. No work corresponds to its central interactions, and it is 0.5–0.6 away from all works, so general matches decide its nearest neighbour. Even with the convention removed, its "similar works" stay shooting games.
 
-**解釈**
-- Aは、jsgame256のやり直しや処理順（`timing=sequence`）と同じく、遊びの設計ではなく、ミスの後を公平にするための慣習である。珍しいtokenなので、持つ作品どうしを強く近づけている。外す理由はこれまでの判断と揃う。
-- Bは、予兆として読める猶予が遊びの一部である作品もあり、tokenからも行からも機械的には分けられない。
-- Labyracerの近さは、慣習だけでは説明しきれない。中心の相互作用に対応する作品がなく、全作品と0.5〜0.6離れているため、一般的な一致が最近傍を決める。慣習を外しても、「似ている作品」は射撃ゲームのままになる。
+**Decisions**
+1. Whether to remove the 20 rows of A from the Atlas tokens (recommended: remove. Records unchanged. Added by row to the generator's exclusion table, feature `tokens-0.7`). Whether to split Titanion's 6 rows in the record into "invincibility on respawn" and "invincibility of CLASSIC's beam", then remove only the returning side (recommended: split and remove).
+2. Whether to keep B as it is (recommended: as it is. Whether to split Labyracer's enemy row into grace on appearing and stunning by smoke in the record becomes a candidate for KB maintenance).
+3. How to treat works with no close works. For works whose nearest-neighbour distance is large (for example 0.5 or more), whether to show "no close works (what is shared are general elements)" in the details' "similar works" and on group cards. Works that belong weakly to groups can be treated in the same way.
 
-**判断事項**
-1. Aの20行をAtlasのtokenから外すか（推奨：外す。記録は変えない。生成器の除外表に行単位で加え、feature `tokens-0.7`）。Titanionの6行は、記録の行を「respawnの無敵」と「CLASSICのbeamの無敵」に分けてから、復帰の側だけを外すか（推奨：分けて外す）。
-2. Bは現行のままにするか（推奨：現行のまま。Labyracerの敵の行は、出現の猶予と煙の気絶を記録で分けるかを、KB保守の候補にする）。
-3. 近い作品がない作品の扱い。最近傍の距離が大きい作品（例：0.5以上）では、詳細の「似ている作品」と群のカードに「近い作品なし（共通は一般的な要素）」と示すか。群に弱く属する作品の表示も同じ考え方で扱える。
+**The author's decision**: "Proceed as recommended. If there are no close works, show no close works. The note that what is shared are general elements is unnecessary"
 
-**著者の判断**：「推奨で進める。近い作品が無い場合は近い作品なしと表示。共通は一般的な要素、という記載は不要」
+1. **Removed A**: generator 0.8.0, feature `tokens-0.7`. 13 variants / 26 rows are excluded by row as `RECOVERY_INVULNERABILITY` and kept in the manifest's exclusion list (records unchanged).
+   - Titanion's record was fixed first. In the original source (player.d), absence after being shot down and 240 frames of invincibility after returning are common to the 3 modes, and only in CLASSIC is the ship also invincible during B's capture beam and for 120 frames after returning the beam. 2 rows of beam invincibility (beam-target-off/on) were added to CLASSIC, and the original 2 rows were corrected to describe the invincibility of returning in all 3 modes. Only the returning rows are removed; CLASSIC's beam rows remain.
+   - After rebuilding: the 3 similar works changed for 24 of 521. Noiz2sa's neighbours became PARSEC47, Titanion and rRootage. Labyracer left the group of Noiz2sa and PARSEC47 at the middle level and entered a stable group with BOUNCY BALLS, Blasnake and DIE IN EXTENDING. Groups: fine level 33 (26 stable), middle 43 (13), coarse 39 (14).
+2. **B stays as it is**. Whether to split Labyracer's enemy row (grace on appearing and stunning by smoke) in the record became a candidate for KB maintenance (BACKLOG).
+3. **Showing "no close works"**: the generator now outputs `close` per neighbour (whether the distance is under `close_limit`). The threshold was undecided (below), and the viewer was not changed yet.
+   - In an estimate, 0.5, the example given, would make 208 of 521 (40%) "no close works". The median nearest-neighbour distance is 0.467. 114 (22%) at 0.55, 54 (10%) at 0.6, 16 (3%) at 0.65, 6 (1%) at 0.7.
+   - After removing A, Labyracer's nearest neighbour is PARSEC47 (0.445), closer than the median. At any threshold, Labyracer does not become "no close works".
+   - **Threshold**: the author chose 0.6 ("0.6"). `CLOSE_LIMIT = 0.6`. 54 of 521 (10%) are "No close games", and 1,309 of the 3 per work are shown. Features, distances, layout and groups do not change. The viewer shows only close works in the details and the lines on the map, and if there are none, shows only "No close games" (with no supplement such as "what is shared are general elements").
 
-1. **Aを外した**：生成器0.8.0、feature `tokens-0.7`。13 variant・26行を`RECOVERY_INVULNERABILITY`として行単位で除外し、manifestの除外一覧に残す（記録は変えない）。
-   - Titanionは先に記録を直した。原資料（player.d）では、撃墜後の不在と復帰後240フレームの無敵は3モード共通で、CLASSICだけBの捕獲beamの間とbeamを戻した後120フレームも無敵になる。CLASSICにbeamの無敵の2行（beam-target-off/on）を加え、元の2行は3モードとも復帰の無敵の記述に直した。外すのは復帰の行だけで、CLASSICのbeamの行は残る。
-   - 作り直し後：似ている作品3本が変わったのは521中24。Noiz2saの近傍はPARSEC47・Titanion・rRootageになった。Labyracerは中間の段でNoiz2sa・PARSEC47の群を離れ、BOUNCY BALLS・Blasnake・DIE IN EXTENDINGとの確かな群に入った。群は細かい段33（確か26）、中間43（13）、粗い段39（14）。
-2. **Bは現行のまま**。Labyracerの敵の行（出現の猶予と煙の気絶）を記録で分けるかは、KB保守の候補にした（BACKLOG）。
-3. **「近い作品なし」の表示**：生成器は近傍ごとに`close`（距離が`close_limit`未満か）を出すようにした。しきい値は未確定（下記）で、ビューアはまだ変えていない。
-   - 試算では、例に挙げた0.5だと521中208（40%）が「近い作品なし」になる。最近傍の距離の中央値は0.467。0.55で114（22%）、0.6で54（10%）、0.65で16（3%）、0.7で6（1%）。
-   - Aを外した後のLabyracerの最近傍はPARSEC47（0.445）で、中央値より近い。どのしきい値でも、Labyracerは「近い作品なし」にはならない。
-   - **しきい値**：著者は0.6とした（「0.6」）。`CLOSE_LIMIT = 0.6`。521中54（10%）が「No close games」、3本のうち1,309本が表示される。特徴・距離・配置・群は変わらない。ビューアは近い作品だけを詳細と地図の線に出し、1件もなければ「No close games」とだけ表示する（「共通は一般的な要素」などの補足は付けない）。
 
+## Atlas token audit: omitted characteristic elements
 
-## Atlas token点検：特徴的な要素の見落とし
+From the author's question "is there a way to check the whole set of games for omissions of characteristic elements like this?" and the following instruction ("proceed"). The target is feature `stage1-core-sets-v1/tokens-0.9`, 521 variants. Records, the generator, outputs and the viewer were not changed in this audit.
 
-著者の問い「こういった特徴的な要素の見落としを、ゲーム全体に対して検証する手段はあるか？」と、その後の指示（「進めよ」）による。対象は feature `stage1-core-sets-v1/tokens-0.9`、521 variant。記録・生成器・生成物・ビューアは、この点検では変えていない。
+[atlas-token-audit.md](#atlas-token-audit-unsuitable-and-self-evident-elements) is the audit that finds unsuitable and self-evident elements and **removes** them, with the record of reflecting it. This report goes the other way, looking for features of works that do **not reach** the tokens.
 
-[atlas-token-audit.md](#atlas-token点検不適切な要素と自明な要素) は、不適切な要素や自明な要素を見つけて**削る**側の点検と、その反映の記録である。この報告は逆向きで、作品の特徴がtokenに**届いていない**ものを探す。
+"Fact" marks values counted from records, outputs and the author's tags, "Interpretation" the agent's reading, and "Decision" points for the author to decide.
 
-「事実」は記録・生成物・著者のタグから数えた値、「解釈」はエージェントの読み、「判断事項」は著者に決めてもらう点を示す。
+### The trigger: TAPE J and BOX SNAKE
 
-### きっかけ：TAPE JとBOX SNAKE
+**Facts**
+- The 2 works share the same core: "while held the head extends, and on release the tail catches up automatically". Their Atlas distance was 0.900, and from TAPE J, BOX SNAKE ranked 195th of 520.
+- The same extension and contraction was classified as `move` in the TAPE J record and `manipulate` in the BOX SNAKE record. The only token they share in Input and Actions is `signal=hold`.
+- Actions tokens use only the classification of the action (`category`), `continuous` and `automatic`. effects (what changes and how) and conditions (`!input.isPressed` and the like) do not become tokens (`TOKEN_DEFINITIONS` in [build-atlas.py](../../scripts/build-atlas.py)).
+- In an estimate, reading BOX SNAKE's extension as `move` made the distance 0.754 (about 18th). The remaining difference comes from interactions (turrets, bullets and balls versus terrain and fire), space (wrap and forced scrolling) and scoring.
 
-**事実**
-- 2作品は「ホールド中は先端が伸び、離すと末尾が自動で追いつく」という同じ芯を持つ。Atlasでの距離は0.900で、TAPE Jから見てBOX SNAKEは520件中195位だった。
-- 同じ伸縮を、TAPE Jの記録は`move`、BOX SNAKEの記録は`manipulate`と分類していた。InputとActionsで共有するtokenは`signal=hold`だけである。
-- Actionsのtokenに使われるのは、操作の分類（`category`）と`continuous`・`automatic`だけである。effects（何をどう変えるか）とconditions（`!input.isPressed`など）はtokenにならない（[build-atlas.py](../../scripts/build-atlas.py) の`TOKEN_DEFINITIONS`）。
-- 試算で、BOX SNAKEの伸縮を`move`に読み替えると、距離は0.754（約18位）になった。残りの差は、相互作用（砲台・弾・ボールと、地形・火）、空間（wrapと強制スクロール）、得点の違いによる。
+**Interpretation**: the direct cause is that the same mechanism was put into different classifications by the surveyor. Behind it, the vocabulary has no term for extending and contracting.
 
-**解釈**：直接の原因は、同じ仕組みが調査者によって別の分類に入ったことである。背景には、伸縮を表す語が語彙にないことがある。
+### Considering the means
 
-### 手段の検討
+3 methods were tried.
 
-3つの方法を試した。
+1. **Fingerprints from the structure of records (not adopted)**. The actions' effects were extracted as "input situation (while held, while released, automatic) × action × class of the target state", making fingerprints that do not depend on classification terms.
+   - What TAPE J and BOX SNAKE shared was only 2 things: "holding changes position" and "the same kind of thing changes while held and after release". 103 variants have the latter.
+   - There were 444 pairs with close fingerprints but far tokens. The top ones were all general matches such as "holding changes speed".
+   - The state classes are coarse (the extending length is scattered across `position`, `charge` and `body_size`), and "the body extends" does not survive as structure.
+2. **Words of identifiers and formulas in the records (not adopted)**. Fingerprints were made from the names of actions, states and entities and the English words of formulas.
+   - Most close pairs matched on subject-matter nouns (missile, wall, turret).
+   - The similarity of TAPE J–BOX SNAKE was 0.064, sharing only `retract` and `head`.
+3. **Matching against the author's own tags (adopted)**. Below.
 
-1. **記録の構造による指紋（不採用）**。操作のeffectsを「入力の状況（ホールド中・離している間・自動）×操作×対象の状態の分類」として取り出し、分類語に依存しない指紋を作った。
-   - TAPE JとBOX SNAKEで共有したのは「ホールドで位置が変わる」「ホールド中と離した後に同じ種類のものが変わる」の2つだけだった。後者は103 variantが持つ。
-   - 指紋が近いのにtokenで遠い組は444組あった。上位は「ホールドで速度が変わる」のような一般的な一致ばかりだった。
-   - 状態の分類が粗く（伸びる長さが`position`・`charge`・`body_size`に散る）、「体が伸びる」ことは構造としては残っていない。
-2. **記録内の識別子と式の語（不採用）**。操作・状態・実体の名前と式の英単語で指紋を作った。
-   - 近い組の大半は題材の名詞（missile、wall、turret）による一致だった。
-   - TAPE J–BOX SNAKEの類似度は0.064で、`retract`・`head`の共有にとどまった。
-3. **著者自身のタグとの突き合わせ（採用）**。下記。
+**Interpretation**: finding omissions from the records alone is blocked by the coarseness of the record fields and by subject-matter words. An external criterion for "similar" is needed.
 
-**解釈**：記録だけから見落としを発見するのは、記録の欄の粗さと題材の語に阻まれる。「似ている」の外部の基準が必要である。
+### An external criterion: the author's mechanic tags
 
-### 外部の基準：著者のメカニクスタグ
+**Facts**
+- In 2023 the author classified their own action mini-games with tags by player, weapon, obstacle, field, rule and kind of action. The repository is [action-mini-game-mechanic-tags](https://github.com/abagames/action-mini-game-mechanic-tags), and the audit used commit `f2a12bdf2b75bfdb5f1424af9edf9bc653432170` (2023-03-04).
+- At the time of the audit, this repository was only listed in [sources/repositories.md](../../../sources/repositories.md), and the content of the tags was not in the KB. By the author's decision (below), a fixed copy of the tags' source data (`src/*.csv`) was recorded in [sources/mechanic-tags-2023.md](../../sources/mechanic-tags-2023.md). The audit reads this copy.
+- There are 110 tags and 159 tagged works, all corresponding to comparable variants in the Atlas.
+  - Works were matched to the catalog by exact match of the play URL, then exact match of the title. PAKU PAKU and THUNDER have itch.io URLs in the catalog and matched by title.
+  - When a work has several variants, the variant the Atlas lists first was used.
+- `on_holding_extend` ("extend and spread things") is given to 10 works: GROWTH, TAPE J, PIN CLIMB, SCAFFOLD, TAPPUMP, B BLAST, TWIN P, T PUNCH, M JAMMING and SQUARE BAR. BOX SNAKE is not included (it may have been made after the tags were created, but this is unconfirmed).
 
-**事実**
-- 著者は2023年に、自作のアクションミニゲームを、自機・武器・障害物・フィールド・規則・操作の種類ごとにタグで分類した。リポジトリは [action-mini-game-mechanic-tags](https://github.com/abagames/action-mini-game-mechanic-tags) で、点検にはcommit `f2a12bdf2b75bfdb5f1424af9edf9bc653432170`（2023-03-04）を使った。
-- 点検の時点では、このリポジトリは [sources/repositories.md](../../../sources/repositories.md) に一覧として載っているだけで、タグの中身はKBになかった。著者の判断（下記）で、タグの元データ（`src/*.csv`）の固定した写しを [sources/mechanic-tags-2023.md](../../sources/mechanic-tags-2023.md) に記録した。点検はこの写しを読む。
-- タグは110種類、タグの付いた作品は159で、すべてAtlasの比較できるvariantに対応した。
-  - 作品は、プレイURLの完全一致、次に題名の完全一致でカタログと照合した。PAKU PAKUとTHUNDERは、カタログのURLがitch.ioのもので、題名で一致した。
-  - 1作品に複数のvariantがある場合は、Atlasが最初に挙げるvariantを使った。
-- `on_holding_extend`（「物を伸ばし、広げる」）は、GROWTH・TAPE J・PIN CLIMB・SCAFFOLD・TAPPUMP・B BLAST・TWIN P・T PUNCH・M JAMMING・SQUARE BARの10作品に付いている。BOX SNAKEは含まれない（タグの作成より後に作られた可能性があるが、未確認）。
+#### Omissions: method
+For each tag given to 3 or more works (72 tags), the following were measured.
 
-#### 見落とし：方法
-3作品以上が付いたタグ（72種類）ごとに、次を測った。
+- The average token distance between works with the same tag
+- The best F1 when guessing the tag's works with one token (the population is the 159 tagged works)
+- Compared with random groups of the same size (2000 times, with the group size as the random seed), the chance share of each (pw: share of groups at least as close, pb: share of groups getting at least the same F1)
 
-- 同じタグの作品どうしの、tokenによる平均距離
-- 1つのtokenでタグの作品を言い当てたときの最良F1（母集団はタグの付いた159作品）
-- 無作為に選んだ同じ大きさの群（2000回、乱数の種は群の大きさ）と比べた、それぞれの偶然の割合（pw：同等以上に近い群の割合、pb：同等以上のF1を得る群の割合）
+Tags with both pw and pb over 0.05 were taken as tags the tokens cannot express. The script is [scripts/audit-omissions.py](../../scripts/audit-omissions.py) (standard library only, writes nothing). Two runs confirmed that the same input gives the same results.
 
-pwとpbがともに0.05を超えるタグを、tokenがタグを表せていないものとした。スクリプトは [scripts/audit-omissions.py](../../scripts/audit-omissions.py)（標準ライブラリのみ、何も書き込まない）。同じ入力から同じ結果を出すことを、2回の実行で確かめた。
+#### Results
 
-#### 結果
+**Facts**
+- The average distance among the 159 works is 0.853.
+- 37 of the 72 tags could not be told apart from random groups, either by closeness or by a single token.
+- 5 tags are at the boundary of the judgement (pw or pb 0.04–0.05): on_holding_rotate, on_got_item_reverse_state, player_inverted (these on the expressed side), player_scaffold, weapon_ray (on the side not expressed). In the first trial (500 times), the judgements of these 5 had swapped.
 
-**事実**
-- 159作品間の平均距離は0.853。
-- 72タグのうち37タグは、近さでも1つのtokenでも、無作為な群と区別できなかった。
-- 判定の境界（pwかpbが0.04〜0.05）に5タグある：on_holding_rotate、on_got_item_reverse_state、player_inverted（以上は表せている側）、player_scaffold、weapon_ray（表せていない側）。最初の試行（500回）では、この5つの判定が入れ替わっていた。
+The 37 tags not expressed were divided by the content of the tags (the division is interpretation).
 
-表せていない37タグを、タグの内容で分けた（分け方は解釈）。
-
-| 群 | タグ（作品数） |
+| Group | Tags (number of works) |
 | --- | --- |
-| 操作の型（10） | on_holding_stop（7）、on_holding_thrust（10）、on_holding_avoid（3）、on_pressed_reverse_state（13）、on_pressed_fall（3）、on_pressed_attack（4）、on_pressed_jump_into_another（4）、on_got_item_spawn（4）、on_got_item_power_up（6）、on_tapped_location_locate（3） |
-| 規則（7） | rule_physics（14）、rule_chain（7）、rule_time_limit（8）、rule_geometry（3）、rule_pass_through_gap（5）、rule_proximity_bonus（5）、rule_classify（3） |
-| 自機・敵・武器のふるまい（6） | obstacle_chase（4）、player_automatic（4）、player_reflect（7）、player_scaffold（3）、weapon_auto_aiming（4）、weapon_ray（3） |
-| 空間・形（11） | field_1D（8）、field_lanes（7）、field_pins（8）、field_connected（4）、field_press（3）、field_rotate（3）、field_gravity（5）、player_bar（5）、player_limited_vision（4）、obstacle_fall（5）、obstacle_well_up（5） |
-| 題材（3） | field_space（5）、field_weather（5）、field_water（4） |
+| Action types (10) | on_holding_stop (7), on_holding_thrust (10), on_holding_avoid (3), on_pressed_reverse_state (13), on_pressed_fall (3), on_pressed_attack (4), on_pressed_jump_into_another (4), on_got_item_spawn (4), on_got_item_power_up (6), on_tapped_location_locate (3) |
+| Rules (7) | rule_physics (14), rule_chain (7), rule_time_limit (8), rule_geometry (3), rule_pass_through_gap (5), rule_proximity_bonus (5), rule_classify (3) |
+| Behaviour of player, enemies and weapons (6) | obstacle_chase (4), player_automatic (4), player_reflect (7), player_scaffold (3), weapon_auto_aiming (4), weapon_ray (3) |
+| Space and shape (11) | field_1D (8), field_lanes (7), field_pins (8), field_connected (4), field_press (3), field_rotate (3), field_gravity (5), player_bar (5), player_limited_vision (4), obstacle_fall (5), obstacle_well_up (5) |
+| Subject matter (3) | field_space (5), field_weather (5), field_water (4) |
 
-表せている35タグは、言い当てやすい順に on_sliding_move、on_pressed_shoot、on_pressed_jump、on_holding_shoot、field_bottomless、weapon_explosion などである。どれも入力と操作の組（例：`signal>action=press>attack`）か、珍しい相互作用で言い当てられる。
+The 35 expressed tags, from easiest to guess, are on_sliding_move, on_pressed_shoot, on_pressed_jump, on_holding_shoot, field_bottomless, weapon_explosion and so on. All are guessed by a pair of input and action (for example `signal>action=press>attack`) or a rare interaction.
 
-`on_holding_extend` は、判定では表せている側に入るが、実質は表せていない。pbは0.02だが、効いているのは`transform`の3作品（GROWTH、PIN CLIMB、T PUNCH）だけで、近さ（pw 0.20）では偶然と区別できない。近傍3本に同じタグの作品が入るのは10作品中1作品だった。
+`on_holding_extend` falls on the expressed side in the judgement, but in substance is not expressed. pb is 0.02, but only the 3 `transform` works (GROWTH, PIN CLIMB, T PUNCH) contribute, and by closeness (pw 0.20) it cannot be told from chance. In only 1 of the 10 works does a work with the same tag appear among the 3 neighbours.
 
-#### 操作の型での分類の揺れ
+#### Variation in classification of action types
 
-**事実**：タグの作品が持つ入力と操作のtoken（`signal>action=…`）の操作の側の内訳。
+**Facts**: the breakdown of the action side of the input-and-action tokens (`signal>action=…`) held by the tagged works.
 
-| タグ | 作品数 | 操作の分類 |
+| Tag | Works | Action classification |
 | --- | --- | --- |
-| on_holding_extend | 10 | manipulate 5、transform 3、move・place・accelerate 各1 |
-| on_holding_thrust | 10 | move 5、accelerate 3、rotate 2 |
-| on_holding_stop | 7 | move 3、attack 2、accelerate・place 各1 |
-| on_holding_rotate | 7 | move 3、rotate 3、transform・accelerate 各1 |
-| on_pressed_reverse_state | 13 | manipulate 4、move 4、rotate 3、select 1 |
-| on_pressed_jump_into_another | 4 | move 3、attach 1 |
+| on_holding_extend | 10 | manipulate 5, transform 3, move / place / accelerate 1 each |
+| on_holding_thrust | 10 | move 5, accelerate 3, rotate 2 |
+| on_holding_stop | 7 | move 3, attack 2, accelerate / place 1 each |
+| on_holding_rotate | 7 | move 3, rotate 3, transform / accelerate 1 each |
+| on_pressed_reverse_state | 13 | manipulate 4, move 4, rotate 3, select 1 |
+| on_pressed_jump_into_another | 4 | move 3, attach 1 |
 
-1作品が複数の操作を持つため、合計は作品数を超えることがある。on_holding_extendとon_holding_rotateは、判定では表せている側だが、揺れの例として載せた。
+One work has several actions, so totals can exceed the number of works. on_holding_extend and on_holding_rotate are on the expressed side in the judgement, but are listed as examples of the variation.
 
-**解釈**
-- TAPE J–BOX SNAKEで見つかった揺れは、伸縮に限らず操作の型全般で起きている。たとえば「ホールドで推進する」を、調査者は「動かす」（move）とも「加速する」（accelerate）とも記録している。
-- 著者のタグは、何のための操作か（推進する、止まる、伸ばす）を表している。記録の分類は、動きの種類（move、accelerate）を表している。2つの分け方の軸が一致していない。
+**Interpretation**
+- The variation found in TAPE J–BOX SNAKE occurs across action types in general, not only in extending. For example, surveyors recorded "thrust by holding" both as "move" (move) and as "accelerate" (accelerate).
+- The author's tags express what the action is for (thrust, stop, extend). The records' classification expresses the kind of movement (move, accelerate). The axes of the two divisions do not match.
 
-#### 記録の側の不一致：field_1D
+#### A mismatch on the record side: field_1D
 
-**事実**：著者が1次元のフィールドとした8作品のうち、Atlasで`dimensions=1d`を持つのはPAKU PAKUとCHARGE BEAMの2作品だけだった。残りの6作品（PORTAL J、PHOTON LINE、LASER FORTRESS、GRENADIER、PUMP PRESS、BAMBOO）は、記録の`space.data.gameplay_dimensions`（遊びの次元。描画の次元`rendering`とは別の欄）が`2d`である。2dは全体の96%が持つため、tokenから外している。
+**Facts**: of the 8 works the author made one-dimensional fields, only PAKU PAKU and CHARGE BEAM have `dimensions=1d` in the Atlas. For the other 6 works (PORTAL J, PHOTON LINE, LASER FORTRESS, GRENADIER, PUMP PRESS, BAMBOO), the record's `space.data.gameplay_dimensions` (the dimensions of play, a field separate from the rendering dimensions `rendering`) is `2d`. 96% of all have 2d, so it is excluded from tokens.
 
-**解釈**：記録方針はすでに遊びの次元と描画の次元を分けている。それでも6作品が2dになったのは、調査者が自機以外の動き（弾・敵・跳躍）も含めて次元を判断したか、著者の「1次元」（自機の動きが1本の線に限られる）と定義が違うためと考えられる（未確認）。
+**Interpretation**: the record policy already separates the dimensions of play from those of rendering. That the 6 works still became 2d is thought to be because the surveyor judged the dimensions including movements other than the ship (bullets, enemies, jumps), or because the definition differs from the author's "one-dimensional" (the ship's movement is limited to one line) (unconfirmed).
 
-### 限界
+### Limits
 
-- タグは2023年3月時点の分類で、対象は159作品（521 variantの約3割）である。それ以後の作品（BOX SNAKEなど）は含まれない。
-- タグは網羅的とは限らない。仕組みを持つのにタグがない作品があれば、言い当ての精度は低く出る。
-- 作品数3〜5のタグは、無作為な群と区別する力が弱い。「区別できない」は「表せていない」の強い証拠ではない。
-- タグの意味は、著者の説明文とエージェントの読みによる。37タグの群分けは解釈である。
-- 題材のタグ（宇宙、天候、水）は、規則を比べるAtlasの範囲外と考えられる。
+- The tags are a classification as of March 2023, covering 159 works (about 30% of 521 variants). Later works (BOX SNAKE and others) are not included.
+- The tags are not necessarily exhaustive. If works have a mechanism but lack the tag, the accuracy of guessing comes out low.
+- Tags with 3–5 works have little power to be told apart from random groups. "Cannot be told apart" is not strong evidence of "not expressed".
+- The meaning of tags relies on the author's descriptions and the agent's reading. The grouping of the 37 tags is interpretation.
+- The subject-matter tags (space, weather, water) are considered outside the scope of the Atlas, which compares rules.
 
-### 判断事項
+### Decisions
 
-1. **Atlasが表すべきタグの範囲**。操作の型・規則・ふるまい（23タグ）は表すべき見落とし、題材（3タグ）は範囲外、とするか。空間・形（11タグ）をどうするか。
-2. **表し方**。次の案がある。
-   - (a) 著者のタグを、そのままAtlasの新しいカテゴリにする。著者自身の分類で確かだが、タグのない362 variantには値がなく、比べられない。
-   - (b) 記録の語彙に、操作の目的の軸（推進、停止、伸縮など）を加え、記録を直す。全作品に効くが、521記録の読み直しが要る。
-   - (c) 揺れの大きい分類（move、manipulate、accelerate、transform）について、タグの付いた作品を基準に記録を見直す。範囲は小さいが、新しい軸がない限り揺れは再発する。
-3. **field_1D**。6作品の`gameplay_dimensions`を原資料で確かめ、記録方針で遊びの次元を誰の動きで決めるかを明確にするかを、KB保守の候補（BACKLOG）にするか。
-4. **タグをKBに取り込むか**。タグの中身（タグ110種類と作品の対応、説明文）を、出典として `sources/` に固定した写しで記録するか。今は点検のたびにリポジトリを取得する。
+1. **The range of tags the Atlas should express**. Whether action types, rules and behaviour (23 tags) are omissions to express and subject matter (3 tags) is out of scope. What to do with space and shape (11 tags).
+2. **How to express them**. There are these options.
+   - (a) Make the author's tags a new Atlas category as they are. Reliable as the author's own classification, but the 362 variants without tags have no values and cannot be compared.
+   - (b) Add an axis of the purpose of actions (thrust, stop, extend and so on) to the records' vocabulary, and fix the records. Works for all works, but requires rereading 521 records.
+   - (c) For the classifications with large variation (move, manipulate, accelerate, transform), review the records against the tagged works. Small in scope, but without a new axis the variation recurs.
+3. **field_1D**. Whether to make checking the `gameplay_dimensions` of the 6 works in the original sources, and clarifying in the record policy whose movement decides the dimensions of play, a candidate for KB maintenance (BACKLOG).
+4. **Whether to bring the tags into the KB**. Whether to record the content of the tags (the 110 tags, their works and descriptions) as a source, a fixed copy in `sources/`. Now the repository is fetched for every audit.
 
-### 著者の判断
+### The author's decision
 
-著者は「1. 案に沿う 2. b 3. する 4. 記録する」とした。
+The author said "1. follow the proposal 2. b 3. yes 4. record them".
 
-1. **範囲**：操作の型・規則・ふるまいの23タグを、Atlasが表すべき見落としとする。題材の3タグ（宇宙、天候、水）は範囲外とする。空間・形の11タグは、案で扱いを決めていなかったため保留のままである。
-2. **表し方**：(b)。記録の語彙に操作の目的の軸を加え、記録を直す。設計案を下に示す。記録・語彙はまだ変えていない。
-3. **field_1D**：BACKLOGの「Verification and coverage」に、6作品の`gameplay_dimensions`の確認と、記録方針の明確化を加えた。
-4. **タグの記録**：タグの元データの固定した写しを [sources/mechanic-tags-2023.md](../../sources/mechanic-tags-2023.md) と [sources/mechanic-tags-2023.json](../../sources/mechanic-tags-2023.json) に記録した。生成は [scripts/collect-mechanic-tags.py](../../../scripts/collect-mechanic-tags.py)。点検のスクリプトは、リポジトリの取得ではなくこの写しを読むようにした。結果は写しの導入の前後で変わらない（判定の境界の揺れは、上記のとおり乱数の扱いを直して取り除いた）。
+1. **Range**: the 23 tags of action types, rules and behaviour are omissions the Atlas should express. The 3 subject-matter tags (space, weather, water) are out of scope. The 11 tags of space and shape remain pending, as the proposal had not decided their handling.
+2. **How to express**: (b). Add an axis of the purpose of actions to the records' vocabulary, and fix the records. The design proposal is below. Records and vocabulary are not changed yet.
+3. **field_1D**: checking the `gameplay_dimensions` of the 6 works and clarifying the record policy were added to "Verification and coverage" in the BACKLOG.
+4. **Recording the tags**: a fixed copy of the tags' source data was recorded in [sources/mechanic-tags-2023.md](../../sources/mechanic-tags-2023.md) and [sources/mechanic-tags-2023.json](../../sources/mechanic-tags-2023.json). It is generated by [scripts/collect-mechanic-tags.py](../../../scripts/collect-mechanic-tags.py). The audit script now reads this copy instead of fetching the repository. The results did not change before and after introducing the copy (the swaying at the boundary of the judgement was removed by fixing the handling of random numbers, as above).
 
-### (b) の設計案（著者の確認待ち）
+### Design proposal for (b) (awaiting the author's confirmation)
 
-**事実**（前提）
-- 記録の操作の`category`（[記録方針](../../games/mechanics-data-plan.md)の「3. actions」）は、動きの種類を表す15語（move、aim、attack、…）である。
-- 著者のタグのうち操作の型（`on holding:` など6分類・37タグ）は、動詞にすると31種類ある：adjust angle、attack、avoid、change field、charge、defend、defenseless、detach、erase、extend、fall、flap、go forward、inhale、jump、jump into another、locate、move、pierce、power up、reverse state、rotate、select、select route、shoot、spawn、split、stop、throw、thrust、turn。
-- `on got item:`（アイテムを取ったとき）の3タグは入力ではなく、取得の相互作用で起きる。
+**Facts** (premises)
+- The records' action `category` ("3. actions" in [the record policy](../../games/mechanics-data-plan.md)) is 15 words expressing the kind of movement (move, aim, attack, …).
+- Of the author's tags, the action types (6 groups such as `on holding:`, 37 tags) give 31 kinds as verbs: adjust angle, attack, avoid, change field, charge, defend, defenseless, detach, erase, extend, fall, flap, go forward, inhale, jump, jump into another, locate, move, pierce, power up, reverse state, rotate, select, select route, shoot, spawn, split, stop, throw, thrust, turn.
+- The 3 tags of `on got item:` (when an item is taken) are not input; they happen in the pick-up interaction.
 
-**案**
-1. **操作の目的 `purpose`** を、actionsの各行（取得で起きる効果は、interactionsの効果）に加える。値の語彙は、著者の31の動詞をそのまま使う。複数に当たる場合は配列にする。既存の`category`は動きの種類として残す。
-   - Atlasのtokenは`purpose=<値>`と、入力との組`signal>purpose=<信号>><値>`を加える。
-   - 31語に当てはまらない操作は、これまでの語彙の追加と同じく、著者の判断で値を足す。
-2. **規則・ふるまいの13タグ**は操作ではないため、1では表せない。受け皿として、ゲーム単位の欄（例：`game.data.mechanic_tags`）に、著者のタグのうち自機・武器・障害物・規則の分類（54タグ）を語彙として記録する案がある。これは(b)の範囲を超えるので、別に判断が要る。
-3. **進め方**：
-   - 先に試行として、on_holding_extendの10作品と、伸縮の調査で見つけた作品（BOX SNAKE、CLEANER、TR BEAM、TROJAN DEFENSE、COUNTER B、TONGUE HUNTER）の約16記録に`purpose`を付け、この点検を再実行して効果を測る。
-   - 効果があれば、全521記録へ広げる。
-   - タグの付いた159作品では、著者の操作タグそれぞれに対応する`purpose`がその作品の記録にあるかを、検査スクリプトで照合する。
-   - 著者のタグと記録が食い違う作品は、一覧にして著者に確認する。
+**Proposal**
+1. Add the **purpose of actions, `purpose`**, to each actions row (for effects caused by pick-ups, to the effects of interactions). The value vocabulary uses the author's 31 verbs as they are. If several apply, an array. The existing `category` remains as the kind of movement.
+   - Atlas tokens add `purpose=<value>` and the pair with input `signal>purpose=<signal>><value>`.
+   - For actions that fit none of the 31 words, values are added by the author's decision, as with earlier vocabulary additions.
+2. **The 13 tags of rules and behaviour** are not actions and cannot be expressed by 1. As a receptacle, there is a proposal to record, as vocabulary in a per-game field (for example `game.data.mechanic_tags`), the author's tags of the player, weapon, obstacle and rule groups (54 tags). This goes beyond the scope of (b), so it needs a separate decision.
+3. **How to proceed**:
+   - First, as a trial, add `purpose` to about 16 records: the 10 on_holding_extend works and the works found in the survey of extension (BOX SNAKE, CLEANER, TR BEAM, TROJAN DEFENSE, COUNTER B, TONGUE HUNTER), and rerun this audit to measure the effect.
+   - If effective, extend to all 521 records.
+   - For the 159 tagged works, a check script confirms whether that work's record has a `purpose` corresponding to each of the author's action tags.
+   - Works where the author's tags and the records disagree are listed for the author to confirm.
 
-**判断事項**
-1. `purpose`の語彙を、著者の31の動詞にするか。
-2. 規則・ふるまいの13タグのために、ゲーム単位の欄を設けるか（(b)の範囲外）。
-3. 試行の約16記録から始めるか。
+**Decisions**
+1. Whether the `purpose` vocabulary is the author's 31 verbs.
+2. Whether to create a per-game field for the 13 tags of rules and behaviour (outside the scope of (b)).
+3. Whether to start with the trial of about 16 records.
 
-### 試行
+### Trial
 
-著者の判断：「1. する 2. 作る 3. 試行から」。
+The author's decision: "1. yes 2. create it 3. start with the trial".
 
-#### 実施したこと
-- 語彙0.6として、操作の目的`purpose`（著者の動詞31語）と、ゲーム単位の`mechanic_tags`（自機・武器・障害物・規則の54タグ、basisは`author_index_2023`か`survey`）を加えた。対象は[語彙表](../../games/mechanics/vocabulary.json)・[schema](../../games/mechanics/schema.json)・検査器と、[記録方針](../../games/mechanics-data-plan.md)の「1. game」「3. actions」。
-- 16記録（on_holding_extendの10作品と、BOX SNAKE、CLEANER、TR BEAM、TROJAN DEFENSE、COUNTER B、TONGUE HUNTER）の操作35件に`purpose`を付けた。12記録には著者のタグを写し、著者のタグのない4記録には調査者の判断で1つずつ付けた。値と理由は各記録のclaim（`c-purpose-20261106-*`、`c-mechanic-tag*-20261106*`）にある。
-- 記録を作るなかで分かったこと：
-  - 著者は、伸びるビームのTR BEAMを`inhale`（吸い込む）、COUNTER Bを`shoot`としている。どちらも、私が伸縮としてまとめていた作品である。
-  - SCAFFOLDとTWIN Pでは、著者のタグは「押した瞬間」の操作なのに、記録では入力がreleaseに対応している。どちらが正しいかは確かめていない（reasoningに記録）。
-  - 縮む処理が自動の移動と同じ操作にまとめられている記録（TAPPUMP、TR BEAM）があった。記録方針で、その場合は付けないと定めた。
-- Atlasの生成器は変えていない。全記録に値が付くまで、試行の記録だけが新しいtokenを持つためである。Atlasを作り直して、tokenと距離・配置・群が変わらないことを確かめた（根拠の引用だけが変わった）。
+#### What was done
+- As vocabulary 0.6, the purpose of actions `purpose` (the author's 31 verbs) and the per-game `mechanic_tags` (54 tags of player, weapon, obstacle and rule; basis `author_index_2023` or `survey`) were added. The targets were [the vocabulary](../../games/mechanics/vocabulary.json), [the schema](../../games/mechanics/schema.json), the checker, and "1. game" and "3. actions" of [the record policy](../../games/mechanics-data-plan.md).
+- `purpose` was added to 35 actions in 16 records (the 10 on_holding_extend works and BOX SNAKE, CLEANER, TR BEAM, TROJAN DEFENSE, COUNTER B, TONGUE HUNTER). For 12 records the author's tags were copied, and for the 4 records without the author's tags, one each was added by the surveyor's judgement. Values and reasons are in each record's claims (`c-purpose-20261106-*`, `c-mechanic-tag*-20261106*`).
+- What was learned while making the records:
+  - The author gives TR BEAM, with its extending beam, `inhale`, and COUNTER B `shoot`. Both were works I had grouped as extending.
+  - In SCAFFOLD and TWIN P, the author's tag is an action "at the moment of pressing", but in the records the input corresponds to release. Which is right has not been checked (recorded in reasoning).
+  - Some records (TAPPUMP, TR BEAM) merge the shrinking process into the same action as automatic movement. The record policy now says not to add it in that case.
+- The Atlas generator was not changed, because until all records have values, only the trial records would have the new tokens. The Atlas was rebuilt to confirm that tokens, distances, layout and groups did not change (only the citations of evidence changed).
 
-#### 効果の試算
-生成器の距離関数で、新しいtokenを加えた場合を計算した。試行の16記録だけが新しいtokenを持つので、全作品との比較では試行の記録が一律に遠ざかる。そのため、16記録の中だけで比べた。
+#### Estimated effect
+The case of adding the new tokens was computed with the generator's distance function. Only the 16 trial records have the new tokens, so in comparison with all works the trial records would uniformly move away. So the comparison was made only within the 16 records.
 
-| 表し方 | TAPE J–BOX SNAKE（16記録中の順位） | 伸縮どうしの平均距離 | 伸縮とTR BEAM・COUNTER Bの平均距離 |
+| How expressed | TAPE J–BOX SNAKE (rank among 16 records) | Average distance among extending works | Average distance between extending works and TR BEAM / COUNTER B |
 | --- | --- | --- | --- |
-| 現在 | 0.900（9位） | 0.822 | 0.786 |
-| InputとActionsに`purpose`のtokenを足す | 0.865（8位） | 0.812 | 0.797 |
-| `purpose`を独立のカテゴリにする（重み1） | 0.820（4位） | 0.808 | 0.808 |
-| 同（重み1.5、タグも1.5） | 0.791（4位） | 0.803 | 0.816 |
-| 同（`purpose`の重み3、タグ1.5） | 0.696（3位） | 0.774 | 0.820 |
+| Current | 0.900 (9th) | 0.822 | 0.786 |
+| Add `purpose` tokens to Input and Actions | 0.865 (8th) | 0.812 | 0.797 |
+| Make `purpose` a separate category (weight 1) | 0.820 (4th) | 0.808 | 0.808 |
+| Same (weight 1.5, tags also 1.5) | 0.791 (4th) | 0.803 | 0.816 |
+| Same (`purpose` weight 3, tags 1.5) | 0.696 (3rd) | 0.774 | 0.820 |
 
-ここでの「伸縮」は、`purpose`にextendを持つ14記録である。
+"Extending" here is the 14 records with extend in `purpose`.
 
-**解釈**
-- `purpose`をInputとActionsに混ぜると、効果はほとんどない。数十のtokenに1〜2個加わるだけで、カテゴリ内の重なりの割合（Jaccard）がほとんど変わらない。
-- 独立のカテゴリにすると効く。重み1.5以上で、伸縮の作品どうしが、伸縮でない作品より近くなる。
-- それでもTAPE J–BOX SNAKEの距離は0.7前後に残る。相互作用・空間・得点は実際に違うので、これは正しい差と考えられる。
+**Interpretation**
+- Mixing `purpose` into Input and Actions has almost no effect. Only 1–2 are added to dozens of tokens, and the share of overlap within the category (Jaccard) hardly changes.
+- As a separate category it works. At weight 1.5 or more, extending works become closer to each other than to non-extending works.
+- Even so, the distance of TAPE J–BOX SNAKE stays around 0.7. Interactions, space and scoring really differ, so this is considered a correct difference.
 
-#### 判断事項
-1. **Atlasでの表し方**。`purpose`と`mechanic_tags`を、それぞれ独立のカテゴリにするか。重みをいくつにするか（試算では1.5以上で効く）。
-2. **全記録への展開**。残る505記録に`purpose`を付ける。
-   - タグのある149記録（159作品。複数variantの作品を含む）では、著者のタグを写し、操作に対応させる。
-   - タグのない356記録では、調査者が原資料から判断する。
-   - 1記録あたり、操作の一覧と原資料の該当箇所を読み直す作業になる。
-3. **`mechanic_tags`の調査者の判断**。タグのない記録に、調査者がゲーム単位のタグを付けるか。付ける場合、Atlasでは著者のタグと同じ重さに扱うか。調査者の判断は、操作の目的より解釈の幅が大きい。
+#### Decisions
+1. **How to express it in the Atlas**. Whether to make `purpose` and `mechanic_tags` separate categories each, and what weights to give (in the estimate, 1.5 or more works).
+2. **Extending to all records**. Add `purpose` to the remaining 505 records.
+   - For the 149 records with tags (159 works, including works with several variants), copy the author's tags and map them to actions.
+   - For the 356 records without tags, the surveyor judges from the original sources.
+   - Per record, this means rereading the list of actions and the relevant parts of the original sources.
+3. **The surveyor's judgement for `mechanic_tags`**. Whether the surveyor gives per-game tags to records without tags. If so, whether the Atlas treats them with the same weight as the author's tags. The surveyor's judgement has a wider range of interpretation than the purpose of actions.
 
-### 全記録への展開
+### Extending to all records
 
-著者の判断：「1. 独立。重みは試算に沿って適切に 2. 全てに展開 3. 判断で付けよ。重みは適切に調整」。
+The author's decision: "1. separate. Set the weights appropriately along the estimate 2. extend to all 3. add them by judgement. Adjust the weights appropriately".
 
-#### 記録
-**事実**
-- 521記録すべてを語彙0.6にした。操作858件に`purpose`を付けた（著者のタグに基づく明示182件、調査者の判断による推定676件）。手動の操作902件のうち、31語に当たらない69件（メニュー、やり直し、倍率を戻す、など）には付けず、notesに理由を書いた。
-- 著者の「アイテムを取ったとき」のタグ（power up、spawn、reverse state）は、12記録・13件の取得の相互作用に付けた。
-- ゲーム単位の`mechanic_tags`：著者のタグを128記録に212件写した。著者のタグのない作品には、調査者の判断で117記録に141件付けた。付けたのは、記録の実体・関係・相互作用から明らかに言えるものだけである（紐でつながる、尾や仲間が連なる、かすり点、連鎖、時間の巻き戻し、など）。
-- 判断の材料は各記録の操作と相互作用の記述（第二読で原資料から書いたもの）で、原資料は読み直していない。根拠のclaimは、その操作が既に引いている原資料の位置を引く（前例：durationの整理）。
-- 著者のタグとの照合で、題名だけが同じ別作品（2026年のPILEUP、Flash版ORBIT MAN）に著者のタグが付く誤りがあった。プレイURLの一致を題名の一致より優先して直した。
-- 4検査は全てexit 0。
+#### Records
+**Facts**
+- All 521 records were moved to vocabulary 0.6. `purpose` was added to 858 actions (182 explicit, based on the author's tags; 676 inferred by the surveyor's judgement). Of the 902 manual actions, the 69 that fit none of the 31 words (menus, retrying, resetting the multiplier and so on) got none, with the reason in notes.
+- The author's "when an item is taken" tags (power up, spawn, reverse state) were added to 13 pick-up interactions in 12 records.
+- Per-game `mechanic_tags`: 212 of the author's tags were copied to 128 records. For works without the author's tags, 141 were added to 117 records by the surveyor's judgement, only those clearly supported by the records' entities, relationships and interactions (joined by a string, tails or companions in a row, grazing points, chains, rewinding time and so on).
+- The material for judgement was each record's description of actions and interactions (written from the original sources in the second read); the original sources were not reread. The evidence claims cite the locations in the original sources that the action already cites (precedent: the duration clean-up).
+- Matching against the author's tags found errors where the author's tags were attached to different works with only the same title (PILEUP of 2026, the Flash version of ORBIT MAN). Fixed by giving matches of the play URL priority over matches of the title.
+- All 4 checks exit 0.
 
-#### 著者のタグと記録が食い違うもの（判断事項）
-**事実**：次の12件は、著者のタグと記録の内容が合わない。記録の読みを優先して値を付け、どちらが正しいかは確かめていない。
+#### Where the author's tags and the records disagree (decision)
+**Facts**: in the following 12 cases, the author's tags do not fit the content of the records. Values were given following the record's reading, and which is right has not been checked.
 
-| 作品 | 著者のタグ | 記録 |
+| Work | The author's tag | Record |
 | --- | --- | --- |
-| SCAFFOLD | on pressed: turn | 入力はrelease |
-| TWIN P | on pressed: reverse state | 入力はrelease |
-| JUMP ON | on pressed: select route | 入力はhold |
-| NOT TURN | on pressed: select route | 入力はhold |
-| BOTTOP | on pressed: jump | 入力はhold |
-| SUB JUMP | on pressed: jump | 入力はhold |
-| PARKING | on holding: thrust | ホールドは車の向きを変える（rotateとした） |
-| UNCTRL | on holding: rotate | ホールドは弾を上へ加速する（thrustとした） |
-| ROLL S | on holding: avoid | ホールドは射撃とスクロールの停止で、避ける操作に当たるものがない |
-| SHINY | on holding: move | ホールドは雨を降らせる操作で、移動に当たるものがない |
-| TILTED | on pressed: turn | 押す操作はジャンプだけ |
-| T LANES | on got item: spawn | 取得の相互作用がない |
+| SCAFFOLD | on pressed: turn | input is release |
+| TWIN P | on pressed: reverse state | input is release |
+| JUMP ON | on pressed: select route | input is hold |
+| NOT TURN | on pressed: select route | input is hold |
+| BOTTOP | on pressed: jump | input is hold |
+| SUB JUMP | on pressed: jump | input is hold |
+| PARKING | on holding: thrust | holding changes the car's direction (made rotate) |
+| UNCTRL | on holding: rotate | holding accelerates the ball upwards (made thrust) |
+| ROLL S | on holding: avoid | holding stops shooting and scrolling; there is no action of avoiding |
+| SHINY | on holding: move | holding makes rain fall; there is no movement |
+| TILTED | on pressed: turn | the only press action is jumping |
+| T LANES | on got item: spawn | there is no pick-up interaction |
 
-**解釈**：信号の食い違い（6件）は、記録が押下・解放の細かい区別を、著者のタグがボタン操作の大まかな区別をしているためと考えられる（未確認）。残りの6件は、記録の漏れか、著者のタグの付け方の違いである可能性がある。
+**Interpretation**: the signal disagreements (6 cases) are thought to be because the records make fine distinctions of press and release, while the author's tags make broad distinctions of button operation (unconfirmed). The other 6 may be omissions in the records or differences in how the author tagged.
 
 #### Atlas
-**事実**（生成器0.9.0、feature `tokens-1.0`）
-- カテゴリを2つ加えた。Purpose（`purpose=…`、`signal>purpose=…`、取得の`item>purpose=…`）と、Mechanic tags（`tag=…`）である。
-- Mechanic tagsは、調査者の判断（推定のclaim）もtokenにする。他のカテゴリでは、これまでどおり明示のclaimが要る。tokenの根拠には推定であることが残る。
-- Mechanic tagsは、両方の作品がタグを持つ場合だけ比べる。タグがないことは仕組みがないことを意味しないためである。
-- **重みの選び方**：重みを変えた試算で次を比べ、Purpose 1.5、Mechanic tags 0.5とした。
+**Facts** (generator 0.9.0, feature `tokens-1.0`)
+- 2 categories were added: Purpose (`purpose=…`, `signal>purpose=…`, and `item>purpose=…` for pick-ups) and Mechanic tags (`tag=…`).
+- Mechanic tags also makes tokens of the surveyor's judgements (inferred claims). Other categories still require explicit claims. The token's basis keeps that it is inferred.
+- Mechanic tags are compared only when both works have tags, because the absence of a tag does not mean the absence of the mechanism.
+- **Choosing the weights**: in estimates with varying weights, the following were compared, and Purpose 1.5, Mechanic tags 0.5 were chosen.
 
-| Purpose / Mechanic tags | 似ている作品3本が変わる作品 | 伸縮の25作品で、近傍に伸縮の作品がある数 | TAPE J→BOX SNAKE |
+| Purpose / Mechanic tags | Works whose 3 similar works change | Of the 25 extending works, those with an extending work among neighbours | TAPE J→BOX SNAKE |
 | --- | --- | --- | --- |
-| 0 / 0（従来） | — | 7 | 0.900（195位） |
-| 1 / 0.5 | 355 | 15 | 0.811（27位） |
-| 1.5 / 0.5 | 410 | 18 | 0.770（17位） |
-| 1.5 / 1 | 422 | 17 | 0.781（19位） |
-| 2 / 1 | 441 | 18 | 0.746（11位） |
+| 0 / 0 (previous) | — | 7 | 0.900 (195th) |
+| 1 / 0.5 | 355 | 15 | 0.811 (27th) |
+| 1.5 / 0.5 | 410 | 18 | 0.770 (17th) |
+| 1.5 / 1 | 422 | 17 | 0.781 (19th) |
+| 2 / 1 | 441 | 18 | 0.746 (11th) |
 
-  - Purposeは、試行でも全体でも1.5で効き、2にしても改善はわずかだった。
-  - Mechanic tagsは、上げても伸縮の作品のまとまりは改善しなかった。約4割が調査者の判断なので、低くした。
-- 作り直した後の値：
-  - 似ている作品3本が変わったのは521中402（重なりの平均0.61）。
-  - 「近い作品なし」は51→56。`CLOSE_LIMIT` 0.7は変えていない。
-  - 射影の近傍一致（seed 42）はk=3で0.429→0.443、trustworthinessは0.845→0.863。
-  - 群：細かい段38（確かな群31→23）、中間55（25→31）、粗い段56→54（25→26）。
-- 近傍の例：BOX SNAKE（著者のタグなし）の3本はCIRCLE W・CLEANER・SQUARE BARで、伸縮の調査で見つけた作品になった。TAPE JはMAGNETIC PENDULUM・GRAVELER・BALL TOURである。
-- 著者のタグとの照合：表せていないタグは37→10。残る10は全てfieldのタグで、`mechanic_tags`に含めていない分類である。
+  - Purpose worked at 1.5 both in the trial and overall, and 2 improved it only slightly.
+  - Raising Mechanic tags did not improve the cohesion of extending works. About 40% are the surveyor's judgements, so it was set low.
+- Values after rebuilding:
+  - The 3 similar works changed for 402 of 521 (average overlap 0.61).
+  - "No close works" went from 51 to 56. `CLOSE_LIMIT` 0.7 was not changed.
+  - Neighbour agreement of the projection (seed 42) at k=3 went 0.429→0.443, trustworthiness 0.845→0.863.
+  - Groups: fine level 38 (stable groups 31→23), middle 55 (25→31), coarse 56→54 (25→26).
+- Examples of neighbours: the 3 of BOX SNAKE (no author tags) are CIRCLE W, CLEANER and SQUARE BAR, works found in the survey of extension. TAPE J's are MAGNETIC PENDULUM, GRAVELER and BALL TOUR.
+- Matching against the author's tags: tags not expressed went from 37 to 10. The remaining 10 are all field tags, a group not included in `mechanic_tags`.
 
-**解釈**
-- 照合の改善は循環している。タグの付いた作品では、`purpose`も`mechanic_tags`も著者のタグから作った。そのため37→10は、著者のタグが記録に入ったことの確認であり、Atlasが仕組みを読めるようになったことの独立した証拠ではない。
-- 独立した手がかりは、著者のタグのない作品の近傍である（BOX SNAKEなど）。ただし、その値は調査者の判断による。
-- 近傍は大きく変わった。直前のtokens-0.9（ありふれたtokenの整理、521中477）に近い規模で、新しい2つのカテゴリが多くの作品の最も近い作品を入れ替えた。
+**Interpretation**
+- The improvement in matching is circular. For tagged works, both `purpose` and `mechanic_tags` were made from the author's tags. So 37→10 confirms that the author's tags entered the records; it is not independent evidence that the Atlas can now read mechanisms.
+- The independent clue is the neighbours of works without the author's tags (BOX SNAKE and others). But those values come from the surveyor's judgement.
+- Neighbours changed greatly. At a scale close to the previous tokens-0.9 (clean-up of common tokens, 477 of 521), the 2 new categories swapped the nearest works of many works.
 
-**検査**：`tests/atlas-build.py`に、Purposeのtoken、推定を受け入れるMechanic tags、両方がタグを持つ場合だけ比べる規則の固定例を加えた。ブラウザ試験9本は全てexit 0（外部画像の取得は遮断されたので、`tests/*.png`は元に戻した）。
+**Tests**: `tests/atlas-build.py` got fixed examples of Purpose tokens, Mechanic tags accepting inferences, and the rule of comparing only when both have tags. All 9 browser tests exit 0 (external image fetching was blocked, so `tests/*.png` were restored).
 
-#### 判断事項
-1. 上の12件の食い違いを、どう扱うか。著者に確認して記録または語彙を直すか、現行のままとするか。
-2. fieldの19タグ（題材3と空間・形11を含む）を`mechanic_tags`に加えるか。
-3. 似ている作品の大きな入れ替わりを受け入れるか。ビューアで実際の近傍を見て判断してほしい。
+#### Decisions
+1. How to handle the 12 disagreements above: confirm with the author and fix the records or vocabulary, or keep them as they are.
+2. Whether to add the 19 field tags (including 3 subject-matter and 11 space and shape) to `mechanic_tags`.
+3. Whether to accept the large swap of similar works. Please judge by looking at the actual neighbours in the viewer.
 
-### 食い違いと場のタグの判断
+### Decisions on the disagreements and the field tags
 
-著者の判断：「1. 記録の読み 2. 空間を加えるが題材は入れない 3. 受け入れる」。
+The author's decision: "1. the record's reading 2. add space but not subject matter 3. accept".
 
-#### 記録
-**事実**
-- **12件の食い違い**：記録の読みに従う現行の値のままとした。[データ方針](../../games/mechanics-data-plan.md)に、著者のタグが記録の読みと食い違うときは記録の読みに従い、ゲーム単位の著者のタグは消さずに写す、と書いた。
-- **場のタグ**：語彙0.6の`mechanic_tags`に、fieldの空間・形の16タグを加えた（計70タグ）。題材の3タグ（space、water、weather）は入れない。0.6は未commitなので、版を上げずに同じ版へ値を足した。
-  - 著者のタグ：81記録に101件写した。題材のタグ14件は写していない。
-  - 調査者の判断：著者のタグのない作品の163記録に199件付けた。多い順にoutpost 54、bottomless 40、spike 25、3D 21、floors 16、lanes 8、1D 6、rotate 5、holes 5、roughness・pins・gravity・connected 各4、press 3。regenerateとmultipleは付けていない。
-  - 判断の材料は、記録の空間（`space`）・終了条件・実体の記述で、原資料は読み直していない。根拠のclaimはinferredで、理由をreasoningに書いた。
-- **読み方の線引き**（調査者の判断）：
-  - outpostは、著者の説明「自機がやられる以外の終了条件」と読んだ。敵や物が場所に届く、守る物を失う、判定を誤る、などである。時間切れだけのものは含めなかった。
-  - bottomlessは、操作する物（自機、運ぶ物）が画面の下へ落ちると失敗するもの。上下どちらへ出ても失敗する飛行型も含めた。
-  - spikeは、地形・壁・棘として描かれる物に触れると失敗するもの。外周の壁だけのものは含めなかった。
-  - 3Dは、奥行きのある視界で遊ぶもの。3Dで描画するが操作面が2Dの作品（rRootage、PARSEC47、Gunroarなど）は含めなかった。
-  - gravityは、引力の源（惑星、ブラックホール、磁極）があるもので、普通の落下は含めなかった。
-- **検査器**：自己検査の基準の記録（PAKU PAKU）が0.6になり、古い語彙で新しい値を拒む検査が働かなくなっていた。基準を0.1の形に戻してから検査するよう直した。4検査は全てexit 0。
+#### Records
+**Facts**
+- **The 12 disagreements**: kept at the current values following the record's reading. [The data plan](../../games/mechanics-data-plan.md) now says that when the author's tags disagree with the record's reading, the record's reading is followed, and the author's per-game tags are copied without deletion.
+- **Field tags**: the 16 field tags of space and shape were added to `mechanic_tags` of vocabulary 0.6 (70 tags in all). The 3 subject-matter tags (space, water, weather) were not. 0.6 was uncommitted, so the values were added to the same version without raising it.
+  - The author's tags: 101 copied to 81 records. The 14 subject-matter tags were not copied.
+  - The surveyor's judgement: 199 added to 163 records of works without the author's tags. By count: outpost 54, bottomless 40, spike 25, 3D 21, floors 16, lanes 8, 1D 6, rotate 5, holes 5, roughness / pins / gravity / connected 4 each, press 3. regenerate and multiple were not used.
+  - The material for judgement was the records' descriptions of space (`space`), end conditions and entities; the original sources were not reread. The evidence claims are inferred, with the reasons in reasoning.
+- **Where the lines were drawn** (the surveyor's judgement):
+  - outpost was read as the author's description, "an end condition other than the player being defeated": enemies or things reaching a place, losing what you protect, misjudging and so on. Those with only running out of time were not included.
+  - bottomless is where the controlled thing (the ship, a carried thing) falling off the bottom of the screen is failure. Flying types that fail on leaving at either top or bottom were included.
+  - spike is where touching things drawn as terrain, walls or spikes is failure. Those with only the outer walls were not included.
+  - 3D is played in a view with depth. Works rendered in 3D but with a 2D play surface (rRootage, PARSEC47, Gunroar and others) were not included.
+  - gravity is where there is a source of attraction (a planet, a black hole, magnetic poles); ordinary falling was not included.
+- **The checker**: the baseline record for the self-test (PAKU PAKU) had become 0.6, so the check rejecting new values in old vocabulary no longer worked. It was fixed to check after returning the baseline to the 0.1 form. All 4 checks exit 0.
 
 #### Atlas
-**事実**（tokens-1.0のまま、Mechanic tagsの重み0.5）
-- 重みを0〜1で試算した。伸縮の25作品で、近傍に伸縮の作品がある数は、0では19、0.5では18、1では17だった。上げるほど近傍の入れ替わりが増えるので（試算の数え方で、場のタグを加える前と比べ0.5は131、1は207）、0.5のままとした。
-- 場のタグを加える前と比べ、似ている作品3本が変わったのは521中113（重なりの平均0.92）。tokens-1.0より前と比べると406（0.60）。
-- 「近い作品なし」は56→62。`CLOSE_LIMIT` 0.7は変えていない。
-- 射影の近傍一致（seed 42、k=3）は0.443→0.434、trustworthinessは0.863→0.877。
-- 群：細かい段35（確かな群27）、中間54（29）、粗い段52（24）。
-- 近傍の例：BOX SNAKEはCIRCLE W・CLEANER・SQUARE BARのまま。TAPE JはMAGNETIC PENDULUM・BALL TOUR・GRAVELERになった。
-- 著者のタグとの照合：表せていないタグは10→3。残る3つは題材のタグ（weather、water、space）で、範囲外とした分類である。
+**Facts** (still tokens-1.0, Mechanic tags weight 0.5)
+- Weights of 0–1 were estimated. Of the 25 extending works, those with an extending work among neighbours were 19 at 0, 18 at 0.5 and 17 at 1. Raising it increases the swapping of neighbours (counted as in the estimate, compared with before adding the field tags: 131 at 0.5, 207 at 1), so it stayed 0.5.
+- Compared with before adding the field tags, the 3 similar works changed for 113 of 521 (average overlap 0.92). Compared with before tokens-1.0, 406 (0.60).
+- "No close works" went from 56 to 62. `CLOSE_LIMIT` 0.7 was not changed.
+- Neighbour agreement of the projection (seed 42, k=3) went 0.443→0.434, trustworthiness 0.863→0.877.
+- Groups: fine level 35 (27 stable), middle 54 (29), coarse 52 (24).
+- Examples of neighbours: BOX SNAKE stays CIRCLE W, CLEANER, SQUARE BAR. TAPE J became MAGNETIC PENDULUM, BALL TOUR, GRAVELER.
+- Matching against the author's tags: tags not expressed went from 10 to 3. The remaining 3 are subject-matter tags (weather, water, space), a group put out of scope.
 
-**解釈**
-- 10→3も、前回と同じく循環している。タグの付いた作品では、場のタグを著者のタグから写したためである。
-- 調査者の判断のうち、outpostとbottomlessが多い。outpostは著者の説明の幅が広く、読み方で数が大きく変わる（著者の作品では159中20、13%。調査者の判断では362中54、15%）。
+**Interpretation**
+- 10→3 is also circular, as last time, because for tagged works the field tags were copied from the author's tags.
+- Among the surveyor's judgements, outpost and bottomless are many. outpost has a wide range in the author's description, and the count changes greatly with the reading (20 of 159, 13%, among the author's works; 54 of 362, 15%, by the surveyor's judgement).
 
-**検査**：`tests/atlas-build.py`に、TILTEDの場のタグが明示のtokenになること、題材のタグがtokenにならないことの固定例を加えた。ブラウザ試験10本は全てexit 0（`tests/*.png`は元に戻した）。
+**Tests**: `tests/atlas-build.py` got fixed examples that TILTED's field tag becomes an explicit token, and that subject-matter tags do not become tokens. All 10 browser tests exit 0 (`tests/*.png` were restored).
 
-#### 残ること
-- 調査者の判断（推定）のpurpose 676件とタグ340件は、記録の記述から付けたもので、原資料では確かめていない（[BACKLOG](../../../BACKLOG.md)）。
+#### What remains
+- The 676 purposes and 340 tags judged (inferred) by the surveyor were given from the records' descriptions and have not been checked in the original sources ([BACKLOG](../../../BACKLOG.md)).
 
-### 意味の重なるtokenの整理（tokens-1.1）
+### Cleaning up tokens with overlapping meaning (tokens-1.1)
 
-著者の問い「今回のtoken追加により、ほぼ同じ意味になっているtokenなどが無いか確認せよ」と、その後の判断「1. 推奨で除く 2. そのまま」による。
+From the author's question "check whether this token addition has created tokens with nearly the same meaning" and the following decision "1. remove as recommended 2. keep as is".
 
-#### 確認
-**事実**（tokens-1.0、3作品以上が持つtoken）
-- 今回の2カテゴリのtokenと、持つ作品の集合のJaccardが0.75以上の組は33組あった。全てPurposeのtokenで、Mechanic tagsには無かった（最大はfield:1Dと空間の1次元の0.53、outpostと目的の失敗による終了の0.54、weapon:chaseと弾が敵を狙う関係の0.57）。
-- 重なりは3種類あった。
-  1. **他のカテゴリの言い直し**：操作に付けた目的891件のうち454件は、操作の分類を言い直しただけだった（移動→move 192件、攻撃→shoot・attack 110件、加速→thrust 48件、照準→adjust angle 25件、配置→locate 24件、回転→rotate 24件など）。目的が全てこの言い直しの記録は、目的を持つ510記録中206ある。このため、Inputの「入力→操作」とPurposeの「入力→目的」が、同じ作品にほぼ揃って付いていた（例：相対移動→移動、12作品で一致）。
-  2. **Purposeの中**：一つの入力にだけ結び付く目的では、「目的」と「入力→目的」がほぼ同じ作品に付く（ホールド→溜める、押下→羽ばたく、など）。Inputの「入力」と「入力→操作」と同じ作りである。
-  3. **取得の効果**：「アイテムで…」は「目的…」と同じ作品に付く（パワーアップ6作品、増える3作品）。今の記録では、その目的が取得からしか生じないためである。
-- 試算では、どれを除いても、伸縮の作品のまとまり（25作品中18）とTAPE J→BOX SNAKEの距離（0.770）は変わらなかった。
+#### Check
+**Facts** (tokens-1.0, tokens held by 3 or more works)
+- There were 33 pairs with a token of the 2 new categories where the Jaccard of the sets of works holding them was 0.75 or more. All were Purpose tokens; there were none in Mechanic tags (the largest were field:1D and the one-dimensional space at 0.53, outpost and termination by failure of an objective at 0.54, weapon:chase and the relationship of bullets aiming at enemies at 0.57).
+- The overlaps were of 3 kinds.
+  1. **Restating another category**: of the 891 purposes given to actions, 454 only restated the action's classification (movement→move 192, attack→shoot / attack 110, acceleration→thrust 48, aiming→adjust angle 25, placing→locate 24, rotation→rotate 24 and so on). Records whose purposes are all such restatements are 206 of the 510 records with purposes. So Input's "input→action" and Purpose's "input→purpose" were attached almost in step to the same works (for example relative motion→move, matching in 12 works).
+  2. **Within Purpose**: for a purpose tied to a single input only, "purpose" and "input→purpose" are attached to nearly the same works (hold→charge, press→flap and so on). This is built the same way as Input's "input" and "input→action".
+  3. **Effects of pick-ups**: "with an item …" is attached to the same works as "purpose …" (power up 6 works, spawn 3 works), because in the current records that purpose arises only from pick-ups.
+- In estimates, removing any of them did not change the cohesion of extending works (18 of 25) or the distance TAPE J→BOX SNAKE (0.770).
 
-#### 著者の判断と反映
-- 1を除き、2と3はそのままとする。
-- 生成器0.9.1、feature `tokens-1.1`：操作の分類を言い直すだけの目的には、「入力→目的」（`signal>purpose=…`）を出さない。対応は`CATEGORY_RESTATED_BY_PURPOSE`（move→move、aim→adjust angle、place→locate、rotate→rotate、attack→shoot・attack、select→select、detach→detach、defend→defend、evade→avoid、accelerate→thrust）。`purpose=…`は残す。分類と違う目的（例：移動の操作でjump）の「入力→目的」も残す。記録は変えていない。
-- Purposeのtokenは全体で1,776から1,285になった。
+#### The author's decision and how it was reflected
+- Remove 1; keep 2 and 3 as they are.
+- Generator 0.9.1, feature `tokens-1.1`: purposes that only restate the action's classification do not output "input→purpose" (`signal>purpose=…`). The mapping is `CATEGORY_RESTATED_BY_PURPOSE` (move→move, aim→adjust angle, place→locate, rotate→rotate, attack→shoot / attack, select→select, detach→detach, defend→defend, evade→avoid, accelerate→thrust). `purpose=…` remains. "input→purpose" for purposes that differ from the classification (for example jump on a movement action) remains too. Records were not changed.
+- Purpose tokens went from 1,776 to 1,285 overall.
 
-**事実**（作り直した後）
-- 重みを試算した。Purpose 1.5では伸縮の作品の近傍が18、2では21、2.5では23だった。近傍の入れ替わり（整理の前と比べて）は1.5で197、2で288である。この指標は重みを上げるほど良くなり、何を良いとするかが循環している。そのため、1.5のままとした。
-- 整理の前と比べて、似ている作品3本が変わったのは521中183（重なりの平均0.86）。「近い作品なし」は62→58。
-- 射影の近傍一致（seed 42、k=3）は0.434→0.427、trustworthinessは0.877→0.873。群：細かい段37（確かな群26）、中間55（35）、粗い段54（29）。
-- BOX SNAKE・TAPE J・rRootageの3本は変わらなかった。
-- 著者のタグとの照合：表せていないタグは3→4。増えたのは「指した位置で置く」（on tapped location: locate、3作品）である。MAKE MAZEとVH WALLSは操作の分類がplaceで、「入力→目的」が出なくなった（Inputの「指した位置→置く」は残る）。一方、T HANOIは分類がmanipulateなので「入力→目的」が残る。3作品をまとめて結ぶtokenは「目的：locate」だけになった。
+**Facts** (after rebuilding)
+- Weights were estimated. At Purpose 1.5 the extending works' neighbours were 18, at 2 21, at 2.5 23. The swapping of neighbours (compared with before the clean-up) was 197 at 1.5 and 288 at 2. This measure improves the more the weight is raised, so what counts as good is circular. So it stayed 1.5.
+- Compared with before the clean-up, the 3 similar works changed for 183 of 521 (average overlap 0.86). "No close works" went from 62 to 58.
+- Neighbour agreement of the projection (seed 42, k=3) went 0.434→0.427, trustworthiness 0.877→0.873. Groups: fine level 37 (26 stable), middle 55 (35), coarse 54 (29).
+- The 3 of BOX SNAKE, TAPE J and rRootage did not change.
+- Matching against the author's tags: tags not expressed went from 3 to 4. The one added is "place at the pointed position" (on tapped location: locate, 3 works). MAKE MAZE and VH WALLS have the action classification place, so "input→purpose" is no longer output (Input's "pointed position→place" remains). T HANOI, on the other hand, has the classification manipulate, so its "input→purpose" remains. The only token joining the 3 works is now "purpose: locate".
 
-**解釈**：MAKE MAZEとVH WALLSの「指した位置で置く」は、Inputの側に表されていて、失われていない。弱く見えるのは、分類の違う作品（T HANOI）とのつながりである。言い直しを除いた結果として、受け入れられる範囲と考える。
+**Interpretation**: "place at the pointed position" of MAKE MAZE and VH WALLS is expressed on the Input side and is not lost. What looks weak is the link to a work with a different classification (T HANOI). As a result of removing restatements, this is considered within acceptable bounds.
 
-**検査**：`tests/atlas-build.py`に、rRootageで言い直しの「入力→目的」（hold→shoot、方向→move）が出ず、分類と違う目的（hold→erase）が残る固定例を加えた。4検査、Atlasの試験、ブラウザ試験10本は全てexit 0（`tests/*.png`は元に戻した）。
+**Tests**: `tests/atlas-build.py` got a fixed example where rRootage's restated "input→purpose" (hold→shoot, direction→move) is not output, while a purpose different from the classification (hold→erase) remains. The 4 checks, the Atlas test and all 10 browser tests exit 0 (`tests/*.png` were restored).
 
-### 2つのMETEORITE
+### The two METEORITEs
 
-著者の問い「2つあるMETEORITEは類似していない？」と、その後の判断「1. つける 2. 揃える 3. typingcommandなども含めてキーボード全体を使うというtokenの追加を検討」による。
+From the author's question "aren't the two METEORITEs similar?" and the following decision "1. add it 2. align them 3. consider adding a token for using the whole keyboard, including typingcommand and others".
 
-**事実**
-- Zaurus版（`meteorite`）とPC-6001版（`meteorite-pc6001`）は、キーの配置が画面の区画に対応し、押したキーの区画の隕石を打ち落とし、地上に届いた隕石の損害で終わる。tokens-1.1での距離は0.837で、互いの33〜35位だった。
-- 離れていた理由：
-  - キーの位置が画面の位置に対応することは、入力装置の`original_name`と`boundary_scope`の文にしか無く、信号はどちらも`press`だった。
-  - 調査者の判断の不揃い：Zaurus版に`field:outpost`が無く（隕石が地面に届くと残機が減る相互作用`impact`を見落とした）、目的はZaurus版がshoot、PC-6001版がattackだった。
-  - 実際の違い：3Dか文字の格子か、得点の有無と15面の成功、照準からlaserか区画に直接の爆風か、町の損害が残って時間で直るか。
-- 著者の判断で、Zaurus版に`field:outpost`（basis=survey）を加え、PC-6001版の目的をshootに揃えた。作り直した後の距離は0.757で、Zaurus版から9位、PC-6001版から12位。試算（0.692、2位）より遠いのは、PC-6001版の操作の分類がattackなので、tokens-1.1で「入力→目的」（press→shoot）が言い直しとして出ないためである。似ている作品3本が変わったのは521中3。
-- 現在の近傍：Zaurus版はLaser Command・typingcommand・BOUNCY BALLS、PC-6001版はtypingcommand・CIRCLE TRIANGLE CROSS・Sensya。
+**Facts**
+- The Zaurus version (`meteorite`) and the PC-6001 version (`meteorite-pc6001`) both have a key layout corresponding to areas of the screen, shoot down the meteorites in the area of the pressed key, and end on the damage from meteorites reaching the ground. Their distance in tokens-1.1 was 0.837, 33rd–35th from each other.
+- Why they were apart:
+  - That key positions correspond to screen positions was only in the text of the input device's `original_name` and `boundary_scope`, and the signal was `press` for both.
+  - Inconsistent judgements by the surveyor: the Zaurus version lacked `field:outpost` (the interaction `impact`, where a meteorite reaching the ground reduces lives, was overlooked), and the purpose was shoot for the Zaurus version and attack for the PC-6001 version.
+  - Real differences: 3D or a grid of characters, whether there is scoring and success after 15 stages, a laser from the sight or a blast directly in the area, whether damage to the town remains and heals over time.
+- By the author's decision, `field:outpost` (basis=survey) was added to the Zaurus version, and the PC-6001 version's purpose was aligned to shoot. After rebuilding the distance is 0.757, 9th from the Zaurus version and 12th from the PC-6001 version. It is further than the estimate (0.692, 2nd) because the PC-6001 version's action classification is attack, so in tokens-1.1 "input→purpose" (press→shoot) is not output as a restatement. The 3 similar works changed for 3 of 521.
+- Current neighbours: the Zaurus version has Laser Command, typingcommand and BOUNCY BALLS; the PC-6001 version typingcommand, CIRCLE TRIANGLE CROSS and Sensya.
 
-#### キーボード全体を使う入力（検討）
-**事実**：入力装置にkeyboardを持つ記録は114ある。大半は方向キー（矢印・WASD）と数個のボタンである。キーを選ぶこと自体が操作の内容になっている記録は次の6作品で、全て信号は`press`である。
-| 作品 | キーの使い方 |
+#### Input using the whole keyboard (considered)
+**Facts**: 114 records have keyboard as an input device. Most are arrow keys (arrows, WASD) and a few buttons. The records where choosing the key is itself the content of the operation are the following 6 works, all with the signal `press`.
+| Work | How keys are used |
 | --- | --- |
-| METEORITE（Zaurus） | 各キーが画面上の照準の位置に対応（上3段×10列と下1段×7列） |
-| METEORITE（PC-6001） | 24個のキーが6列×4段の区画に対応 |
-| typingcommand | 敵のミサイルに付いた文字のキーを押して迎撃する |
-| DIGI10 | 数字キー1〜9で数を入れる |
-| CONSOMATON | 文字を打って規則を編集する |
-| Inf-regex-q | 入力欄に正規表現を打つ |
+| METEORITE (Zaurus) | Each key corresponds to a sight position on screen (top 3 rows × 10 columns and a bottom row × 7 columns) |
+| METEORITE (PC-6001) | 24 keys correspond to areas of 6 columns × 4 rows |
+| typingcommand | Press the key of the letter on an enemy missile to intercept it |
+| DIGI10 | Enter numbers with the number keys 1–9 |
+| CONSOMATON | Type letters to edit rules |
+| Inf-regex-q | Type a regular expression in an input field |
 
-著者の判断：「1. B 2. 0.6へ 3. 6作品」。
+The author's decision: "1. B 2. into 0.6 3. the 6 works".
 
-**事実**
-- 語彙0.6の信号に、任意の`key_range`（値`whole_keyboard`）を加えた（[データ方針](../../games/mechanics-data-plan.md)）。categoryは`press`のまま残す。位置か文字かは信号のnotesに書いた。根拠のclaimはexplicitで、その信号が既に引いている原資料の位置を引く。
-- 上の6作品の信号に付けた。
-- 生成器0.9.2、feature `tokens-1.2`：Inputに`key_range=whole_keyboard`を加えた。ビューアは「Uses the whole keyboard (the key chosen matters)」と表示する。
-- 作り直した後、似ている作品3本が変わったのは521中5（sort-war、soniper、MAZTIC、BLINK SCOPE、MOLE N。どれも6作品のいずれかが近傍から外れた）。METEORITEどうしの距離は0.757→0.752。
-- `tests/atlas-build.py`に、このtokenが6作品だけに付く固定例を加えた。4検査、Atlasの試験、ブラウザ試験10本は全てexit 0。
+**Facts**
+- An optional `key_range` (value `whole_keyboard`) was added to signals in vocabulary 0.6 ([the data plan](../../games/mechanics-data-plan.md)). category stays `press`. Whether position or letters is written in the signal's notes. The evidence claim is explicit and cites the location in the original sources the signal already cites.
+- It was given to the signals of the 6 works above.
+- Generator 0.9.2, feature `tokens-1.2`: `key_range=whole_keyboard` was added to Input. The viewer shows "Uses the whole keyboard (the key chosen matters)".
+- After rebuilding, the 3 similar works changed for 5 of 521 (sort-war, soniper, MAZTIC, BLINK SCOPE, MOLE N; in each, one of the 6 works dropped out of the neighbours). The distance between the METEORITEs went 0.757→0.752.
+- `tests/atlas-build.py` got a fixed example where this token is given only to the 6 works. The 4 checks, the Atlas test and all 10 browser tests exit 0.
 
-### 操作の目的の付け誤りの点検
+### Checking mistaken purposes of actions
 
-著者の問い「shoot、attackに類する付与誤りが考えられるものが他にあるか？」と、その後の判断「R WHEELはjump + shootで正しい。BallBlastはB BLASTにならう。他は推奨で。他の系統も点検する」による。
+From the author's question "are there other likely mistakes similar to shoot and attack?" and the following decision "R WHEEL is correct with jump + shoot. BallBlast follows B BLAST. The rest as recommended. Check the other families too".
 
-#### shoot・attackの系統
-**方法**：目的がshoot・attack・erase・throw・pierceの操作（約150件）で、記録の効果（弾の役projectileを持つ物を生むか、その場で壊すか）を著者のタグの定義と比べた。定義：shootは「弾を撃つ」、attackは「武器を伸ばすなどして、範囲に入った敵を攻撃する」、eraseは「範囲の中のものを消す」。著者自身が付けた例として、照準の位置に爆発を起こすSIGHT ONはshoot、自分の周りに爆発を起こすBOMB UPはattack、ホールドで範囲を広げて離すと消すB BLASTはeraseである。
+#### The shoot / attack family
+**Method**: for actions whose purpose is shoot, attack, erase, throw or pierce (about 150), the records' effects (whether they produce something with the projectile role, or destroy on the spot) were compared with the definitions of the author's tags. Definitions: shoot is "fire bullets", attack is "attack enemies that come within range, such as by extending a weapon", erase is "remove the things within a range". As examples the author gave themselves, SIGHT ON, which makes an explosion at the sight position, is shoot; BOMB UP, which makes an explosion around itself, is attack; B BLAST, which widens a range by holding and erases on release, is erase.
 
-**事実**（直したもの。全て調査者の判断のinferredで、claimのreasoningに理由を書いた）
-| 作品（操作） | 前 | 後 | 根拠 |
+**Facts** (what was fixed; all inferred by the surveyor's judgement, with the reasons in the claims' reasoning)
+| Work (action) | Before | After | Basis |
 | --- | --- | --- | --- |
-| Gunroar（槍を撃つ） | attack | shoot | 弾（projectile）を撃ち出す |
-| THRUST STRAFE（炎） | attack | shoot | 炎の弾を5個撃ち出す |
-| ZIG SABER（剣と衝撃波） | attack | attack・shoot | 剣で斬り、衝撃波の弾も撃つ |
-| STAR EATER（離して爆発） | attack | erase | 溜めた量で決まる範囲を離すと消す（B BLASTと同じ形） |
-| GRAVITY WELL（波動） | shoot | change_field | 原資料で確認：「[Tap] Anti Gravity Pulse」。波がブラックホールを押しのけ、惑星も反対へ押す。何も壊さない |
-| PULSE PIPER（ホールド） | charge | charge・extend | 原資料で確認：溜まる量だけ上下の隙間が広がり、障害物をくぐれる |
-| PULSE PIPER（離す） | shoot | 付けない | 原資料で確認：溜めた量が次の点の得点になり、隙間が戻るだけ。31語に当たらない（notesに書いた） |
+| Gunroar (firing the spear) | attack | shoot | fires a projectile |
+| THRUST STRAFE (flames) | attack | shoot | fires 5 flame bullets |
+| ZIG SABER (sword and shockwave) | attack | attack / shoot | cuts with the sword and also fires a shockwave bullet |
+| STAR EATER (release to explode) | attack | erase | erases on release within a range set by the amount charged (the same form as B BLAST) |
+| GRAVITY WELL (wave) | shoot | change_field | confirmed in the original source: "[Tap] Anti Gravity Pulse". The wave pushes black holes away and also pushes planets the other way. It destroys nothing |
+| PULSE PIPER (hold) | charge | charge / extend | confirmed in the original source: the upper and lower gap widens by the amount charged, letting it pass obstacles |
+| PULSE PIPER (release) | shoot | none | confirmed in the original source: the amount charged becomes the score of the next point, and the gap only returns. Fits none of the 31 words (written in notes) |
 
-- 変えなかったもの：R WHEEL（jump・shoot、著者の判断で正しい）、BallBlast（erase、著者の判断でB BLASTにならう）、PC-6001版METEORITE（shoot、SIGHT ONと同じ形）。弾の役を付けていないshotを生むもの（B WALLSなど）、弾を飛ばさず当たり判定する射撃（RICOCHET PINS）、溜め撃ちの解放（Torus Trooper、PARSEC47）、著者のタグによる明示の値（COUNTER B、D MISSILE、SIGHT ON、LINE Bなど）、撃った弾をその場で爆発させるDIMCOM（attack）も妥当と見た。
-- Atlasを作り直し、似ている作品3本が変わったのは521中17。4検査、Atlasの試験、ブラウザ試験10本は全てexit 0。
+- Not changed: R WHEEL (jump / shoot, correct by the author's decision), BallBlast (erase, follows B BLAST by the author's decision), the PC-6001 METEORITE (shoot, the same form as SIGHT ON). Those producing shots without the projectile role (B WALLS and others), shooting that tests hits without flying bullets (RICOCHET PINS), releasing a charged shot (Torus Trooper, PARSEC47), explicit values from the author's tags (COUNTER B, D MISSILE, SIGHT ON, LINE B and others), and DIMCOM (attack), which explodes the fired bullet on the spot, were also judged reasonable.
+- The Atlas was rebuilt, and the 3 similar works changed for 17 of 521. The 4 checks, the Atlas test and all 10 browser tests exit 0.
 
-#### 他の系統（点検、判断事項）
-**方法**：著者の定義で分かれる語の組を、記録の「連続か一度か」（continuous）と効果（速度を変えるか位置を変えるか、何の向きを反転するか）と照らした。著者が明示で付けた例を線引きの手がかりにした。
+#### Other families (check, decisions)
+**Method**: pairs of words divided by the author's definitions were compared with the records' "continuous or once" (continuous) and effects (whether speed or position changes, what direction is reversed). The examples the author gave explicitly were used as clues for drawing the lines.
 
-**事実**
-- **turnとreverse_state**：著者の明示の例では、自機の進む向きを反転する操作はturn（THUNDER、TWHOLS、SMILY ANGRY、EMBATTLED、D LASER）、物や属性の向きを反転する操作はreverse_state（TEETERの傾きの符号、WIPER、T LANES）である。調査者の判断では、回り続ける物の回る向きを反転する操作を、CLOCK TURRET・ROLL HOLD・TROJAN DEFENSE・JUGGLING CHAINではreverse_stateとしたが、INVINCIBLE MAN（turn-direction）・ORBIT GRAZER（orbit-direction）・PERISCOPE PING（turn-direction）ではturnとしていた。
-- **rotateとturn**：著者の定義でrotateは「ホールドして回す」、turnは「押して90°・180°向きを変える」。押すたびに一段だけ回す操作を、ENVIRON（ピースを90°）とMETEO PLANET（惑星を90°）ではrotateとしていた。PHOTON LINEは同じ形だが、著者のタグがon holding: rotateなので明示の値として残す。
-- **thrustとmove**：著者の定義でthrustは「慣性をもって前や上へ加速する」、moveは「押している間動き、速さが増す」。速度ではなく位置を直接動かすHOPPIN HAZARDS（大きくなって上がる／縮んで下がる）とNEON POLLINATOR（光って上がる／暗くなって下がる）をthrustとしていた。
-- ホールドで速くなる操作（分類accelerate）をmoveとしたもの19件は、著者がBALLS BOMBS・BS FISH・NOT TURN・CLEAN ROBOに付けたon holding: moveと同じ形で、妥当と見た。
-- jumpとflap：地面の条件の無いjumpが40件あるが、著者の定義は「何度も跳べる」を含み、空中で上へ加速し続けるflapに当たるものは無かった。
-- select・locate・detach・stop・defend・avoidなどは、分類との対応に矛盾は見つからなかった。
+**Facts**
+- **turn and reverse_state**: in the author's explicit examples, an action reversing the direction the ship travels is turn (THUNDER, TWHOLS, SMILY ANGRY, EMBATTLED, D LASER), and an action reversing the direction of a thing or attribute is reverse_state (the sign of the tilt in TEETER, WIPER, T LANES). In the surveyor's judgements, actions reversing the direction of rotation of something that keeps rotating were reverse_state in CLOCK TURRET, ROLL HOLD, TROJAN DEFENSE and JUGGLING CHAIN, but turn in INVINCIBLE MAN (turn-direction), ORBIT GRAZER (orbit-direction) and PERISCOPE PING (turn-direction).
+- **rotate and turn**: by the author's definitions, rotate is "hold to rotate" and turn is "press to change direction by 90° or 180°". Actions that rotate by one step per press were rotate in ENVIRON (a piece by 90°) and METEO PLANET (the planet by 90°). PHOTON LINE has the same form, but the author's tag is on holding: rotate, so it stays as an explicit value.
+- **thrust and move**: by the author's definitions, thrust is "accelerate forward or up with inertia", and move is "moves while pressed, with speed increasing". HOPPIN HAZARDS (grows and rises / shrinks and falls) and NEON POLLINATOR (glows and rises / dims and falls), which move the position directly rather than the speed, were thrust.
+- The 19 actions that get faster with holding (classification accelerate) and were given move have the same form as on holding: move, which the author gave to BALLS BOMBS, BS FISH, NOT TURN and CLEAN ROBO, and were judged reasonable.
+- jump and flap: there are 40 jumps with no ground condition, but the author's definition includes "can jump many times", and none corresponded to flap, which keeps accelerating upwards in the air.
+- For select, locate, detach, stop, defend, avoid and the others, no contradiction with the classification was found.
 
-著者の判断：「候補で直せ」。
+The author's decision: "fix the candidates".
 
-**事実**：次のように直した（全て調査者の判断のinferredのまま、claimのreasoningに理由を書いた）。
-| 作品（操作） | 前 | 後 |
+**Facts**: fixed as follows (all still inferred by the surveyor's judgement, with the reasons in the claims' reasoning).
+| Work (action) | Before | After |
 | --- | --- | --- |
-| INVINCIBLE MAN（turn） | turn | reverse_state |
-| ORBIT GRAZER（reverse） | turn | reverse_state |
-| PERISCOPE PING（fire-turn） | shoot・turn | shoot・reverse_state |
-| ENVIRON（rotate） | rotate | turn |
-| METEO PLANET（advance-quarter） | rotate | turn |
-| HOPPIN HAZARDS（grow-rise、自動のshrink-fall） | thrust | move |
-| NEON POLLINATOR（glow-rise、自動のdim-fall） | thrust | move |
+| INVINCIBLE MAN (turn) | turn | reverse_state |
+| ORBIT GRAZER (reverse) | turn | reverse_state |
+| PERISCOPE PING (fire-turn) | shoot / turn | shoot / reverse_state |
+| ENVIRON (rotate) | rotate | turn |
+| METEO PLANET (advance-quarter) | rotate | turn |
+| HOPPIN HAZARDS (grow-rise, automatic shrink-fall) | thrust | move |
+| NEON POLLINATOR (glow-rise, automatic dim-fall) | thrust | move |
 
-Atlasを作り直し、似ている作品3本が変わったのは521中27。4検査、Atlasの試験、ブラウザ試験10本は全てexit 0。
+The Atlas was rebuilt, and the 3 similar works changed for 27 of 521. The 4 checks, the Atlas test and all 10 browser tests exit 0.
 
-### SINE CIRCUSとSIN CAR、操作の分類transformとmanipulate
+### SINE CIRCUS and SIN CAR, the action classifications transform and manipulate
 
-著者の問い：「SIN CIRCUS と SIN CAR が 余り近くないのは、スクロール方向の違いなどが効いている？」
+The author's question: "Is the fact that SIN CIRCUS and SIN CAR are not very close due to things like the difference in scroll direction?"
 
-**事実**：距離は0.880で、SINE CIRCUSから見てSIN CARは36位、逆は95位だった。スクロールの違い（Space/Time）の寄与は0.10で、揃えても0.78にしか下がらない。大きいのはInteractions・Role transitions・Purpose（各0.15）だった。両作品の核（自機は正弦の道筋を自動で進み、プレイヤーは道筋の形だけを変える）を表すtokenがなかった。操作の分類がtransform（SINE CIRCUS）とmanipulate（SIN CAR）に分かれ、SIN CARの操作には目的がなかった。
+**Facts**: the distance was 0.880; from SINE CIRCUS, SIN CAR was 36th, and the reverse 95th. The contribution of the scrolling difference (Space/Time) was 0.10, and aligning it would only bring it down to 0.78. The large ones were Interactions, Role transitions and Purpose (0.15 each). There was no token expressing the core of both works (the ship travels a sine path automatically, and the player only changes the shape of the path). The action classifications were split into transform (SINE CIRCUS) and manipulate (SIN CAR), and SIN CAR's action had no purpose.
 
-**事実**：transformとmanipulateには定義が書かれておらず、manipulate 155件・transform 25件のうち、同じ伸縮や反転が両方に散っていた（伸ばす操作はBOX SNAKE・TWIN P・CLEANERがmanipulate、SLIME STRETCHER・T PUNCH・PIN CLIMBがtransform）。
+**Facts**: transform and manipulate had no written definitions, and among 155 manipulate and 25 transform actions, the same extending and reversing were scattered across both (extending actions were manipulate in BOX SNAKE, TWIN P and CLEANER, and transform in SLIME STRETCHER, T PUNCH and PIN CLIMB).
 
-著者の判断：「まず現状をコミット。その後 1. で考える」（1.はSIN CARに目的extendを付ける案）、境目を決めて振り分け直す案Bについて「Bで進めよ」、判断の要るTAPE Jについて「tape j は transform」。
+The author's decisions: "First commit the current state. Then think with 1." (1. being the proposal to give SIN CAR the purpose extend); on proposal B, to decide the boundary and reassign, "proceed with B"; and on TAPE J, which needed a decision, "tape j is transform".
 
-**事実**：境目を次のように定め、データ計画に書いた。transformは自機や物体の体（付いた腕・舌・紐・線を含む）の大きさ・長さ・形・色・相を変える操作。manipulateはそれ以外の状態（道筋・重力・場のマス・速さ・時間・視点・倍率・進行）を変える操作で、効果の届く範囲（選択範囲・妨害範囲・探知の輪・ビームの射程・反撃の弧）もここに入る。形の変化が溜め・減速・押し込みの副産物にすぎない操作は、purposeが示す主な働きに従ってmanipulateのまま（STAR EATER・PULSE PIPER・MONKEY T・TORNADO TWISTER・NEON POLLINATOR・RICOCHET PINS）。
+**Facts**: the boundary was set as follows and written in the data plan. transform is an action that changes the size, length, shape, colour or phase of the body of the ship or a thing (including attached arms, tongues, strings and lines). manipulate is an action that changes other states (path, gravity, cells of the field, speed, time, viewpoint, multiplier, progression), and the reach of effects (selection range, interference range, detection ring, beam range, counterattack arc) also goes here. Actions where the change of shape is only a by-product of charging, slowing or pushing in stay manipulate following the main function shown by purpose (STAR EATER, PULSE PIPER, MONKEY T, TORNADO TWISTER, NEON POLLINATOR, RICOCHET PINS).
 
-| 前 | 後 | 操作 |
+| Before | After | Actions |
 | --- | --- | --- |
-| transform | manipulate | SINE CIRCUS（stretch-curve：道筋の間隔）、REV GRAV（重力の反転）、EXVERT（場のdotの反転） |
-| transform | attack | DIMCOM（detonate：弾を消して爆発を出す） |
-| manipulate | transform | BOX SNAKE（stretch、auto-retract）、CIRCLE W（expand、auto-shrink）、PHASERUN（grow、resize）、CLEANER（extend）、SQUARE BAR（grow）、TWIN P（stretch）、TAPPUMP（pump）、TONGUE HUNTER（retract）、GRAVITY BOMB・IN AND OUT（pulse-body）、SPRINGING（restore-body-height）、NS CLIMB（reverse：極の切り替えを色と同じ相と読む）、VINE CLIMBER（deform-vine） |
-| move | transform | TAPE J（pull、retract） |
+| transform | manipulate | SINE CIRCUS (stretch-curve: spacing of the path), REV GRAV (reversing gravity), EXVERT (reversing the dots of the field) |
+| transform | attack | DIMCOM (detonate: removes the bullet and produces an explosion) |
+| manipulate | transform | BOX SNAKE (stretch, auto-retract), CIRCLE W (expand, auto-shrink), PHASERUN (grow, resize), CLEANER (extend), SQUARE BAR (grow), TWIN P (stretch), TAPPUMP (pump), TONGUE HUNTER (retract), GRAVITY BOMB / IN AND OUT (pulse-body), SPRINGING (restore-body-height), NS CLIMB (reverse: switching poles read as a phase like colour), VINE CLIMBER (deform-vine) |
+| move | transform | TAPE J (pull, retract) |
 
-SIN CARのset-frequencyには目的extendを付けた。全て調査者の判断のinferredで、claimのreasoningに理由を書いた。
+SIN CAR's set-frequency was given the purpose extend. All are inferred by the surveyor's judgement, with the reasons in the claims' reasoning.
 
-**事実**：Atlasを作り直し（生成器とfeatureの版は変えない）、似ている作品3本が変わったのは521中40。SINE CIRCUSとSIN CARは0.762で、互いの3位と5位になった。TAPE JとBOX SNAKEは0.637で、互いの2位と5位になった（この点検の発端の組）。kNN一致（k=3）は0.4197、trustworthinessは0.874。4検査、Atlasの試験、ブラウザ試験10本は全てexit 0。
+**Facts**: the Atlas was rebuilt (the generator and feature versions unchanged), and the 3 similar works changed for 40 of 521. SINE CIRCUS and SIN CAR are 0.762, 3rd and 5th from each other. TAPE J and BOX SNAKE are 0.637, 2nd and 5th from each other (the pair that started this audit). kNN agreement (k=3) is 0.4197, trustworthiness 0.874. The 4 checks, the Atlas test and all 10 browser tests exit 0.
 
-### BallBlastとB BLAST
+### BallBlast and B BLAST
 
-著者の問い：「ball blast と b blast は 遠い？」
+The author's question: "Are ball blast and b blast far apart?"
 
-**事実**：距離は0.778で、BallBlastから見てB BLASTは3位、逆は11位だった。目的erase、絶対位置と押す入力、武器で障害を壊すこと、消した数の点、目標の失敗での終了が共通する。大きな差は、B BLASTの「押して中心を置く→ホールドで広げる→離して消す」（Purpose・Input・Actions）と、B BLASTの記録に多い球の振る舞い（Interactions）で、ルールの違いとして妥当と見た。
+**Facts**: the distance was 0.778; from BallBlast, B BLAST was 3rd, and the reverse 11th. They share the purpose erase, absolute position and press input, destroying obstacles with a weapon, points for the number erased, and ending on failure of the objective. The large differences are B BLAST's "press to place the centre → hold to widen → release to erase" (Purpose, Input, Actions) and the ball behaviour that fills B BLAST's record (Interactions), judged reasonable as differences of rules.
 
-**事実**：著者のタグ`obstacle:well up`の代表作はB BLASTだが、白い球が下から湧いて積み上がるBallBlastには付いていなかった。調査者の判断のタグは`field:outpost`だけだった。逆にB BLASTには`field:outpost`がない（球が天井に届くと終了）が、著者がタグを付けた作品は著者のタグを写す決まりなので加えない。
+**Facts**: the representative work of the author's tag `obstacle:well up` is B BLAST, but it was not given to BallBlast, where white balls well up from below and pile up. The surveyor's judgement had given only `field:outpost`. Conversely B BLAST has no `field:outpost` (it ends when the balls reach the ceiling), but for works the author tagged, the rule is to copy the author's tags, so it is not added.
 
-著者の判断：「ballblast に2つを付ける。 ballblast の輪は接触しても何も起きないので自機ではない」
+The author's decision: "Give ballblast the 2. ballblast's ring does nothing on contact, so it is not the player"
 
-**事実**：BallBlastに`obstacle:well up`と`rule:physics`を付けた（basis=survey、inferred）。輪blast-ringの役割を`player`・`weapon`から`weapon`だけにした（著者の言明をclaimのreasoningに引き、explicit）。輪を動かす操作の分類`aim`・目的`move`はそのまま。Atlasを作り直し、似ている作品3本が変わったのはBallBlastだけで、B BLAST（0.752）が1位になった。B BLASTから見たBallBlastは5位。4検査、Atlasの試験、ブラウザ試験10本は全てexit 0。
+**Facts**: BallBlast was given `obstacle:well up` and `rule:physics` (basis=survey, inferred). The roles of the ring blast-ring went from `player` and `weapon` to only `weapon` (quoting the author's statement in the claim's reasoning, explicit). The classification `aim` and purpose `move` of the action moving the ring stay. The Atlas was rebuilt, and only BallBlast's 3 similar works changed, with B BLAST (0.752) 1st. From B BLAST, BallBlast is 5th. The 4 checks, the Atlas test and all 10 browser tests exit 0.
 
-### BOXINBOXとNoiz
+### BOXINBOX and Noiz
 
-著者の問い：「boxinbox が noiz の近くにあるのはなぜ？」
+The author's question: "Why is boxinbox near noiz?"
 
-**事実**：距離は0.509で、BOXINBOXから見てNoiz（Java版・Palm版）が1位。Input（マウス位置で自機を動かす）、Resource conversion（levelを持つ）、Purpose（目的move）の3カテゴリが、どれも少ないtokenの完全一致で距離0になり、重み9.5のうち3.5を占めた。Interactions・Space/Time・Scoringは共通なし、Progressionは「levelがある」だけが共通。Role transitionsとMechanic tagsは両方とも空で比べていない。両作品の中身（入れ子の箱と回る重力、弾幕）は全て違う側に入っている。
+**Facts**: the distance is 0.509, and from BOXINBOX, Noiz (Java and Palm versions) is 1st. Input (moving the ship by mouse position), Resource conversion (has a level) and Purpose (purpose move) each reached distance 0 by an exact match of few tokens, taking 3.5 of the total weight of 9.5. Interactions, Space/Time and Scoring share nothing, and Progression shares only "has levels". Role transitions and Mechanic tags are empty in both and not compared. The substance of both works (nested boxes and rotating gravity, bullet patterns) is all on the differing side.
 
-**事実**：生成器の試算。tokenの少ないカテゴリの重みを下げる（和集合が3未満/5未満なら比例して下げる）と、このペアは0.649/0.709で、BOXINBOXから見たNoizは4位。似ている作品3本が変わるのは521中414/471。よくあるtokenを軽く数える（IDF重みのJaccard）と0.503・2位で、変わるのは394。どれも全体を大きく入れ替える一方、このペアは近いまま残る。BOXINBOXにはもっと似た作品がなく（3位以下は0.56前後）、孤立した作品の1位に入っている状態と見て、生成器は変えないことを勧めた。
+**Facts**: estimates with the generator. Lowering the weight of categories with few tokens (proportionally when the union is under 3 / under 5) makes this pair 0.649 / 0.709, with Noiz 4th from BOXINBOX; the 3 similar works change for 414 / 471 of 521. Counting common tokens lightly (IDF-weighted Jaccard) gives 0.503, 2nd, with 394 changing. All of these swap the whole greatly while this pair stays close. BOXINBOX has no more similar work (3rd and below are around 0.56), so it was seen as an isolated work's 1st place, and not changing the generator was recommended.
 
-**事実**：BOXINBOXの特徴を表すtokenがなかった。著者のタグでは`player:multiple`・`field:gravity`・`field:multiple`が当たると読んだ。Mechanic tagsは両方にタグがある時だけ比べるので、付けてもNoizとの距離は変わらない（試算済み）。
+**Facts**: there were no tokens expressing BOXINBOX's features. Of the author's tags, `player:multiple`, `field:gravity` and `field:multiple` were read as applying. Mechanic tags are compared only when both have tags, so adding them does not change the distance to Noiz (estimated).
 
-著者の判断：「タグを付与」
+The author's decision: "Add the tags"
 
-**事実**：3つを付けた（basis=survey、inferred）。Atlasを作り直し、似ている作品3本が変わったのはBOXINBOXだけ（3位がWALLALLからSKI GAMEへ）。4検査、Atlasの試験、ブラウザ試験10本は全てexit 0。
+**Facts**: the 3 were added (basis=survey, inferred). The Atlas was rebuilt, and only BOXINBOX's 3 similar works changed (3rd went from WALLALL to SKI GAME). The 4 checks, the Atlas test and all 10 browser tests exit 0.
 
-### FROM FOUR SIDESとFROM TWO SIDES
+### FROM FOUR SIDES and FROM TWO SIDES
 
-著者の問い：「from for sides と from two sides は 操作が違うので遠い？」
+The author's question: "Are from for sides and from two sides far apart because their controls differ?"
 
-**事実**：距離は0.640で、FROM FOUR SIDESから見て21位、逆は24位だった。入力の違い（方向キーとマウス位置）の寄与は0.125で、主因ではなかった。大きかったのはInteractions（0.17）で、同じ仕組みが違う書き方で記録されていた。両作品の核（列で押し寄せる矢の隙間を抜ける）を表すのは著者のタグ`rule:pass through gap`だけで、FROM FOUR SIDESには付いていなかった（著者のタグのない作品）。
+**Facts**: the distance was 0.640; from FROM FOUR SIDES it was 21st, and the reverse 24th. The contribution of the input difference (arrow keys and mouse position) was 0.125, not the main cause. The large one was Interactions (0.17), where the same mechanism was recorded in different ways. The only thing expressing the core of both works (getting through the gaps of arrows coming in rows) is the author's tag `rule:pass through gap`, which FROM FOUR SIDES did not have (a work without the author's tags).
 
-著者の判断：「1, 2 両方実施」（1はタグの付与、2は記録の不揃いを原資料で読み直して揃える）。
+The author's decision: "Do both 1 and 2" (1 being adding the tag, 2 rereading the original sources and aligning the inconsistent records).
 
-**事実**：両作品の保存原資料（FROM FOUR SIDESのMain.hx、FROM TWO SIDESのmain.js）を読み直し、FROM TWO SIDESの記録を次のように直した。
-- 矢：上下の端の外から列で飛来する弾で、射手はいない。FROM FOUR SIDESの矢・Noizの弾と同じく`hazard`・`projectile`とした（inferred）。
-- safe-band：x・vxだけを持ち、描画も接触判定もない帯。記録の注記どおりterrainの物体ではないので役割を外し、FROM FOUR SIDESのsafe-areaと揃えた（inferred）。矢の列の生成は`nextArrowTicks`のtimerで起きるので主体をnullとし、safe-bandは空きの条件へ移した（explicit）。
-- 毎frame無条件に行う帯と矢の移動2行は、きっかけを`state_threshold`からnullにした（決まり、explicit）。
-- 場の端：`bounded`・`unbounded`から`bounded`だけにした。矢の画面外での除去だけをunboundedとしない多数の記録（boundedだけが385記録）とFROM FOUR SIDESに揃えた（inferred）。全記録でのunboundedの使い方（60記録がboundedと併用）は揃っておらず、今回は扱っていない。
-- 難度：記録には総称の`difficulty`の上昇しかなかったが、原資料では列の空きの幅（`rnd(10,40)/sqrt(difficulty)+10`）・列の間隔（`rnd(60,90)/sqrt(difficulty)`）・矢の速さ（`difficulty*2`）に効く。状態2つ（gap-width、wave-wait）と難度の変化3つを加えた（explicit）。FROM FOUR SIDESと同じ3つの効き方である。
-- 得点の違い（FOURは画面外へ抜けた矢1本ごと、TWOは矢の生成ごと）と、接触時の処理の違い（FOURは自機を消す、TWOは終了だけ）は原資料どおりで、変えていない。
+**Facts**: the stored original sources of both works (FROM FOUR SIDES's Main.hx, FROM TWO SIDES's main.js) were reread, and FROM TWO SIDES's record was fixed as follows.
+- Arrows: bullets flying in rows from outside the top and bottom edges, with no shooter. Like FROM FOUR SIDES's arrows and Noiz's bullets, made `hazard` / `projectile` (inferred).
+- safe-band: a band with only x and vx, with no drawing or contact test. As the record's note says, it is not a terrain object, so its role was removed, aligning with FROM FOUR SIDES's safe-area (inferred). Rows of arrows are spawned by the `nextArrowTicks` timer, so the actor was made null, and safe-band moved to the condition of the gap (explicit).
+- The 2 rows of band and arrow movement done unconditionally every frame had their trigger changed from `state_threshold` to null (the convention, explicit).
+- Field edges: from `bounded` / `unbounded` to `bounded` only. Aligned with FROM FOUR SIDES and the many records (385 records with only bounded) that do not make removal of arrows off screen alone unbounded (inferred). The use of unbounded across all records (60 records use it together with bounded) is not aligned, and was not dealt with this time.
+- Difficulty: the record had only a rise of a generic `difficulty`, but in the original source it affects the width of the gap in the row (`rnd(10,40)/sqrt(difficulty)+10`), the interval between rows (`rnd(60,90)/sqrt(difficulty)`) and the speed of the arrows (`difficulty*2`). 2 states (gap-width, wave-wait) and 3 difficulty changes were added (explicit). These are the same 3 effects as in FROM FOUR SIDES.
+- The difference in scoring (FOUR per arrow passing off screen, TWO per arrow spawned) and in the handling of contact (FOUR removes the ship, TWO only ends) follow the original sources and were not changed.
 
-FROM FOUR SIDESには`rule:pass through gap`を付けた（basis=survey、inferred）。
+FROM FOUR SIDES was given `rule:pass through gap` (basis=survey, inferred).
 
-**事実**：Atlasを作り直し、距離は0.408で互いの1位になった。残る差はInput（入力）、Scoring（得点のきっかけ）、Interactions（得点と接触の処理）で、どれも原資料どおりの違いである。似ている作品3本が変わったのは521中10。4検査、Atlasの試験、ブラウザ試験10本は全てexit 0。
+**Facts**: the Atlas was rebuilt, and the distance is 0.408, 1st for each other. The remaining differences are Input (input), Scoring (the trigger of scoring) and Interactions (handling of scoring and contact), all differences according to the original sources. The 3 similar works changed for 10 of 521. The 4 checks, the Atlas test and all 10 browser tests exit 0.
 
-### 近さを点検する組の候補を機械で出す試行
+### A trial of producing candidate pairs for checking closeness by machine
 
-著者の問い：「今までのようにこの2つは近いべき、この2つが近いのはおかしい、というような検査はエージェントが可能なものか？」。調査者は、1組の判定（距離をカテゴリに分け、差をルールの違い・記録の不揃い・付け漏れ・計算の性質に分ける）はエージェントでできるが、どの組を調べるかの発見は距離に使っていない手がかりが要ると答え、機械で出せる3つの手がかりで上位20組ほどを読む試行を提案した。著者の判断：「試行せよ」。
+The author's question: "Is it possible for an agent to do checks like we have been doing, that these two should be close, or that it is odd for these two to be close?". The surveyor answered that judging one pair (dividing the distance by category, and sorting the differences into rule differences, inconsistent records, omissions and properties of the computation) can be done by an agent, but discovering which pairs to examine needs clues not used in the distance, and proposed a trial of reading about the top 20 pairs from 3 clues that can be produced by machine. The author's decision: "Try it".
 
-**事実**：[scripts/audit-pair-candidates.py](../../scripts/audit-pair-candidates.py)（標準ライブラリのみ、何も書き込まない。2回の実行で同じ出力）で、ゲーム単位の距離（最も近い変種の組）から次の候補を出した。
-- 題名：題名に珍しい語（題名4つ以下に出る語、4文字以上なら1語の題名の中も見る）を共有し、互いの10位以内にない組。372組。
-- タグ：珍しいMechanic tagsのtoken（8作品以下）を共有し、互いの10位以内にない組。320組。
-- 少ないtoken：互いの3位以内の組で、近さ（重み×(1-距離)の和）の60%以上が、2つの作品を合わせて2 token以下のカテゴリから来るもの。356組。
+**Facts**: with [scripts/audit-pair-candidates.py](../../scripts/audit-pair-candidates.py) (standard library only, writes nothing; the same output in 2 runs), the following candidates were produced from per-game distances (the closest pair of variants).
+- Titles: pairs sharing a rare word in the title (a word appearing in 4 titles or fewer; for 4 or more letters, also looking inside one-word titles) and not within each other's top 10. 372 pairs.
+- Tags: pairs sharing a rare Mechanic tags token (8 works or fewer) and not within each other's top 10. 320 pairs.
+- Few tokens: pairs within each other's top 3 where 60% or more of the closeness (the sum of weight × (1 − distance)) comes from categories with 2 tokens or fewer across the 2 works. 356 pairs.
 
-**事実**：各手がかりの上位から計20組を、記録の要約とカテゴリ別の差で読んだ（原資料までは読んでいない）。
+**Facts**: 20 pairs in all from the top of each clue were read with the records' summaries and the per-category differences (the original sources were not read).
 
-| 手がかり | 組 | 読み |
+| Clue | Pair | Reading |
 | --- | --- | --- |
-| 題名 | Noiz2（Java）—Noiz2sa（0.742） | 同じ系列。入力（マウスと方向キー）、自動ロックのlaserと手動の射撃、減速の操作はルールの違い。壊した敵の弾が星に変わる同じ仕組みを、Noiz2は役割の変化（弾→collectible）、Noiz2saは生成と変換で書いていて、記録の不揃いの候補 |
-| 題名 | Noiz（WonderSwan）—Noiz2（Java）、SPIKE SIDE—SPIKE TUBES、CLEAN ROBO—CLEANER、PUMP PRESS—TAPPUMP、ORBIT GRAZER—Orbit Jumper、LeftRedRightBlue—ROW LEFT RIGHT | 題名の語が偶然重なっただけで、ルールが違う。遠いのは妥当 |
-| タグ | WIPE BLADE—WIPER（weapon:wipe） | 拭く武器だけが共通で、他は違う。ただしWIPE BLADEの押す操作は「wipe攻撃にし、次の回転方向を反転する」のに目的がattackだけで、reverse_stateが付け漏れの候補（PERISCOPE PINGのshoot・reverse_stateと同じ形） |
-| タグ | RPS—BOMB UP（weapon:blow off） | 吹き飛ばしだけが共通。RPSの押す操作（右のレーンへ移り、手の種類が循環する）の目的reverse_stateは、反転ではなく循環なので、付け誤りの候補 |
-| タグ | TWO FACED—UD CAVE、BALLS BOMBS—HOPPING P、CLEAN ROBO—SQUARE BAR、COUNTER B—REFLECTOR、D FIGHT—SMOKE G | 珍しい仕組みを1つ共有するが、他のルールはほぼ全て違う。遠いのは妥当（タグの重み0.5で1 tokenなので、1つの共有では近くならない） |
-| 少ないtoken | snowdrop—WallAll（0.500）、PRESS M—R RING（0.522）、HOPPIN HAZARDS—thread（0.402） | マウス（または保持）で自機を動かして避けるゲーム同士。近さはInput・Actions・Purposeの「入力で自機を動かす」の一致から来る。HOPPIN HAZARDSとthreadは、自機の大きさが危険と得点に効く点も共通で、近いのは妥当と読める |
-| 少ないtoken | boxpress—ocwalls（0.625）、SPRINGING TREE—FROM FOUR SIDES（0.529） | 記録が薄い側（boxpressはInteractionsが空で、既知の未解決。SPRINGING TREEは原資料がなく著者の言明だけの記録）が、移動の一致だけで近くなっている。計算の性質と記録の薄さによる |
-| 少ないtoken | JUGGLING ACT—TOSSED HUMANS SPLIT OVER（0.765） | 近さは得点（接触）と終了（全て失うと終了）の一致から来る。跳ね返して落とさない題材は共通で、近いのは妥当と読める |
+| Title | Noiz2 (Java)—Noiz2sa (0.742) | The same series. Input (mouse and arrow keys), automatic locking laser and manual shooting, and the slowing action are rule differences. The same mechanism of destroyed enemies' bullets turning into stars is written as a role change (bullet→collectible) in Noiz2 and as spawning and conversion in Noiz2sa, a candidate inconsistency in the records |
+| Title | Noiz (WonderSwan)—Noiz2 (Java), SPIKE SIDE—SPIKE TUBES, CLEAN ROBO—CLEANER, PUMP PRESS—TAPPUMP, ORBIT GRAZER—Orbit Jumper, LeftRedRightBlue—ROW LEFT RIGHT | Only the title words overlap by chance, and the rules differ. Being far apart is reasonable |
+| Tag | WIPE BLADE—WIPER (weapon:wipe) | Only the wiping weapon is shared; the rest differs. But WIPE BLADE's press action "makes a wipe attack and reverses the next rotation direction" while its purpose is only attack, so reverse_state is a candidate omission (the same form as PERISCOPE PING's shoot / reverse_state) |
+| Tag | RPS—BOMB UP (weapon:blow off) | Only blowing away is shared. RPS's press action (moving to the right lane, cycling the kind of hand) has the purpose reverse_state, which is cycling, not reversing, so it is a candidate mistake |
+| Tag | TWO FACED—UD CAVE, BALLS BOMBS—HOPPING P, CLEAN ROBO—SQUARE BAR, COUNTER B—REFLECTOR, D FIGHT—SMOKE G | They share one rare mechanism, but almost all other rules differ. Being far apart is reasonable (with the tag weight 0.5 and 1 token, one shared tag does not make them close) |
+| Few tokens | snowdrop—WallAll (0.500), PRESS M—R RING (0.522), HOPPIN HAZARDS—thread (0.402) | Games of moving the ship with the mouse (or holding) to avoid things. The closeness comes from the match of "moving the ship by input" in Input, Actions and Purpose. HOPPIN HAZARDS and thread also share the ship's size affecting danger and scoring, and their closeness reads as reasonable |
+| Few tokens | boxpress—ocwalls (0.625), SPRINGING TREE—FROM FOUR SIDES (0.529) | The side with a thin record (boxpress has empty Interactions, a known open issue; SPRINGING TREE has no original source and is a record of only the author's statements) becomes close by the match of movement alone. Due to the properties of the computation and thin records |
+| Few tokens | JUGGLING ACT—TOSSED HUMANS SPLIT OVER (0.765) | The closeness comes from the match of scoring (contact) and termination (ending when all are lost). The subject of bouncing things without dropping them is shared, and their closeness reads as reasonable |
 
-**事実**：「入力で自機を動かす」は、Inputの`signal>action=…>move`、Actionsの`action=move|…`、Purposeの`purpose=move`の3か所に出る。tokens-1.1と同じ考えで、分類を言い直すだけの`purpose=<value>`も出さない試算をした。406 tokenが消え、似ている作品3本が変わるのは521中296。上の組の距離は0.1ほど広がるが、互いの順位はほとんど変わらなかった（snowdrop—WallAll 3→4位、SPRINGING TREE—FROM FOUR SIDES 1→1位）。全体の入れ替わりに見合わないので、採らない方がよいと読んだ。
+**Facts**: "moving the ship by input" appears in 3 places: Input's `signal>action=…>move`, Actions' `action=move|…`, and Purpose's `purpose=move`. On the same idea as tokens-1.1, an estimate also left out `purpose=<value>` that only restates the classification. 406 tokens disappear, and the 3 similar works change for 296 of 521. The distances of the pairs above widen by about 0.1, but their ranks for each other hardly changed (snowdrop—WallAll 3rd→4th, SPRINGING TREE—FROM FOUR SIDES 1st→1st). It was read as better not to adopt it, as it does not justify the swap across the whole.
 
-**解釈（調査者）**：
-- 題名の手がかりは偶然の一致が多く、当たりは系列の作品（Noizの系列）に限られた。珍しい語の共有から、系列や移植の関係が分かる組に絞る必要がある。
-- タグの手がかりは、組そのものは「1つの仕組みだけ共通」で遠いのが妥当なものが多かった。ただし読む途中で、目的の付け漏れ・付け誤りの候補が2件見つかった。組を判定するより、珍しい仕組みを持つ作品の記録を読み直すきっかけとして使える。
-- 少ないtokenの手がかりは、記録が薄い作品（boxpress、SPRINGING TREE）を見つけた。移動の一致だけで近い組は、ジャンル（自機を動かして避ける）として妥当なものも多い。
-- 20組のうち、すぐ直す候補は3件（Noiz2とNoiz2saの書き方、WIPE BLADEとRPSの目的）。他は妥当か、既知の薄い記録だった。著者が選んだ5組では5組とも直す所があったのに比べ、機械の候補は当たりが少ない。
+**Interpretation (the surveyor's)**:
+- The title clue had many chance matches, and the hits were limited to works of a series (the Noiz series). It needs narrowing down to pairs where sharing a rare word reveals series or port relationships.
+- With the tag clue, many pairs themselves were reasonably far, "sharing only one mechanism". But while reading, 2 candidate omissions or mistakes of purposes were found. It is useful less for judging pairs than as an occasion to reread the records of works with rare mechanisms.
+- The few-tokens clue found works with thin records (boxpress, SPRINGING TREE). Pairs close only by the match of movement are often reasonable as a genre (moving the ship to avoid things).
+- Of the 20 pairs, 3 are candidates to fix right away (how Noiz2 and Noiz2sa are written, the purposes of WIPE BLADE and RPS). The rest were reasonable or known thin records. Compared with the 5 pairs the author chose, where all 5 had something to fix, the machine's candidates have few hits.
 
-#### 試行で出た3件の確認
+#### Checking the 3 cases from the trial
 
-著者の指示で、3件を原資料で確かめて直した。
+At the author's instruction, the 3 cases were checked in the original sources and fixed.
 
-**事実**：
-- Noiz2（Java）の保存source（BulletmlManager.wipeBullets、Ship.addBonusWiped）では、壊した敵の範囲（(種類+1)×5120、マンハッタン距離）にある親のある弾ごとに、置き場の別のBonusをその位置と速さで出し、弾自体は`x = NOT_EXIST`で消す。同じ個体の役割は変わらない。PocketCosmo版の同じ箇所も同じだった。2記録とも役割の変化を外し、相互作用wipe-to-star（敵が壊れると弾を消して星を出す）を加え、変換を弾→星と星→点の2つに分けた。Noiz2saの記録（wipe-to-bonus、2つの変換）と同じ書き方になった。
-- WIPE BLADEの保存mainでは、押すと攻撃（isWiping）と同時に`bladeDir = -bladeDir`で刃の回転方向が反転し、その後の刃の動きと攻撃の弧の届く先が変わる。目的にreverse_stateを加えた（inferred）。
-- RPSの目的reverse_stateは、著者のタグ`on pressed:reverse state`（写し、explicit）による。タグの説明は「物の方向、通路の状態、通るレーン・フィールド、極性」を挙げ、RPSの押す操作はレーンを移る。付け誤りの候補は外れで、変えなかった。
+**Facts**:
+- In the stored source of Noiz2 (Java) (BulletmlManager.wipeBullets, Ship.addBonusWiped), for each bullet with a parent within the range of the destroyed enemy ((kind+1)×5120, Manhattan distance), a separate Bonus from the pool is produced at its position and speed, and the bullet itself is removed with `x = NOT_EXIST`. The roles of the same individual do not change. The same place in the PocketCosmo version was the same. In both records the role change was removed, the interaction wipe-to-star (when an enemy is destroyed, remove bullets and produce stars) was added, and the conversion was split into 2: bullet→star and star→points. This matches how the Noiz2sa record is written (wipe-to-bonus, 2 conversions).
+- In the stored main of WIPE BLADE, pressing attacks (isWiping) and at the same time reverses the rotation direction of the blade with `bladeDir = -bladeDir`, changing the blade's later movement and where the attack's arc reaches. reverse_state was added to the purpose (inferred).
+- RPS's purpose reverse_state comes from the author's tag `on pressed:reverse state` (copied, explicit). The tag's description lists "the direction of things, the state of passages, the lane or field passed, polarity", and RPS's press action moves lanes. The candidate mistake was a miss and was not changed.
 
-**事実（Atlas）**：Noiz2（Java）—Noiz2saは0.742から0.613になった（互いの10位以内には入らない。入力、ロックの仕組み、減速の操作が違う）。Noiz2—Noiz（Java）は0.591から0.540。WIPE BLADEの近い3本はATTT・timber-test・EARTH DEFENSE STICKSから、WIPER（0.672）・THRUST STRAFE・EARTH DEFENSE STICKSになった。似ている作品3本が変わったのは521中7。
+**Facts (Atlas)**: Noiz2 (Java)—Noiz2sa went from 0.742 to 0.613 (not within each other's top 10; input, the locking mechanism and the slowing action differ). Noiz2—Noiz (Java) went from 0.591 to 0.540. WIPE BLADE's 3 close works went from ATTT, timber-test and EARTH DEFENSE STICKS to WIPER (0.672), THRUST STRAFE and EARTH DEFENSE STICKS. The 3 similar works changed for 7 of 521.
 
-**未解決（調査者の読み）**：同じ2作では、星1個の点（bonus-value）の種類がNoiz2で`multiplier`、Noiz2saで`score`、残機がNoiz2で`health`、Noiz2saで`inventory`と分かれている。記録全体でも、残機らしい状態は`inventory` 25・`health` 18、星や敵の1個の点らしい状態は`score` 21・`multiplier` 4に割れている。2作だけ揃えると他の記録とずれるので直していない。どちらに揃えるかは語彙の判断で、著者に委ねる。
+**Open (the surveyor's reading)**: in the same 2 works, the class of the points per star (bonus-value) is `multiplier` in Noiz2 and `score` in Noiz2sa, and lives are `health` in Noiz2 and `inventory` in Noiz2sa. Across all records too, states that look like lives split into `inventory` 25 and `health` 18, and states that look like points per star or enemy into `score` 21 and `multiplier` 4. Aligning only the 2 works would put them out of step with other records, so they were not fixed. Which to align to is a vocabulary decision, left to the author.
