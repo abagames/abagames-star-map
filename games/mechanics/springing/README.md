@@ -1,17 +1,17 @@
 ---
-title: "SPRINGING — メカニクス記録"
+title: "SPRINGING — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/spr/main.js", "https://abagames.sakura.ne.jp/html5/spr/mgl.js"]
 status: draft
 ---
 
-# SPRINGING — メカニクス記録
+# SPRINGING — mechanics record
 
-公式保存main.js/mgl.jsのhash束から主要入力・行動・接触・得点・終了を部分接続した。全15 slotを第二読し、13 slot確認済み・境界/bonus得点modifierの2 slotに分類不足を記録した。第1段階の必要項目確認済みには昇格させない。実行は未実施。
+Main input, actions, contacts, scoring and termination from the hashed bundle of the officially stored main.js/mgl.js are partly connected. Second-read all 15 slots, recording 13 slots confirmed and classification gaps in 2 slots, the boundary and the bonus score modifier. Not promoted to required items confirmed of stage 1. Not run.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-da2c9fba-standard.json](web-da2c9fba-standard.json) | draft | 17セクションの型付き部分記録。未接続/分類保留を維持。 補完で必要項目確認：bonus連続回収をchain、境界を下端bounded/上端unboundedに分類。 |
+| [web-da2c9fba-standard.json](web-da2c9fba-standard.json) | draft | A typed partial record in 17 sections. Unconnected items / pending classifications are kept. Required items confirmed by completion: classified consecutive bonus collection as chain, and the boundaries as bounded at the bottom / unbounded at the top. |

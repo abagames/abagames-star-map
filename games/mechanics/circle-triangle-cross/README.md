@@ -1,17 +1,17 @@
 ---
-title: "CIRCLE TRIANGLE CROSS — メカニクス記録"
+title: "CIRCLE TRIANGLE CROSS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/ctc/"]
 status: draft
 ---
 
-# CIRCLE TRIANGLE CROSS — メカニクス記録
+# CIRCLE TRIANGLE CROSS — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。斜めに流れるcircle/cross/triangleを、十字の線上を走るlaserで撃ち分ける。circleは逃すと終了、crossは撃つと終了、triangleは同色3連でbonus。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Shoot circles, crosses and triangles flowing diagonally with a laser running along the lines of a cross, telling them apart. Missing a circle ends the game, shooting a cross ends it, and 3 triangles of the same colour in a row give a bonus. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-5dced970-standard.json](flash-5dced970-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-5dced970-standard.json](flash-5dced970-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

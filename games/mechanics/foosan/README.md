@@ -1,25 +1,25 @@
 ---
-title: "FOOSAN — メカニクス記録"
+title: "FOOSAN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# FOOSAN — メカニクス記録
+# FOOSAN — mechanics record
 
-jumpとhold飛行で進み、衝突後に履歴を巻戻して999mのgoalへ向かう。
+Advance with jumps and hold flight, rewinding the history after collisions, heading for the goal at 999m.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-dc9b3a03-standard.json](web-dc9b3a03-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-dc9b3a03-standard.json](web-dc9b3a03-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+The game-local main 15 items second-read against the original sources and required items confirmed. Input adapter / engine internals and running are unconfirmed.

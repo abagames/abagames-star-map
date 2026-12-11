@@ -1,17 +1,17 @@
 ---
-title: "SQUARE RAILS — メカニクス記録"
+title: "SQUARE RAILS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=5Vjk"]
 status: draft
 ---
 
-# SQUARE RAILS — メカニクス記録
+# SQUARE RAILS — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。格子状のrailの上を止まらずに走り、交点で進む方向を選ぶ。走ったrailは消える。railを消すたび、その両隣のますについて、残っている辺が少ないほど高い点が入る（一周して消し切ると最大）。着いた交点のどの方向にもrailがなければ終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Run without stopping on lattice rails, choosing the direction at intersections. Rails you have run on disappear. Each time a rail disappears, for the squares on either side, the fewer remaining edges, the higher the points (going round to erase one completely gives the most). The game ends when there is no rail in any direction at the intersection reached. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-9bfa2719-standard.json](flash-9bfa2719-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-9bfa2719-standard.json](flash-9bfa2719-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

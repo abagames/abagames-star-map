@@ -1,17 +1,17 @@
 ---
-title: "FROM FOUR SIDES — メカニクス記録"
+title: "FROM FOUR SIDES — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/ffs/"]
 status: draft
 ---
 
-# FROM FOUR SIDES — メカニクス記録
+# FROM FOUR SIDES — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。四辺から来る矢の列を方向keyで避ける。列の空きは描画のない移動領域の予測位置で決まり、画面外へ抜けた矢1本ごとに1点。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Dodge rows of arrows coming from the four sides with the direction keys. The gaps in a row are decided by the predicted position of an undrawn moving area, and each arrow passing off screen scores 1 point. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-16bc77db-standard.json](flash-16bc77db-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-16bc77db-standard.json](flash-16bc77db-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

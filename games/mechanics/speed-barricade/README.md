@@ -1,17 +1,17 @@
 ---
-title: "Speed Barricade — メカニクス記録"
+title: "Speed Barricade — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/piece/sbrg.html"]
 status: draft
 ---
 
-# Speed Barricade — メカニクス記録
+# Speed Barricade — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。伸びるbarricadeで敵を壊すaction（P/ECE）。自動で走るmotorを左右に90度曲げると、通った跡がbarricadeとして残る。3台の敵も同じように走り、どれかのbarricadeに当たると壊れて周りの壁ごと消え、1点。自分はshieldが満タンなら1回だけ耐えられ、そうでなければ衝突で終わる。外周に当たるとshieldに関係なく終わる。新しく出る敵は時間とともに賢くなる。 公式page配布のsource zip（sbrg1_1.zip）のP/ECE側C（gamemanager/sbrgの該当部）と配布readmeを読解した。COMの判断（calcWallDistによる回避）の細部、3D描画、USB接続のライブカメラ（sbrg_live）、P/ECE実機での実行・戦略は未確認。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. An action game destroying enemies with extending barricades (P/ECE). Turning a motor that runs automatically 90 degrees left or right leaves its track behind as a barricade. 3 enemies also run the same way, and hitting any barricade destroys them, erasing them along with their surrounding walls, for 1 point. You can endure one crash only if your shield is full; otherwise a crash ends it. Hitting the outer edge ends it regardless of the shield. Newly appearing enemies get smarter over time. Read the P/ECE-side C (the relevant parts of gamemanager/sbrg) in the source zip (sbrg1_1.zip) distributed on the official page and the distributed readme. The details of the COM's judgement (avoidance by calcWallDist), 3D drawing, the USB-connected live camera (sbrg_live), and running and strategy on real P/ECE hardware are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [piece-1-1-78110090-standard.json](piece-1-1-78110090-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [piece-1-1-78110090-standard.json](piece-1-1-78110090-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

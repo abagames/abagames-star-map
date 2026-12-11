@@ -1,19 +1,19 @@
 ---
-title: "Barrage Reactor — メカニクス記録"
+title: "Barrage Reactor — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/piece/br.html"]
 status: draft
 ---
 
-# Barrage Reactor — メカニクス記録
+# Barrage Reactor — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。四方八方から弾幕を浴びるshooter（P/ECE）。炉の中の自機を方向keyで動かし、A/Bで砲塔を回す。laserは自動で撃ち続け、炉の壁に沿って動く弾幕源と弾を壊せる。壊すと破片が出て、回収1個が1点。弾か弾幕源に触れると1機失う。時間とともに弾幕が強まり、1000点ごとに炉の形と攻撃が替わり、3000点ごとに1機増える。 公式page配布のsource zip（br0_1.zip）のC（gamemanager/ship/shot/seed/foe/frag/reactorの該当部）と配布readmeを読解した。BulletMLの弾幕pattern（bml_*.h）と解釈器（bmlmng/bmlprs）、rankから弾幕の速さ・変形の配分の細部、描画、P/ECE実機での実行・戦略は未確認。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. A shooter bathed in bullet barrages from every direction (P/ECE). Move the ship inside the reactor with the direction keys and turn the turret with A/B. The laser fires continuously and automatically and can destroy the barrage sources moving along the reactor wall and bullets. Destroying them releases fragments, and each one collected is 1 point. Touching a bullet or barrage source loses a ship. Barrages grow stronger over time, the reactor's shape and attacks change every 1000 points, and a ship is added every 3000 points. Read the C (the relevant parts of gamemanager/ship/shot/seed/foe/frag/reactor) in the source zip (br0_1.zip) distributed on the official page, and the distributed readme. The BulletML barrage patterns (bml_*.h) and interpreter (bmlmng/bmlprs), the details of distributing barrage speed and variation from rank, drawing, and running and strategy on real P/ECE hardware are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [piece-0-1-1378e4cb-standard.json](piece-0-1-1378e4cb-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [piece-0-1-1378e4cb-standard.json](piece-0-1-1378e4cb-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

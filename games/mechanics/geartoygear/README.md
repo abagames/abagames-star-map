@@ -1,21 +1,21 @@
 ---
-title: "GearToyGear — メカニクス記録"
+title: "GearToyGear — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/xna/gtg/index_e.html"]
 status: draft
 ---
 
-# GearToyGear — メカニクス記録
+# GearToyGear — mechanics record
 
-公式page配布sourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。管の中を奥へ進む3D shooter。自機は自動で撃ち、playerは断面を動いてよける。右triggerを押し続けると世界全体が速くなり、その速さに応じて得点倍率が上がる（速さ2で33倍）。当たると予備を失い速さは1へ戻る。300 frameごとに構成が変わり、7区間ごとにbossが出る。 公式page配布のsource zip（GearToyGear0_1.zip）のC#を読解した。採用範囲は自機/速度/得点倍率/stage進行/missで、敵と中型敵の動きと武器（Enemy/EnemyMotion/MiddleEnemy/Turret）、弾・laser・pillarの接触式、Padのkey割り当ての詳細、描画/音、配布binaryとの同一性・実行・戦略は未確認。敵の撃破点（敵100、中型1000）と弾/laser/pillarでのmissは以前の読解所見で、今回は呼び出し先（AddScore/Player.Destroy）だけを再読した。
+The main rules of the source distributed on the official page are connected with types; all 15 items second-read / required items confirmed. A 3D shooter advancing deep into a tube. The ship fires automatically, and the player moves across the cross-section to dodge. Holding the right trigger speeds up the whole world, and the score multiplier rises with that speed (33× at speed 2). Being hit loses a spare and returns the speed to 1. The composition changes every 300 frames, and a boss appears every 7 sections. Read the C# in the source zip (GearToyGear0_1.zip) distributed on the official page. The adopted scope is the ship / speed / score multiplier / stage progression / misses; the movement and weapons of enemies and middle-sized enemies (Enemy/EnemyMotion/MiddleEnemy/Turret), the contact formulas of bullets, lasers and pillars, the details of the Pad's key assignments, drawing / sound, identity with the distributed binary, running and strategy are unconfirmed. The defeat points of enemies (enemies 100, middle-sized 1000) and misses by bullets / lasers / pillars come from earlier reading; this time only the callees (AddScore/Player.Destroy) were reread.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [xna-0-1-df92956d-standard.json](xna-0-1-df92956d-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [xna-0-1-df92956d-standard.json](xna-0-1-df92956d-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

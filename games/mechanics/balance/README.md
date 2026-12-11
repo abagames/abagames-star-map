@@ -1,23 +1,23 @@
 ---
-title: "BALANCE — メカニクス記録"
+title: "BALANCE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# BALANCE — メカニクス記録
+# BALANCE — mechanics record
 
-pillarを横加速してtipを保ち、coinで長さを回復/加点する。
+Accelerate the pillar sideways to keep the tip up, and coins restore length / add score.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-37d9756f-standard.json](web-37d9756f-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-37d9756f-standard.json](web-37d9756f-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-主要15項目を原資料第二読・必要項目確認済み。同pillarの長さ/角度/速度変化はplayer役を保持する。coinは回収/地面で消える。独立した継続entity binding、役変更、placed/trail残留、stage進行は主要経路にない。 実行/戦略は未確認。
+The main 15 items second-read against the original sources and required items confirmed. Length / angle / speed changes of the same pillar keep the player role. Coins disappear on collection / at the ground. Independent ongoing entity binding, role changes, placed/trail residue and stage progression are not on the main path. Running / strategy are unconfirmed.

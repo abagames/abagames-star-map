@@ -1,21 +1,21 @@
 ---
-title: "ROW LEFT RIGHT — メカニクス記録"
+title: "ROW LEFT RIGHT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/rlr/main.js"]
 status: draft
 ---
 
-# ROW LEFT RIGHT — メカニクス記録
+# ROW LEFT RIGHT — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。分類/依存処理補完と全15 slot第二読・実行は未完了。
+The main rules from the hashed version of the stored main.js are partly connected with types. Completing classifications / dependent processing and the second read of all 15 slots and running are not complete.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-55a951b6-standard.json](web-55a951b6-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：oar角と船の向きをorientation、境界をwrap/boundedに分類し、漕ぎの向き効果を行動へ接続。同時処理（Bonusは1回だけ、被弾より先）を記録。 |
+| [web-55a951b6-standard.json](web-55a951b6-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the oar angle and the boat's direction as orientation and the boundaries as wrap/bounded, and connected the directional effect of rowing to actions. Recorded simultaneous processing (Bonus only once, before being hit). |

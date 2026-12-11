@@ -1,19 +1,19 @@
 ---
-title: "LAVA SURFING — メカニクス記録"
+title: "LAVA SURFING — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/chat-craft-click"]
 status: draft
 ---
 
-# LAVA SURFING — メカニクス記録
+# LAVA SURFING — mechanics record
 
-Tapで支持帯からjumpし、保持で帯を通過して下降する。自機は縦にwrapし、帯へ追従する鉱石を回収すると倍率を先に増やして加点する。鉱石missは倍率を下げ、障害物接触だけがrunを終了する。
+Jump from a support band with Tap, and holding passes through bands and descends. The ship wraps vertically, and collecting ore that follows the bands first raises the multiplier and then scores. Missing ore lowers the multiplier, and only contact with obstacles ends the run.
 
-固定main/固有entry/local helperの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / own entry / local helper are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-5a4613f9-standard.json](web-5a4613f9-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-5a4613f9-standard.json](web-5a4613f9-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

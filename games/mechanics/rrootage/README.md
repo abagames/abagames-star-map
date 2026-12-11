@@ -1,32 +1,32 @@
 ---
-title: "rRootage — メカニクス記録"
+title: "rRootage — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games/tree/5f2086b6d8bab3a544d5b4e244c29da451e0389c", "https://abagames.sakura.ne.jp/windows/tf0_21.zip", "https://github.com/abagames/rrootage/tree/1a4e316f0791b16492597f502426352bcacd1f89"]
 status: draft
 ---
 
-# rRootage — メカニクス記録
+# rRootage — mechanics record
 
-[記録規則](../README.md)に従うvariant別JSON。[試行結果・要約](../../../docs/history/mechanics-pilot.md)で比較と調査限界を確認できる。各JSONのcoverageとsurvey_scopeを併読する。
+Per-variant JSON following [the record rules](../README.md). Comparisons and the limits of the survey can be seen in [the pilot results and summary](../../../docs/history/mechanics-pilot.md). Read each JSON's coverage and survey_scope alongside.
 
-4 modeとも採用主要15slotを原資料第二読した（記録は語彙0.2へ移行）。mode別の規則に誤りは見つからず、共通の未調査部を埋めた：1 stageはboss 5体（scene 0〜4）で、5体目の後にSTAGE CLEAR。bossのshieldは30000+scene×10000で約3割で形態が変わる。boss戦は90秒の制限時間（bossTimer毎update+17、90000）で、時間切れはmissにならず撃破bonus 0で次へ進む。撃破bonusは早いほど大きく、そのsceneの撃墜数とbomb数の和+1で割る。stage選択がrankを決める。Pでpause、弾が180を超えると処理全体が遅くなる。軌跡が自機に当たった弾は無敵中でも消える。mode別にはNORMALのbombの消弾1発10点、IKA/GWの反撃shotのbossへのdamage（64/30）を追記した。NORMAL/GWは必要項目確認、PSY/IKAは自機属性color（ship.color）の分類保留（proposed attribute、著者判断待ち）で1項目不足。STAGE_NUM等を定義するheaderは保存資料になく、stage数の具体値は未確認。根拠は各JSONのc-second-core-20261020とr2-*。
+For all 4 modes, the adopted main 15 slots were second-read against the original sources (the records migrated to vocabulary 0.2). No errors were found in the per-mode rules, and the shared unsurveyed parts were filled in: 1 stage is 5 bosses (scenes 0–4), with STAGE CLEAR after the 5th. A boss's shield is 30000+scene×10000, and its form changes at about 30%. Boss fights have a 90-second time limit (bossTimer +17 per update, 90000); running out of time is not a miss and moves on with a defeat bonus of 0. The defeat bonus is larger the sooner, divided by the sum of that scene's kills and bombs + 1. The stage choice decides the rank. P pauses, and when bullets exceed 180 the whole processing slows. Bullets whose trail hits the ship disappear even while invincible. Per mode, added 10 points per bullet erased by NORMAL's bomb and the damage to the boss of the counter shots of IKA/GW (64/30). NORMAL/GW have required items confirmed; PSY/IKA have 1 item with a gap, the classification of the ship attribute color (ship.color) pending (a proposed attribute, awaiting the author's decision). The header defining STAGE_NUM and so on is not in the stored materials, and the concrete number of stages is unconfirmed. Evidence is c-second-core-20261020 and r2-* in each JSON.
 
-### 著者による直接の言明
+### The author's direct statement
 
-> PSY にはカラーは無く、 敵弾に一定量かすると一定時間無敵になる
+> PSY has no colour; grazing enemy bullets a set amount makes you invincible for a set time
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-続けて、IKAの自機と弾の白黒属性（ship.color）を語彙0.2のconfigurationに分類すると著者が判断した。これによりPSY/IKAの分類保留は解消した。PSY記録のship.colorは、操作で変わらない内部値（0固定）として同じconfigurationに置き、無敵中にIKAの吸収処理へ進む分岐は作者の規則ではない実装上の挙動として書き分けた（(unverified) 意図とプレイでの影響）。
+Next, the author decided that the black/white attribute of IKA's ship and bullets (ship.color) is classified as configuration of vocabulary 0.2. This resolved the pending classifications of PSY/IKA. ship.color in the PSY record is placed in the same configuration as an internal value not changed by operation (fixed at 0), and the branch that proceeds to IKA's absorption processing while invincible is written separately as implementation behaviour, not the author's rule ((unverified) the intent and the effect on play).
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [windows-1a4e316-normal.json](windows-1a4e316-normal.json) | draft | 対象版・mode、17項目、claimと根拠、調査範囲を保持。全15slot第二読/必要項目確認。 |
-| [windows-1a4e316-psy.json](windows-1a4e316-psy.json) | draft | 対象版・mode、17項目、claimと根拠、調査範囲を保持。全15slot第二読/必要項目確認（color分類は著者判断）。 |
-| [windows-1a4e316-ika.json](windows-1a4e316-ika.json) | draft | 対象版・mode、17項目、claimと根拠、調査範囲を保持。全15slot第二読/必要項目確認（color分類は著者判断）。 |
-| [windows-1a4e316-gw.json](windows-1a4e316-gw.json) | draft | 対象版・mode、17項目、claimと根拠、調査範囲を保持。全15slot第二読/必要項目確認。 |
+| [windows-1a4e316-normal.json](windows-1a4e316-normal.json) | draft | Keeps the target version and mode, 17 items, claims and evidence, and the survey scope. All 15 slots second-read / required items confirmed. |
+| [windows-1a4e316-psy.json](windows-1a4e316-psy.json) | draft | Keeps the target version and mode, 17 items, claims and evidence, and the survey scope. All 15 slots second-read / required items confirmed (the color classification is the author's decision). |
+| [windows-1a4e316-ika.json](windows-1a4e316-ika.json) | draft | Keeps the target version and mode, 17 items, claims and evidence, and the survey scope. All 15 slots second-read / required items confirmed (the color classification is the author's decision). |
+| [windows-1a4e316-gw.json](windows-1a4e316-gw.json) | draft | Keeps the target version and mode, 17 items, claims and evidence, and the survey scope. All 15 slots second-read / required items confirmed. |

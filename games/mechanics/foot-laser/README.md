@@ -1,21 +1,21 @@
 ---
-title: "FOOT LASER — メカニクス記録"
+title: "FOOT LASER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
 ---
 
-# FOOT LASER — メカニクス記録
+# FOOT LASER — mechanics record
 
-押下で跳躍・二段跳躍・急降下を使い分け、保持で落下を緩める。空中では足元の光線で敵を消し、着地まで倍率を伸ばす。紫の脈動表示と機能光線は別。接触時のrewind呼出しは指定engineの既定設定で終了へ進む。
+Pressing uses jump, double jump and dive, and holding slows falling. In the air, a ray at your feet erases enemies, and the multiplier extends until landing. The purple pulsing display and the functional ray are separate. The rewind call on contact proceeds to termination under the specified engine's default settings.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-fa7c2bca-standard.json](web-fa7c2bca-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-fa7c2bca-standard.json](web-fa7c2bca-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

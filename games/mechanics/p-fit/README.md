@@ -1,21 +1,21 @@
 ---
-title: "P FIT — メカニクス記録"
+title: "P FIT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# P FIT — メカニクス記録
+# P FIT — mechanics record
 
-横shiftで相補壁を合わせ、維持して加点。報酬は時間で減る。
+Match complementary walls with a sideways shift, scoring by keeping them matched. The reward decreases over time.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-8eda6cbc-standard.json](web-8eda6cbc-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-8eda6cbc-standard.json](web-8eda6cbc-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+The game-local main 15 items second-read against the original sources and required items confirmed. Input adapter / engine internals and running are unconfirmed.

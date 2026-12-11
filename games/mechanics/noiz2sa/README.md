@@ -1,35 +1,35 @@
 ---
-title: "Noiz2sa — メカニクス記録"
+title: "Noiz2sa — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/windows/noiz2sa0_52.zip"]
 status: draft
 ---
 
-# Noiz2sa — メカニクス記録
+# Noiz2sa — mechanics record
 
-公式配布0.52の通常stage1..10選択群とendlessを分けて主要ルールを接続（endlessの4難度は1 variantへ統合）。原資料第二読は未完了。bullet消去と別bonus生成、bonus価値増減、残機extend、scene進行を記録した。全pattern/実行/戦略は未確認。
+Connected the main rules of the officially distributed 0.52, separating the group of normal stage 1..10 choices from endless (the 4 difficulties of endless merged into 1 variant). The second read of the original sources is not complete. Recorded erasing bullets and generating separate bonuses, increases and decreases of bonus value, extends of lives, and scene progression. All patterns / running / strategy are unconfirmed.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [windows-0-52-95975914-stage-set.json](windows-0-52-95975914-stage-set.json) | draft | stage-set、主要15項目と根拠。 |
-| [windows-0-52-95975914-endless.json](windows-0-52-95975914-endless.json) | draft | endless（ENDLESS/HARD/EXTREME/INSANEの4難度を含む）、主要15項目と根拠。 |
+| [windows-0-52-95975914-stage-set.json](windows-0-52-95975914-stage-set.json) | draft | stage-set, main 15 items and evidence. |
+| [windows-0-52-95975914-endless.json](windows-0-52-95975914-endless.json) | draft | endless (including the 4 difficulties ENDLESS/HARD/EXTREME/INSANE), main 15 items and evidence. |
 
-全5variant計75slotを原資料第二読・必要項目確認済み。旧scene由来初期無敵、同player target解除/再受容、mode別負荷slowdown/成功終端、別bonus生成を補修。全pattern/稀例外/実行/戦略は未確認。
+All 5 variants, 75 slots in all, second-read against the original sources and required items confirmed. Repaired the initial invincibility from the old scene, the same player's target removal / re-acceptance, per-mode load slowdown / success end, and generating separate bonuses. All patterns / rare exceptions / running / strategy are unconfirmed.
 
-## endlessの4難度の統合
+## Merging the 4 difficulties of endless
 
-著者の指摘（「難度の違いだけなので、variantは不要では？」）を受けて記録を比べ、著者の判断（「a 推奨で進めよ」）で、endless・endless-hard・endless-extreme・endless-insaneの4 variantを`windows-0-52-95975914-endless`の1つに統合した。原資料（noiz2sa.cの`stagePrm`、barragemanager.ccの`initBarrages`、foe.ccの負荷slowdown）で確かめた違いは次のとおりで、行動・相互作用・得点・終了の構造は共通だった。
+On the author's remark ("They differ only in difficulty, so aren't variants unnecessary?"), the records were compared, and by the author's decision ("Go ahead with a, as recommended"), the 4 variants endless, endless-hard, endless-extreme and endless-insane were merged into one, `windows-0-52-95975914-endless`. The differences confirmed in the original sources (`stagePrm` in noiz2sa.c, `initBarrages` in barragemanager.cc, the load slowdown in foe.cc) are as follows, and the structure of actions, interactions, scoring and termination was shared.
 
-| 難度 | seed | 開始level | 増分 | slowdownの閾値 |
+| Difficulty | seed | Starting level | Increment | slowdown threshold |
 | --- | --- | --- | --- | --- |
 | ENDLESS | -3 | 5 | 0.7 | 80 |
 | HARD | -1 | 10 | 1.2 | 100 |
 | EXTREME | -4 | 15 | 1.8 | 120 |
-| INSANE | -2 | 16 | 1.8 | なし（scene移行で敵も消さない） |
+| INSANE | -2 | 16 | 1.8 | None (enemies are not erased at scene transitions either) |
 
-難度は状態`endless-difficulty`（configuration）として記録し、各状態の初期値はnotesへ移した。stage-setとendlessは、成功終端（通常stageはboss撃破でclearし残機×100000点、endlessは終わらない）が違うので分けたままにした。PARSEC47とSKY GOLFも難度・courseの選択を1 variantの設定として記録している。削除した3記録は統合前のgit履歴に残り、調査ノートの経過にもそのパスが残る。
+Difficulty is recorded as the state `endless-difficulty` (configuration), and each state's initial values were moved to notes. stage-set and endless remain separate because their success ends differ (normal stages clear on defeating the boss with lives × 100000 points; endless does not end). PARSEC47 and SKY GOLF also record the choice of difficulty / course as settings of 1 variant. The 3 removed records remain in the git history before the merge, and their paths also remain in the progress of the survey notes.

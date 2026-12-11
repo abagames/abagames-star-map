@@ -1,19 +1,19 @@
 ---
-title: "BADDALION — メカニクス記録"
+title: "BADDALION — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/bd/"]
 status: draft
 ---
 
-# BADDALION — メカニクス記録
+# BADDALION — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。Hqを守るtank戦。enemyはlaserかexplosionで倒し、explosionの連鎖で点が上がる。blockは湧いて成長し固まる。playerは破壊されても再出現し、Hqが（自弾でも）壊れると終了。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. A tank battle defending the Hq. Enemies are defeated by laser or explosion, and chains of explosions raise points. Blocks spawn, grow and harden. The player reappears when destroyed, and the game ends when the Hq is destroyed (even by your own shots). MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-d9d0cea5-standard.json](flash-d9d0cea5-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-d9d0cea5-standard.json](flash-d9d0cea5-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

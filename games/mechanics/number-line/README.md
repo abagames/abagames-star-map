@@ -1,23 +1,23 @@
 ---
-title: "NUMBER LINE — メカニクス記録"
+title: "NUMBER LINE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# NUMBER LINE — メカニクス記録
+# NUMBER LINE — mechanics record
 
-押下で両行の域内数を選び、中央へ集めて差を得点と行間隔へ反映する。実装のoperandは各行最後に描画した残存値で、常に全選択数の数学的合計とは限らない。決済後も次のcleanupまで選択数は残り、両行が交差すると終了する。
+Pressing chooses the numbers within range in both rows, gathers them to the centre, and reflects the difference in the score and the row spacing. The implementation's operand is the remaining value drawn last in each row, not always the mathematical sum of all chosen numbers. The chosen numbers remain after settlement until the next cleanup, and the game ends when the two rows cross.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-e61bf1b0-standard.json](web-e61bf1b0-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-e61bf1b0-standard.json](web-e61bf1b0-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

@@ -1,17 +1,17 @@
 ---
-title: "NO BULLET NO DEATH — メカニクス記録"
+title: "NO BULLET NO DEATH — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=5EuJ"]
 status: draft
 ---
 
-# NO BULLET NO DEATH — メカニクス記録
+# NO BULLET NO DEATH — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。enemyは弾の代わりにbonusを弾幕の形で撒き、自機は壊れない。bonus 1個1点。enemyを撃つと20個のbonusが出るが以後の放出は止まり、体当たりでは何も出ずに消える。各stage 600 frame、全7 stageが時間だけで進み、最後に終了する。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Instead of bullets, enemies scatter bonuses in barrage patterns, and the ship cannot be destroyed. 1 point per bonus. Shooting an enemy releases 20 bonuses but stops its later emission, and ramming makes it disappear without releasing anything. Each stage is 600 frames; all 7 stages advance by time alone and then it ends. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-86d4175c-standard.json](flash-86d4175c-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-86d4175c-standard.json](flash-86d4175c-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

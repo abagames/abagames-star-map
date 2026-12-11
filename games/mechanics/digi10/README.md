@@ -1,23 +1,23 @@
 ---
-title: "DIGI10 — メカニクス記録"
+title: "DIGI10 — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# DIGI10 — メカニクス記録
+# DIGI10 — mechanics record
 
-1..9キーで数字を加え、prefix10倍数を遅延消去して連鎖圧縮する。
+Add digits with keys 1..9, and erase prefixes that are multiples of 10 with a delay, compressing in chains.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-7b1dbc5d-standard.json](web-7b1dbc5d-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-7b1dbc5d-standard.json](web-7b1dbc5d-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+The game-local main 15 items second-read against the original sources and required items confirmed. Input adapter / engine internals and running are unconfirmed.

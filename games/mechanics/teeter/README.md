@@ -1,21 +1,21 @@
 ---
-title: "TEETER — メカニクス記録"
+title: "TEETER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# TEETER — メカニクス記録
+# TEETER — mechanics record
 
-Tapで全棒の傾きを反転し、落下球の目標位置を外端へ誘導する。床回収は点か棒数の増減を与え、追加棒の配置失敗も点になる。球が下へ出た時に棒が空なら終了する。
+Tap reverses the tilt of all rods, guiding the target position of falling balls to the outer edges. Floor collection gives points or increases / decreases the number of rods, and failing to place an added rod also gives points. The game ends if there are no rods when a ball leaves at the bottom.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-9efb7c12-standard.json](web-9efb7c12-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-9efb7c12-standard.json](web-9efb7c12-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

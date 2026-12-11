@@ -1,17 +1,17 @@
 ---
-title: "Prooffall Cascade — メカニクス記録"
+title: "Prooffall Cascade — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/ai-builds-games-humans-refine"]
 status: draft
 ---
 
-# Prooffall Cascade — メカニクス記録
+# Prooffall Cascade — mechanics record
 
-保存commitのGDScriptの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。3種類のglyphが積まれた10列の上を歩き、足元のglyphとそれにつながる同じ種類をまとめて消す（3個目から点が入り、多いほど2乗で増える）。下からは定期的に段がせり上がり、自分で起こすこともできる。列が満杯のまま期限を越えるか、足場を失って落ちると失敗。9999点で勝利。 保存commit d4771b9のdocs/games配下のGDScriptを読解した。描画/音/HUD/metrics、Godot engine内部、web build（配信物）との同一性・実行・戦略は未確認。
+The main rules of the GDScript at the stored commit are connected with types; all 15 items second-read / required items confirmed. Walk on top of 10 columns stacked with 3 kinds of glyphs, erasing the glyph at your feet together with the connected glyphs of the same kind (points from the 3rd, increasing with the square the more there are). Tiers rise from below periodically, and you can also raise them yourself. Going past the deadline with a column full, or losing your footing and falling, is failure. 9999 points wins. Read the GDScript under docs/games at the stored commit d4771b9. Drawing / sound / HUD / metrics, Godot engine internals, identity with the web build (the published build), running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-9b17e12c-standard.json](web-9b17e12c-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-9b17e12c-standard.json](web-9b17e12c-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

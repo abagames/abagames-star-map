@@ -1,19 +1,19 @@
 ---
-title: "MISSILE COMES BACK TO ME — メカニクス記録"
+title: "MISSILE COMES BACK TO ME — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/mcbtm/"]
 status: draft
 ---
 
-# MISSILE COMES BACK TO ME — メカニクス記録
+# MISSILE COMES BACK TO ME — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。攻撃手段はなく、enemyの誘導missileを引き付けてenemyへ当て返す。missileは自分を追った時間だけ点を蓄え、一定距離飛ぶまでは同instanceが無害。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. There is no means of attack; draw the enemies' homing missiles and send them back into the enemies. A missile accumulates points for the time it chased you, and the same instance is harmless until it has flown a set distance. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-10fda343-standard.json](flash-10fda343-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-10fda343-standard.json](flash-10fda343-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "IN AND OUT — メカニクス記録"
+title: "IN AND OUT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/iao/main.js", "https://abagames.sakura.ne.jp/html5/iao/mgl.js"]
 status: draft
 ---
 
-# IN AND OUT — メカニクス記録
+# IN AND OUT — mechanics record
 
-公式保存main.js/mgl.jsのhash束から主要ルールを部分接続し、全15 slotを第二読した。状態・空間・時間・難易度の分類接続と同時接触順に不足を残す。実行は未実施。
+The main rules from the hashed bundle of the officially stored main.js/mgl.js are partly connected, and all 15 slots second-read. Gaps remain in the classification connections of state, space, time and difficulty and the order of simultaneous contact. Not run.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-2d352e24-standard.json](web-2d352e24-standard.json) | draft | 17セクションの部分記録、分類/未接続項目を維持。 補完で必要項目確認：同時処理の順を確認し、ballの脈動（位相・振幅・速さ）と判定の大きさをstateに追加、脈動への時間合わせsynchronization、bonus価値chain、境界bounded、ballの速さと脈動の難度を追記。 |
+| [web-2d352e24-standard.json](web-2d352e24-standard.json) | draft | A partial record in 17 sections, keeping classification / unconnected items. Required items confirmed by completion: confirmed the order of simultaneous processing, added the ball's pulsing (phase, amplitude, speed) and the size of the hit check to state, and added timing to the pulse as synchronization, the bonus value as chain, the boundary bounded, and the difficulty of the ball's speed and pulsing. |

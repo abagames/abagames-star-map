@@ -1,17 +1,17 @@
 ---
-title: "CATAPULT — メカニクス記録"
+title: "CATAPULT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# CATAPULT — メカニクス記録
+# CATAPULT — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-b1bc7390-standard.json](web-b1bc7390-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：乗っているbarと通過済みをmode、bar上の位置をposition、重力を語彙0.3のforceに分類し、barが通過の加点の的を失う変化を記録。外れたbarへの参照が残る範囲をコードの式から記録。 |
+| [web-b1bc7390-standard.json](web-b1bc7390-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the bar being ridden and having passed as mode, the position on the bar as position, and gravity as force of vocabulary 0.3, and recorded the change of a bar losing the target of the passing score. Recorded from the code's expressions the extent to which references to a detached bar remain. |

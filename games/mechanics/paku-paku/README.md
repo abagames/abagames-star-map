@@ -1,19 +1,19 @@
 ---
-title: "PAKU PAKU — メカニクス記録"
+title: "PAKU PAKU — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games/tree/5f2086b6d8bab3a544d5b4e244c29da451e0389c", "https://abagames.sakura.ne.jp/windows/tf0_21.zip", "https://github.com/abagames/rrootage/tree/1a4e316f0791b16492597f502426352bcacd1f89"]
 status: draft
 ---
 
-# PAKU PAKU — メカニクス記録
+# PAKU PAKU — mechanics record
 
-[記録規則](../README.md)に従うvariant別JSON。[試行結果・要約](../../../docs/history/mechanics-pilot.md)で比較と調査限界を確認できる。各JSONのcoverageとsurvey_scopeを併読する。
+Per-variant JSON following [the record rules](../README.md). Comparisons and the limits of the survey can be seen in [the pilot results and summary](../../../docs/history/mechanics-pilot.md). Read each JSON's coverage and survey_scope alongside.
 
-採用主要15slotを原資料第二読し、必要項目を確認した。main.jsの規則に誤りは見つからず、未調査だったcrisp-game-lib 1.1.1側の入力合成（keyboardとpointerの押下）、score初期化（0）、difficulty式（ticks/3600+1、自機・ghostの速さとpower時間に掛かる）を埋めた。根拠はJSONのc-second-core-20261020とr2-*。keyboard/pointerの個々の対応、乱数分布、実行・戦略は未確認。
+Second-read the adopted main 15 slots against the original sources and confirmed the required items. No errors were found in the rules of main.js, and the previously unsurveyed parts on the crisp-game-lib 1.1.1 side were filled in: input combination (keyboard and pointer presses), score initialisation (0), and the difficulty formula (ticks/3600+1, applied to the speeds of the ship and ghosts and the power time). Evidence is c-second-core-20261020 and r2-* in the JSON. Individual keyboard/pointer correspondences, random distributions, running and strategy are unconfirmed.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-5f2086b-standard.json](web-5f2086b-standard.json) | draft | 対象版・mode、17項目、claimと根拠、調査範囲を保持。全15slot第二読/必要項目確認。 |
+| [web-5f2086b-standard.json](web-5f2086b-standard.json) | draft | Keeps the target version and mode, 17 items, claims and evidence, and the survey scope. All 15 slots second-read / required items confirmed. |

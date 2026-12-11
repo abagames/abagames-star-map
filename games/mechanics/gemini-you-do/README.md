@@ -1,19 +1,19 @@
 ---
-title: "GEMINI YOU DO — メカニクス記録"
+title: "GEMINI YOU DO — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/gyd/main.js"]
 status: draft
 ---
 
-# GEMINI YOU DO — メカニクス記録
+# GEMINI YOU DO — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。分類/依存処理補完と全15 slot第二読・実行は未完了。
+The main rules from the hashed version of the stored main.js are partly connected with types. Completing classifications / dependent processing and the second read of all 15 slots and running are not complete.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-d2e9de4f-standard.json](web-d2e9de4f-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：誘導弾の種類をconfiguration、境界をboundedに分類。全group同priority（生成順Ship→Dot→Gz→Blt→Shot）の同時処理を記録。 |
+| [web-d2e9de4f-standard.json](web-d2e9de4f-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the kind of homing bullet as configuration and the boundary as bounded. Recorded simultaneous processing of all groups at the same priority (spawn order Ship→Dot→Gz→Blt→Shot). |

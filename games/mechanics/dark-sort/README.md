@@ -1,23 +1,23 @@
 ---
-title: "DARK SORT — メカニクス記録"
+title: "DARK SORT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# DARK SORT — メカニクス記録
+# DARK SORT — mechanics record
 
-自動往復するgateを保持でlight、非保持でdarkにし、同じ明暗の落下orbを回収する。一致回収でcomboを先に増やして加点、不一致接触で終了し、取り逃しはcombo0で継続する。
+A gate moving back and forth automatically becomes light while held and dark while not held, collecting falling orbs of the same brightness. A matching collection first increases the combo and then scores; a mismatched contact ends the game, and a miss resets the combo to 0 and continues.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-f51c267e-standard.json](web-f51c267e-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-f51c267e-standard.json](web-f51c267e-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |
 
-視界半径55に対し接触領域はdy23..28/abs(dx)<14なので全て視界内。判定branchが視界条件を参照しないことは、視界外接触が実際に成立することを意味しない。採用engineはrevised entryの@latestを取得時に解決/保存した1.5.0 bytes。公開当時latest/実プレイは未確認。
+Against a view radius of 55, the contact area is dy 23..28 / abs(dx)<14, so all of it is within view. That the check branch does not refer to the view condition does not mean that contact outside the view actually happens. The adopted engine is the 1.5.0 bytes resolved / stored at fetch time from @latest of the revised entry. The latest at the time of publication and actual play are unconfirmed.

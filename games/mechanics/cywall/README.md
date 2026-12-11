@@ -1,25 +1,25 @@
 ---
-title: "CYWALL — メカニクス記録"
+title: "CYWALL — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# CYWALL — メカニクス記録
+# CYWALL — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。同commit entry/linked1.0.2 engineのcacheを照合し全15項目第二読済み。11確認・4不足。主要分類/重要typed効果と限定実frame結果不足を保持。
+The main rules from the hashed version of the stored main.js are partly connected with types. Checked against the cache of the entry at the same commit / linked 1.0.2 engine, and all 15 items second-read. 11 confirmed, 4 with gaps. Gaps in main classifications / important typed effects and limited real-frame results are kept.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-866e7dfc-standard.json](web-866e7dfc-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：circleのnext参照を語彙0.3のlinked_to、いるcircleをposition、回転角をorientationに分類。中心の危険の役の付け外しと、end()の後も続く参照の移動を記録。 |
+| [web-866e7dfc-standard.json](web-866e7dfc-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the circle's next reference as linked_to of vocabulary 0.3, the circle you are on as position, and the rotation angle as orientation. Recorded attaching and removing the role of the central danger, and the movement of references continuing after end(). |
 
-全15項目第二読。circle.nextは移動先個体を保持するが既存relationship語彙へ未対応。選択による中心安全/危険の役分類、主要状態と終了後処理のtyped接続を不足として保持。
+All 15 items second-read. circle.next holds the destination object but does not map to the existing relationship vocabulary. Kept as gaps: the role classification of central safety / danger by selection, and the typed connection of main states and post-termination processing.
 
-保存原資料の再読で不足だった項目を補完し、全15項目が必要項目確認になった（内容は表の要約と記録JSONのr3-*根拠）。上の段落にある不足の記述はそれ以前の状態である。
+Rereading the stored original sources filled in the items that had gaps, and all 15 items became required items confirmed (the content is in the table's summary and the r3-* evidence in the record JSON). The descriptions of gaps in the paragraph above are the earlier state.

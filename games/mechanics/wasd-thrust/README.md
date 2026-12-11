@@ -1,21 +1,21 @@
 ---
-title: "WASD THRUST — メカニクス記録"
+title: "WASD THRUST — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=cUIn"]
 status: draft
 ---
 
-# WASD THRUST — メカニクス記録
+# WASD THRUST — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。十字形の機体の四方にW/A/S/Dのbarがあり、keyを押すとそのbarが噴射して反対側へ進む。噴射のたびbarがずれて機体が回り出す。画面は下へ流れ続け、登った距離で加点、bonusは取り続けるほど高い。spikeに触れるか下端へ流されると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。共通処理は実行時に読み込むmgl0_1.swfにあり、API名の合うMGL GitHub revision 337f22fで読んだ（SWFは未保存、版の一致は未確認）。投稿当時のSWFとの同一性・実行・戦略は未確認。R.getはw/0x7fffffff（wはInt）で乱数の値域は未検証。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. A cross-shaped craft has W/A/S/D bars on its four sides, and pressing a key fires that bar's jet, moving towards the opposite side. Each jet shifts the bars and starts the craft spinning. The screen keeps flowing down; the distance climbed scores, and bonuses are worth more the more you keep taking. Touching a spike or being swept to the bottom ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). The shared processing is in mgl0_1.swf loaded at run time, and it was read in MGL GitHub revision 337f22f, whose API names match (the SWF is not stored, and the version match is unconfirmed). Identity with the SWF at the time of posting, running and strategy are unconfirmed. R.get is w/0x7fffffff (w is an Int), and the range of the random numbers is unverified.
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-fe27cea6-standard.json](flash-fe27cea6-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-fe27cea6-standard.json](flash-fe27cea6-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,19 +1,19 @@
 ---
-title: "REV GRAV — メカニクス記録"
+title: "REV GRAV — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.kongregate.com/games/abagames/rev-grav"]
 status: draft
 ---
 
-# REV GRAV — メカニクス記録
+# REV GRAV — mechanics record
 
-公式配信SWFの逆コンパイルASの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。自動で右へ進む。jumpは着地までに2回、重力の反転は1回使え、床と天井を行き来して針・球・穴をよけながらgoldを全部集めると次のstageへ進む。stageは番号から生成され、生成時に自動の試走が通った所の障害が取り除かれ、その軌跡にgoldが置かれる。得点はなく、到達stageが保存される。 原ソースではなく、保存した公式配信SWFの逆コンパイルASを読解した。逆コンパイラが受け手を_temp_/§§と出力した式の対象は(unverified)。MGL内部（描画/音/粒子、A.scsの範囲引数の意味）、実行、戦略は未確認。
+The main rules of the AS decompiled from the officially published SWF are connected with types; all 15 items second-read / required items confirmed. You advance right automatically. Jumps can be used twice before landing and gravity reversal once; going back and forth between floor and ceiling while avoiding needles, balls and holes, collecting all the gold advances to the next stage. Stages are generated from their numbers; at generation, obstacles where an automatic trial run passed are removed, and gold is placed along its trajectory. There is no score; the stage reached is saved. Read the AS decompiled from the stored officially published SWF, not the original source. The targets of expressions where the decompiler output the receiver as _temp_/§§ are (unverified). MGL internals (drawing / sound / particles, the meaning of the range arguments of A.scs), running and strategy are unconfirmed.
 
-著者判断：逆コンパイルで受け手や局所変数の計算を確定できない箇所は、元のソースや実行で確かめず、(unverified)を付けたまま確定とする（エージェントが示した3案のうち「1. 今のまま残す」を著者が選んだ：「1. で進めよ」）。ラベルは外していない。
+The author's decision: places where decompilation cannot settle the receiver or the computation of local variables are settled with (unverified) attached, without checking against the original source or running (the author chose "1. Leave as it is" of the 3 options the agent showed: "Go ahead with 1."). The labels are not removed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [swf-84025757-standard.json](swf-84025757-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [swf-84025757-standard.json](swf-84025757-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

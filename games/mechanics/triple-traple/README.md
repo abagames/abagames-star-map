@@ -1,19 +1,19 @@
 ---
-title: "TRIPLE TRAPLE — メカニクス記録"
+title: "TRIPLE TRAPLE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/tt/main.js"]
 status: draft
 ---
 
-# TRIPLE TRAPLE — メカニクス記録
+# TRIPLE TRAPLE — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。分類/依存処理補完と全15 slot第二読・実行は未完了。
+The main rules from the hashed version of the stored main.js are partly connected with types. Completing classifications / dependent processing and the second read of all 15 slots and running are not complete.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-b709d83b-standard.json](web-b709d83b-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：色をconfiguration、特殊cubeの周期をtime、cube数上限の失敗をobjective_failureに分類。同時接触の処理（isRemoving guard）を記録。 |
+| [web-b709d83b-standard.json](web-b709d83b-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified colour as configuration, the cycle of special cubes as time, and failure by the cube count limit as objective_failure. Recorded the handling of simultaneous contact (isRemoving guard). |

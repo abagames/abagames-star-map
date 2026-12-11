@@ -1,23 +1,23 @@
 ---
-title: "PARALLAXIA — メカニクス記録"
+title: "PARALLAXIA — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# PARALLAXIA — メカニクス記録
+# PARALLAXIA — mechanics record
 
-カタログへ追加した、agentic-gamedev-gamesの縦スクロール弾幕シューティングPARALLAXIA（2026）。固定commit `f30b52a`のsrc/simの主要ファイルと、src/main.jsの入力からstepSimへの接続を対象にした。主要ルールを語彙0.3へ接続し、必要15項目を原資料との第二読で確認済み。READMEはPARSEC47（2003）の現代的リメイクと述べるが、ルールの異なる別作品として記録し、[PARSEC47](../parsec47/README.md)の記録と併合しない。3つのモード（CLOSE・CHAIN・GRAZE）は同じvariantの設定として扱った。
+PARALLAXIA, a vertical-scrolling barrage shooter from agentic-gamedev-games added to the catalog (2026). Targets the main files of src/sim at the fixed commit `f30b52a` and the connection from input to stepSim in src/main.js. The main rules are connected to vocabulary 0.3, and the required 15 items are confirmed by a second read against the original sources. The README calls it a modern remake of PARSEC47 (2003), but it is recorded as a separate work with different rules and is not merged with the record of [PARSEC47](../parsec47/README.md). The 3 modes (CLOSE, CHAIN, GRAZE) are treated as settings of the same variant.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-de55229d-standard.json](web-de55229d-standard.json) | draft | 移動・幅のあるショット（画面上4発まで）・押し続けるロック（最大4）と離した時のhoming laser。敵弾は24frame敵に乗る種の後に危険になり、運び手は分かれる。モードごとの倍率（CLOSEは距離、CHAINは編隊の全滅の連続、GRAZEはかすり、1〜16倍）、ボスの翼と本体、点だけの地上物、無限のSECTORと巡ごとのrank。 |
+| [web-de55229d-standard.json](web-de55229d-standard.json) | draft | Movement, wide shots (up to 4 on screen), lock by keeping pressed (up to 4) and the homing laser on release. Enemy bullets become dangerous after seeds riding on enemies for 24 frames, and the carriers split off. Per-mode multipliers (CLOSE by distance, CHAIN by consecutive wipe-outs of formations, GRAZE by grazing, 1–16×), the boss's wings and body, ground objects worth only points, endless SECTORs and per-loop rank. |
 
-飛行パターン22種・中型8種・大型7種の各軌道、弾幕の基本形と分裂の全種、乱数分布、実行・実プレイ・戦略は後段。
+The trajectories of the 22 flight patterns, 8 middle-sized and 7 large enemies, all basic barrage forms and splits, random distributions, running, actual play and strategy are left for later.
 
-## 前例への分類の統一
+## Aligning classifications with precedent
 
-著者の問い（「Parsec47のリメイクとして作ったのだが、距離はそれほど近くない？」）で調べたところ、この記録の分類が既存の弾幕シューティングの記録とずれていた。著者の判断（「提案で進めよ」）で、矢印/d-padの入力を`discrete_direction`、敵弾を`projectile`と`hazard`、ショットとlaserを`projectile`と`weapon`、laserを放つ行動を（PARSEC47のLOCKと同じ）`release`に直した。ルールの読みは変えていない。AtlasでPARSEC47（LOCK）との距離は0.647から0.599になり、最近傍になった。残る差は、アイテムの廃止、ショットとロックの統合、モード別の倍率、地上物、横にずれる画面、無限のSECTORなど、リメイクで変えたルールによる。
+Investigating the author's question ("I made it as a remake of Parsec47; isn't the distance not that close?"), the classifications of this record were found to differ from the existing barrage shooter records. By the author's decision ("Go ahead with the proposal"), arrow / d-pad input was corrected to `discrete_direction`, enemy bullets to `projectile` and `hazard`, shots and the laser to `projectile` and `weapon`, and the action of firing the laser to `release` (the same as PARSEC47's LOCK). The reading of the rules was not changed. In the Atlas, the distance to PARSEC47 (LOCK) went from 0.647 to 0.599, becoming the nearest neighbour. The remaining differences come from the rules changed in the remake, such as removing items, merging shots and lock, per-mode multipliers, ground objects, the screen shifting sideways, and endless SECTORs.

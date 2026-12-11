@@ -1,17 +1,17 @@
 ---
-title: "FRIENDLY FIRE — メカニクス記録"
+title: "FRIENDLY FIRE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=hjPh"]
 status: draft
 ---
 
-# FRIENDLY FIRE — メカニクス記録
+# FRIENDLY FIRE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。自機に攻撃手段はない。矢印形のenemyは自機を追いながら前方へ撃ってくる。そのshotが別のenemyに当たると、当たったenemyは丸くなって止まる（10点）。丸いenemyにshotが当たると押されるだけ（1点）。shotに当たると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. The ship has no means of attack. Arrow-shaped enemies chase the ship while firing forward. When their shot hits another enemy, that enemy curls up and stops (10 points). A shot hitting a curled enemy only pushes it (1 point). Being hit by a shot ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-de71fea0-standard.json](flash-de71fea0-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-de71fea0-standard.json](flash-de71fea0-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,21 +1,21 @@
 ---
-title: "SUM TEN — メカニクス記録"
+title: "SUM TEN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# SUM TEN — メカニクス記録
+# SUM TEN — mechanics record
 
-自動交替する右・上候補に合わせて押し、通過セルの数を合計する。10の倍数でgroupを確定し得点、未確定のまま10項になると失敗する。強制grid移動への遅れも終了原因。セル値は消費せず、通過flagを残し後続の穴生成に使う。
+Press in time with the automatically alternating right and up candidates, summing the numbers of the cells passed. A multiple of 10 settles a group and scores, and reaching 10 terms unsettled is failure. Falling behind the forced grid movement also causes termination. Cell values are not consumed; a passed flag is left and used for later hole generation.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-9a9c3528-standard.json](web-9a9c3528-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-9a9c3528-standard.json](web-9a9c3528-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

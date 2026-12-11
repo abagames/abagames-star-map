@@ -1,17 +1,17 @@
 ---
-title: "A7Xpg — メカニクス記録"
+title: "A7Xpg — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/windows/a7xpg0_11.zip"]
 status: draft
 ---
 
-# A7Xpg — メカニクス記録
+# A7Xpg — mechanics record
 
-公式0.11 sourceの主要ルールを型付き接続。release補充boost、高速gold回収、無敵接触と同Enemy再配置、接触history、30stage反復を区別する。全15項目原資料第二読/必要項目確認を完了。初回前方pulseの解釈を撤回し後方へ補修。稀な多重接触・実行・戦略は未確認。
+The main rules of the official 0.11 source are connected with types. Distinguishes the boost refilled on release, fast gold collection, invincible contact and repositioning of the same Enemy, contact history, and the 30-stage repetition. Completed the second read of all 15 items against the original sources / required items confirmed. Withdrew the reading of a forward pulse at the first time and repaired it to backward. Rare multiple contacts, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [windows-0-11-128c0485-standard.json](windows-0-11-128c0485-standard.json) | draft | 0.11標準主要15項目、全15項目第二読済み。 |
+| [windows-0-11-128c0485-standard.json](windows-0-11-128c0485-standard.json) | draft | The standard 0.11 main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

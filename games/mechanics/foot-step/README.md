@@ -1,19 +1,19 @@
 ---
-title: "FOOT STEP — メカニクス記録"
+title: "FOOT STEP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=m5kM"]
 status: draft
 ---
 
-# FOOT STEP — メカニクス記録
+# FOOT STEP — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。blockの床が上へ流れ、乗ったままだと上端で終わる。上から大きな足がhumanを追って踏み下ろし、blockを踏み抜いて穴を作る（消したblockごとに1,2,3…点）。穴へ降りて上端を逃れるが、足に踏まれても、最下段の刺へ落ちても終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. A floor of blocks flows upward, and staying on it ends the game at the top. A large foot from above chases the human and stamps down, punching through blocks to make holes (1, 2, 3… points per block erased). Dropping into the holes escapes the top, but being stamped by the foot or falling onto the spikes at the bottom also ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-45b270f7-standard.json](flash-45b270f7-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-45b270f7-standard.json](flash-45b270f7-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

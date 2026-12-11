@@ -1,19 +1,19 @@
 ---
-title: "GEOCENT — メカニクス記録"
+title: "GEOCENT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# GEOCENT — メカニクス記録
+# GEOCENT — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-beb39e6a-standard.json](web-beb39e6a-standard.json) | draft | 17セクションの主要ルール部分記録。 著者判断の語彙0.3で荷の過去位置追従を語彙0.3の関係followsに分類（他の不足は残る）。 補完で必要項目確認：極座標の角度をorientation・距離をposition、角速度をspeed、過去位置と荷の添字を語彙0.3のsequenceに分類。地球中心の相対表示、routeの初期化、配達の優先を記録。 |
+| [web-beb39e6a-standard.json](web-beb39e6a-standard.json) | draft | A partial record of the main rules in 17 sections. With vocabulary 0.3 decided by the author, the cargo following past positions is classified as the relation follows of vocabulary 0.3 (other gaps remain). Required items confirmed by completion: classified the polar angle as orientation, the distance as position, the angular speed as speed, and the past positions and cargo indices as sequence of vocabulary 0.3. Recorded the display relative to the Earth's centre, the initialisation of routes, and the priority of delivery. |
 
-保存原資料の再読で不足だった項目を補完し、全15項目が必要項目確認になった（内容は表の要約と記録JSONのr3-*根拠）。上の段落にある不足の記述はそれ以前の状態である。
+Rereading the stored original sources filled in the items that had gaps, and all 15 items became required items confirmed (the content is in the table's summary and the r3-* evidence in the record JSON). The descriptions of gaps in the paragraph above are the earlier state.

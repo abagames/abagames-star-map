@@ -1,21 +1,21 @@
 ---
-title: "SIN CAR — メカニクス記録"
+title: "SIN CAR — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.kongregate.com/games/abagames/sin-car"]
 status: draft
 ---
 
-# SIN CAR — メカニクス記録
+# SIN CAR — mechanics record
 
-公式配信SWFの逆コンパイルASの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。車は自動で左右へ正弦に振れ続け、mouseの上下でその振れの速さだけを変えられる。左右から交互に張り出す壁を、振れの位相を合わせてすり抜ける。進むだけで点が入り、bonusは続けて取るほど点が上がる。壁に当たると終了。 原ソースではなく、保存した公式配信SWFの逆コンパイルASを読解した。逆コンパイラが受け手を_temp_/§§と出力した式や欠落した局所変数の対象は(unverified)。共通層（Operationの記録/replay、Rand、描画/音/粒子）、実行、戦略は未確認。
+The main rules of the AS decompiled from the officially published SWF are connected with types; all 15 items second-read / required items confirmed. The car keeps swinging left and right in a sine automatically, and the mouse's up-down position changes only the speed of that swing. Slip through walls jutting out alternately from left and right by matching the phase of the swing. Points come just by advancing, and bonuses score more the more you take in a row. Hitting a wall ends the game. Read the AS decompiled from the stored officially published SWF, not the original source. The targets of expressions where the decompiler output the receiver as _temp_/§§ and of missing local variables are (unverified). The shared layer (Operation's recording / replay, Rand, drawing / sound / particles), running and strategy are unconfirmed.
 
-著者判断：逆コンパイルで受け手や局所変数の計算を確定できない箇所は、元のソースや実行で確かめず、(unverified)を付けたまま確定とする（エージェントが示した3案のうち「1. 今のまま残す」を著者が選んだ：「1. で進めよ」）。ラベルは外していない。
+The author's decision: places where decompilation cannot settle the receiver or the computation of local variables are settled with (unverified) attached, without checking against the original source or running (the author chose "1. Leave as it is" of the 3 options the agent showed: "Go ahead with 1."). The labels are not removed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [swf-0c487627-standard.json](swf-0c487627-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [swf-0c487627-standard.json](swf-0c487627-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

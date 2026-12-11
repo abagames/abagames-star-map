@@ -1,19 +1,19 @@
 ---
-title: "SUB JUMP — メカニクス記録"
+title: "SUB JUMP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# SUB JUMP — メカニクス記録
+# SUB JUMP — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。13確認・2不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 13 confirmed, 2 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-2a48281c-standard.json](web-2a48281c-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：地形の段階をmode、距離と右端の点をposition、変化量とscroll量をspeedに分類。水面ちょうどの扱いと地形の作り直しを記録。 |
+| [web-2a48281c-standard.json](web-2a48281c-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the terrain stage as mode, the distance and the right-edge point as position, and the amount of change and scroll amount as speed. Recorded the handling of being exactly at the water surface and the remaking of terrain. |

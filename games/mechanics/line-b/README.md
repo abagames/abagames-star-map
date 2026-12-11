@@ -1,21 +1,21 @@
 ---
-title: "LINE B — メカニクス記録"
+title: "LINE B — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# LINE B — メカニクス記録
+# LINE B — mechanics record
 
-Tapで2端点へ中点方向の加速を与え、自動移動する線で拡大goldを回収する。得点は拡大後半径から計算し、回収はgoldの境界接触終了に優先する。
+Tap gives the 2 endpoints acceleration towards the midpoint, and the automatically moving line collects enlarged gold. The score is computed from the radius after enlargement, and collection takes priority over termination by boundary contact with the gold.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-56f7216e-standard.json](web-56f7216e-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-56f7216e-standard.json](web-56f7216e-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

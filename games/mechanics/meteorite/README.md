@@ -1,17 +1,17 @@
 ---
-title: "METEORITE — メカニクス記録"
+title: "METEORITE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/zaurus/meteo.html"]
 status: draft
 ---
 
-# METEORITE — メカニクス記録
+# METEORITE — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。keyboardで隕石を撃ち落とす迎撃game（Zaurus M1-E1）。keyboardのkeyの並びがそのまま画面上の照準の位置に対応し（Qで左上）、押したkeyの照準に入った隕石へlaserが飛んで壊す。隕石は上と画面の奥から迫り、lockしないまま地面に落ちるとLeftが1減って画面の隕石が全て砕ける。3回でgame over。隕石を出すほど速く密になる。 公式page配布のsource zip（meteorite0_21.zip）のC（gamemanager/meteo.c/meteo.hの該当部）と配布readmeを読解した。3D表示（GaModel）、key codeの表（keyPos）と画面の区画の個々の対応、Zaurus M1-E1実機での実行・戦略は未確認。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. An interception game shooting down meteorites with the keyboard (Zaurus M1-E1). The layout of the keyboard's keys corresponds directly to sight positions on screen (Q is top left), and a laser flies to and destroys the meteorite in the sight of the pressed key. Meteorites approach from above and from the depth of the screen, and one reaching the ground without being locked reduces Left by 1 and shatters all meteorites on screen. Game over after 3. The more meteorites appear, the faster and denser they get. Read the C (the relevant parts of gamemanager/meteo.c/meteo.h) in the source zip (meteorite0_21.zip) distributed on the official page and the distributed readme. The 3D display (GaModel), the individual correspondences between the key code table (keyPos) and screen sections, and running and strategy on real Zaurus M1-E1 hardware are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [zaurus-0-21-124fa52f-standard.json](zaurus-0-21-124fa52f-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [zaurus-0-21-124fa52f-standard.json](zaurus-0-21-124fa52f-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

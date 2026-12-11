@@ -1,17 +1,17 @@
 ---
-title: "SLALOM — メカニクス記録"
+title: "SLALOM — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# SLALOM — メカニクス記録
+# SLALOM — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-e2099c59-standard.json](web-e2099c59-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：次に回る壁への参照をtargets、向きをorientation、scroll量をspeed、最短距離をposition、目標の壁をconfigurationに分類。1 update内の順を記録。 |
+| [web-e2099c59-standard.json](web-e2099c59-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the reference to the next wall to go around as targets, direction as orientation, the scroll amount as speed, the shortest distance as position, and the target wall as configuration. Recorded the order within 1 update. |

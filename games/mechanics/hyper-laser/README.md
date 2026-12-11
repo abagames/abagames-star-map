@@ -1,27 +1,27 @@
 ---
-title: "HYPER LASER — メカニクス記録"
+title: "HYPER LASER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# HYPER LASER — メカニクス記録
+# HYPER LASER — mechanics record
 
-保持発射と非保持の移動盾を切り替え、反射laserと盾吸収倍率を扱う。
+Switch between firing while holding and a moving shield while not holding, handling reflected lasers and the shield absorption multiplier.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0faf1a18-standard.json](web-0faf1a18-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-0faf1a18-standard.json](web-0faf1a18-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-継続：HYPER LASER/MAKE MAZEの時間・score trigger/modifier・構造・進行・難度・終了各7slotを第二読。enemy盾local/hold clock保持、goldMinY前update値/row shift if一回、加点減点前後の倍率と非終了損失を補記。各残8slot/役分類・terrain残留は継続、228確認済み維持。全対象goal未達成。
+Continued: second-read 7 slots each of time, score trigger/modifier, structure, progression, difficulty and termination for HYPER LASER / MAKE MAZE. Added the enemy shield local / keeping the hold clock, the goldMinY value of the previous update / the row shift if once, and the multiplier before and after scoring / penalties and non-terminating losses. The remaining 8 slots of each / role classification and terrain residue continue; 228 confirmed is kept. The goal for all targets is not reached.
 
-game-local全15slot第二読/同player防護・発射とenemy盾obstacle役確認。 input adapter/engine内部・実行は未確認。
+All 15 game-local slots second-read / the same player's protection and firing and the enemy shield obstacle role confirmed. Input adapter / engine internals and running are unconfirmed.

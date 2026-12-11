@@ -1,17 +1,17 @@
 ---
-title: "POKER ASSORTMENT — メカニクス記録"
+title: "POKER ASSORTMENT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/pa/main.js"]
 status: draft
 ---
 
-# POKER ASSORTMENT — メカニクス記録
+# POKER ASSORTMENT — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。11 slotを第二読し、共通mgl.jsを追加取得した。全15 slotを第二読した。分類/同時処理不足と実行未実施を維持する。
+The main rules from the hashed version of the stored main.js are partly connected with types. Second-read 11 slots and additionally fetched the shared mgl.js. Second-read all 15 slots. Gaps in classifications / simultaneous processing and not having run it are kept.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0be740d6-standard.json](web-0be740d6-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：誤答でのrun終了と他札の消去を確認し、固定した行き先をtargets、役値・選択列configuration・高速落下mode（語彙0.2）、境界bounded、stage依存の難度increaseに分類。 |
+| [web-0be740d6-standard.json](web-0be740d6-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: confirmed run termination on a wrong answer and erasing the other cards, and classified fixed destinations as targets, role values, choice rows as configuration, fast falling as mode (vocabulary 0.2), the boundary as bounded, and stage-dependent difficulty as increase. |

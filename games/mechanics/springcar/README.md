@@ -1,17 +1,17 @@
 ---
-title: "springcar — メカニクス記録"
+title: "springcar — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/jsgame256", "https://github.com/abagames/jsgame256/blob/f75cdd083296d06810a994a3954648a55cae6d47/docs/springcar.html"]
 status: draft
 ---
 
-# springcar — メカニクス記録
+# springcar — mechanics record
 
-固定commitのTSと個別配信用HTMLを読んだ。[調査ノート](../stage1-survey-notes.json)の主要ルールを型付き効果・状態・得点イベントへ接続した。全15必要slotを原資料と第二読し、境界・timing・resetの終了scope等の不足を記録した。第二読の実施と必要項目の確認済みは区別し、Atlas profileは未成立。実プレイ・pixel rendererの実行は未調査。
+Read the TS at the fixed commit and the HTML for individual distribution. Connected the main rules of [the survey notes](../stage1-survey-notes.json) to typed effects, states and scoring events. Second-read all 15 required slots against the original sources and recorded gaps such as the end scope of boundaries, timing and reset. Carrying out the second read is kept apart from required items being confirmed; the Atlas profile is not established. Actual play and running the pixel renderer are not surveyed.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [springcar-web-f75cdd0-standard.json](springcar-web-f75cdd0-standard.json) | draft | 17セクションの部分記録。入力・主要行動・相互作用・得点/resetと根拠、分類保留・未接続項目。 補完で必要項目確認：境界（bounded/unbounded/wrap）、押す長さと跳ぶ窓のtiming、T=0のresetをrun継続の罰（boxpress/sinebombと同じ扱い）に分類。 |
+| [springcar-web-f75cdd0-standard.json](springcar-web-f75cdd0-standard.json) | draft | A partial record in 17 sections. Input, main actions, interactions, scoring/reset and evidence, with pending classifications and unconnected items. Required items confirmed by completion: classified the boundaries (bounded/unbounded/wrap), the timing of press length and the jump window, and the reset at T=0 as a penalty that continues the run (the same handling as boxpress/sinebomb). |

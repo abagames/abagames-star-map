@@ -1,17 +1,17 @@
 ---
-title: "LASER WINDER — メカニクス記録"
+title: "LASER WINDER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=pYeI"]
 status: draft
 ---
 
-# LASER WINDER — メカニクス記録
+# LASER WINDER — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。laserは撃った後もshipの動きに合わせて全体が上下左右へずれるため、曲げて溝の奥へ通せる。blockの塊のcoreを壊すと塊ごと壊れ、残っていたblock数+1が点になる（blockを1個ずつ壊しても無得点）。照射は10 frameで充電が要る。塊はloopして溜まり、触れると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。共通処理は実行時に読み込むmgl0_14.swfにあり、API名の合うMGL GitHub revision 08bb16cで読んだ（SWFは未保存、版の一致は未確認）。投稿当時のSWFとの同一性・実行・戦略は未確認。R.getはw/0x7fffffff（wはInt）で乱数の値域は未検証。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Even after firing, the whole laser shifts up, down, left and right with the ship's movement, so it can be bent to pass deep into grooves. Destroying the core of a cluster of blocks destroys the whole cluster, scoring the number of remaining blocks + 1 (breaking blocks one by one scores nothing). Firing needs 10 frames of charging. Clusters loop and pile up, and touching one ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). The shared processing is in mgl0_14.swf loaded at run time, and it was read in MGL GitHub revision 08bb16c, whose API names match (the SWF is not stored, and the version match is unconfirmed). Identity with the SWF at the time of posting, running and strategy are unconfirmed. R.get is w/0x7fffffff (w is an Int), and the range of the random numbers is unverified.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-38768d03-standard.json](flash-38768d03-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-38768d03-standard.json](flash-38768d03-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

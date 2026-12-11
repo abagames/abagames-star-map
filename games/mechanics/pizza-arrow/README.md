@@ -1,17 +1,17 @@
 ---
-title: "PIZZA ARROW — メカニクス記録"
+title: "PIZZA ARROW — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# PIZZA ARROW — メカニクス記録
+# PIZZA ARROW — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-e1380cc3-standard.json](web-e1380cc3-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：回転角をorientation、残りの範囲をbody_size、速さの倍率をspeedに分類し、pizzaの角度を消費して得点にする変換を加えた。yellow優先の判定と矢の在庫を記録。 （著者指示、Atlas試行2）：入力と自動の両方で発動していた`release`を、入力の`release`（automatic=false）と上限到達での自動射出の`release-at-limit`（automatic=true）へ分割した。 |
+| [web-e1380cc3-standard.json](web-e1380cc3-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the rotation angle as orientation, the remaining range as body_size and the speed multiplier as speed, and added the conversion consuming the pizza's angle into score. Recorded the check giving yellow priority and the stock of arrows. Repair (the author's instruction, Atlas trial 2): the `release` that fired both by input and automatically was split into the input `release` (automatic=false) and `release-at-limit` (automatic=true), automatic firing on reaching the limit. |

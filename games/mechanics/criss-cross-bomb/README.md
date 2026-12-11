@@ -1,17 +1,17 @@
 ---
-title: "CRISS CROSS BOMB — メカニクス記録"
+title: "CRISS CROSS BOMB — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/ccb/"]
 status: draft
 ---
 
-# CRISS CROSS BOMB — メカニクス記録
+# CRISS CROSS BOMB — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。単発shotでbombを起爆し、爆発がbombの向きに沿って伝播、向きの違うbombへ連鎖すると倍率が増える。爆発は同instanceのageで致死役が変わる。Main.hxのtitle文字列はCRISS CROSS BOMBS、catalog題はCRISS CROSS BOMB。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Detonate a bomb with a single shot; the explosion propagates along the bomb's direction, and chaining to bombs of different directions increases the multiplier. Explosions change their lethal role by the age of the same instance. The title string in Main.hx is CRISS CROSS BOMBS; the catalog title is CRISS CROSS BOMB. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-fba65233-standard.json](flash-fba65233-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-fba65233-standard.json](flash-fba65233-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

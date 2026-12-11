@@ -1,17 +1,17 @@
 ---
-title: "CAR GATE — メカニクス記録"
+title: "CAR GATE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=lHQC"]
 status: draft
 ---
 
-# CAR GATE — メカニクス記録
+# CAR GATE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。車は常に前へ進み、止まれない。左右で曲がり、上で加速する（加速中は曲がりにくい）。2本の柱の間を通ると速さの2乗が点になり、gateは別の場所へ移る。柱に当たるか画面の外へ出ると終了。時間で加速が強くなる。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. The car always moves forward and cannot stop. Left and right turn, and up accelerates (turning is harder while accelerating). Passing between 2 pillars scores the square of the speed, and the gate moves elsewhere. Hitting a pillar or leaving the screen ends the game. Acceleration grows stronger over time. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-1fbb014a-standard.json](flash-1fbb014a-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-1fbb014a-standard.json](flash-1fbb014a-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

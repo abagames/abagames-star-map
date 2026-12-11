@@ -1,19 +1,19 @@
 ---
-title: "TOBITARO — メカニクス記録"
+title: "TOBITARO — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/tobitaro"]
 status: draft
 ---
 
-# TOBITARO — メカニクス記録
+# TOBITARO — mechanics record
 
-pressで自動横歩行を反転し、接地releaseでjumpする。連続item回収で加点量を増やし、score閾値で次の横hazardからlife itemを出す。被弾は予備lifeを消費し、予備なしなら落下後終了。初回releaseは消費する。
+Pressing reverses the automatic sideways walk, and releasing while grounded jumps. Consecutive item collection increases the score amount, and at a score threshold a life item comes out of the next sideways hazard. Being hit consumes a spare life, and without spares it ends after falling. The first release is consumed.
 
-固定bundleのゲームmoduleと採用util helpersの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the game module in the fixed bundle and the adopted util helpers are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0150ee4a-standard.json](web-0150ee4a-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-0150ee4a-standard.json](web-0150ee4a-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

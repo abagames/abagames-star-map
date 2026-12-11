@@ -1,17 +1,17 @@
 ---
-title: "COUNTER B — メカニクス記録"
+title: "COUNTER B — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# COUNTER B — メカニクス記録
+# COUNTER B — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。11確認・4不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 11 confirmed, 4 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-8394e971-standard.json](web-8394e971-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：counterが敵のbeamを止める参照を語彙0.3のlinked_to、半径をbody_size、捕まえた敵をconfiguration、基準のxをpositionに分類。敵のbeamが消されて危険を失う変化と描く順を記録。 |
+| [web-8394e971-standard.json](web-8394e971-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the reference by which a counter stops an enemy's beam as linked_to of vocabulary 0.3, the radius as body_size, captured enemies as configuration, and the reference x as position. Recorded the change of an enemy's beam losing its danger when erased, and the drawing order. |

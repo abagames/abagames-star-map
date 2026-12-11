@@ -1,19 +1,19 @@
 ---
-title: "Burger Stack — メカニクス記録"
+title: "Burger Stack — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/chat-craft-click"]
 status: draft
 ---
 
-# Burger Stack — メカニクス記録
+# Burger Stack — mechanics record
 
-横移動するingredientをTapで落とし、plateと積んだingredientへ載せる。中心精度と連続精度で着地得点を変え、recipeを完成すると時間待ちで次burgerへ進む。recipe bonusとperfect bonusは終了時に加点し、下退出又は積み重なりのcenter差超過で終了する。
+Drop an ingredient moving sideways with Tap onto the plate and the stacked ingredients. Landing scores vary with centring accuracy and consecutive accuracy, and completing a recipe moves on to the next burger after a wait. The recipe bonus and perfect bonus are added at the end, and the game ends on leaving at the bottom or when the centre offset of the stack is exceeded.
 
-固定main/固有entry/local helperの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / own entry / local helper are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-fce1eb18-standard.json](web-fce1eb18-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-fce1eb18-standard.json](web-fce1eb18-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

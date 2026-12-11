@@ -1,23 +1,23 @@
 ---
-title: "BOARDING — メカニクス記録"
+title: "BOARDING — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# BOARDING — メカニクス記録
+# BOARDING — mechanics record
 
-最初の解放で生成を有効にし、保持で乗客を送り、以後の解放でtypeを反転する。反射板を経た回数が正しいgateの得点と回復になり、誤gateは減点とgate上昇を招く。gateが上端へ来ると終了する。
+The first release enables spawning, holding sends passengers, and later releases flip the type. The number of times passing reflectors becomes the score and recovery at the correct gate; a wrong gate brings a penalty and the gates rising. The game ends when the gates reach the top.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-53df9bbb-standard.json](web-53df9bbb-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-53df9bbb-standard.json](web-53df9bbb-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

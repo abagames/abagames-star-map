@@ -1,17 +1,17 @@
 ---
-title: "MAGNETIC ACTION — メカニクス記録"
+title: "MAGNETIC ACTION — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/ma/"]
 status: draft
 ---
 
-# MAGNETIC ACTION — メカニクス記録
+# MAGNETIC ACTION — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。自分のいた位置へ収束してくるenemyの輪を、欠けた隙間から抜け続ける。7輪ごとにstageが進み、到達stageが保存されて次回の開始点になる。得点はない。 MGLは旧API形式に合うGitHub revision 141b3eeを参照（使用API名の存在で選択）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Keep slipping through the missing gaps of rings of enemies converging on where you were. The stage advances every 7 rings, and the stage reached is saved and becomes the next starting point. There is no scoring. MGL refers to GitHub revision 141b3ee, which fits the old API form (chosen by the existence of the API names used). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-9712987b-standard.json](flash-9712987b-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-9712987b-standard.json](flash-9712987b-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

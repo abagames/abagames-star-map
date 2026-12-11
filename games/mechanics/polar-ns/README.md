@@ -1,23 +1,23 @@
 ---
-title: "POLAR NS — メカニクス記録"
+title: "POLAR NS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/pns/"]
 status: draft
 ---
 
-# POLAR NS — メカニクス記録
+# POLAR NS — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。clickで置くN極と生成S極がS極playerへ及ぼす引力/斥力、自動落下と上下反発、spike接触終了、scroll距離加点とbonus連続取得値を区別。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Distinguishes the attraction / repulsion that N poles placed by click and generated S poles exert on the S-pole player, automatic falling and up-down repulsion, termination on spike contact, scroll distance scoring, and the value of consecutive bonus pick-ups. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-bb7ef7d7-standard.json](flash-bb7ef7d7-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-bb7ef7d7-standard.json](flash-bb7ef7d7-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,23 +1,23 @@
 ---
-title: "GHOST HOP — メカニクス記録"
+title: "GHOST HOP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# GHOST HOP — メカニクス記録
+# GHOST HOP — mechanics record
 
-Tapで5つの動く着地点を順に跳ぶ。跳躍中だけ弾接触で終了し、着地で旧倍率分を加点して倍率が倍増する。倍率は待機中も減衰する。
+Jump in turn across 5 moving landing spots with Tap. Only during a jump does contact with a bullet end the game; landing adds the old multiplier's worth and doubles the multiplier. The multiplier also decays while waiting.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-a0912063-standard.json](web-a0912063-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-a0912063-standard.json](web-a0912063-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

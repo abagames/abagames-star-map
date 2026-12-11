@@ -1,19 +1,19 @@
 ---
-title: "NUMBER BALL — メカニクス記録"
+title: "NUMBER BALL — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# NUMBER BALL — メカニクス記録
+# NUMBER BALL — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。同commit entry/linked1.0.2 engine cacheを照合し全15項目第二読済み。11確認・4不足。主要分類/重要typed効果と限定実frame結果不足を保持。
+The main rules from the hashed version of the stored main.js are partly connected with types. Checked against the cache of the entry at the same commit / linked 1.0.2 engine, and all 15 items second-read. 11 confirmed, 4 with gaps. Gaps in main classifications / important typed effects and limited real-frame results are kept.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-fff931cf-standard.json](web-fff931cf-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：数字をconfiguration、段階をmodeに分類し、shootをplayerの行動とした。段階は相互作用の条件で役の変化は無いとした。照合の順、removeの通し番号による詰めの遅れ、押し合いの二重適用を記録。 |
+| [web-fff931cf-standard.json](web-fff931cf-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the numbers as configuration and the stage as mode, and made shoot a player action. Judged the stage a condition of interactions with no role change. Recorded the order of matching, the delay in closing up due to remove's sequence numbers, and the double application of pushing. |
 
-全15項目第二読。ball非消費/floor消費→score・倍率を接続。倍率double/halfとscrollboost、floor判定がball更新に先行する順序を補完。manual/auto射出、ball phase役と状態分類、packing/impulse効果接続を残す。
+All 15 items second-read. Connected non-consuming balls / floor consumption → score and multiplier. Completed the multiplier double/half and scroll boost, and the order where the floor check precedes the ball update. Manual/auto launching, ball phase roles and state classification, and connecting packing/impulse effects remain.

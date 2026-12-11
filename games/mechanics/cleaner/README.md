@@ -1,21 +1,21 @@
 ---
-title: "CLEANER — メカニクス記録"
+title: "CLEANER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# CLEANER — メカニクス記録
+# CLEANER — mechanics record
 
-固定main主要15項目を型付き接続。同commit entry/linked1.4.0照合と必要15項目の第二読済み。詳細量/全生成/稀な例外は後段。
+The main 15 items of the fixed main are connected with types. Checked against the entry at the same commit / linked 1.4.0, and the required 15 items second-read. Detailed amounts / all spawning / rare exceptions are left for later.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-c964d139-standard.json](web-c964d139-standard.json) | draft | 掃除具関係/ほこり消費/倍率得点/穴接触。 |
+| [web-c964d139-standard.json](web-c964d139-standard.json) | draft | Cleaning tool relations / dust consumption / multiplier scoring / hole contact. |

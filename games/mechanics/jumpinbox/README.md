@@ -1,23 +1,23 @@
 ---
-title: "JUMPINBOX — メカニクス記録"
+title: "JUMPINBOX — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-12-games"]
 status: draft
 ---
 
-# JUMPINBOX — メカニクス記録
+# JUMPINBOX — mechanics record
 
-壁で止まった時の往復照準に合わせて跳び、残した軌跡で金を回収する。軌跡は赤い危険対象も回収できる。取り逃した金は同じ個体のまま赤くなって戻り、軌跡なしの自機接触で終了する。跳ぶたび倍率は半分になる。
+Jump in line with the back-and-forth aiming when stopped at a wall, collecting gold with the trail left behind. The trail can also collect red dangerous objects. Missed gold comes back red as the same object, and contact with the ship without a trail ends the game. Each jump halves the multiplier.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-abde03cb-standard.json](web-abde03cb-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-abde03cb-standard.json](web-abde03cb-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

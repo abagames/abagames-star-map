@@ -1,23 +1,23 @@
 ---
-title: "STOMPSHELTER — メカニクス記録"
+title: "STOMPSHELTER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# STOMPSHELTER — メカニクス記録
+# STOMPSHELTER — mechanics record
 
-Tapで二段jump、Holdで横driftを増やして上昇する。足場は着地や落下物で損傷し、敵stompでbounceとcombo点を得る。
+Double jump with Tap, and Hold increases sideways drift while rising. Footholds are damaged by landings and falling objects, and stomping enemies gives bounces and combo points.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-次の敵までの距離の難度変化のdirectionを、原資料に合わせてdecreaseへ直した。
+The direction of the difficulty change of the distance to the next enemy was corrected to decrease, following the original sources.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-43d762a3-standard.json](web-43d762a3-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-43d762a3-standard.json](web-43d762a3-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

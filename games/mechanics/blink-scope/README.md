@@ -1,19 +1,19 @@
 ---
-title: "BLINK SCOPE — メカニクス記録"
+title: "BLINK SCOPE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# BLINK SCOPE — メカニクス記録
+# BLINK SCOPE — mechanics record
 
-固定保存coreと通常entry/mainの標準CFGを対象とする。主要ルールを語彙0.2へ接続。必要15項目の採用Pointer/claimを原資料の第二読とentry/bundle照合で確認済み。詳細量・乱数分布・例外実行は後段。
+Targets the fixed stored core and the standard CFG of the normal entry/main. The main rules are connected to vocabulary 0.2. The adopted Pointers/claims of the required 15 items were confirmed by a second read of the original sources and checks against the entry/bundle. Detailed amounts, random distributions and exception running are left for later.
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-34e3e507-standard.json](web-34e3e507-standard.json) | draft | 標準blink/射撃・情報残像/遅延連鎖・life/sector/run進行と根拠。 |
+| [web-34e3e507-standard.json](web-34e3e507-standard.json) | draft | Standard blink / shooting, afterimages of information / delayed chains, life / sector / run progression and evidence. |

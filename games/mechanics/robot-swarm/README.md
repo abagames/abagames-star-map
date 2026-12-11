@@ -1,37 +1,37 @@
 ---
-title: "ROBOT SWARM — メカニクス記録"
+title: "ROBOT SWARM — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: []
 status: draft
 ---
 
-# ROBOT SWARM — メカニクス記録
+# ROBOT SWARM — mechanics record
 
-プチコン3号（ニンテンドー3DS）の作品（catalogの配置年2014は推定）。著者によれば資料は残っていない。この記録は著者による直接の言明だけを根拠にしており、実装と実行は確認していない。
+A work for Petit Computer 3 (SmileBASIC, Nintendo 3DS) (the catalog's placement year 2014 is inferred). According to the author, no materials remain. This record is based only on the author's direct statements; implementation and running have not been confirmed.
 
-### 著者による直接の言明
+### The author's direct statement
 
-最初の説明：
+The first description:
 
-> ROBOT SWARMは 固定画面で画面上部から迫るロボット群を 画面下端中央にいるプレイヤーが攻撃して倒す。アナログスティックを下に引いて放物線を描いて飛ぶ武器の着弾点を調整し、放すと発射、着弾点で爆発する
+> In ROBOT SWARM, on a fixed screen, the player at the bottom centre of the screen attacks and defeats a swarm of robots approaching from the top. Pull the analogue stick down to adjust the landing point of a weapon that flies in a parabola; releasing fires it, and it explodes at the landing point
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-続けてエージェントが7つの問い（1 照準と発射：引く量で距離が決まるか・左右も決まるか、一度に1発か連続か　2 爆発：範囲内のロボットは全て倒れるか・複数を倒すと倍率やbonusがあるか、爆発がplayerに当たるか　3 ロボット：まっすぐ下へ迫るかplayerへ寄るか、撃ってくるか、倒しにくいロボットがいるか　4 下端（またはplayer）に届くとどうなるか、ほかの終わり方　5 1体あたりの点は一定か　6 面に分かれるか・進むと増える・速くなる等の変化・出方はランダムか　7 減る資源・拾うもの・画面に残るもの）を示し、著者が番号ごとに答えた：
+Next the agent posed 7 questions (1 aiming and firing: whether the pull amount decides distance, whether left-right is also decided, one shot at a time or continuous; 2 explosions: whether all robots in range fall, whether defeating several gives a multiplier or bonus, whether the explosion hits the player; 3 robots: whether they come straight down or towards the player, whether they shoot, whether there are robots hard to defeat; 4 what happens when they reach the bottom (or the player), other endings; 5 whether points per robot are constant; 6 whether it is divided into stages, changes as it goes such as increasing or speeding up, whether appearances are random; 7 resources that decrease, things to pick up, things that remain on screen), and the author answered by number:
 
-> 1. 距離も左右も決まる。連続 2. 全て倒れ、ボーナス。ない。 3. 下へ寄ってくる。撃ってこない。ない。 4. 下端に届くとゲームオーバー 5. 一定 6. ランダムで単に増える 7. ない
+> 1. Both distance and left-right are decided. Continuous 2. All fall, bonus. No. 3. They come down. They don't shoot. No. 4. Game over when they reach the bottom 5. Constant 6. Random, they simply increase 7. None
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-答えの読み方（解釈）：2の「ボーナス」は、1回の爆発で複数を倒したときのbonusがある、という問いへの答えと読んだ。「ない」は爆発がplayerに当たることは無い、と読んだ。3の「下へ寄ってくる」は、playerへ寄るのではなく下へ迫る、と読んだ。6は、面に分かれず、ロボットの出方はランダムで、数が増えるだけ（速くなる等の変化は無い）と読んだ。
+How the answers are read (interpretation): the "bonus" in 2 was read as the answer that there is a bonus when one explosion defeats several. "No" was read as the explosion never hitting the player. "They come down" in 3 was read as approaching downward rather than towards the player. 6 was read as not divided into stages, with robots appearing randomly and only increasing in number (no changes such as speeding up).
 
-bonusの量と条件、ロボットが増えるきっかけ（時間か撃破数か）、倒されたロボットが爆発して他を巻き込むか、爆発の大きさ、武器が飛ぶ時間、ロボットの動き方の細部は言明で確定していない。
+The amount and conditions of the bonus, what makes robots increase (time or number of kills), whether defeated robots explode and catch others, the size of explosions, the flight time of the weapon, and the details of how robots move are not settled by the statements.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [petitcom3-robot-author-20261022-standard.json](petitcom3-robot-author-20261022-standard.json) | draft | 主要15項目、必要項目確認。著者の言明だけを根拠にした記録（根拠はa-*）。実装・実行は未確認。 |
+| [petitcom3-robot-author-20261022-standard.json](petitcom3-robot-author-20261022-standard.json) | draft | Main 15 items, required items confirmed. A record based only on the author's statements (evidence a-*). Implementation and running are unconfirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

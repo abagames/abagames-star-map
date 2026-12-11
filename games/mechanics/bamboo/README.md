@@ -1,17 +1,17 @@
 ---
-title: "BAMBOO — メカニクス記録"
+title: "BAMBOO — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# BAMBOO — メカニクス記録
+# BAMBOO — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。同commit entry/linked1.0.2 engineを接続して全15項目を第二読した。12確認・3不足。主要分類/重要typed効果と限定実frame確認は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. Connected the entry at the same commit / linked 1.0.2 engine and second-read all 15 items. 12 confirmed, 3 with gaps. Confirming main classifications / important typed effects and limited real frames remains.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ddbb9d05-standard.json](web-ddbb9d05-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：押している間の通り抜けをmodeに分類。竹が高さで的→障害物に変わる役の変化と、縮んだ竹の無得点除去・成長の鈍りを記録。 |
+| [web-ddbb9d05-standard.json](web-ddbb9d05-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified passing through while pressed as mode. Recorded the role change of bamboo from target to obstacle by height, the scoreless removal of shrunk bamboo, and the slowing of growth. |

@@ -1,17 +1,17 @@
 ---
-title: "R RING — メカニクス記録"
+title: "R RING — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# R RING — メカニクス記録
+# R RING — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-aad748df-standard.json](web-aad748df-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：optionの追従を語彙0.3のfollows、位置の列をsequence、optionの数をdifficulty、得点済みをmodeに分類。3回の描画の順とend()後の加点、historyの添字が先を指さないことを記録。 |
+| [web-aad748df-standard.json](web-aad748df-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the options' following as follows of vocabulary 0.3, the row of positions as sequence, the number of options as difficulty, and already scored as mode. Recorded the order of the 3 drawings, scoring after end(), and that history indices do not point ahead. |

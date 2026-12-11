@@ -1,17 +1,17 @@
 ---
-title: "Inf-regex-q — メカニクス記録"
+title: "Inf-regex-q — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/inf-regex-q"]
 status: draft
 ---
 
-# Inf-regex-q — メカニクス記録
+# Inf-regex-q — mechanics record
 
-保存commitのsrc/index.tsの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。乱数で作られた正規表現の問題が10問出る。「一致させる文字列」全てに一致し「一致させない文字列」のどれにも一致しない式を、元の式の長さ以内で書く。30秒経つとPassで別の問題に替えられる。点数はなく、10問を解き終えるまでの時間が結果。 保存sourceの読解による。配信物との同一性・外部library内部・実行・戦略は未確認。
+The main rules of src/index.ts at the stored commit are connected with types; all 15 items second-read / required items confirmed. 10 problems of randomly made regular expressions are given. Write an expression, within the length of the original, that matches all "strings to match" and none of the "strings not to match". After 30 seconds, Pass swaps in another problem. There are no points; the result is the time taken to solve the 10 problems. Based on reading the stored source. Identity with the published build, external library internals, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-2636d5a0-standard.json](web-2636d5a0-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-2636d5a0-standard.json](web-2636d5a0-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,19 +1,19 @@
 ---
-title: "TWO LANE — メカニクス記録"
+title: "TWO LANE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# TWO LANE — メカニクス記録
+# TWO LANE — mechanics record
 
-Tapで左右laneを切り替え、保持で加速する。coinは速度の二乗に基づく点へ倍率を掛け、回収後に倍率を増す。脱線は即終了せず倍率resetと減速を起こし、速度が閾値を下回ると終了する。
+Tap switches between the left and right lanes, and holding accelerates. Coins give points based on the square of speed times the multiplier, and the multiplier increases after collection. Derailing does not end the game at once but resets the multiplier and slows down; the game ends when speed falls below the threshold.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-d3386e01-standard.json](web-d3386e01-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-d3386e01-standard.json](web-d3386e01-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

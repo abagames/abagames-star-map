@@ -1,17 +1,17 @@
 ---
-title: "MIRROR FLOOR — メカニクス記録"
+title: "MIRROR FLOOR — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# MIRROR FLOOR — メカニクス記録
+# MIRROR FLOOR — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-03708aa5-standard.json](web-03708aa5-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：鏡像の結び付きを語彙0.3のlinked_to、側をorientation、段階をmode、scroll量をspeedに分類。coinがplayerと鏡像の両方に反応すること、古いmyでの移動が起きないことを記録。 |
+| [web-03708aa5-standard.json](web-03708aa5-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the tie of the mirror image as linked_to of vocabulary 0.3, the side as orientation, the stage as mode, and the scroll amount as speed. Recorded that coins react to both the player and the mirror image, and that movement with the old my does not occur. |

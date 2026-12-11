@@ -1,19 +1,19 @@
 ---
-title: "Labyracer — メカニクス記録"
+title: "Labyracer — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/vibe-game-coding-testbed"]
 status: draft
 ---
 
-# Labyracer — メカニクス記録
+# Labyracer — mechanics record
 
-保存commit f71794977cd6cd4afb203c9528c0084452dd0ca5の通常browser主要ルールを型付き接続。煙残留stun/特殊旗/半maze再生成とsweep/燃料/残機/難度を区別。採用主要全15項目原資料第二読/必要項目確認済み。煙残留消費/同id値copy/初期化持越し差/maze型表現を補修。全seed/稀同update/engine内部/配信版一致/実行/戦略は未確認。
+The main rules of the normal browser version at the stored commit f71794977cd6cd4afb203c9528c0084452dd0ca5 are connected with types. Distinguishes stun from residual smoke / special flags / half-maze regeneration and sweep / fuel / lives / difficulty. All adopted main 15 items second-read against the original sources / required items confirmed. Repaired consumption of residual smoke / value copies of the same id / differences carried over from initialisation / the type expression of the maze. All seeds / rare same-update cases / engine internals / match with the published version / running / strategy are unconfirmed.
 
-敵が危険でなくなる行を、気絶・凍結（遊びの仕組み）と出現後120 tickの猶予に分けた（原資料で確認）。著者の判断で、出現の猶予はAtlasの比較から外す。
+Rows where enemies stop being dangerous were split into stun and freezing (play mechanisms) and the 120-tick grace after spawning (confirmed in the original sources). By the author's decision, the spawn grace is removed from Atlas comparison.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-25a5538b-standard.json](web-25a5538b-standard.json) | draft | 通常browser主要15項目、全15項目第二読済み。 |
+| [web-25a5538b-standard.json](web-25a5538b-standard.json) | draft | Normal browser main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

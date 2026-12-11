@@ -1,19 +1,19 @@
 ---
-title: "REBIRTH — メカニクス記録"
+title: "REBIRTH — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# REBIRTH — メカニクス記録
+# REBIRTH — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。同commit entry/linked1.0.2 engineのcacheを照合し全15項目第二読済み。13確認・2不足。主要分類/重要typed効果と限定実frame結果不足を保持。
+The main rules from the hashed version of the stored main.js are partly connected with types. Checked against the cache of the entry at the same commit / linked 1.0.2 engine, and all 15 items second-read. 13 confirmed, 2 with gaps. Gaps in main classifications / important typed effects and limited real-frame results are kept.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-66b1ca28-standard.json](web-66b1ca28-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-66b1ca28-standard.json](web-66b1ca28-standard.json) | draft | A partial record of the main rules in 17 sections. |
 
-全15項目第二読。diamond消費→score/倍率、track impactの非終了損失を補完。world/phase分類とmiss後の重要typed効果接続は不足。
+All 15 items second-read. Completed diamond consumption → score / multiplier and the non-terminating loss on track impact. Gaps remain in the world/phase classifications and connecting the important typed effects after a miss.

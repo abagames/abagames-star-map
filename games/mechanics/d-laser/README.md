@@ -1,17 +1,17 @@
 ---
-title: "D LASER — メカニクス記録"
+title: "D LASER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# D LASER — メカニクス記録
+# D LASER — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。11確認・4不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 11 confirmed, 4 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-e082315e-standard.json](web-e082315e-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：溜まりをcharge、速さをspeed、止められたかをmode、目標と基準をpositionに分類。shieldが到着して語彙0.3のshieldになる役の変化を記録し、止められたlaserに継続関係は無いとした。 |
+| [web-e082315e-standard.json](web-e082315e-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the build-up as charge, speed as speed, whether stopped as mode, and the goal and reference as position. Recorded the role change of a shield arriving and becoming a shield of vocabulary 0.3, and judged that a stopped laser has no ongoing relation. |

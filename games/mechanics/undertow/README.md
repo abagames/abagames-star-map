@@ -1,21 +1,21 @@
 ---
-title: "UNDERTOW — メカニクス記録"
+title: "UNDERTOW — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# UNDERTOW — メカニクス記録
+# UNDERTOW — mechanics record
 
-潜水艦でsurvivorを拾い、帰港又はferryへ渡して救出する。敵collectorを沈めると積載を新たな水中個体として取り戻せる。8wave campaign。
+Pick up survivors with a submarine and rescue them by returning to port or handing them to the ferry. Sinking an enemy collector lets you recover its load as new underwater objects. An 8-wave campaign.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読。14項目確認、同esub接触機能の役分類は保留。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read. 14 items confirmed, and the role classification of the same esub's contact function is pending. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-26f87d93-standard.json](web-26f87d93-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 著者判断の語彙0.3でesubのstalking中だけ船体接触がobstacleからhazardへ変わる役の変化を記録し、必要項目確認。 |
+| [web-26f87d93-standard.json](web-26f87d93-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. With vocabulary 0.3 decided by the author, recorded the role change of hull contact changing from obstacle to hazard only while the esub is stalking, and required items are confirmed. |

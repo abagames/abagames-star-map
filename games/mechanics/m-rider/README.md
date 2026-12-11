@@ -1,17 +1,17 @@
 ---
-title: "M RIDER — メカニクス記録"
+title: "M RIDER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# M RIDER — メカニクス記録
+# M RIDER — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。13確認・2不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 13 confirmed, 2 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3bf6cbbb-standard.json](web-3bf6cbbb-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：乗っているmissileをmode、連鎖の時計の元をtime、scroll量をspeedに分類。乗り換え・降り方・連鎖の渡し方と、古いmissile参照が1 updateでendに至ることを記録。 |
+| [web-3bf6cbbb-standard.json](web-3bf6cbbb-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the missile being ridden as mode, the source of the chain clock as time, and the scroll amount as speed. Recorded switching, getting off and passing on chains, and that an old missile reference reaches end within 1 update. |

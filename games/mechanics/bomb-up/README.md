@@ -1,21 +1,21 @@
 ---
-title: "BOMB UP — メカニクス記録"
+title: "BOMB UP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# BOMB UP — メカニクス記録
+# BOMB UP — mechanics record
 
-押下で爆弾を投げ、次の押下で爆発させて反動で移動する。爆発の輪に触れた岩を得点へ変換し、岩と自機が同時に接触しても爆発消去が優先する。爆発は画面位置に残り、次の爆発で上書きされる。
+Pressing throws a bomb, and the next press detonates it, moving by the recoil. Rocks touched by the explosion ring are converted to score, and even if a rock and the ship touch at the same time, erasing by explosion takes priority. The explosion stays at its screen position and is overwritten by the next explosion.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-377a7493-standard.json](web-377a7493-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-377a7493-standard.json](web-377a7493-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

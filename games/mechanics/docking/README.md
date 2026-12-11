@@ -1,19 +1,19 @@
 ---
-title: "DOCKING — メカニクス記録"
+title: "DOCKING — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/simple-game-actor"]
 status: draft
 ---
 
-# DOCKING — メカニクス記録
+# DOCKING — mechanics record
 
-保存commitのsrc/samples/docking/index.tsの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。pointerへ引かれて動くshipを、風に流されながら下で待つ一回り大きいshipの中央へ重ねてdockさせる。成功すると残りfuel×大きさが点になり、今度はその大きいshipを操作して次へdockする。中央からずれて触れる、fuelが尽きる、範囲外へ出ると終了。 保存sourceの読解による。配信物との同一性・外部library内部・実行・戦略は未確認。
+The main rules of src/samples/docking/index.ts at the stored commit are connected with types; all 15 items second-read / required items confirmed. Dock a ship pulled towards the pointer, while drifting in the wind, by laying it over the centre of a slightly larger ship waiting below. Success scores the remaining fuel × size, and you then control that larger ship to dock with the next. Touching off-centre, running out of fuel or leaving the area ends the game. Based on reading the stored source. Identity with the published build, external library internals, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-7291c831-standard.json](web-7291c831-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-7291c831-standard.json](web-7291c831-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "PutiPati — メカニクス記録"
+title: "PutiPati — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/ww/putipati.html"]
 status: draft
 ---
 
-# PutiPati — メカニクス記録
+# PutiPati — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。ballをつぶすaction（WonderSwan Color、縦持ち）。Y/Xの方向keyで左右2本のbarを動かし（押し直すほど加速）、ballを2本で挟むか壁へ押し付けてつぶす。つぶすと大きさに応じた点が入り、同じ色を3つ続けると100点から倍々で最大1600点のbonus。つぶしたballのinkが画面を汚すので、A/Bのwiperで拭く。全ballをつぶすと残り時間のbonusで次の面、時間切れでgame over。全16面。 公式page配布のsource zip（putipati1_12.zip）のC（gamemng/ball/man/stagemng/frag/attrcmngの該当部）と配布readmeを読解した。16面の配置data（stagedta.h）の個々の内容、bar同士の衝突と壁の細部、描画、WonderSwan Color実機での実行・戦略は未確認。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. An action game of squashing balls (WonderSwan Color, held vertically). Move 2 bars on the left and right with the Y/X direction keys (pressing again accelerates), squashing balls by pinching them between the 2 bars or pressing them against walls. Squashing scores by size, and 3 of the same colour in a row gives a bonus doubling from 100 up to 1600 points. Ink from squashed balls dirties the screen, so wipe it with the A/B wiper. Squashing all balls moves to the next stage with a bonus for time left, and running out of time is game over. 16 stages in all. Read the C (the relevant parts of gamemng/ball/man/stagemng/frag/attrcmng) in the source zip (putipati1_12.zip) distributed on the official page and the distributed readme. The individual contents of the placement data of the 16 stages (stagedta.h), the details of collisions between bars and walls, drawing, and running and strategy on real WonderSwan Color hardware are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [wonderwitch-1-12-c13f2277-standard.json](wonderwitch-1-12-c13f2277-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [wonderwitch-1-12-c13f2277-standard.json](wonderwitch-1-12-c13f2277-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

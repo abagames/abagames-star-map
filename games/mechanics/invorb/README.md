@@ -1,19 +1,19 @@
 ---
-title: "INVORB — メカニクス記録"
+title: "INVORB — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/one-button-for-all"]
 status: draft
 ---
 
-# INVORB — メカニクス記録
+# INVORB — mechanics record
 
-Tapで周回する自機から接線shotを撃ち、保持で周回を速める。shotと敵は共通の重力moduleで曲がり、敵を中心から遠くで破壊するほど得点が高い。敵が全て消えると最大16体までwave数を増やし、自機と敵の接触で終了する。
+Fire tangential shots from the orbiting ship with Tap, and holding speeds up the orbit. Shots and enemies curve by a shared gravity module, and the farther from the centre an enemy is destroyed, the higher the score. When all enemies are gone, the wave count increases up to 16 enemies, and contact between the ship and an enemy ends the game.
 
-固定main/TS/local ob helpersの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / TS / local ob helpers are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-e7d95b7e-standard.json](web-e7d95b7e-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-e7d95b7e-standard.json](web-e7d95b7e-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

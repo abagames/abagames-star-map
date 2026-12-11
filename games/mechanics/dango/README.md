@@ -1,19 +1,19 @@
 ---
-title: "DANGO — メカニクス記録"
+title: "DANGO — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
 ---
 
-# DANGO — メカニクス記録
+# DANGO — mechanics record
 
-押下で串を伸ばし、上下に揺れる演算項を捕獲する。収縮で右へ運んだ項を式の先頭へ追加し、stroke終了時に評価して得点と串の補給へ変換する。待機串への接触と補給不足が終了原因。捕獲個体の付着と右退出による消費を分けた。
+Pressing extends a skewer to capture operation terms swaying up and down. Retracting adds the terms carried to the right to the front of the expression, which is evaluated at the end of the stroke and converted into score and skewer supply. Contact with the waiting skewer and running short of supply are the causes of termination. Separated the attachment of captured objects from consumption by leaving to the right.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-4fcc6584-standard.json](web-4fcc6584-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-4fcc6584-standard.json](web-4fcc6584-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

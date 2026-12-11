@@ -1,17 +1,17 @@
 ---
-title: "COMET SLASH — メカニクス記録"
+title: "COMET SLASH — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.github.io/crisp-game-lib-12-games/comet-slash/"]
 status: draft
 ---
 
-# COMET SLASH — メカニクス記録
+# COMET SLASH — mechanics record
 
-保存commitのmain.jsの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。彗星の頭は当たると死ぬが、尾は無害で切ると点になる。頭に近い所を切るほど多く切れて高得点。頭をかすめた直後に切ると追加点、1振りで複数の彗星を切ると倍になる。彗星は切らなくても去ればwaveが進む。16 waveで終わり。 保存commit 8c71950のdocs/comet-slash/main.jsを読解した。演出（hit stop/花火/popup/音）、attractの自動操作、name entryと順位表、crisp-game-lib内部、編隊の配置（makeWarn/queueFormation）の詳細、配信pageとの同一性・実行・戦略は未確認。
+The main rules of main.js at the stored commit are connected with types; all 15 items second-read / required items confirmed. A comet's head kills on contact, but its tail is harmless and scores when cut. The closer to the head you cut, the more you cut and the higher the score. Cutting just after grazing the head gives extra points, and cutting several comets in one swing doubles. Comets advance the wave when they leave even if not cut. It ends after 16 waves. Read docs/comet-slash/main.js at the stored commit 8c71950. Effects (hit stop / fireworks / popups / sound), attract-mode automatic play, name entry and the ranking table, crisp-game-lib internals, details of formation placement (makeWarn/queueFormation), identity with the published page, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-82fc0610-standard.json](web-82fc0610-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-82fc0610-standard.json](web-82fc0610-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "Noiz2 (Java) — メカニクス記録"
+title: "Noiz2 (Java) — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/java/noiz2.html"]
 status: draft
 ---
 
-# Noiz2 (Java) — メカニクス記録
+# Noiz2 (Java) — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。browserで遊べる弾幕shooter（Java）。mouseで自機を動かし、敵の正面に入るとhoming laserが自動でlockして壊す。壊した敵の周りの弾は緑の星に変わり、取り続けると1個の点が上がっていく（逃すと半分）。自機の軌跡が弾に当たると1機失う。1000 updateのsceneを10重ねて1 stage（5番目に中型、10番目にboss）。stage 1〜10とENDLESS。弾幕はBulletMLのfileで足せる。 公式page配布のsource zip（noiz2_0_21.zip）のJava（noiz2 packageのShip/BarrageManager/Bonus/HormingLaser/AttractManager/Noiz2と、bulletmlkxmlのBulletmlManager/BulletImplの該当部）と配布readmeを読解した。BulletMLの弾幕XML（zako/middle/boss）の個々の内容と解釈器、scene内の敵の出方の乱数、描画、Java環境での実行・戦略は未確認。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. A barrage shooter playable in the browser (Java). Move the ship with the mouse; entering in front of an enemy makes the homing laser lock on and destroy it automatically. Bullets around a destroyed enemy turn into green stars, and keeping taking them raises the points per star (missing halves it). The ship's trail being hit by a bullet loses a ship. 10 scenes of 1000 updates make 1 stage (a middle-sized enemy in the 5th, a boss in the 10th). Stages 1–10 and ENDLESS. Barrages can be added as BulletML files. Read the Java (the relevant parts of Ship/BarrageManager/Bonus/HormingLaser/AttractManager/Noiz2 in the noiz2 package and BulletmlManager/BulletImpl in bulletmlkxml) in the source zip (noiz2_0_21.zip) distributed on the official page and the distributed readme. The individual contents of the BulletML barrage XML (zako/middle/boss) and the interpreter, the randomness of how enemies appear within scenes, drawing, and running and strategy in a Java environment are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [java-0-21-15f2ba9a-standard.json](java-0-21-15f2ba9a-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [java-0-21-15f2ba9a-standard.json](java-0-21-15f2ba9a-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "SNAKY — メカニクス記録"
+title: "SNAKY — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# SNAKY — メカニクス記録
+# SNAKY — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。11確認・4不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 11 confirmed, 4 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-85230dfd-standard.json](web-85230dfd-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：前後のnodeの参照を語彙0.3のlinked_to、向きをorientation、角速度をspeed、節の数をbody_size、参照とitemの種類をconfigurationに分類。先端/胴は相互作用の条件で役の変化は無いとし、節が1つのとき外す処理がTypeErrorになることを記録（その後の挙動は未確認）。 |
+| [web-85230dfd-standard.json](web-85230dfd-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the references to the previous and next nodes as linked_to of vocabulary 0.3, direction as orientation, angular speed as speed, the number of segments as body_size, and the references and kinds of items as configuration. Judged tip / body a condition of interactions with no role change, and recorded that removing when there is one segment gives a TypeError (the behaviour after that is unconfirmed). |

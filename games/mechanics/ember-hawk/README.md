@@ -1,19 +1,19 @@
 ---
-title: "EMBER HAWK — メカニクス記録"
+title: "EMBER HAWK — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# EMBER HAWK — メカニクス記録
+# EMBER HAWK — mechanics record
 
-カタログへ追加した、agentic-gamedev-gamesのボクセル縦スクロールシューティングEMBER HAWK（2026、推定）。固定commit `48d3526`の`docs/ember-hawk/main.js`（rulesの主要関数）と`levels.js`（7面の値）を対象にした。主要ルールを語彙0.6へ接続し、必要15項目を原資料との第二読で確認済み。3つの船、通常の順とREVERSEは、同じルールの設定として1つのvariantに含めた。
+EMBER HAWK, a voxel vertical-scrolling shooter from agentic-gamedev-games added to the catalog (2026, inferred). Targets `docs/ember-hawk/main.js` (the main rules functions) and `levels.js` (the values of the 7 stages) at the fixed commit `48d3526`. The main rules are connected to vocabulary 0.6, and the required 15 items are confirmed by a second read against the original sources. The 3 ships, and the normal order and REVERSE, are included in one variant as settings of the same rules.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-de9a338c-standard.json](web-de9a338c-standard.json) | draft | 自機は動くだけで、5方向の扇を自動で撃つ。画面上のショットに上限があり、敵に近いほど早く次を撃てる。倒した点は画面に入ってから早いほど×4に近く、氷・油井・森で倒すと倍率がつく。弾か空の敵の体で1機失い、点は減らない。7面のrunで、各面の終わりのbossは部品を壊せて、45秒で去る。0機でCONTINUEすると点が0に戻る。 |
+| [web-de9a338c-standard.json](web-de9a338c-standard.json) | draft | The ship only moves, firing a 5-way fan automatically. Shots on screen have a limit, and the closer to enemies, the sooner the next fires. Points for a kill approach ×4 the sooner it is made after the enemy enters the screen, and kills over ice, oil wells and forests get multipliers. A bullet or the body of an air enemy loses a ship, and points do not decrease. In the 7-stage run, the boss at the end of each stage has destructible parts and leaves after 45 seconds. CONTINUE at 0 ships resets points to 0. |
 
-面ごとの敵・boss・仕掛けの個々、乱数分布、実行・実プレイ・戦略は後段。
+Individual enemies, bosses and devices of each stage, random distributions, running, actual play and strategy are left for later.

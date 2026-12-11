@@ -1,17 +1,17 @@
 ---
-title: "SIDE TO SIDE — メカニクス記録"
+title: "SIDE TO SIDE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/sts/main.js", "https://abagames.sakura.ne.jp/html5/sts/mgl.js"]
 status: draft
 ---
 
-# SIDE TO SIDE — メカニクス記録
+# SIDE TO SIDE — mechanics record
 
-公式掲載先の保存main.js/mgl.jsから主要入力・行動・相互作用・状態・得点・終了を型付き部分記録へ接続した。Git commitは不明でSHA-256により取得bytesを識別する。全15 slotを第二読し、主要因果を補修した。方向/角度等の主要state分類は不足を維持し、第1段階の必要項目確認済みへ昇格させない。実行は未実施。
+Main input, actions, interactions, states, scoring and termination from the stored main.js/mgl.js at the official listing were connected to a partial typed record. The Git commit is unknown, and the fetched bytes are identified by SHA-256. Second-read all 15 slots and repaired the main causality. Gaps in the main state classifications such as direction/angle are kept, and it is not promoted to required items confirmed of stage 1. Not run.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-2ac22526-standard.json](web-2ac22526-standard.json) | draft | 主要typed因果と原資料claim、分類/未接続の不足。 |
+| [web-2ac22526-standard.json](web-2ac22526-standard.json) | draft | Main typed causality and claims from the original sources, with gaps in classification / unconnected items. |

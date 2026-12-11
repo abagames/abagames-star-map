@@ -1,17 +1,17 @@
 ---
-title: "ufast — メカニクス記録"
+title: "ufast — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=8Ylg"]
 status: draft
 ---
 
-# ufast — メカニクス記録
+# ufast — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。弾幕を撃つ黄色いenemyにmouse追従の自機で触れて取る。早く取るほど、stageが進むほど高得点で、取ったenemyの弾は消える。表示と判定は内部より30 frame遅れており、indicatorが弾の今後の軌跡を先に見せる。全25 stage、解放済みのstageから開始できる。被弾で終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Touch and take the yellow enemy firing barrages with a ship that follows the mouse. The sooner you take it and the further the stage, the higher the score, and the taken enemy's bullets disappear. Display and hit checks lag 30 frames behind the internal state, and an indicator shows the bullets' future trajectories in advance. 25 stages in all, and you can start from an unlocked stage. Being hit ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-0ec956cb-standard.json](flash-0ec956cb-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-0ec956cb-standard.json](flash-0ec956cb-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

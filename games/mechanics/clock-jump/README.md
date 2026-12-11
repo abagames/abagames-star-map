@@ -1,19 +1,19 @@
 ---
-title: "CLOCK JUMP — メカニクス記録"
+title: "CLOCK JUMP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=xFyZ"]
 status: draft
 ---
 
-# CLOCK JUMP — メカニクス記録
+# CLOCK JUMP — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。床のない画面で、回り続ける時計の長針と短針だけが足場。針に触れると押し返され、上を押していると大きく跳ねる。生きている間毎frame1点、上の方のbonusで100点。下へ落ちると残り回数（開始時2）を失い、尽きると終了。針は時間で速くなる。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. On a screen with no floor, the only footholds are the long and short hands of an ever-turning clock. Touching a hand pushes you back, and pressing up makes a big bounce. 1 point every frame while alive, and 100 points for bonuses near the top. Falling to the bottom loses one of the remaining tries (2 at the start), and running out ends the game. The hands speed up over time. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-29f0a4e8-standard.json](flash-29f0a4e8-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-29f0a4e8-standard.json](flash-29f0a4e8-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

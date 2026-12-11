@@ -1,19 +1,19 @@
 ---
-title: "Torus Trooper — メカニクス記録"
+title: "Torus Trooper — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/windows/tt0_22.zip"]
 status: draft
 ---
 
-# Torus Trooper — メカニクス記録
+# Torus Trooper — mechanics record
 
-チャージ弾で敵や敵弾への命中倍率を増やし、得点とboss進行で残り時間を得る。前進速度とbrake、時間資源を扱う配布0.22の記録。
+Charged shots increase the hit multiplier on enemies and enemy bullets, and scoring and boss progression gain remaining time. A record of the distributed 0.22 handling forward speed and brake, and time as a resource.
 
-配布0.22主要D sourceの主要ルールを接続。共通15項目は原資料第二読・必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the main D source of the distributed 0.22 are connected. The common 15 items second-read against the original sources and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [windows-0-22-dd33f318-standard.json](windows-0-22-dd33f318-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [windows-0-22-dd33f318-standard.json](windows-0-22-dd33f318-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

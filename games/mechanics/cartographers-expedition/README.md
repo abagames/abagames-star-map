@@ -1,17 +1,17 @@
 ---
-title: "Cartographer's Expedition — メカニクス記録"
+title: "Cartographer's Expedition — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/solitaire-forge/tree/90ce1174b2ac488324dd569e1910b75923853cbf/src/games/cartographers-expedition"]
 status: draft
 ---
 
-# Cartographer's Expedition — メカニクス記録
+# Cartographer's Expedition — mechanics record
 
-保存commitのsourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。5×5に裏向きで並んだcardの四隅にAceが隠れている。表のcardを起点に、同じsuitか同じ数字の手札を使って隣の裏のcardを開いていく。10/J/Q/Kを起点にするには同じ数字の手札が要る。開くたびと交換のたびに山札が減り、山札が尽きると負け。4枚のAceを全て開けば勝ち。得点はない。 保存commit 90ce117のsolitaire-forgeのgame別directoryを読解した。画面側（main.ts）は入力と状態更新の箇所だけを読み、描画/演出/tutorial、ai.tsとsimulator.ts、共有のtypes/card view、配信物との同一性・実行・戦略は未確認。 setupGame（配札と中央cardの引き直し）は読んでおらず、配置の説明はREADMEによる。
+The main rules of the source at the stored commit are connected with types; all 15 items second-read / required items confirmed. Aces are hidden in the four corners of cards laid face down in a 5×5 grid. Starting from face-up cards, open adjacent face-down cards using hand cards of the same suit or the same number. Starting from 10/J/Q/K needs a hand card of the same number. Each opening and each exchange reduces the deck, and running out of the deck loses. Opening all 4 Aces wins. There is no scoring. Read the per-game directory of solitaire-forge at the stored commit 90ce117. Of the screen side (main.ts) only the parts for input and state updates were read; drawing / effects / tutorial, ai.ts and simulator.ts, the shared types / card view, identity with the published build, running and strategy are unconfirmed. setupGame (dealing and redrawing the central card) was not read, and the description of the layout comes from the README.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-b09a8762-standard.json](web-b09a8762-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-b09a8762-standard.json](web-b09a8762-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

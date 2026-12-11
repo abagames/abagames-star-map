@@ -1,19 +1,19 @@
 ---
-title: "EXPAND BOXES — メカニクス記録"
+title: "EXPAND BOXES — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=cimM"]
 status: draft
 ---
 
-# EXPAND BOXES — メカニクス記録
+# EXPAND BOXES — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。humanは操作できず落ちてくるだけ。流れてくる全てのboxの形を、横に広く平たくするか、縦に高く細くするか、2つの入力で同時に変えて足場にする。縦に伸ばすとboxの上のhumanが跳ね上がる。humanが左端へ押し出されるか下へ落ちると終了。毎frame1点。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. The human cannot be controlled and just falls. Change the shapes of all flowing boxes at once with 2 inputs, either wide and flat or tall and thin, to make footholds. Stretching vertically bounces the human on the box up. The game ends when the human is pushed off the left edge or falls to the bottom. 1 point every frame. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-27d72759-standard.json](flash-27d72759-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-27d72759-standard.json](flash-27d72759-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

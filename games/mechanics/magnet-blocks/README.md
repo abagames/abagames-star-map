@@ -1,23 +1,23 @@
 ---
-title: "MAGNET BLOCKS — メカニクス記録"
+title: "MAGNET BLOCKS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
 ---
 
-# MAGNET BLOCKS — メカニクス記録
+# MAGNET BLOCKS — mechanics record
 
-同極隣接を避けた直線磁石をdrag配置し、10stageの空白を埋める。
+Place straight magnets by dragging while avoiding adjacent like poles, filling the blanks of 10 stages.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-fb6b43ce-standard.json](web-fb6b43ce-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-fb6b43ce-standard.json](web-fb6b43ce-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-主要15項目を原資料第二読・必要項目確認済み。grid記号更新と新blocks record追加は配置configuration。除去はgrid占有のみ消す。同runtime個体の役変更は主要経路にない。加点trigger/modifierはgame-localに存在せず、経過時間を完了指標とする。 実行/戦略は未確認。
+The main 15 items second-read against the original sources and required items confirmed. Updating grid symbols and adding new blocks records are placement configuration. Removal only clears grid occupancy. Role changes of the same runtime object are not on the main path. There is no game-local scoring trigger/modifier, and elapsed time is the completion measure. Running / strategy are unconfirmed.

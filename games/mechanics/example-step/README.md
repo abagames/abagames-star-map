@@ -1,17 +1,17 @@
 ---
-title: "Example Step（架空） — メカニクス記録"
+title: "Example Step (fictional) — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: []
 status: draft
 ---
 
-# Example Step（架空） — メカニクス記録
+# Example Step (fictional) — mechanics record
 
-[記録規則](../README.md)に従うvariant別JSON。[試行結果・要約](../../../docs/history/mechanics-pilot.md)で比較と調査限界を確認できる。各JSONのcoverageとsurvey_scopeを併読する。
+Per-variant JSON following [the record rules](../README.md). Comparisons and the limits of the survey can be seen in [the pilot results and summary](../../../docs/history/mechanics-pilot.md). Read each JSON's coverage and survey_scope alongside.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [example-step-standard.json](example-step-standard.json) | draft | 形式確認用。実記録集計から除外。 |
+| [example-step-standard.json](example-step-standard.json) | draft | For checking the format. Excluded from the tallies of real records. |

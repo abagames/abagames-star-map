@@ -1,23 +1,23 @@
 ---
-title: "sort-war — メカニクス記録"
+title: "sort-war — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/sort-war"]
 status: draft
 ---
 
-# sort-war — メカニクス記録
+# sort-war — mechanics record
 
-固定commitの主要TypeScriptを型付き部分記録へ接続した。共通依存照合と全15項目第二読は未完了。
+The main TypeScript at the fixed commit is connected to a partial typed record. Checking against the shared dependencies and the second read of all 15 items are not complete.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-29b78fc5-standard.json](web-29b78fc5-standard.json) | draft | 主要入力・行動・相互作用・得点・進行・終了の部分記録。 補完で必要項目確認：共有の並びを語彙0.3のsequence、program文字列をconfiguration（文字列の型は語彙に無くnull）、実行中をmode、間隔と連続errorをtimeに分類。停止を3件（両側の完成と両error継続）に分け、同じ回の両側swapと整数でない添字の扱いを記録。 |
+| [web-29b78fc5-standard.json](web-29b78fc5-standard.json) | draft | A partial record of main input, actions, interactions, scoring, progression and termination. Required items confirmed by completion: classified the shared row as sequence of vocabulary 0.3, the program string as configuration (the vocabulary has no string type, so null), running as mode, and intervals and consecutive errors as time. Split stopping into 3 cases (completion on both sides and continued errors on both), and recorded swaps on both sides in the same round and the handling of non-integer indices. |
 
-code/screen/utilとinterpreter公開step/native bindingを照合済み。全15項目第二読と実結果確認は未完了。
+Checked code/screen/util and the interpreter's public step / native binding. The second read of all 15 items and confirming real results are not complete.
 
-全15項目第二読済み、10確認・5不足。入力/状態/空間/停止分類と同時swap/browser実結果は不足を保持する。
+All 15 items second-read, 10 confirmed, 5 with gaps. Gaps in input / state / space / stop classifications and simultaneous swaps / browser real results are kept.
 
-保存原資料の再読で不足だった項目を補完し、全15項目が必要項目確認になった（内容は表の要約と記録JSONのr3-*根拠）。上の段落にある不足の記述はそれ以前の状態である。
+Rereading the stored original sources filled in the items that had gaps, and all 15 items became required items confirmed (the content is in the table's summary and the r3-* evidence in the record JSON). The descriptions of gaps in the paragraph above are the earlier state.

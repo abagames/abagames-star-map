@@ -1,21 +1,21 @@
 ---
-title: "pwing — メカニクス記録"
+title: "pwing — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=zKJB"]
 status: draft
 ---
 
-# pwing — メカニクス記録
+# pwing — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mouseの左右で画面中の棒を一斉に傾け、落ちてくるballを跳ね返して下端の得点区画へ導く。赤い十字の区画にballが入ると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Tilt all the bars on screen at once with the mouse's left-right position, bouncing falling balls and guiding them to the scoring sections at the bottom. A ball entering a section with a red cross ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-df0d7102-standard.json](flash-df0d7102-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-df0d7102-standard.json](flash-df0d7102-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,19 +1,19 @@
 ---
-title: "TARUTOBI — メカニクス記録"
+title: "TARUTOBI — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# TARUTOBI — メカニクス記録
+# TARUTOBI — mechanics record
 
-横入力で加速し、地上のbarrelへ触れると横速度に応じて跳ぶ。跳躍中は同barrel群が危険な表示/接触へ変わる。barrelが旧自機xを越えると一度ずつ連続加点する。
+Sideways input accelerates, and touching a barrel on the ground jumps according to the sideways speed. During the jump, the same group of barrels changes into dangerous display / contact. When a barrel passes the ship's previous x, it scores consecutively once each.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-e0b31347-standard.json](web-e0b31347-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-e0b31347-standard.json](web-e0b31347-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

@@ -1,17 +1,17 @@
 ---
-title: "LaserShield — メカニクス記録"
+title: "LaserShield — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=db8G"]
 status: draft
 ---
 
-# LaserShield — メカニクス記録
+# LaserShield — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。button保持で張るshieldでlaserを受けると1本につき毎frame1点。shieldはenergyを消費し、離すと回復する。shieldなしでlaserに触れると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Receiving lasers with the shield raised by holding the button scores 1 point per laser every frame. The shield consumes energy, which recovers on release. Touching a laser without the shield ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-59ce7e78-standard.json](flash-59ce7e78-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-59ce7e78-standard.json](flash-59ce7e78-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

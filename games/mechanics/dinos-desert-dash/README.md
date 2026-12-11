@@ -1,19 +1,19 @@
 ---
-title: "DINO'S DESERT DASH — メカニクス記録"
+title: "DINO'S DESERT DASH — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-12-games"]
 status: draft
 ---
 
-# DINO'S DESERT DASH — メカニクス記録
+# DINO'S DESERT DASH — mechanics record
 
-保存mainと同commit entry/local image bundleの主要機能を語彙0.2へ接続。必要15項目の採用Pointer/claimを原資料第二読と同commit entry/local bundleで照合済み。厳密なPNG寸法・詳細量・全生成・例外実行は後段。
+The main functions of the stored main and the entry / local image bundle at the same commit are connected to vocabulary 0.2. The adopted Pointers/claims of the required 15 items were checked by a second read of the original sources and against the entry / local bundle at the same commit. Exact PNG dimensions, detailed amounts, all spawning and exception running are left for later.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-36162e3c-standard.json](web-36162e3c-standard.json) | draft | jump/gravity・cactus同個体飛散/役解除・非消費報酬/強化と終了。 |
+| [web-36162e3c-standard.json](web-36162e3c-standard.json) | draft | Jump / gravity, scattering of the same cactus object / role removal, non-consuming rewards / power-up and termination. |

@@ -1,19 +1,19 @@
 ---
-title: "SMILY ANGRY — メカニクス記録"
+title: "SMILY ANGRY — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# SMILY ANGRY — メカニクス記録
+# SMILY ANGRY — mechanics record
 
-固定mainのhash版と同commit entry/linked1.0.2 engineから主要ルールの共通15項目を第一読・型付き接続・第二読で確認した。語彙0.2を使用。詳細量・乱数分布・稀な例外は後段。ゲーム全体の網羅やdoneを主張しない。
+From the hashed version of the fixed main and the entry at the same commit / linked 1.0.2 engine, the common 15 items of the main rules were confirmed by a first read, typed connection and a second read. Uses vocabulary 0.2. Detailed amounts, random distributions and rare exceptions are left for later. Does not claim coverage of the whole game or done.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-eb4e36f5-standard.json](web-eb4e36f5-standard.json) | draft | 17セクションの主要ルールと根拠。共通15項目確認済み。 |
+| [web-eb4e36f5-standard.json](web-eb4e36f5-standard.json) | draft | The main rules in 17 sections and their evidence. The common 15 items are confirmed. |

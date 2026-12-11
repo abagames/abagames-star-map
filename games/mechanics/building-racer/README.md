@@ -1,21 +1,21 @@
 ---
-title: "Building Racer — メカニクス記録"
+title: "Building Racer — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu//i/index_pc.html"]
 status: draft
 ---
 
-# Building Racer — メカニクス記録
+# Building Racer — mechanics record
 
-公式page配布sourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。車の周りにbuildingが生え、育ち切った後も太り続ける。隣の区画へ進むと進行方向に新しい小さなbuildingが生えるので、止まらずに走り続けて隙間を抜ける。brakeを踏むと鋭く曲がれる。生きている時間が点になり、点が増えるほどbuildingは速く太る。ぶつかると終了。 公式page配布のsource zip（bld_src1_01.zip）のJavaを読解した。描画（C3D）、端末のkey割り当ての実機挙動、配信アプリ（jar）との同一性・実行・戦略は未確認。
+The main rules of the source distributed on the official page are connected with types; all 15 items second-read / required items confirmed. Buildings grow up around the car and keep getting wider after they finish growing. Moving into the next block grows new small buildings in the direction of travel, so keep driving without stopping and slip through the gaps. Braking turns sharply. Time alive is the score, and the higher the score, the faster buildings widen. Crashing ends the game. Read the Java in the source zip (bld_src1_01.zip) distributed on the official page. Drawing (C3D), the behaviour of the handset's key assignments on real hardware, identity with the distributed app (jar), running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [iappli-1-01-902c280a-standard.json](iappli-1-01-902c280a-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [iappli-1-01-902c280a-standard.json](iappli-1-01-902c280a-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

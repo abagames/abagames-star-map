@@ -1,19 +1,19 @@
 ---
-title: "Sensya — メカニクス記録"
+title: "Sensya — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/java/Sensya/Sensya.html"]
 status: draft
 ---
 
-# Sensya — メカニクス記録
+# Sensya — mechanics record
 
-公式pageのapplet class（CFRで逆コンパイル）と公式pageの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。button 1つの対戦。橋の両側から向かい合って進む戦車が、どちらも弾を1発しか持たない。clickで撃ち、引き付けすぎると自動で撃つ。弾は飛ぶほど横へずれ、相手の位置でずれが小さければ命中し、その時の距離の2乗に比例した点が入る（遠いほど高い）。外れると、また両方が近づく。5回戦の合計でCOMと勝敗を決める。PC-6001/8001のマイコンマンガ「走れ！Tiny」収録作のJava版。 公式pageのappletのclass（Sensya/SnMain/Tank/Sabot）をCFR 0.152で逆コンパイルしたJavaと公式pageを読解した。逆コンパイル結果は原ソースではなく、SnMain.moveにはCFRが構造化しきれなかったgotoが残る。描画用class、appletの実行・戦略は未確認。
+The main rules of the applet classes on the official page (decompiled with CFR) and the official page are connected with types; all 15 items second-read / required items confirmed. A one-button duel. Tanks advancing towards each other from both ends of a bridge each have only 1 shell. Click to fire, and if you let the opponent get too close it fires automatically. Shells drift sideways the farther they fly, and if the drift at the opponent's position is small it hits, scoring in proportion to the square of the distance at that time (farther is higher). On a miss, both approach again. The total of 5 rounds decides the winner against the COM. A Java version of a game included in the microcomputer manga "Hashire! Tiny" for the PC-6001/8001. Read the Java decompiled with CFR 0.152 from the applet classes on the official page (Sensya/SnMain/Tank/Sabot) and the official page. The decompiled result is not the original source, and gotos that CFR could not fully structure remain in SnMain.move. The drawing classes, running and strategy of the applet are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [java-cb9c459b-standard.json](java-cb9c459b-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [java-cb9c459b-standard.json](java-cb9c459b-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

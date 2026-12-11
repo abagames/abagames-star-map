@@ -1,19 +1,19 @@
 ---
-title: "MISSILE GUIDE — メカニクス記録"
+title: "MISSILE GUIDE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# MISSILE GUIDE — メカニクス記録
+# MISSILE GUIDE — mechanics record
 
-Holdで自機追従/収集/壁死亡を停止し燃料を消費。非保持でoutpostへ追従・収集し点/燃料回復、worldは常時下移動。
+Hold stops the ship's following / collecting / death on walls and consumes fuel. While not holding, it follows to outposts and collects, gaining points / recovering fuel; the world always moves down.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3ed419f3-standard.json](web-3ed419f3-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-3ed419f3-standard.json](web-3ed419f3-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

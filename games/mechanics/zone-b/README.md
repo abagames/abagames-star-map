@@ -1,17 +1,17 @@
 ---
-title: "ZONE B — メカニクス記録"
+title: "ZONE B — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# ZONE B — メカニクス記録
+# ZONE B — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3693d4f9-standard.json](web-3693d4f9-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：向きをorientation、見えるかをvisibility、面をlevel、次の円をpositionに分類。transparentの物は箱を登録しないこと（見えない敵も撃てる、見えない弾は自機に届く距離では必ず見える）を確かめ、役の変化は無いとした。 |
+| [web-3693d4f9-standard.json](web-3693d4f9-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified direction as orientation, whether visible as visibility, the stage as level, and the next circle as position. Confirmed that transparent things do not register boxes (invisible enemies can still be shot, and invisible bullets are always visible at distances where they reach the ship), and judged that there are no role changes. |

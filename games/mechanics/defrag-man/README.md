@@ -1,19 +1,19 @@
 ---
-title: "DEFRAG MAN — メカニクス記録"
+title: "DEFRAG MAN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=sFNv"]
 status: draft
 ---
 
-# DEFRAG MAN — メカニクス記録
+# DEFRAG MAN — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。上の列のdataを、下の目標列と同じ並びに直す。上でdataを拾って積み、下で積んだ順に並べて置く（置いた先のdataは手元へ入れ替わる）。左から揃っている範囲が長いほどscrollが速まり、scrollのたびその範囲のdata数が点になる。左端が揃っていないままscrollの時が来ると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Rearrange the data of the upper row into the same order as the goal row below. Pick up data above and stack it, then place it below in the stacked order (the data at the destination is swapped into your hand). The longer the matching range from the left, the faster the scroll, and each scroll scores the number of data in that range. The game ends when scroll time comes while the left end does not match. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-5beae861-standard.json](flash-5beae861-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-5beae861-standard.json](flash-5beae861-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

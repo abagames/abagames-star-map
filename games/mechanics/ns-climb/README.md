@@ -1,19 +1,19 @@
 ---
-title: "NS CLIMB — メカニクス記録"
+title: "NS CLIMB — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# NS CLIMB — メカニクス記録
+# NS CLIMB — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。11確認・4不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 11 confirmed, 4 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-21b9fbf3-standard.json](web-21b9fbf3-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：wall recordとmagnetの参照を語彙0.3のlinked_to、極をconfiguration、極が続く数をtimeに分類し、magnetが極を得て語彙0.3のforce_fieldになる変化を記録。d=0でNaNになる式の結果を記録（起きるかは未確認）。 |
+| [web-21b9fbf3-standard.json](web-21b9fbf3-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the references of wall records and magnets as linked_to of vocabulary 0.3, the pole as configuration, and the count of consecutive poles as time, and recorded the change of a magnet gaining a pole and becoming a force_field of vocabulary 0.3. Recorded the result of the expression becoming NaN at d=0 (whether it happens is unconfirmed). |

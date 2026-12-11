@@ -1,19 +1,19 @@
 ---
-title: "vault — メカニクス記録"
+title: "vault — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=c9cT"]
 status: draft
 ---
 
-# vault — メカニクス記録
+# vault — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。流れ落ちてくる足場を跳び移って登る。足場の上を1歩歩くごとに加点され、動き出す矢印の足場やbeltの足場は歩数あたりの点が高い。scroll距離でも加点。画面下へ落ちると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Climb by jumping across footholds flowing down. Each step walked on a foothold scores, and footholds with arrows that start moving and belt footholds give more points per step. Scroll distance also scores. Falling to the bottom of the screen ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-4ffacf1a-standard.json](flash-4ffacf1a-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-4ffacf1a-standard.json](flash-4ffacf1a-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

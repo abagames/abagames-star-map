@@ -1,19 +1,19 @@
 ---
-title: "Least Best Room — メカニクス記録"
+title: "Least Best Room — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/flash/lbr/index.htm"]
 status: draft
 ---
 
-# Least Best Room — メカニクス記録
+# Least Best Room — mechanics record
 
-公式page配布sourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。cordでつながった体に力をかけて、上へ流れ続ける部屋を登る。落ちてくる球は撃つと膨らんで破裂し、小さなenergyをまく。energyは常に減り、尽きるかmineに触れると自機を失う。得点は到達した最高の高さ。撃つと反動で体が押される。 公式page配布のsource zip（lbr0_2.zip）のActionScriptを読解した。物理engine（APE）の内部と衝突応答、Body/Cord/Floorの拘束の詳細、Title/Store、描画/音、配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the source distributed on the official page are connected with types; all 15 items second-read / required items confirmed. Apply force to a body joined by cords to climb a room that keeps flowing upward. Falling balls swell and burst when shot, scattering small energy. Energy always decreases, and running out or touching a mine loses the ship. The score is the highest height reached. Firing pushes the body by recoil. Read the ActionScript in the source zip (lbr0_2.zip) distributed on the official page. The internals and collision response of the physics engine (APE), the details of the constraints of Body/Cord/Floor, Title/Store, drawing / sound, identity with the published SWF, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-0-2-75fa6593-standard.json](flash-0-2-75fa6593-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-0-2-75fa6593-standard.json](flash-0-2-75fa6593-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

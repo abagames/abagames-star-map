@@ -1,17 +1,17 @@
 ---
-title: "HAVE IT COMING — メカニクス記録"
+title: "HAVE IT COMING — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/hic/main.js"]
 status: draft
 ---
 
-# HAVE IT COMING — メカニクス記録
+# HAVE IT COMING — mechanics record
 
-保存main.jsから主要入力/行動/相互作用/終了を型付き部分接続。得点/進行/空間時間を補完。変換/継続関係を補完し11 slotを第二読した。全15 slotを第二読し、分類/方向未設定/同時処理の不足を維持。実行は未実施。
+Main input / actions / interactions / termination from the stored main.js are partly connected with types. Completed scoring / progression / space-time. Completed conversion / ongoing relations and second-read 11 slots. Second-read all 15 slots, keeping the gaps in classification / unset directions / simultaneous processing. Not run.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-90d44d0b-standard.json](web-90d44d0b-standard.json) | draft | 主要因果の部分記録、未調査sectionを維持。 補完で必要項目確認：同時処理の順を確認して自弾接触を相互作用に追記し、砲台の向きをorientation（語彙0.2）、境界boundedに分類。 |
+| [web-90d44d0b-standard.json](web-90d44d0b-standard.json) | draft | A partial record of the main causality, keeping unsurveyed sections. Required items confirmed by completion: confirmed the order of simultaneous processing, added contact with your own bullets to interactions, and classified the turret's direction as orientation (vocabulary 0.2) and the boundary as bounded. |

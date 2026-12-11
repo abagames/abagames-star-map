@@ -1,21 +1,21 @@
 ---
-title: "PROMINENT MOUNTAIN — メカニクス記録"
+title: "PROMINENT MOUNTAIN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/pm/"]
 status: draft
 ---
 
-# PROMINENT MOUNTAIN — メカニクス記録
+# PROMINENT MOUNTAIN — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mouse位置で直下の地形columnを持ち上げ、直接操作できないcarを突き上げて跳ばす。空中距離×tick累計が着地で加点、横並びのwall接触で終了。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Lift the terrain column directly under the mouse position, pushing up a car that cannot be controlled directly to make it jump. Air distance × cumulative ticks scores on landing, and contact with a side-by-side wall ends the game. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-312ce1d8-standard.json](flash-312ce1d8-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-312ce1d8-standard.json](flash-312ce1d8-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

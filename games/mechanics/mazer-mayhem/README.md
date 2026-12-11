@@ -1,19 +1,19 @@
 ---
-title: "Mazer Mayhem — メカニクス記録"
+title: "Mazer Mayhem — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/xna/mm/index_e.html"]
 status: draft
 ---
 
-# Mazer Mayhem — メカニクス記録
+# Mazer Mayhem — mechanics record
 
-公式page配布sourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mazeの中でtankを動かし、撃つ向きを左右に回しながら、弾を撃つballを撃って膨らませ破裂させる。同じbuttonの押し始めはdashとgrenadeで、grenadeは近くの弾をitemへ変える。壊すと出る黄色いitemを集め、左右の旋回を同時に押すとhyperになって得点に倍率が付く。bossのballを壊すと次へ進む。弾に当たると予備を失う。 公式page配布のsource zip（Mm0_14.zip）のC#を読解した。採用範囲は自機/shot/grenade/bonus/ball破壊/hyper/得点/stage進行で、ballの種類と出現配置・turretの弾幕（Stage/Turret/Bullet.Set群）、maze生成、物理（PhysicsActor）、Padのkey割り当ての詳細、描画/音、配布binaryとの同一性・実行・戦略は未確認。
+The main rules of the source distributed on the official page are connected with types; all 15 items second-read / required items confirmed. Move a tank in a maze, turning the shooting direction left and right, shooting balls that fire bullets to swell and burst them. The start of pressing the same button is dash and grenade, and grenades turn nearby bullets into items. Collect the yellow items released on destruction, and pressing left and right turning at once becomes hyper, adding a multiplier to scoring. Destroying the boss ball moves on. Being hit by a bullet loses a spare. Read the C# in the source zip (Mm0_14.zip) distributed on the official page. The adopted scope is the ship / shots / grenades / bonuses / destroying balls / hyper / scoring / stage progression; the kinds and spawn placement of balls and turret barrages (the Stage/Turret/Bullet.Set group), maze generation, physics (PhysicsActor), the details of the Pad's key assignments, drawing / sound, identity with the distributed binary, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [xna-0-14-e564ed5e-standard.json](xna-0-14-e564ed5e-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [xna-0-14-e564ed5e-standard.json](xna-0-14-e564ed5e-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

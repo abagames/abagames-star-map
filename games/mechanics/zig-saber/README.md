@@ -1,17 +1,17 @@
 ---
-title: "ZIG SABER — メカニクス記録"
+title: "ZIG SABER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# ZIG SABER — メカニクス記録
+# ZIG SABER — mechanics record
 
-固定core/main/通常entry、queryなしの標準2loop runを対象。主要ルールを語彙0.2へ接続。必要15項目を原資料との第二読と通常entry照合で確認済み。詳細量・全配置・稀な例外は後段。
+Targets the fixed core/main/normal entry, and the standard 2-loop run without query. The main rules are connected to vocabulary 0.2. The required 15 items are confirmed by a second read against the original sources and checks against the normal entry. Detailed amounts, all placements and rare exceptions are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-30515171-standard.json](web-30515171-standard.json) | draft | 反転/近接・wave/強化消費防御、列車・Gate関係、loop/life/runと根拠。 |
+| [web-30515171-standard.json](web-30515171-standard.json) | draft | Reversal / proximity and waves / power-up consumption and defence, train and Gate relations, loop/life/run and evidence. |

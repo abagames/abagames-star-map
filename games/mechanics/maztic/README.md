@@ -1,23 +1,23 @@
 ---
-title: "MAZTIC — メカニクス記録"
+title: "MAZTIC — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/petit-game-lib"]
 status: draft
 ---
 
-# MAZTIC — メカニクス記録
+# MAZTIC — mechanics record
 
-固定commitの主要TypeScriptと共通6依存を照合し、通常操作版の全15項目を第二読した。12項目確認・3項目不足。
+Checked the main TypeScript at the fixed commit against the 6 shared dependencies, and second-read all 15 items of the normal-control version. 12 items confirmed, 3 with gaps.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-c50f115d-standard.json](web-c50f115d-standard.json) | draft | 通常操作版の全15項目第二読、12確認・3不足。 補完で必要項目確認：beforeHitの戻りと再判定・ballどうしの逐次判定を確認し、向きorientation・盤面configuration・level・画面状態mode（語彙0.2）、level依存抽選の難度increaseに分類。 |
+| [web-c50f115d-standard.json](web-c50f115d-standard.json) | draft | All 15 items of the normal-control version second-read, 12 confirmed, 3 with gaps. Required items confirmed by completion: confirmed the return of beforeHit and rechecking, and the sequential checks between balls, and classified direction orientation, board configuration, level, and screen state mode (vocabulary 0.2), and the difficulty of level-dependent draws as increase. |
 
-keyboard/pointerのpressは一斉tile切替に合成するが、hold retryはpointerだけを参照する。ballは格子上を自動移動し、time0で全ballのgoal位置を判定する。tile切替/soft wall除去は同level内で保持しretryで復元する。生成器の候補評価は得点や可解性保証へ読み替えない。方向/盤面/level分類、difficulty target、wall beforeHitの重要効果補完が残る。
+Keyboard/pointer presses combine into a simultaneous tile switch, but hold retry refers only to the pointer. Balls move automatically on the grid, and at time 0 the goal positions of all balls are judged. Tile switches / soft wall removal are kept within the same level and restored on retry. The generator's candidate evaluation is not read as scoring or a guarantee of solvability. Completing the direction / board / level classifications, difficulty target, and the important effect of wall beforeHit remain.
 
-## URL aの自動回答mode（variantとしない）
+## The automatic answer mode of URL a (not made a variant)
 
-query key aがあると、最初のlevelで、生成器がlevelを作るときに記録した操作列（解答）を自動で再生する。再生中はプレイヤーのpressが効かず、次のlevelで通常操作に戻る。プレイヤーが遊ぶ規則ではなく解答の表示なので、variantとしない。別variant（`web-c50f115d-answer`）として記録したが、著者の指摘を受けて取り除いた。他作品のdemo AI・debug・テスト用の設定をvariantに含めない扱いと揃えた。
+With the query key a, the first level automatically replays the operation sequence (the solution) the generator recorded when it made the level. During replay the player's presses have no effect, and normal control returns at the next level. It is a display of the solution, not rules the player plays, so it is not made a variant. It was recorded as a separate variant (`web-c50f115d-answer`) but removed after the author pointed this out. This aligns with the handling of not including demo AI, debug and test settings of other works in variants.

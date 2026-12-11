@@ -1,23 +1,23 @@
 ---
-title: "GRENADIER — メカニクス記録"
+title: "GRENADIER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# GRENADIER — メカニクス記録
+# GRENADIER — mechanics record
 
-穴から押下で出て走り、走行中に押して照準を下げ、離すと手榴弾を投げる。着地で新しい穴を作り、戦車の撃破は現在画面xを得点にする。隠れている間は敵が加速し、既存弾には当たらないが戦車接触は終了する。
+Press to come out of the hole and run; pressing while running lowers the aim, and releasing throws a grenade. Landing makes a new hole, and destroying a tank scores the current screen x. While you hide, enemies accelerate; existing bullets do not hit you, but contact with a tank ends the game.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-9795d49f-standard.json](web-9795d49f-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-9795d49f-standard.json](web-9795d49f-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

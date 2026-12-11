@@ -1,19 +1,19 @@
 ---
-title: "CAST N — メカニクス記録"
+title: "CAST N — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# CAST N — メカニクス記録
+# CAST N — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。同commit entry/linked1.0.2 engineのcacheを照合し全15項目第二読済み。11確認・4不足。主要分類/重要typed効果と限定実frame結果不足を保持。
+The main rules from the hashed version of the stored main.js are partly connected with types. Checked against the cache of the entry at the same commit / linked 1.0.2 engine, and all 15 items second-read. 11 confirmed, 4 with gaps. Gaps in main classifications / important typed effects and limited real-frame results are kept.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0cf8a3eb-standard.json](web-0cf8a3eb-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：水面の高さをposition、糸の段階をmodeに分類し、castをplayerの行動（上限での投げは条件）とした。岸での停止と糸・針に触れた魚の扱いを記録。 |
+| [web-0cf8a3eb-standard.json](web-0cf8a3eb-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the water surface height as position and the stage of the line as mode, and made cast a player action (throwing at the limit is a condition). Recorded stopping at the shore and the handling of fish touching the line or hook. |
 
-全15項目第二読。20node nextNode参照と魚消費→score/倍率/waterYを接続。魚は保存capture参照を持たない。手動release/上限auto castのautomaticフラグ、水位/phase分類と重要typed効果補完を残す。
+All 15 items second-read. Connected the 20-node nextNode references and fish consumption → score / multiplier / waterY. Fish do not hold stored capture references. The automatic flags of manual release / auto cast at the limit, and completing the water level / phase classification and important typed effects, remain.

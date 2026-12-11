@@ -1,19 +1,19 @@
 ---
-title: "GRAVITY PUSHPULL — メカニクス記録"
+title: "GRAVITY PUSHPULL — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/gpp/main.js"]
 status: draft
 ---
 
-# GRAVITY PUSHPULL — メカニクス記録
+# GRAVITY PUSHPULL — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15 slotを第二読した。分類/同時処理の不足を残し、実行は未実施。分類と依存処理の未確認を記録内に維持する。
+The main rules from the hashed version of the stored main.js are partly connected with types. Second-read all 15 slots. Gaps in classification / simultaneous processing remain, Not run. Unconfirmed classification and dependent processing are kept in the record.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-4f27e27d-standard.json](web-4f27e27d-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-4f27e27d-standard.json](web-4f27e27d-standard.json) | draft | A partial record of the main rules in 17 sections. |

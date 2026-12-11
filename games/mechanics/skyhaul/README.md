@@ -1,21 +1,21 @@
 ---
-title: "SKYHAUL — メカニクス記録"
+title: "SKYHAUL — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# SKYHAUL — メカニクス記録
+# SKYHAUL — mechanics record
 
-humanをtractor chainでつなぎ、moving hatchへ届ける。重いhaulは移動を遅くする一方、受渡時の累進加点を増やす。8round campaign。
+Chain humans with the tractor chain and deliver them to the moving hatch. A heavy haul slows movement but increases the progressive score on delivery. An 8-round campaign.
 
-固定core/main入力step接続/entryの主要ルールを接続。共通15項目は第二読済み。14項目確認、同human遮蔽機能の役分類1項目は保留。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed core / main input step connection / entry are connected. The common 15 items are second-read. 14 items confirmed, and 1 item pending on the role classification of the same human's shielding function. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-4a8ccb7e-standard.json](web-4a8ccb7e-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 著者判断の語彙0.3で鎖に抱えられたhuman（held中）と鎖のlinkがturretのbeamを止めることを語彙0.3の役shieldで記録し、必要項目確認。 |
+| [web-4a8ccb7e-standard.json](web-4a8ccb7e-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. With vocabulary 0.3 decided by the author, recorded with the role shield of vocabulary 0.3 that humans held by the chain (while held) and the chain's links stop the turrets' beams, and required items are confirmed. |

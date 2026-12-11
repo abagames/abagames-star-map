@@ -1,19 +1,19 @@
 ---
-title: "SKI ZONE — メカニクス記録"
+title: "SKI ZONE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/petit-game-lib"]
 status: draft
 ---
 
-# SKI ZONE — メカニクス記録
+# SKI ZONE — mechanics record
 
-保存commitのbundle内game moduleの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。下から上へ流れてくるgate（I-----I）の横線の上に乗り続けると、乗っている間ずっと点が入り、1 frameあたりの点も増えていく。線から外れると点は半分ずつ下がる。両端の柱に触れると終了。scoreが増えるほど速くなる。 保存commitのbuild済みbundle（minify済み）のうち、game module "ZCfc" を読解した。変数名は短縮名。petit-game-libの入力/terminal/描画/音の共通module内部・配信物同一性・実行・戦略は未確認。
+The main rules of the game module in the bundle at the stored commit are connected with types; all 15 items second-read / required items confirmed. Keep riding the horizontal line of gates (I-----I) flowing up from below, and points come the whole time you ride, with the points per frame also increasing. Leaving the line halves the points step by step. Touching the pillars at either end ends the game. The higher the score, the faster it gets. Read, of the built bundle (minified) at the stored commit, the game module "ZCfc". Variable names are abbreviated. The internals of petit-game-lib's shared modules for input / terminal / drawing / sound, identity with the published build, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0a3c17eb-standard.json](web-0a3c17eb-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-0a3c17eb-standard.json](web-0a3c17eb-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

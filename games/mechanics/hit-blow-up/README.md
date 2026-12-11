@@ -1,25 +1,25 @@
 ---
-title: "HIT BLOW UP — メカニクス記録"
+title: "HIT BLOW UP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# HIT BLOW UP — メカニクス記録
+# HIT BLOW UP — mechanics record
 
-色コードを推定し、履歴と上昇selectorの残空間からstage報酬を得る。
+Deduce colour codes, gaining stage rewards from the history and the remaining space of the rising selector.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-1f8fa5a7-standard.json](web-1f8fa5a7-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-1f8fa5a7-standard.json](web-1f8fa5a7-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+The game-local main 15 items second-read against the original sources and required items confirmed. Input adapter / engine internals and running are unconfirmed.

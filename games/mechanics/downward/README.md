@@ -1,19 +1,19 @@
 ---
-title: "downward — メカニクス記録"
+title: "downward — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=bumo"]
 status: draft
 ---
 
-# downward — メカニクス記録
+# downward — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mouseで床を傾けると、世界の「下」とmanの滑る向きが変わる。落ちてくるballは当たると終了だが、床に着いた同じballは黄色い得点源に変わり、縮む前に拾うほど高得点。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Tilting the floor with the mouse changes the world's "down" and the direction the man slides. Falling balls end the game on contact, but the same ball, once on the floor, turns into a yellow source of points, scoring more the sooner it is picked up before it shrinks. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-cf727f21-standard.json](flash-cf727f21-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-cf727f21-standard.json](flash-cf727f21-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,21 +1,21 @@
 ---
-title: "rowcov — メカニクス記録"
+title: "rowcov — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/rowcov"]
 status: draft
 ---
 
-# rowcov — メカニクス記録
+# rowcov — mechanics record
 
-保存commitのHaxe sourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。四角い開口が奥へ続く中を自動で前進し、mouseの位置で視点を上下左右へ加速して開口の内側を通る。外へはみ出すと押し戻されてshieldが減り、shieldは少しずつ戻る。点は進む速さに応じて毎update入る。shieldが尽きると終了。 保存commitのHaxe sourceを読解した。Random/Away3D/three.js/NMEの内部、乱数の値域、配信物（Flash/HTML5 build）との同一性・実行・戦略は未確認。
+The main rules of the Haxe source at the stored commit are connected with types; all 15 items second-read / required items confirmed. Advance automatically through square openings continuing into the depth, accelerating the viewpoint up, down, left and right by the mouse position to pass inside the openings. Going outside pushes you back and reduces the shield, which recovers little by little. Points come every update according to forward speed. Running out of shield ends the game. Read the Haxe source at the stored commit. The internals of Random/Away3D/three.js/NME, the range of random numbers, identity with the published builds (Flash/HTML5), running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [haxe-5b2c5e76-standard.json](haxe-5b2c5e76-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [haxe-5b2c5e76-standard.json](haxe-5b2c5e76-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

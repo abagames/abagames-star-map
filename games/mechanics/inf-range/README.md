@@ -1,19 +1,19 @@
 ---
-title: "INF RANGE — メカニクス記録"
+title: "INF RANGE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# INF RANGE — メカニクス記録
+# INF RANGE — mechanics record
 
-短い押下解放で90度向きを変え、保持でゆっくり旋回・減速する。対向接触は反跳し、非対向のbody接触は倍率点で回収、非対向のtip接触は終了する。
+A short press and release turns 90 degrees, and holding turns slowly and slows down. Head-on contact rebounds, non-head-on body contact collects with multiplier points, and non-head-on tip contact ends the game.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-93f0d997-standard.json](web-93f0d997-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-93f0d997-standard.json](web-93f0d997-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

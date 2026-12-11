@@ -1,17 +1,17 @@
 ---
-title: "PHOTON LINE — メカニクス記録"
+title: "PHOTON LINE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# PHOTON LINE — メカニクス記録
+# PHOTON LINE — mechanics record
 
-保存main.jsのhash版と同commit entry/linked engineから、主要ルールの共通15項目を第二読して確認した。語彙0.2で主要状態分類と型付き効果を補完。詳細数値・稀な例外は後段。ページはdraftを維持し、ゲーム全体の網羅を主張しない。
+From the hashed version of the stored main.js and the entry / linked engine at the same commit, the common 15 items of the main rules were second-read and confirmed. Main state classifications and typed effects were completed with vocabulary 0.2. Detailed values and rare exceptions are left for later. The page stays draft and does not claim coverage of the whole game.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-4b2f4b3b-standard.json](web-4b2f4b3b-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-4b2f4b3b-standard.json](web-4b2f4b3b-standard.json) | draft | A partial record of the main rules in 17 sections. |

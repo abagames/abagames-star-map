@@ -1,23 +1,23 @@
 ---
-title: "C TOWER — メカニクス記録"
+title: "C TOWER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# C TOWER — メカニクス記録
+# C TOWER — mechanics record
 
-保持で塔を上る速度を上げ、bonus壁の回収で上昇加点の倍率を増やす。通常の障壁に当たると旋回方向を反転して画面下へ押される。bonus壁は回収後もfloating個体として残るが、回収機能は失う。
+Holding raises the speed of climbing the tower, and collecting bonus walls increases the multiplier of the climbing score. Hitting a normal barrier reverses the turning direction and pushes you down the screen. Bonus walls stay as floating objects after collection but lose their collection function.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-d0591d56-standard.json](web-d0591d56-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-d0591d56-standard.json](web-d0591d56-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

@@ -1,21 +1,21 @@
 ---
-title: "SCRAMBIRD — メカニクス記録"
+title: "SCRAMBIRD — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# SCRAMBIRD — メカニクス記録
+# SCRAMBIRD — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。13確認・2不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 13 confirmed, 2 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-5cd06738-standard.json](web-5cd06738-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-5cd06738-standard.json](web-5cd06738-standard.json) | draft | A partial record of the main rules in 17 sections. |

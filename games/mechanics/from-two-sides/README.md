@@ -1,17 +1,17 @@
 ---
-title: "FROM TWO SIDES — メカニクス記録"
+title: "FROM TWO SIDES — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# FROM TWO SIDES — メカニクス記録
+# FROM TWO SIDES — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。13確認・2不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 13 confirmed, 2 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0e5f5c54-standard.json](web-0e5f5c54-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-0e5f5c54-standard.json](web-0e5f5c54-standard.json) | draft | A partial record of the main rules in 17 sections. |

@@ -1,19 +1,19 @@
 ---
-title: "COUNT — メカニクス記録"
+title: "COUNT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# COUNT — メカニクス記録
+# COUNT — mechanics record
 
-画面の指定type又はcolorに合うobjectの個数を数え、増えるcounterをTapで止める。正解は1点と次turnへの進行、誤答や過大countは結果待ちの後に終了する。表示scaleは個数へ換算しない。
+Count the objects on screen matching the specified type or colour, and stop a rising counter with Tap. A correct answer gives 1 point and moves to the next turn; a wrong answer or overcount ends the game after waiting for the result. The display scale is not converted into counts.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ec91d8a7-standard.json](web-ec91d8a7-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-ec91d8a7-standard.json](web-ec91d8a7-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

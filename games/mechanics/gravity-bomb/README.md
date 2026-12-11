@@ -1,17 +1,17 @@
 ---
-title: "GRAVITY BOMB — メカニクス記録"
+title: "GRAVITY BOMB — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/gv/main.js", "https://abagames.sakura.ne.jp/html5/gv/mgl.js"]
 status: draft
 ---
 
-# GRAVITY BOMB — メカニクス記録
+# GRAVITY BOMB — mechanics record
 
-公式保存main.js/mgl.jsのhash束から主要ルールを部分接続し、全15 slotを第二読した。状態・空間・時間・難易度の分類接続と同時接触順に不足を残す。実行は未実施。
+The main rules from the hashed bundle of the officially stored main.js/mgl.js are partly connected, and all 15 slots second-read. Gaps remain in the classification connections of state, space, time and difficulty and the order of simultaneous contact. Not run.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3b61f1b0-standard.json](web-3b61f1b0-standard.json) | draft | 17セクションの部分記録、分類/未接続項目を維持。 補完で必要項目確認：同時処理の順を確認し、引き寄せ係数と当たり判定の周期的な大きさをstateに追加、境界bounded、判定周期frequency、速さ係数と引き寄せの難度を追記。 |
+| [web-3b61f1b0-standard.json](web-3b61f1b0-standard.json) | draft | A partial record in 17 sections, keeping classification / unconnected items. Required items confirmed by completion: confirmed the order of simultaneous processing, added the pull coefficient and the periodic size of the hit check to state, and added the boundary bounded, the check cycle frequency, the speed coefficient and the difficulty of the pull. |

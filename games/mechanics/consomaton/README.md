@@ -1,17 +1,17 @@
 ---
-title: "CONSOMATON — メカニクス記録"
+title: "CONSOMATON — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/16/consomaton/"]
 status: draft
 ---
 
-# CONSOMATON — メカニクス記録
+# CONSOMATON — mechanics record
 
-配信bundleのmodule 1の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。16×16の文字盤面に対し、「この3×3の並びがあったら、こう書き換える」という規則を文字で書く。PLAYすると全ての規則が10 frameごとに盤面全体へ適用され、盤面が目標と一致すれば解決。全25問。scoreも失敗もなく、止めて規則を直して何度でも試せる。 配信bundle.jsのmodule 1（規則/盤面/実行/正解判定/保存）を読解した。console入力、main menu（quiz進行の保存）、tutorial、25問の内容、共通library内部・実行・解法は未確認。採用範囲はquiz mode。playgroundからquizを作る機能は同じmoduleにあるが、ここでは補足として扱う。
+The main rules of module 1 of the published bundle are connected with types; all 15 items second-read / required items confirmed. For a 16×16 character board, write rules in characters of the form "if this 3×3 pattern exists, rewrite it like this". On PLAY, all rules are applied to the whole board every 10 frames, and it is solved when the board matches the goal. 25 puzzles in all. There is neither a score nor failure; you can stop, fix the rules and try any number of times. Read module 1 of the published bundle.js (rules / board / execution / judging correctness / saving). Console input, the main menu (saving quiz progress), the tutorial, the content of the 25 puzzles, shared library internals, running and solutions are unconfirmed. The adopted scope is quiz mode. The function of making quizzes from the playground is in the same module but treated here as supplementary.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3a855127-standard.json](web-3a855127-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-3a855127-standard.json](web-3a855127-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

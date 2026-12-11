@@ -1,25 +1,25 @@
 ---
-title: "REGENE — メカニクス記録"
+title: "REGENE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# REGENE — メカニクス記録
+# REGENE — mechanics record
 
-壁を消し位置queueから再生させ、自動反射ball数を保つ。
+Erase walls and regenerate them from the position queue, keeping the number of automatically reflecting balls.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-1a22e497-standard.json](web-1a22e497-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-1a22e497-standard.json](web-1a22e497-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local全15slot原資料第二読/消去位置trace・別object生成とball数得点倍率を確認。 input adapter/engine内部・実行は未確認。
+All 15 game-local slots second-read against the original sources / confirmed the trace of erased positions, generating separate objects, and the score multiplier by number of balls. Input adapter / engine internals and running are unconfirmed.

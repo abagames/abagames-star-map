@@ -1,17 +1,17 @@
 ---
-title: "Blasnake — メカニクス記録"
+title: "Blasnake — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/vibe-game-coding-testbed"]
 status: draft
 ---
 
-# Blasnake — メカニクス記録
+# Blasnake — mechanics record
 
-保存commit f71794977cd6cd4afb203c9528c0084452dd0ca5の通常browser主要ルールを型付き接続。身体/guideline囲い/対象数倍率/成功分加点/伸長残機変換/Splitter待機/時間進行を区別。採用主要全15項目原資料第二読済み、14確認/座標配列値型表現1slot不足。Ghost phase/Speedster停止と接触資格維持、順序付き座標配列はvalue_type nullとして表現保留、set変換を採用しない。全敵詳細/engine内部/稀同frame/実行/戦略は未確認。
+The main rules of the normal browser version at the stored commit f71794977cd6cd4afb203c9528c0084452dd0ca5 are connected with types. Distinguishes the body / guideline enclosure / multiplier by number of targets / scoring by successes / conversion of extension into lives / Splitter waiting / time progression. All adopted main 15 items second-read against the original sources; 14 confirmed / 1 slot with a gap in the value-type expression of coordinate arrays. Ghost phase / Speedster stopping while keeping contact eligibility, and the ordered coordinate array represented as value_type null with the expression pending; set conversion not adopted. All enemy details / engine internals / rare same-frame cases / running / strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-f7179497-standard.json](web-f7179497-standard.json) | draft | 通常browser主要15項目、全15項目第二読済み。 著者判断の語彙0.3で順序付き座標配列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [web-f7179497-standard.json](web-f7179497-standard.json) | draft | Normal browser main 15 items; all 15 items second-read. With vocabulary 0.3 decided by the author, ordered coordinate arrays are represented by value_type sequence of vocabulary 0.3, and required items are confirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

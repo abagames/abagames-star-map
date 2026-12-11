@@ -1,21 +1,21 @@
 ---
-title: "IMBALL — メカニクス記録"
+title: "IMBALL — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/one-button-for-all"]
 status: draft
 ---
 
-# IMBALL — メカニクス記録
+# IMBALL — mechanics record
 
-Tapでballの横速度を反転し、押し状態への切替で速さ4倍、解放で1/4にする。racketは自動往復し、ball反射で倍率を1へ戻す。Block破壊は旧倍率で加点して倍率を増やし、ball下退出又はracketへのwall接触で終了する。
+Tap reverses the ball's horizontal speed; switching to the pressed state makes it 4× as fast, and releasing makes it 1/4. The racket moves back and forth automatically, and the ball bouncing returns the multiplier to 1. Breaking a Block scores with the old multiplier and increases the multiplier, and the ball leaving at the bottom or wall contact with the racket ends the game.
 
-固定main/TS/local ob helpersの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / TS / local ob helpers are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-5a1c4acd-standard.json](web-5a1c4acd-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-5a1c4acd-standard.json](web-5a1c4acd-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

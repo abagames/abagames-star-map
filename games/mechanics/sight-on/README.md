@@ -1,21 +1,21 @@
 ---
-title: "SIGHT ON — メカニクス記録"
+title: "SIGHT ON — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# SIGHT ON — メカニクス記録
+# SIGHT ON — mechanics record
 
-自動照準の位置へTapで爆発を置く。敵は個別に保存した移動標的へ吸引され、爆発で倒すたび倍率が増える。発射は倍率を1へ戻し、標的を下へ押す。未命中の敵が下の境界を越えると終了する。
+Tap places an explosion at the position of the automatic sight. Enemies are drawn towards individually stored moving targets, and each kill by explosion increases the multiplier. Firing resets the multiplier to 1 and pushes the targets down. An unhit enemy crossing the lower boundary ends the game.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ec3e1cef-standard.json](web-ec3e1cef-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-ec3e1cef-standard.json](web-ec3e1cef-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

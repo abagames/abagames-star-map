@@ -1,25 +1,25 @@
 ---
-title: "MAKE MAZE — メカニクス記録"
+title: "MAKE MAZE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# MAKE MAZE — メカニクス記録
+# MAKE MAZE — mechanics record
 
-wallを編集して敵へgoldを回収させ、残留terrainと上scrollを扱う。
+Edit walls to make enemies collect gold, handling residual terrain and upward scrolling.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-bd3e8838-standard.json](web-bd3e8838-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 著者判断の語彙0.3で怒っている間の敵を語彙0.3の役breakerとする役の変化を記録し、必要項目確認。 |
+| [web-bd3e8838-standard.json](web-bd3e8838-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. With vocabulary 0.3 decided by the author, recorded the role change of an angry enemy becoming the role breaker of vocabulary 0.3, and required items are confirmed. |
 
-継続：HYPER LASER/MAKE MAZEの時間・score trigger/modifier・構造・進行・難度・終了各7slotを第二読。enemy盾local/hold clock保持、goldMinY前update値/row shift if一回、加点減点前後の倍率と非終了損失を補記。各残8slot/役分類・terrain残留は継続、228確認済み維持。全対象goal未達成。
+Continued: second-read 7 slots each of time, score trigger/modifier, structure, progression, difficulty and termination for HYPER LASER / MAKE MAZE. Added the enemy shield local / keeping the hold clock, the goldMinY value of the previous update / the row shift if once, and the multiplier before and after scoring / penalties and non-terminating losses. The remaining 8 slots of each / role classification and terrain residue continue; 228 confirmed is kept. The goal for all targets is not reached.
 
-全15slot第二読、14確認/同enemy怒り壁破壊の役分類1保留。 input adapter/engine内部・実行は未確認。
+All 15 slots second-read; 14 confirmed / 1 pending on the role classification of the same enemy breaking walls when angry. Input adapter / engine internals and running are unconfirmed.

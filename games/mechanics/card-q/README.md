@@ -1,23 +1,23 @@
 ---
-title: "CARD Q — メカニクス記録"
+title: "CARD Q — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
 ---
 
-# CARD Q — メカニクス記録
+# CARD Q — mechanics record
 
-隣接番号のカードを2pileへ配置し、敵の配置とcenterY位置を競う。
+Place cards with adjacent numbers on 2 piles, competing with the opponent's placements and the centerY position.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-449493e0-standard.json](web-449493e0-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-449493e0-standard.json](web-449493e0-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+The game-local main 15 items second-read against the original sources and required items confirmed. Input adapter / engine internals and running are unconfirmed.

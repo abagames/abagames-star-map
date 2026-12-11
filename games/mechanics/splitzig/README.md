@@ -1,19 +1,19 @@
 ---
-title: "SPLITZIG — メカニクス記録"
+title: "SPLITZIG — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# SPLITZIG — メカニクス記録
+# SPLITZIG — mechanics record
 
-Tapで自動横移動を逆転し自動射撃する。blockはshotで新2子へ分裂し、着地でstackを積む。stackは自機を上へ押し、上退出で終了。
+Tap reverses the automatic sideways movement and fires automatically. Blocks split into 2 new children when shot, and build a stack on landing. The stack pushes the ship up, and leaving at the top ends the game.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-6f06e1f3-standard.json](web-6f06e1f3-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-6f06e1f3-standard.json](web-6f06e1f3-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

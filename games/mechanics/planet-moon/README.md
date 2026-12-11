@@ -1,19 +1,19 @@
 ---
-title: "PLANET MOON — メカニクス記録"
+title: "PLANET MOON — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=jntT"]
 status: draft
 ---
 
-# PLANET MOON — メカニクス記録
+# PLANET MOON — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。planetの周りを回るmoonを、進行方向への加速と減速だけで操る。asteroidを取るとmoonが大きくなり、大きいほど高得点だが引力も強まる。planetに当たると25%縮んでplanetが育ち、最初の大きさを下回ると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Control a moon orbiting a planet only by accelerating and decelerating in the direction of travel. Taking asteroids makes the moon larger; the larger, the higher the score, but gravity also gets stronger. Hitting the planet shrinks the moon by 25% and grows the planet, and falling below the initial size ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-0c08d7b9-standard.json](flash-0c08d7b9-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-0c08d7b9-standard.json](flash-0c08d7b9-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

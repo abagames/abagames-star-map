@@ -1,17 +1,17 @@
 ---
-title: "I'M FRONTLINE — メカニクス記録"
+title: "I'M FRONTLINE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=yCOI"]
 status: draft
 ---
 
-# I'M FRONTLINE — メカニクス記録
+# I'M FRONTLINE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。左右から進んでくる赤と緑のtankの間を歩兵が動く。tankはplayerを狙って撃ち、その弾が反対色のtankに当たると壊れて加点（同色のtank数）。playerに攻撃手段はなく、立ち位置で弾を誘導する。被弾/接触か、tankに端まで突破されると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. An infantryman moves between red and green tanks advancing from left and right. Tanks aim and fire at the player, and when their bullet hits a tank of the opposite colour it is destroyed and scores (the number of tanks of the same colour). The player has no means of attack and guides bullets by where they stand. Being hit / touched, or tanks breaking through to the edge, ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-a3e88c1e-standard.json](flash-a3e88c1e-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-a3e88c1e-standard.json](flash-a3e88c1e-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

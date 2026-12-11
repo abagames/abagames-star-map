@@ -1,21 +1,21 @@
 ---
-title: "Mu-cade — メカニクス記録"
+title: "Mu-cade — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/windows/mcd0_11.zip"]
 status: draft
 ---
 
-# Mu-cade — メカニクス記録
+# Mu-cade — mechanics record
 
-公式0.11主要ルール型付き接続。tail切断/hinge連結/別TailParticle交換/倍率と得点時点/物理時計を記録。原資料第二読は未完了。
+Typed connection of the main rules of the official 0.11. Recorded tail cutting / hinge links / swapping separate TailParticles / the multiplier and scoring timing / the physics clock. The second read of the original sources is not complete.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [windows-0-11-e5acd67e-standard.json](windows-0-11-e5acd67e-standard.json) | draft | 標準主要15項目と根拠。 著者判断の語彙0.3でship-forceを語彙0.3のstate分類forceにし、必要項目確認。 |
+| [windows-0-11-e5acd67e-standard.json](windows-0-11-e5acd67e-standard.json) | draft | The standard main 15 items and evidence. With vocabulary 0.3 decided by the author, ship-force is the state classification force of vocabulary 0.3, and required items are confirmed. |
 
-継続：Mu-cade全15slot原資料第二読完了、14確認/main_state_categories physics forceとstate/signal区別1分類保留。controller発射役gate、tail置かれたobject保持、別粒子交換と追加拒否、切断clock/同bullet接触加点とcollapse加点/ODE時系列を補修。候補242確認済み/81不足/193started、実variant250確認済み/82不足/6started、第二読332completed/6not_completed。分類保留で他作品を止めず、次はTitanionの未接続実装第一読。
+Continued: completed the second read of all 15 Mu-cade slots against the original sources; 14 confirmed / 1 classification pending on main_state_categories physics force and the state/signal distinction. Repaired the controller firing role gate, keeping objects placed in the tail, swapping separate particles and refusing additions, the cutting clock / scoring on contact with the same bullet and collapse scoring / the ODE timeline. Candidates 242 confirmed / 81 with gaps / 193 started; actual variants 250 confirmed / 82 with gaps / 6 started; second read 332 completed / 6 not_completed. Other works are not held up by the pending classification; next is the first read of Titanion's unconnected implementation.

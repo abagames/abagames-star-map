@@ -1,17 +1,17 @@
 ---
-title: "UP DOWN PRESS — メカニクス記録"
+title: "UP DOWN PRESS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# UP DOWN PRESS — メカニクス記録
+# UP DOWN PRESS — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3c43873a-standard.json](web-3c43873a-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：道に載る関係をattached_to、段階をmode、車体の向きをorientation、道の高さと角度をposition、scroll量をspeedに分類。道が自機の範囲を常に覆うこと、左から出る車の消え方を記録。 |
+| [web-3c43873a-standard.json](web-3c43873a-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the relation of riding on the road as attached_to, the stage as mode, the car body's direction as orientation, the road's height and angle as position, and the scroll amount as speed. Recorded that the road always covers the ship's range, and how cars leaving at the left disappear. |

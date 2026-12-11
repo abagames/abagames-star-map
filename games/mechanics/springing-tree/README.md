@@ -1,35 +1,35 @@
 ---
-title: "SPRINGING TREE — メカニクス記録"
+title: "SPRINGING TREE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: []
 status: draft
 ---
 
-# SPRINGING TREE — メカニクス記録
+# SPRINGING TREE — mechanics record
 
-プチコン3号（ニンテンドー3DS）の作品（catalogの配置年2014は推定）。著者によれば資料は残っていない。この記録は著者による直接の言明だけを根拠にしており、実装と実行は確認していない。
+A work for Petit Computer 3 (SmileBASIC, Nintendo 3DS) (the catalog's placement year 2014 is inferred). According to the author, no materials remain. This record is based only on the author's direct statements; implementation and running have not been confirmed.
 
-### 著者による直接の言明
+### The author's direct statement
 
-最初の説明：
+The first description:
 
-> SPRINGING TREEは、3D でとびだしてくる枝に次々にのって上にいくゲーム。下に落ちるとゲームオーバー。登れた距離がスコア
+> SPRINGING TREE is a game where you go up by riding branches that pop out at you in 3D one after another. Falling to the bottom is game over. The distance climbed is the score
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-続けてエージェントが7つの問い（1 操作、2 自分で跳ぶか自動で跳ねるか、3 枝が「とびだしてくる」の意味・奥行きが乗れるかに関係するか・枝はずっと残るか消えたり縮んだりするか、4 スクロールと「下に落ちる」の意味、5 敵・障害・拾うもの・減るもの、6 ボーナスや倍率、7 難しさとランダム）を示し、著者が番号ごとに答えた：
+Next the agent posed 7 questions (1 controls, 2 whether you jump yourself or bounce automatically, 3 what "pop out" means for branches, whether depth matters for riding, whether branches stay or disappear or shrink, 4 scrolling and what "falling to the bottom" means, 5 enemies, obstacles, things to pick up, things that decrease, 6 bonuses and multipliers, 7 difficulty and randomness), and the author answered by number:
 
-> 1. 十字キー 2. 自動 3. 3DSの立体視で手前に伸びるが、関係しない。枝は変化したい。 4. プレイヤー位置に応じて自動で上スクロール。画面の下端 5. なし 6. なし 7. スピードアップ。ランダム
+> 1. The d-pad 2. Automatic 3. They extend towards you in the 3DS's stereoscopic 3D, but that doesn't matter. Branches want to change. 4. Scrolls up automatically according to the player's position. The bottom edge of the screen 5. None 6. None 7. Speed-up. Random
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-3の「枝は変化したい」は、問い（枝は出たあとずっと残るか、消えたり縮んだりするか）への答えとして「変化しない」の打ち間違いと読んだ（解釈）。7の「スピードアップ」が何の速さか（スクロール・枝の出方・プレイヤー）は言明では確定していない。十字キーのどの方向で何をするか（左右の移動と読むのが自然だが）も確定していない。
+"Branches want to change" in 3 was read, as the answer to the question (whether branches stay once out, or disappear or shrink), as a typo of "do not change" (interpretation; in the original Japanese the two differ by one character). What speeds up in 7's "speed-up" (scrolling, how branches appear, the player) is not settled by the statements. Which direction of the d-pad does what (reading it as left-right movement is natural) is also not settled.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [petitcom3-author-20261022-standard.json](petitcom3-author-20261022-standard.json) | draft | 主要15項目、必要項目確認。著者の言明だけを根拠にした記録（根拠はa-*）。実装・実行は未確認。 |
+| [petitcom3-author-20261022-standard.json](petitcom3-author-20261022-standard.json) | draft | Main 15 items, required items confirmed. A record based only on the author's statements (evidence a-*). Implementation and running are unconfirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

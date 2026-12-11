@@ -1,19 +1,19 @@
 ---
-title: "THRUST CAVE — メカニクス記録"
+title: "THRUST CAVE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=9q2p"]
 status: draft
 ---
 
-# THRUST CAVE — メカニクス記録
+# THRUST CAVE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。clickした点を基準に、dragした向きの反対へ引いた分だけrocketが噴射する。洞窟は左へ流れ、rocketが画面の右側へ出るほど速く流れて、その速さの2乗が毎frame点になる。壁に当たると弾かれて噴射が途切れ、当たり続けるか左端へ流されると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Taking the clicked point as the base, the rocket jets in the direction opposite to the drag, by the amount pulled. The cave flows left, and the farther right on the screen the rocket goes, the faster it flows, with the square of that speed scored every frame. Hitting a wall bounces you and cuts the jet, and staying in contact or being swept to the left edge ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-c964c149-standard.json](flash-c964c149-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-c964c149-standard.json](flash-c964c149-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,19 +1,19 @@
 ---
-title: "LLAND — メカニクス記録"
+title: "LLAND — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# LLAND — メカニクス記録
+# LLAND — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。同commit entry/linked1.0.2 engineのcacheを照合し全15項目第二読済み。13確認・2不足。主要分類/重要typed効果と限定実frame結果不足を保持。
+The main rules from the hashed version of the stored main.js are partly connected with types. Checked against the cache of the entry at the same commit / linked 1.0.2 engine, and all 15 items second-read. 13 confirmed, 2 with gaps. Gaps in main classifications / important typed effects and limited real-frame results are kept.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-696fa1b2-standard.json](web-696fa1b2-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-696fa1b2-standard.json](web-696fa1b2-standard.json) | draft | A partial record of the main rules in 17 sections. |
 
-全15項目第二読。着地した同mountain個体のtarget→hazard役変化とterrain_change保持を接続。landed early returnはphysics/terrainだけ停止しengine ticks/difficultyは進む。状態分類とpre-move collision/同時処理のtyped補完不足を残す。
+All 15 items second-read. Connected the target→hazard role change of the same landed mountain object and keeping terrain_change. The landed early return stops only physics/terrain, while engine ticks/difficulty advance. Gaps remain in state classification and typed completion of pre-move collision / simultaneous processing.

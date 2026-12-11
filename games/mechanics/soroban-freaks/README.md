@@ -1,17 +1,17 @@
 ---
-title: "SOROBAN FREAKS — メカニクス記録"
+title: "SOROBAN FREAKS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/palm/srbn.html"]
 status: draft
 ---
 
-# SOROBAN FREAKS — メカニクス記録
+# SOROBAN FREAKS — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。そろばんゲーム。「ねがいましては」で天の珠を払うと1点。続いて「71円なり」のように金額が出るので、それまでの合計にそろばんの珠を合わせると2点（3桁の金額なら3点）。「円では」の後はまた払い直す。60秒で終わり、score/12でrankが決まる。EXPERTでは珠のヒントが4秒（400 tick）遅れて出る。 公式page配布のsource zip（srbn0_11.zip）のC（gamemanager/soroban/drawsorobanの該当部）と配布readmeを読解した。珠を指す位置と動かせる珠の範囲の細部（moveTopDama/moveBtmDama）、描画、Palm実機での実行・戦略は未確認。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. An abacus game. At "negaimashite wa", clearing the upper beads gives 1 point. Then an amount like "71 yen nari" appears, and setting the abacus beads to the total so far gives 2 points (3 points for a 3-digit amount). After "en de wa", clear again. It ends after 60 seconds, and score/12 decides the rank. In EXPERT, the bead hints appear 4 seconds (400 ticks) late. Read the C (the relevant parts of gamemanager/soroban/drawsoroban) in the source zip (srbn0_11.zip) distributed on the official page and the distributed readme. The details of where beads are pointed at and the range of movable beads (moveTopDama/moveBtmDama), drawing, and running and strategy on real Palm hardware are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [palm-0-11-c8948272-standard.json](palm-0-11-c8948272-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [palm-0-11-c8948272-standard.json](palm-0-11-c8948272-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

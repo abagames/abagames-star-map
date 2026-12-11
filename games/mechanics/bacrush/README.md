@@ -1,17 +1,17 @@
 ---
-title: "bacrush — メカニクス記録"
+title: "bacrush — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=xzWl"]
 status: draft
 ---
 
-# bacrush — メカニクス記録
+# bacrush — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。回転して厚みが変わる板が四方から来る。3方向shotを当てるたび1点入り板は押し返されるが壊れない。板に触れると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Rotating plates that change thickness come from all four sides. Each hit of the 3-way shot scores 1 point and pushes the plate back, but it does not break. Touching a plate ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-725c3f85-standard.json](flash-725c3f85-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-725c3f85-standard.json](flash-725c3f85-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

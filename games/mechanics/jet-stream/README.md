@@ -1,17 +1,17 @@
 ---
-title: "Jet Stream — メカニクス記録"
+title: "Jet Stream — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# Jet Stream — メカニクス記録
+# Jet Stream — mechanics record
 
-保存mainと同commit root entry/linked1.4.0の主要機能を語彙0.2へ接続。必要15項目を原資料第二読で照合済み。詳細数値・全出現・稀な例外は後段。
+The main functions of the stored main and the root entry / linked 1.4.0 at the same commit are connected to vocabulary 0.2. The required 15 items are checked by a second read of the original sources. Detailed values, all appearances and rare exceptions are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-5c7d2097-standard.json](web-5c7d2097-standard.json) | draft | 主操作・攻撃残留/報酬・接触損失/退出終了と根拠。 |
+| [web-5c7d2097-standard.json](web-5c7d2097-standard.json) | draft | Main operation, attack residue / rewards, contact loss / termination on exit, and evidence. |

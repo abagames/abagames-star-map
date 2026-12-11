@@ -1,17 +1,17 @@
 ---
-title: "DETERMINISTIC PANELS — メカニクス記録"
+title: "DETERMINISTIC PANELS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/dp/"]
 status: draft
 ---
 
-# DETERMINISTIC PANELS — メカニクス記録
+# DETERMINISTIC PANELS — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。carの進路上にある未確定の記号panelを方向keyで道へ確定する（同じ記号は全て同じ道になる）。carは確定済みの距離に応じた速度で自動走行し、未確定/holeへ入ると終了、上端でstage進行。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Settle unsettled symbol panels on the car's path into roads with the direction keys (all identical symbols become the same road). The car drives automatically at a speed depending on the settled distance; entering an unsettled panel or hole ends the game, and the top edge advances the stage. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-b477efd6-standard.json](flash-b477efd6-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-b477efd6-standard.json](flash-b477efd6-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

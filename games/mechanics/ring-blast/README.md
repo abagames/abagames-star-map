@@ -1,17 +1,17 @@
 ---
-title: "RING BLAST — メカニクス記録"
+title: "RING BLAST — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
 ---
 
-# RING BLAST — メカニクス記録
+# RING BLAST — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-31d420ac-standard.json](web-31d420ac-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：石の側をmode、向きをorientation、弧の幅をbody_sizeに分類し、相手の石が爆発待ちで語彙0.3のsourceになる役の変化を記録。押し合いの二重判定と処理順を記録。 |
+| [web-31d420ac-standard.json](web-31d420ac-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the stone's side as mode, direction as orientation and the arc's width as body_size, and recorded the role change of the opponent's stones becoming a source of vocabulary 0.3 while waiting to explode. Recorded the double check of pushing and the processing order. |

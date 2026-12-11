@@ -1,17 +1,17 @@
 ---
-title: "SUPER SPEED SNAKE CHASES CURSOR — メカニクス記録"
+title: "SUPER SPEED SNAKE CHASES CURSOR — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=xUSx"]
 status: draft
 ---
 
-# SUPER SPEED SNAKE CHASES CURSOR — メカニクス記録
+# SUPER SPEED SNAKE CHASES CURSOR — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読。snakeは自動で進み続け、mouseで「次に曲がる場所と向き」を進行線上に指定する。bonusは頭の周囲1 cellで取れ、長いほど高得点。時間で速く、長くなる。壁か自分の胴に当たると終了。胴の順序付き配列の値型を現行語彙で表せず1項目不足。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read. The snake keeps advancing automatically, and the mouse specifies "the next place to turn and the direction" on the line of travel. Bonuses can be taken within 1 cell around the head, and the longer you are, the higher the score. It gets faster and longer over time. Hitting a wall or your own body ends the game. The value type of the body's ordered array cannot be expressed in the current vocabulary, leaving 1 item with a gap. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-fae1c3c9-standard.json](flash-fae1c3c9-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 著者判断の語彙0.3で胴の列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [flash-fae1c3c9-standard.json](flash-fae1c3c9-standard.json) | draft | Main 15 items second-read, with slots having gaps. With vocabulary 0.3 decided by the author, the row of the body is represented by value_type sequence of vocabulary 0.3, and required items are confirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

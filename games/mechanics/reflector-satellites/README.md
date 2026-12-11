@@ -1,17 +1,17 @@
 ---
-title: "REFLECTOR SATELLITES — メカニクス記録"
+title: "REFLECTOR SATELLITES — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/rs/"]
 status: draft
 ---
 
-# REFLECTOR SATELLITES — メカニクス記録
+# REFLECTOR SATELLITES — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。中心砲の4方向shotと8 mirrorの傾き反転による反射、同色3連chain加点、enemy接触で失われるmirrorと砲接触終了、wave進行を区別。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Distinguishes reflection by the central cannon's 4-way shots and flipping the tilt of 8 mirrors, chain scoring for 3 of the same colour in a row, mirrors lost on enemy contact and termination on cannon contact, and wave progression. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-0c9fc1c0-standard.json](flash-0c9fc1c0-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-0c9fc1c0-standard.json](flash-0c9fc1c0-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

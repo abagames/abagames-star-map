@@ -1,17 +1,17 @@
 ---
-title: "OVER EXPLODE — メカニクス記録"
+title: "OVER EXPLODE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/oe/"]
 status: draft
 ---
 
-# OVER EXPLODE — メカニクス記録
+# OVER EXPLODE — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。shotは敵を倒せず、敵弾をexplosionへ変える。explosionは他の弾を巻き込んで連鎖し、巻き込んだ数がenemy撃破点になる。explosionは自機にも致死でshotで消せる。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Shots cannot defeat enemies; they turn enemy bullets into explosions. Explosions catch other bullets and chain, and the number caught becomes the enemy defeat score. Explosions are lethal to the ship too and can be erased with shots. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-ece00f0a-standard.json](flash-ece00f0a-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-ece00f0a-standard.json](flash-ece00f0a-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "LASER FORTRESS — メカニクス記録"
+title: "LASER FORTRESS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# LASER FORTRESS — メカニクス記録
+# LASER FORTRESS — mechanics record
 
-保存main.js、指定entryとcrisp-game-lib@1.0.2を照合し、共通15項目を確認。紫先端への敵命中は加点後倍率を増やし、味方への誤射と未撃破敵の左端退出はrun失敗へ接続した。照準用最小xは撃破前に採取する。詳細量・全生成・稀な同時処理・実プレイは後段。
+Checked the stored main.js and the specified entry against crisp-game-lib@1.0.2, and confirmed the common 15 items. An enemy hit at the purple tip raises the multiplier after scoring, and shooting allies by mistake and undestroyed enemies leaving at the left edge are connected to run failure. The minimum x for aiming is taken before destruction. Detailed amounts, all spawning, rare simultaneous processing and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-760749ca-standard.json](web-760749ca-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-760749ca-standard.json](web-760749ca-standard.json) | draft | A partial record of the main rules in 17 sections. |

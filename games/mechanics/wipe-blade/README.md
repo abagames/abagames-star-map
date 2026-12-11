@@ -1,19 +1,19 @@
 ---
-title: "WIPE BLADE — メカニクス記録"
+title: "WIPE BLADE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# WIPE BLADE — メカニクス記録
+# WIPE BLADE — mechanics record
 
-常時回転する両bladeをTapでwipe攻撃にし、次の回転方向を反転する。wipe破壊数によって終了bonusと次cooldownが変わる。
+Tap turns both always-rotating blades into a wipe attack and reverses the next rotation direction. The number destroyed by the wipe changes the end bonus and the next cooldown.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0a6e6123-standard.json](web-0a6e6123-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-0a6e6123-standard.json](web-0a6e6123-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

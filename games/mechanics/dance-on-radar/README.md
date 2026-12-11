@@ -1,19 +1,19 @@
 ---
-title: "DANCE ON RADAR — メカニクス記録"
+title: "DANCE ON RADAR — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=wi2E"]
 status: draft
 ---
 
-# DANCE ON RADAR — メカニクス記録
+# DANCE ON RADAR — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。自機はmouseの方向へ旋回し、遠いほど速く飛ぶ。buttonを押している間は向いた先の誘導missileをlockしつつmouseの動きで横滑りし、離すとまとめて迎撃missileを撃つ。1回の斉射で撃墜するほど点が倍々になる。被弾するとshieldが減り（時間で回復）、尽きると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. The ship turns towards the mouse and flies faster the farther it is. While the button is held, it locks onto homing missiles ahead while sliding sideways with mouse movement, and releasing fires interceptor missiles all at once. The more shot down in one volley, the more points double. Being hit reduces the shield (recovering over time), and running out ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-29576b35-standard.json](flash-29576b35-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-29576b35-standard.json](flash-29576b35-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

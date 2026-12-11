@@ -1,17 +1,17 @@
 ---
-title: "Hopway — メカニクス記録"
+title: "Hopway — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/vibe-game-coding-testbed"]
 status: draft
 ---
 
-# Hopway — メカニクス記録
+# Hopway — mechanics record
 
-保存commit f71794977cd6cd4afb203c9528c0084452dd0ca5の通常browser主要ルールを型付き接続。4方向hop/oil強制slide、car・static接触とtime-score0の遅延death、上端到達の残時間×zone倍率加点、lane別car生成/追従/lane変更、event起動上限と難度を区別。採用主要全15項目原資料第二読/必要項目確認済み。clock二増による各call数、zone二度再生成、extend条件、描画cell分岐の設定箇所不在を照合。全event内部/稀同call/engine内部/配信版一致/実行/戦略は未確認。
+The main rules of the normal browser version at the stored commit f71794977cd6cd4afb203c9528c0084452dd0ca5 are connected with types. Distinguishes 4-way hops / forced slides on oil, car and static contact and delayed death at time-score 0, the score of remaining time × zone multiplier on reaching the top, per-lane car spawning / following / lane changes, and the event start limit and difficulty. All adopted main 15 items second-read against the original sources / required items confirmed. Checked the call counts due to the clock increasing twice, the zone being regenerated twice, the extend conditions, and the absence of the place that sets the drawing cell branch. All event internals / rare same-call cases / engine internals / match with the published version / running / strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-7914fb48-standard.json](web-7914fb48-standard.json) | draft | 通常browser主要15項目、全15項目第二読済み。 |
+| [web-7914fb48-standard.json](web-7914fb48-standard.json) | draft | Normal browser main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

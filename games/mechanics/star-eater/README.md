@@ -1,19 +1,19 @@
 ---
-title: "STAR EATER — メカニクス記録"
+title: "STAR EATER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# STAR EATER — メカニクス記録
+# STAR EATER — mechanics record
 
-保持で自機を膨らませ充填し、離して固定位置blastを作る。範囲内のasteroidを消費し、同blastの破壊数平方点を得る。
+Holding inflates and charges the ship, and releasing creates a blast at a fixed position. It consumes asteroids in range, scoring the square of the number destroyed by the same blast.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-6878a0b8-standard.json](web-6878a0b8-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-6878a0b8-standard.json](web-6878a0b8-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

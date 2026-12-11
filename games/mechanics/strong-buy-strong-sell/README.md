@@ -1,19 +1,19 @@
 ---
-title: "STRONG BUY STRONG SELL — メカニクス記録"
+title: "STRONG BUY STRONG SELL — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/sbss/"]
 status: draft
 ---
 
-# STRONG BUY STRONG SELL — メカニクス記録
+# STRONG BUY STRONG SELL — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。乱歩する価格のstockを2 buttonで売買する。newsが事前に見え到達時に価格速度を変える。所持金は総資産に比例して減り続け0で終了、加点は売買手数料の平方根。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Buy and sell a stock with a random-walk price with 2 buttons. News is visible in advance and changes the price's speed when it arrives. Your money keeps decreasing in proportion to total assets and the game ends at 0; scoring is the square root of the trading fees. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-1b4300a8-standard.json](flash-1b4300a8-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-1b4300a8-standard.json](flash-1b4300a8-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

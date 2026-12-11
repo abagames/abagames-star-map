@@ -1,21 +1,21 @@
 ---
-title: "GRAPPLING H — メカニクス記録"
+title: "GRAPPLING H — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# GRAPPLING H — メカニクス記録
+# GRAPPLING H — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。固定entry/linked engineを照合し全15項目第二読済み。13確認・2不足。主要状態分類と重要typed効果補完/実結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. Checked against the fixed entry / linked engine, and all 15 items second-read. 13 confirmed, 2 with gaps. Completing main state classifications and important typed effects / real results remain.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0753b6f5-standard.json](web-0753b6f5-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-0753b6f5-standard.json](web-0753b6f5-standard.json) | draft | A partial record of the main rules in 17 sections. |
 
-全15項目第二読。player→anchorのattached_to参照を接続。detach/release/holdの順序と距離加点、役変更/資源消費変換/別modifierの主要処理不在を確認。
+All 15 items second-read. Connected the attached_to reference player→anchor. Confirmed the order of detach/release/hold and the distance score, and the absence of main processing for role changes / resource consumption conversion / separate modifiers.

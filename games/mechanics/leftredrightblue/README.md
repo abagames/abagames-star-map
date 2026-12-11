@@ -1,19 +1,19 @@
 ---
-title: "LeftRedRightBlue — メカニクス記録"
+title: "LeftRedRightBlue — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=gb4z"]
 status: draft
 ---
 
-# LeftRedRightBlue — メカニクス記録
+# LeftRedRightBlue — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。仕切りの穴をmouseで上下に動かし、跳ね回る赤ballを左、青ballを右へ通して分ける。scoreは500×levelから毎frame減り、完了時の残りが結果。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Move the hole in a partition up and down with the mouse, separating bouncing balls by passing red balls to the left and blue balls to the right. The score decreases every frame from 500×level, and what remains at completion is the result. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-213f0210-standard.json](flash-213f0210-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-213f0210-standard.json](flash-213f0210-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

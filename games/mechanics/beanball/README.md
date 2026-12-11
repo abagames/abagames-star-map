@@ -1,17 +1,17 @@
 ---
-title: "beanball — メカニクス記録"
+title: "beanball — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=mgKj"]
 status: draft
 ---
 
-# beanball — メカニクス記録
+# beanball — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読済み（14確認、状態履歴の値型表現1slot保留）。投げ込まれるballを棒で避ける。当たると時間が止まり、button保持で最大10秒巻き戻せる。離すとballは同じ軌道を再生し、自分だけ動きを変えられる。energyが尽きて当たると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read (14 confirmed, 1 slot pending on the value-type expression of state history). Avoid thrown balls with a stick. Being hit stops time, and holding the button can rewind up to 10 seconds. On release the balls replay the same trajectories, and only you can change your movement. Being hit when energy is exhausted ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-0a77b2e1-standard.json](flash-0a77b2e1-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 著者判断の語彙0.3で状態履歴を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [flash-0a77b2e1-standard.json](flash-0a77b2e1-standard.json) | draft | Main 15 items second-read, with slots having gaps. With vocabulary 0.3 decided by the author, state history is represented by value_type sequence of vocabulary 0.3, and required items are confirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

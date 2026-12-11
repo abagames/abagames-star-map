@@ -1,17 +1,17 @@
 ---
-title: "exvert — メカニクス記録"
+title: "exvert — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=ouWk"]
 status: draft
 ---
 
-# exvert — メカニクス記録
+# exvert — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。白黒のdotを、mouse位置の正方形ごとclickで反転させ、縦か横の連なりを単色に揃えて消す。同時に消した数の2乗×連続倍率が点。次のblockが既存のdotに重なって置かれると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Flip black and white dots by clicking a square at the mouse position, making vertical or horizontal runs one colour to erase them. The square of the number erased at once × the consecutive multiplier is the score. The game ends when the next block is placed overlapping existing dots. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-424a5d33-standard.json](flash-424a5d33-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-424a5d33-standard.json](flash-424a5d33-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

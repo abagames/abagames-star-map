@@ -1,23 +1,23 @@
 ---
-title: "CLING HOP — メカニクス記録"
+title: "CLING HOP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# CLING HOP — メカニクス記録
+# CLING HOP — mechanics record
 
-Tapでflapし、落下中platform近接でclingする。cling中は継続得点、別platform取得時はobstacle数点。空中接触は対象破壊、cling中接触と下退出は終了。
+Flap with Tap, and cling to a platform when close to it while falling. While clinging the score continues; taking another platform scores the number of obstacles. Contact in the air destroys the target; contact while clinging and leaving at the bottom end the game.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-77b733cd-standard.json](web-77b733cd-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-77b733cd-standard.json](web-77b733cd-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

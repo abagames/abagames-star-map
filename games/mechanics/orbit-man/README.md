@@ -1,19 +1,19 @@
 ---
-title: "ORBIT MAN — メカニクス記録"
+title: "ORBIT MAN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# ORBIT MAN — メカニクス記録
+# ORBIT MAN — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。同commit entry/linked1.0.2 engine cacheを照合し全15項目第二読済み。13確認・2不足。主要分類/重要typed効果と限定実frame結果不足を保持。
+The main rules from the hashed version of the stored main.js are partly connected with types. Checked against the cache of the entry at the same commit / linked 1.0.2 engine, and all 15 items second-read. 13 confirmed, 2 with gaps. Gaps in main classifications / important typed effects and limited real-frame results are kept.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-b7ae7be8-standard.json](web-b7ae7be8-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-b7ae7be8-standard.json](web-b7ae7be8-standard.json) | draft | A partial record of the main rules in 17 sections. |
 
-全15項目第二読。man→planetのorbit center参照とplanet破壊→score・倍率を接続。ray描画/planet scroll/候補選択/破壊flag加点/翌update除去の順を保持。主要状態カテゴリと最遠候補/overlap/遅延除去のtyped補完を残す。
+All 15 items second-read. Connected the man→planet orbit centre reference and planet destruction → score and multiplier. Kept the order of ray drawing / planet scroll / candidate selection / scoring by destroy flag / removal in the next update. Main state categories and typed completion of the farthest candidate / overlap / delayed removal remain.

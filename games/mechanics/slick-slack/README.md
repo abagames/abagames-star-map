@@ -1,17 +1,17 @@
 ---
-title: "SLICK SLACK — メカニクス記録"
+title: "SLICK SLACK — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/slickslack"]
 status: draft
 ---
 
-# SLICK SLACK — メカニクス記録
+# SLICK SLACK — mechanics record
 
-保存commitのsrc/index.ts・generator.tsの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。青いcrateを選んでdragすると、その方向へ壁か別のcrateに当たるまで滑っていく。全てのcrateを黄色の目標cellに載せるとstage clear。stageは逆向きに滑らせる手順で自動生成され、進むほど広く多くなる。scoreも失敗もなく、RESETでやり直せる。 保存sourceの読解による。配信物との同一性・外部library内部・実行・戦略は未確認。
+The main rules of src/index.ts and generator.ts at the stored commit are connected with types; all 15 items second-read / required items confirmed. Choose a blue crate and drag, and it slides in that direction until it hits a wall or another crate. Putting all crates on yellow goal cells clears the stage. Stages are generated automatically by a procedure of sliding backwards, getting wider and fuller as you go. There is neither a score nor failure, and RESET starts over. Based on reading the stored source. Identity with the published build, external library internals, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-db67a432-standard.json](web-db67a432-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-db67a432-standard.json](web-db67a432-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

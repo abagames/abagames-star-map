@@ -1,17 +1,17 @@
 ---
-title: "PISTOL360 — メカニクス記録"
+title: "PISTOL360 — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=pIJT"]
 status: draft
 ---
 
-# PISTOL360 — メカニクス記録
+# PISTOL360 — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。W/A/S/Dで動き、I/J/K/Lで射線の向きを回す。射線が掛かったenemyへ自動で撃ち、撃たれたenemyは必ず壊れる。撃破点はwave開始時100から毎frame下がる。enemyに触れるか、enemyを画面の外へ逃がすと終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Move with W/A/S/D and turn the direction of the line of fire with I/J/K/L. It fires automatically at enemies on the line of fire, and a shot enemy is always destroyed. The defeat score drops every frame from 100 at the start of a wave. Touching an enemy or letting an enemy escape off screen ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-58956fc1-standard.json](flash-58956fc1-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-58956fc1-standard.json](flash-58956fc1-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

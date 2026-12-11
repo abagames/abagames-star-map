@@ -1,17 +1,17 @@
 ---
-title: "ACCEL B — メカニクス記録"
+title: "ACCEL B — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# ACCEL B — メカニクス記録
+# ACCEL B — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-00364fd4-standard.json](web-00364fd4-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：追う相手の位置（共有のVector）をposition、scroll量をspeed、敵missileの向きをorientationに分類し、missileが爆発の範囲へ変わる役の変化を記録。発射の対象と同時接触の扱いを記録。 |
+| [web-00364fd4-standard.json](web-00364fd4-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the position of the pursued target (a shared Vector) as position, the scroll amount as speed and the direction of enemy missiles as orientation, and recorded the role change of a missile turning into an explosion area. Recorded the targets of firing and the handling of simultaneous contact. |

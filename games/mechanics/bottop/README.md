@@ -1,23 +1,23 @@
 ---
-title: "BOTTOP — メカニクス記録"
+title: "BOTTOP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# BOTTOP — メカニクス記録
+# BOTTOP — mechanics record
 
-上下2つのavatarを同じjump状態で動かし、流れてくるspikeを避ける。保持は接地からjumpを開始し、空中の重力も弱めるため、保持し続けると接地ごとに再jumpする。どちらかのglyphがspikeに触れると終了する。
+Move two avatars, top and bottom, with the same jump state, avoiding spikes flowing in. Holding starts a jump from the ground and also weakens gravity in the air, so holding continuously jumps again at every landing. The game ends when either glyph touches a spike.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-55bd9cea-standard.json](web-55bd9cea-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-55bd9cea-standard.json](web-55bd9cea-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

@@ -1,19 +1,19 @@
 ---
-title: "SLASHES — メカニクス記録"
+title: "SLASHES — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# SLASHES — メカニクス記録
+# SLASHES — mechanics record
 
-Tapで斜めscroll方向を変え、障害の帯をかすめて速度と保留点を増す。帯から外れた時に点を確定する。紫の芯へ触れると終了し、その分岐では保留点を確定しない。
+Tap changes the diagonal scroll direction, grazing bands of obstacles to increase speed and pending points. Points are settled when you leave a band. Touching a purple core ends the game, and in that branch the pending points are not settled.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-51357568-standard.json](web-51357568-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-51357568-standard.json](web-51357568-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

@@ -1,41 +1,41 @@
 ---
-title: "BOUNCY BALLS — メカニクス記録"
+title: "BOUNCY BALLS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: []
 status: draft
 ---
 
-# BOUNCY BALLS — メカニクス記録
+# BOUNCY BALLS — mechanics record
 
-プチコン3号（ニンテンドー3DS）の作品（catalogの配置年2014は推定）。著者によれば資料は残っていない。この記録は著者による直接の言明だけを根拠にしており、実装と実行は確認していない。
+A work for Petit Computer 3 (SmileBASIC, Nintendo 3DS) (the catalog's placement year 2014 is inferred). According to the author, no materials remain. This record is based only on the author's direct statements; implementation and running have not been confirmed.
 
-### 著者による直接の言明
+### The author's direct statement
 
-最初の説明：
+The first description:
 
-> BOUNCY BALLS も 立体視で手前に跳ねるボールを 上下左右キーでプレイヤーを操作して避けながら得点アイテムを取るゲーム
+> BOUNCY BALLS is also a game where you control the player with the up/down/left/right keys, avoiding balls that bounce towards you in stereoscopic 3D while picking up scoring items
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-続けてエージェントが6つの問い（1 ボールの動きと立体視の手前方向が当たり判定に関係するか、2 当たったときと残機、3 得点アイテムの出方と点数、4 難しさとランダム、5 画面と端、6 当たる以外の終わり方・他に動くもの・減るもの・残るもの）を示し、著者が番号ごとに答えた：
+Next the agent posed 6 questions (1 whether the balls' movement and the stereoscopic forward direction relate to collision, 2 being hit and lives, 3 how scoring items appear and their points, 4 difficulty and randomness, 5 the screen and its edges, 6 endings other than being hit, other things that move, decrease or remain), and the author answered by number:
 
-> 1. 画面中。見下ろし式で、奥の地面に当たって跳ねるときのみ当たり判定アリ。 2. 残機 3. ランダムな位置 4. ボールが増える。ランダム 5. 固定 6. 当たるだけ
+> 1. Within the screen. Top-down view; collision only when a ball hits the ground at the back and bounces. 2. Lives 3. Random positions 4. Balls increase. Random 5. Fixed 6. Only being hit
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-さらにエージェントが3点（1 点数は一定か・bonusや倍率、2 ボールが増えるきっかけ、3 残機0でgame overか・当たったときのボール）を確かめ、著者が答えた：
+The agent then checked 3 points (1 whether points are constant, bonuses or multipliers, 2 what makes balls increase, 3 whether 0 lives is game over, and the ball on being hit), and the author answered:
 
-> 1. 一定 2. 時間で増える 3. 残機０でゲームオーバー。ボールは消える
+> 1. Constant 2. They increase over time 3. Game over at 0 lives. The ball disappears
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-残機の数、当たった後の無敵時間の有無、playerが画面の端に来たときの扱い、アイテムが一度に1つか・時間で消えるかは言明で確定していない。
+The number of lives, whether there is invincibility after being hit, what happens when the player comes to the edge of the screen, and whether items are one at a time or disappear over time are not settled by the statements.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [petitcom3-bouncy-author-20261022-standard.json](petitcom3-bouncy-author-20261022-standard.json) | draft | 主要15項目、必要項目確認。著者の言明だけを根拠にした記録（根拠はa-*）。実装・実行は未確認。 |
+| [petitcom3-bouncy-author-20261022-standard.json](petitcom3-bouncy-author-20261022-standard.json) | draft | Main 15 items, required items confirmed. A record based only on the author's statements (evidence a-*). Implementation and running are unconfirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

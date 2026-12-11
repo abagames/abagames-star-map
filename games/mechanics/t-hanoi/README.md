@@ -1,21 +1,21 @@
 ---
-title: "T HANOI — メカニクス記録"
+title: "T HANOI — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# T HANOI — メカニクス記録
+# T HANOI — mechanics record
 
-円盤を移動し棒を短縮してstackを消費、得点と源棒回復を得る。
+Move discs and shorten rods to consume stacks, gaining score and recovering source rods.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-1ca29982-standard.json](web-1ca29982-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-1ca29982-standard.json](web-1ca29982-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+The game-local main 15 items second-read against the original sources and required items confirmed. Input adapter / engine internals and running are unconfirmed.

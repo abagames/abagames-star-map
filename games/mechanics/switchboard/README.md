@@ -1,17 +1,17 @@
 ---
-title: "SWITCHBOARD — メカニクス記録"
+title: "SWITCHBOARD — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://html-classic.itch.zone/html/14743911/main.js"]
 status: draft
 ---
 
-# SWITCHBOARD — メカニクス記録
+# SWITCHBOARD — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15 slotを第二読し、11確認・4不足として記録した。実行は未実施。分類/因果の不足を記録内に維持する。
+The main rules from the hashed version of the stored main.js are partly connected with types. Second-read all 15 slots and recorded 11 confirmed, 4 with gaps. Not run. Gaps in classification / causality are kept in the record.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ef465339-standard.json](web-ef465339-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-ef465339-standard.json](web-ef465339-standard.json) | draft | A partial record of the main rules in 17 sections. |

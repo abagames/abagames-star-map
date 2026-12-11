@@ -1,19 +1,19 @@
 ---
-title: "DRAFT LINE — メカニクス記録"
+title: "DRAFT LINE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# DRAFT LINE — メカニクス記録
+# DRAFT LINE — mechanics record
 
-前車のtowからchargeを得て、全量をboostへ使う8区間race。満タンdeep/grace解放のslingshot中だけ追越し加点とchainが成立し、checkpointは残時間を点へ換え次区間の時間へ置き換える。
+An 8-section race where you gain charge from the tow of the car ahead and spend it all on boost. Overtaking scores and chains count only during a slingshot released at full deep / grace, and checkpoints convert remaining time into points and replace it with the time of the next section.
 
-固定Sim/Game/mainとspec/course採用範囲を型付き記録と第二読。14項目確認、rivalの充填resource近接条件を同個体役変化とする分類1項目は保留。詳細量・全生成・稀な例外・実プレイは後段。
+Typed record and second read of the adopted scope of the fixed Sim/Game/main and spec/course. 14 items confirmed; 1 item pending, the classification of the rival's charging-resource proximity condition as a role change of the same object. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-a5df07a6-standard.json](web-a5df07a6-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 著者判断の語彙0.3でrivalを語彙0.3の役source（近くにいる間chargeを供給）とし、同一個体の役変化は不存在として必要項目確認。 |
+| [web-a5df07a6-standard.json](web-a5df07a6-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. With vocabulary 0.3 decided by the author, the rival is the role source of vocabulary 0.3 (supplying charge while nearby), and with role changes of the same object judged absent, required items are confirmed. |

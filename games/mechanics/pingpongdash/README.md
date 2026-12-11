@@ -1,41 +1,41 @@
 ---
-title: "PingPongDash — メカニクス記録"
+title: "PingPongDash — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: []
 status: draft
 ---
 
-# PingPongDash — メカニクス記録
+# PingPongDash — mechanics record
 
-P/ECE向けの作品（catalogの配置年2002は推定）。著者によれば資料（配布物・ソース・紹介page）は残っていない。この記録は著者による直接の言明だけを根拠にしており、実装と実行は確認していない。
+A work for P/ECE (the catalog's placement year 2002 is inferred). According to the author, no materials (distributions, source, introduction pages) remain. This record is based only on the author's direct statements; implementation and running have not been confirmed.
 
-### 著者による直接の言明
+### The author's direct statement
 
-最初の説明：
+The first description:
 
-> PingPongDash は、ピンポンダッシュがオリンピック競技になったらというノリの、ハイパーオリンピックのようなゲーム。連打で走ってピンポンをタイミング良く押し、そのまま逃げる
+> PingPongDash is a game like Hyper Olympic, in the spirit of "what if ding-dong-ditch became an Olympic event". You run by button mashing, press the doorbell with good timing, and run away just like that
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-続けてエージェントが8つの問い（1 操作、2 押すタイミングの決まり方、3 失敗とその結果、4 他に動くもの・追ってくるか、5 記録・得点、6 進行と終わり方、7 難しさとランダム、8 画面と資源）を示し、著者が番号ごとに答えた：
+Next the agent posed 8 questions (1 controls, 2 how the timing of pressing is decided, 3 failures and their results, 4 other things that move, whether anything chases, 5 records and scoring, 6 progression and endings, 7 difficulty and randomness, 8 the screen and resources), and the author answered by number:
 
-> 1. 1つのボタン。ピンポンするボタンは別。逃げるのはそのままボタンで走る。 2. よこからスクロールしてくる人の家の玄関に合わせる。 3. 押しそこね、逃げ切れず。記録なし。 4. 追ってこない。玄関からの距離のみ。 5. 逃げた距離。 6. 3回 7. 同じ。ランダム無し 8. 横スクロール。なし。
+> 1. One button. The button for ringing the doorbell is separate. Running away is running with the button as before. 2. You match the front door of a house scrolling in from the side. 3. Failing to press, not getting away. No record. 4. Nothing chases you. Only the distance from the front door. 5. The distance you ran away. 6. 3 times 7. The same. No randomness 8. Side scrolling. None.
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-さらにエージェントが3点（1 逃げ切れなかったことの判定、2 3回の成績の扱い、3 終わり方）を確かめ、著者が答えた：
+The agent then checked 3 points (1 how not getting away is judged, 2 how the results of the 3 tries are handled, 3 how it ends), and the author answered:
 
-> 1. 一定時間後に住人が出てきて、その時一定距離内にいたら。 2. 最高。 3. 3回でゲーム終了
+> 1. If you are within a set distance when the resident comes out after a set time. 2. The best. 3. The game ends after 3 times
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-「逃げた距離」がいつの時点の玄関からの距離か（住人が出てきた時点と読むのが自然だが）は言明では確定しておらず、記録では未確認として残した。
+At what point the "distance you ran away" is measured from the front door (reading it as when the resident comes out is natural) is not settled by the statements and is left as unconfirmed in the record.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [piece-author-20261022-standard.json](piece-author-20261022-standard.json) | draft | 主要15項目、必要項目確認。著者の言明だけを根拠にした記録（根拠はa-*）。実装・実行は未確認。 |
+| [piece-author-20261022-standard.json](piece-author-20261022-standard.json) | draft | Main 15 items, required items confirmed. A record based only on the author's statements (evidence a-*). Implementation and running are unconfirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

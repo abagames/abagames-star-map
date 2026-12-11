@@ -1,21 +1,21 @@
 ---
-title: "HOPPIN HAZARDS — メカニクス記録"
+title: "HOPPIN HAZARDS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# HOPPIN HAZARDS — メカニクス記録
+# HOPPIN HAZARDS — mechanics record
 
-固定main主要15項目を型付き接続。同commit entry/linked1.4.0照合と必要15項目の第二読済み。詳細量/全生成/稀な例外は後段。
+The main 15 items of the fixed main are connected with types. Checked against the entry at the same commit / linked 1.4.0, and the required 15 items second-read. Detailed amounts / all spawning / rare exceptions are left for later.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ecc04e2a-standard.json](web-ecc04e2a-standard.json) | draft | 拡大上昇/縮小下降/size得点/障害物接触。 |
+| [web-ecc04e2a-standard.json](web-ecc04e2a-standard.json) | draft | Rise by growing / descend by shrinking / size scoring / obstacle contact. |

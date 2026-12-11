@@ -1,17 +1,17 @@
 ---
-title: "ocwalls — メカニクス記録"
+title: "ocwalls — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=tB4v"]
 status: draft
 ---
 
-# ocwalls — メカニクス記録
+# ocwalls — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。左右から開閉する壁の行を、mouseへ向かう三角で上へ抜けていく。登った距離が点。左右の壁に3 frameを超えて挟まれると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Climb through rows of walls opening and closing from left and right with a triangle heading towards the mouse. The distance climbed is the score. Being squeezed between the left and right walls for more than 3 frames ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-67dbc24a-standard.json](flash-67dbc24a-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-67dbc24a-standard.json](flash-67dbc24a-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

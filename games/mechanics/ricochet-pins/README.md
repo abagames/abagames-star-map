@@ -1,17 +1,17 @@
 ---
-title: "RICOCHET PINS — メカニクス記録"
+title: "RICOCHET PINS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/ricochet_pins/main.ts"]
 status: draft
 ---
 
-# RICOCHET PINS — メカニクス記録
+# RICOCHET PINS — mechanics record
 
-固定commitの主要TypeScriptを型付き部分記録へ接続した。同revision配信bundleのdifficulty/end/removeと主要TSとの対応を照合した。全15項目第二読済み、13確認・2不足。heatの射撃蓄積・冷却・過熱lock・半径増大を再照合した。overheatedはmode、半径はbody_sizeだが、熱量自体の共通分類は保留し、main_state_categoriesとmain_interactionsの不足を維持する。終了後処理などの稀な例外・実プレイは後段。
+The main TypeScript at the fixed commit is connected to a partial typed record. Checked the correspondence of difficulty/end/remove in the published bundle of the same revision with the main TS. All 15 items second-read, 13 confirmed, 2 with gaps. Rechecked heat's build-up from shooting, cooling, overheat lock and radius growth. overheated is mode and the radius is body_size, but a shared classification for the heat amount itself is pending, keeping the gaps in main_state_categories and main_interactions. Rare exceptions such as post-termination processing and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-c788be2a-standard.json](web-c788be2a-standard.json) | draft | 主要入力・行動・相互作用・得点・進行・終了の部分記録。 著者判断の語彙0.3でheatを語彙0.3のstate分類loadにし、必要項目確認。 |
+| [web-c788be2a-standard.json](web-c788be2a-standard.json) | draft | A partial record of main input, actions, interactions, scoring, progression and termination. With vocabulary 0.3 decided by the author, heat is the state classification load of vocabulary 0.3, and required items are confirmed. |

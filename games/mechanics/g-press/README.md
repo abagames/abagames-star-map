@@ -1,17 +1,17 @@
 ---
-title: "G PRESS — メカニクス記録"
+title: "G PRESS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# G PRESS — メカニクス記録
+# G PRESS — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-75d8e3ed-standard.json](web-75d8e3ed-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：pressの段階をmode、上下の向きをorientationに分類し、閉じる間だけbubbleに作用する役の付け外しを記録。水位の基準・減り・戻りと加点を相互作用へ補った。 |
+| [web-75d8e3ed-standard.json](web-75d8e3ed-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the press stage as mode and the up/down direction as orientation, and recorded attaching and removing the role acting on bubbles only while closing. Added the reference, decrease and recovery of the water level and the scoring to interactions. |

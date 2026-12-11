@@ -1,17 +1,17 @@
 ---
-title: "Fangs Out 2 — メカニクス記録"
+title: "Fangs Out 2 — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2.html"]
 status: draft
 ---
 
-# Fangs Out 2 — メカニクス記録
+# Fangs Out 2 — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。味方と敵が多数飛ぶ3Dの宇宙戦闘で、mouseで機体を操り、短射程のlaserとlockして撃つ誘導兵器で戦う。missionごとの指令（生還、敵艦の破壊、護衛など）を満たすとmission pointが出て、撃墜や生還の貢献度に応じた取り分が自分の点になる。自機が落ちても終わらず、missionに失敗するとgame over。 公式page配布のsource（fo2src.lzh由来の保存file）のCと配布readmeを読解した。再読したのはFO2MAIN.Cのmain、FO2MM.Cのmissionend/putdebrief/checkmissionend、FO2WE.Cの命中処理、FO2CR.Cの撃墜/対艦命中の記録とgetmouseで、操縦の式（movecr）、lock-onと収束、味方と敵のAI（commouse）、missionごとの編成と出現表（makemission/appenemy）、HUD、描画/音、PC-98実機での実行・戦略は未確認。操作と画面の説明は配布readmeによる。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. In 3D space combat with many allies and enemies flying, steer the craft with the mouse and fight with a short-range laser and homing weapons fired after locking on. Meeting each mission's orders (survival, destroying enemy ships, escort and so on) gives mission points, and your share by contribution from kills and survival becomes your score. Being shot down does not end it; failing the mission is game over. Read the C in the source distributed on the official page (stored files from fo2src.lzh) and the distributed readme. Reread were main in FO2MAIN.C, missionend/putdebrief/checkmissionend in FO2MM.C, hit processing in FO2WE.C, and the recording of kills / hits on ships and getmouse in FO2CR.C; the steering formulas (movecr), lock-on and convergence, the AI of allies and enemies (commouse), the composition and spawn tables per mission (makemission/appenemy), the HUD, drawing / sound, and running and strategy on real PC-98 hardware are unconfirmed. The descriptions of controls and the screen come from the distributed readme.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [pc98-78c54ec7-standard.json](pc98-78c54ec7-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [pc98-78c54ec7-standard.json](pc98-78c54ec7-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

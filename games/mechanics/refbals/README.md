@@ -1,19 +1,19 @@
 ---
-title: "REFBALS — メカニクス記録"
+title: "REFBALS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# REFBALS — メカニクス記録
+# REFBALS — mechanics record
 
-保持で横移動する壁を加速し、増え続ける球を支える。球が壁に触れた各updateで1点と縦反転が発生する。いずれかの球が下へ出ると終了し、mainにはdifficulty依存の変更がない。
+Holding accelerates a wall moving sideways, supporting ever-increasing balls. Each update in which a ball touches the wall gives 1 point and a vertical reversal. The game ends when any ball leaves at the bottom, and main has no difficulty-dependent changes.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3af8c5f6-standard.json](web-3af8c5f6-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-3af8c5f6-standard.json](web-3af8c5f6-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

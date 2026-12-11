@@ -1,37 +1,37 @@
 ---
-title: "Suzuri — メカニクス記録"
+title: "Suzuri — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/free/suzuri.html"]
 status: draft
 ---
 
-# Suzuri — メカニクス記録
+# Suzuri — mechanics record
 
-公式pageと配布readmeの記述だけを型付き接続（sourceなし）、全15項目第二読済み、必要項目に不足あり。純和風毛筆アクションゲーム（Windows 95）。公式pageによれば、赤筆を操って石・迫るシャッター・人の群れなどの障害をくぐり抜けてゴールを目指し、2段階のゲームレベルがあり、新記録を目指す。操作と規則はhelp fileにあるが、未読のため15項目は確認できていない。 公式紹介page（ISO-2022-JP）と配布ZIP（szr_11.zip）のreadmeだけを読解した。配布ZIPはInstallShieldの導入物で、中身はsuzuri.exe・SUZURI.HLP・readme.txtでsourceを含まない。操作と規則はreadmeが「起動した後、ヘルプをご覧ください」とする help file（SUZURI.HLP）にあるが、InstallShield 3の_SETUP.1を展開する手段がこのsessionになく未読。実行も未実施。
+Only the descriptions on the official page and in the distributed readme are connected with types (no source); all 15 items second-read, with gaps in required items. A purely Japanese-style brush-stroke action game (Windows 95). According to the official page, you steer a red brush through obstacles such as stones, approaching shutters and crowds of people towards the goal, with 2 game levels, aiming for new records. The controls and rules are in the help file, which was not read, so the 15 items could not be confirmed. Read only the official introduction page (ISO-2022-JP) and the readme in the distributed ZIP (szr_11.zip). The distributed ZIP is an InstallShield installer containing suzuri.exe, SUZURI.HLP and readme.txt, with no source. The controls and rules are in the help file (SUZURI.HLP), which the readme refers to with "After starting, please see the help", but this session had no means of extracting InstallShield 3's _SETUP.1, so it was not read. Not run either.
 
-補完で、配布ZIPの_SETUP.1（InstallShield 3）からhelp file（SUZURI.HLP）を可逆に復号して読んだ（同梱readme.txtが配布ZIP直下とbyte一致することで復号を検証）。赤い筆をカーソルキー・テンキー（2,4,6,8で下,左,右,上）・マウスで動かし、黒い筆跡に当たらないよう右へ進む。右へ進むとスクロールが速く、左へ進むと遅い。当たると一定時間スクロールが遅くなり、その間は無敵。9つのエリアを速く抜けてゴールの時間を競い、modeは素人/玄人（筆の最高スピード）。15項目のうち8項目をhelpで確認した。継続関係・役割変化・資源変換・残留物・得点倍率・run中の難度・失敗終了の有無は文書では言い切れず不足のまま。sourceはなく、実装と実行は未確認。
+As a completion, the help file (SUZURI.HLP) was losslessly decoded from _SETUP.1 (InstallShield 3) in the distributed ZIP and read (the decoding was verified by the bundled readme.txt matching byte for byte the one directly in the distributed ZIP). Move the red brush with the cursor keys, the numeric keypad (2, 4, 6, 8 for down, left, right, up) or the mouse, advancing right without touching the black brush strokes. Moving right makes scrolling faster, and moving left slower. Touching slows scrolling for a while, during which you are invincible. Pass through 9 areas quickly, competing on the time to the goal; the modes are amateur / expert (the brush's top speed). Of the 15 items, 8 were confirmed by the help. Ongoing relations, role changes, resource conversion, residue, score multipliers, difficulty during a run and whether there is failure termination cannot be stated firmly from the document and remain gaps. There is no source, and implementation and running are unconfirmed.
 
-### 著者による直接の言明
+### The author's direct statement
 
-> 筆でかかれていく障害物を、プレイヤーである筆をマウス操作して避ける、横スクロール障害物回避アクションゲーム。本当の筆のようにかすれるビジュアルが特徴。
+> A side-scrolling obstacle-avoidance action game where you avoid obstacles being drawn with a brush by moving the player, a brush, with the mouse. It features visuals that fade and streak like a real brush.
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-続けてエージェントが7つの問い（障害物の筆の見え方と筆跡の残り方、プレイヤーの筆の跡、障害物とプレイヤーの関係、失敗による終了、得点、プレイ中の難しさ、集める・使うもの）を示し、著者が番号ごとに答えた：
+Next the agent posed 7 questions (how the brush of the obstacles looks and how the strokes remain, the player brush's trail, the relation between obstacles and the player, termination by failure, scoring, difficulty during play, things to collect or use), and the author answered by number:
 
-> 1. 筆はみえず、筆が書いていくようすのみ表示。ずっと残る。かすれない。画面内に少しづつ書かれる。 2. 跡を残すが作用しない。 3. 筆はプレイヤーを見ない。 4. ゴールのみ。遅くなるだけ。 5. 時間。 6. エリアが進むと障害物が避けづらくなる。エリアごとのギミックは固定、配置はランダム。 7. なし。
+> 1. The brush is not visible; only the brush writing is shown. It stays forever. It does not fade. It is written little by little within the screen. 2. It leaves a trail but has no effect. 3. The brush does not look at the player. 4. Only the goal. It just gets slower. 5. Time. 6. As areas advance, obstacles become harder to avoid. Each area's gimmick is fixed, and placement is random. 7. None.
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-1の「かすれない」は、「かすれて薄くなった部分は当たらなくなるなど、時間や描き具合で当たり方が変わるか」という問への答えとして、筆跡が時間で薄れず当たり方も変わらないと読んだ（解釈。最初の言明の「かすれるビジュアル」は筆跡の見た目の質感を指すと読んだ）。記録は言明を根拠（author_commentary）として、残っていた7項目を埋めた。実装と実行は確認していない。
+"It does not fade" in 1 was read, as the answer to the question "do faded, thinned parts stop hitting, so that hitting changes with time or how it was drawn", as strokes not thinning over time and hitting not changing (interpretation; the "visuals that fade and streak" in the first statement were read as the look of the strokes' texture). The record filled the remaining 7 items with the statements as evidence (author_commentary). Implementation and running have not been confirmed.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [windows-1-1-82c713fd-standard.json](windows-1-1-82c713fd-standard.json) | draft | 主要15項目、全15項目第二読済み。補完でhelpから8項目確認。不足：ongoing_relationships、same_instance_changes、inputs_outputs_consumption、space_and_persistence、score_modifiers、difficulty、termination_and_penalties。 著者の言明（README引用）で残る7項目を埋め、必要項目確認：継続関係・役の変化・資源変換・得点修飾は無し、筆跡はずっと残る（movement_trace）、エリアの進行で難しくなり配置はランダム、終了はゴールのみ。実装と実行は未確認。 著者の言明（README引用）で残る7項目を埋め、必要項目確認：継続関係・役の変化・資源変換・得点修飾は無し、筆跡はずっと残る（movement_trace）、エリアの進行で難しくなり配置はランダム、終了はゴールのみ。実装と実行は未確認。 |
+| [windows-1-1-82c713fd-standard.json](windows-1-1-82c713fd-standard.json) | draft | Main 15 items; all 15 items second-read. 8 items confirmed from the help as a completion. Gaps: ongoing_relationships, same_instance_changes, inputs_outputs_consumption, space_and_persistence, score_modifiers, difficulty, termination_and_penalties. The remaining 7 items were filled with the author's statements (quoted in the README), and required items are confirmed: no ongoing relations, role changes, resource conversion or score modifiers; strokes remain forever (movement_trace); it gets harder as areas advance, with random placement; termination only at the goal. Implementation and running are unconfirmed. The remaining 7 items were filled with the author's statements (quoted in the README), and required items are confirmed: no ongoing relations, role changes, resource conversion or score modifiers; strokes remain forever (movement_trace); it gets harder as areas advance, with random placement; termination only at the goal. Implementation and running are unconfirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)
 
-上の著者の言明で不足だった7項目を埋め、全15項目が必要項目確認になった（根拠は記録JSONのa1-*）。上の段落にある不足の記述はそれ以前の状態である。
+The author's statements above filled the 7 items with gaps, and all 15 items became required items confirmed (evidence a1-* in the record JSON). The descriptions of gaps in the paragraph above are the earlier state.

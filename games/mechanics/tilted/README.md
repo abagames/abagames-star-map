@@ -1,27 +1,27 @@
 ---
-title: "TILTED — メカニクス記録"
+title: "TILTED — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# TILTED — メカニクス記録
+# TILTED — mechanics record
 
-支持棒を自動歩行し、Tapで跳躍する。空中Tapは回数に応じて弱くなり、方向反転も伴う。球接触は下向き速度を増し、搭乗中は支持棒も破壊する。上方への進行がscroll得点となり、下端退出で終了する。
+Walk automatically along support rods, and jump with Tap. Taps in the air get weaker with the count and also reverse direction. Ball contact increases downward speed, and while riding it also destroys the support rod. Progress upward is the scroll score, and leaving at the bottom ends the game.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-3f81b079-standard.json](web-3f81b079-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-3f81b079-standard.json](web-3f81b079-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

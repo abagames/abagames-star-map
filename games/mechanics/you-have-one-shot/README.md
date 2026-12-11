@@ -1,21 +1,21 @@
 ---
-title: "YOU HAVE ONE SHOT — メカニクス記録"
+title: "YOU HAVE ONE SHOT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.kongregate.com/games/abagames/you-have-one-shot"]
 status: draft
 ---
 
-# YOU HAVE ONE SHOT — メカニクス記録
+# YOU HAVE ONE SHOT — mechanics record
 
-公式配信SWFの逆コンパイルASの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。左右に動き、1 stageに1発だけ撃てる。shotは敵を貫通して上へ抜け、その間敵はほぼ止まる。画面を出た時に敵が残っていれば失敗、全て消えていれば次のstageへ進む。敵は同じ軌道を位相違いで動くので、縦に重なる瞬間を待って撃つ。撃つまでは敵の弾をよける。得点はなく、到達stageが保存される。 原ソースではなく、保存した公式配信SWFの逆コンパイルASを読解した。逆コンパイラが受け手を_temp_/§§と出力した式の対象は(unverified)。MGL内部（描画/音/粒子、A.scsの範囲引数の意味）、実行、戦略は未確認。
+The main rules of the AS decompiled from the officially published SWF are connected with types; all 15 items second-read / required items confirmed. Move left and right, and fire only 1 shot per stage. The shot pierces enemies and passes upward, and meanwhile enemies almost stop. If enemies remain when it leaves the screen it is failure; if all have disappeared, you go to the next stage. Enemies move along the same trajectory with different phases, so wait for the moment they line up vertically and fire. Until firing, dodge enemy bullets. There is no score; the stage reached is saved. Read the AS decompiled from the stored officially published SWF, not the original source. The targets of expressions where the decompiler output the receiver as _temp_/§§ are (unverified). MGL internals (drawing / sound / particles, the meaning of the range arguments of A.scs), running and strategy are unconfirmed.
 
-著者判断：逆コンパイルで受け手や局所変数の計算を確定できない箇所は、元のソースや実行で確かめず、(unverified)を付けたまま確定とする（エージェントが示した3案のうち「1. 今のまま残す」を著者が選んだ：「1. で進めよ」）。ラベルは外していない。
+The author's decision: places where decompilation cannot settle the receiver or the computation of local variables are settled with (unverified) attached, without checking against the original source or running (the author chose "1. Leave as it is" of the 3 options the agent showed: "Go ahead with 1."). The labels are not removed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [swf-f514c28a-standard.json](swf-f514c28a-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [swf-f514c28a-standard.json](swf-f514c28a-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

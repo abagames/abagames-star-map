@@ -1,17 +1,17 @@
 ---
-title: "DARUMATRON — メカニクス記録"
+title: "DARUMATRON — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/darumatron"]
 status: draft
 ---
 
-# DARUMATRON — メカニクス記録
+# DARUMATRON — mechanics record
 
-保存commitのsrc/client/index.tsの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。だるま落としの形。左か右を押すとその側へ移って内向きに撃ち、同じ高さのdarumaを壊す。壊すと上に新しい段が足され、床が少し押し上がる。床は時間で沈み続け、沈みきると終了。幅の広いdarumaがはみ出した側に立っていると潰されて終了。darumaに付いたitemを取ると倍率が上がり、取らずに壊すと1へ戻る。 保存sourceの読解による。配信物との同一性・外部library内部・実行・戦略は未確認。
+The main rules of src/client/index.ts at the stored commit are connected with types; all 15 items second-read / required items confirmed. The shape of daruma otoshi. Pressing left or right moves to that side and shoots inward, breaking the daruma at the same height. Breaking one adds a new tier on top and pushes the floor up a little. The floor keeps sinking over time, and the game ends when it sinks completely. Standing on the side where a wide daruma sticks out crushes you and ends the game. Taking an item attached to a daruma raises the multiplier, and breaking without taking it returns it to 1. Based on reading the stored source. Identity with the published build, external library internals, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-858b99e4-standard.json](web-858b99e4-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-858b99e4-standard.json](web-858b99e4-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

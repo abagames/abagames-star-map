@@ -1,17 +1,17 @@
 ---
-title: "DEADLY BALLS BOUNCE — メカニクス記録"
+title: "DEADLY BALLS BOUNCE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=umZP"]
 status: draft
 ---
 
-# DEADLY BALLS BOUNCE — メカニクス記録
+# DEADLY BALLS BOUNCE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。左右に動く自機が斜め上へshotを撃つ。shotは壁と画面の左右端で跳ね返り、跳ね返るたび倍率が上がる。enemyの点数値は時間で増え、倒すと点数値×倍率。enemyのshotも跳ね返る。被弾かenemyの通過で終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. A ship moving left and right fires shots diagonally upward. Shots bounce off walls and the left and right edges of the screen, and each bounce raises the multiplier. An enemy's point value increases over time, and defeating it scores point value × multiplier. Enemy shots also bounce. Being hit or an enemy passing ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-b722c4ae-standard.json](flash-b722c4ae-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-b722c4ae-standard.json](flash-b722c4ae-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

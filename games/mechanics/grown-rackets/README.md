@@ -1,21 +1,21 @@
 ---
-title: "GROWN RACKETS — メカニクス記録"
+title: "GROWN RACKETS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=3IhI"]
 status: draft
 ---
 
-# GROWN RACKETS — メカニクス記録
+# GROWN RACKETS — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。dragで好きな場所・向き・長さのracketを置き（clickで消せる）、上から降るballを跳ね返して、流れてくるtargetへ当てる。ball 1個ごとにtargetが縮んで1点、壊すと時間で下がる点が入る。targetを壊せないまま左端へ逃がすと終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Place a racket by dragging at any position, direction and length (click to erase), bouncing balls falling from above onto targets flowing in. Each ball shrinks a target and scores 1 point, and destroying it scores points that decrease over time. Letting a target escape to the left edge without destroying it ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-1dd70f91-standard.json](flash-1dd70f91-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-1dd70f91-standard.json](flash-1dd70f91-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

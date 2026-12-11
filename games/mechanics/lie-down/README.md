@@ -1,21 +1,21 @@
 ---
-title: "LIE DOWN — メカニクス記録"
+title: "LIE DOWN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# LIE DOWN — メカニクス記録
+# LIE DOWN — mechanics record
 
-保持で伏せて岩を避けるが前進加速は止まる。穴の両側probeが触れると、保持中は後退し、非保持では落下を始める。周期的に現れる対象の回収で倍率を増し、押下で倍率を減らす。
+Holding ducks to avoid rocks but stops forward acceleration. When the probes on both sides of a hole touch, you retreat while holding and start falling while not holding. Collecting objects that appear periodically increases the multiplier, and pressing lowers the multiplier.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-9c1520b5-standard.json](web-9c1520b5-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-9c1520b5-standard.json](web-9c1520b5-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

@@ -1,19 +1,19 @@
 ---
-title: "Comraid — メカニクス記録"
+title: "Comraid — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/java3d/comraid.html"]
 status: draft
 ---
 
-# Comraid — メカニクス記録
+# Comraid — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読済み、必要項目に不足あり。レイヤードスフィアshooter（Java＋OpenGL）。過去・現在・未来の時系列を積み重ねたレイヤーを奥へ進み、自機は1つのレイヤーに約20秒いて未来へ移る。敵はレイヤー間を行き来し、過去へ移る敵は未来のレイヤーで再び倒せて、そのたびに点が倍になる（paradox）。敵弾の間のスパークは同じ色を続けて取ると点が上がり、赤→青→黄で10000。かすりも加点。3機制、bossを壊してstageを進む。 公式page配布のsource zip（comraid1_12.zip）のJava（Comraid/Battery/Craftの該当部）と同梱のplaying manualを読解した。各stage（Stage1〜6）の敵配置、各敵（crafts）の動きと弾、ラピッド/シンクの点の決め方（bnScr）の細部、3D描画、Java＋OpenGL環境での実行・戦略は未確認。自機の移動・射撃・レーザーの操作とレイヤー間の敵の動きは主にmanualによる。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read, with gaps in required items. A layered-sphere shooter (Java + OpenGL). Advance deeper through layers stacking the timelines of past, present and future; the ship stays in one layer for about 20 seconds and moves to the future. Enemies move between layers, and enemies moving to the past can be defeated again in a future layer, doubling the points each time (paradox). Taking sparks between enemy bullets in the same colour in a row raises points, and red→blue→yellow gives 10000. Grazing also scores. 3 ships; destroying the boss advances the stage. Read the Java (the relevant parts of Comraid/Battery/Craft) in the source zip (comraid1_12.zip) distributed on the official page and the bundled playing manual. The enemy placement of each stage (Stage1–6), each enemy's (crafts) movement and bullets, the details of how rapid/sync points are decided (bnScr), 3D drawing, and running and strategy in a Java + OpenGL environment are unconfirmed. The ship's movement, shooting and laser operation and the movement of enemies between layers come mainly from the manual.
 
-補完で、同じ配布ZIPからStageManager/StageData/EngData/Stage1〜6を追加して読み、不足3項目を埋めて必要項目確認とした。boss本体と部品はmvBssIDで連結し（本体が動けば部品も動き、本体が壊れると部品も消える。mdBssIDの部品は弾のpatternが進む）、dattIDの敵どうしは1体が壊れると残りのシンクcountdownが始まる。敵は自機への参照を持って狙う。過去側へ移った敵は、同じ出現データ（残りshieldとparadox倍率）から新しい敵として次のレイヤーに出る（同じ物の役割は変わらない）。難度はStage1〜6の固定の出現表で決まり、run中に変える処理はない（乱数のseedは0固定）。bossの出現から各stageの時間（2400〜4200 frame）が過ぎるとbossを壊さなくてもstage clearになる。個々の敵の動きと弾の表は未読。
+As a completion, StageManager/StageData/EngData/Stage1–6 from the same distributed ZIP were also read, filling the 3 items with gaps, and the required items were confirmed. The boss body and parts are linked by mvBssID (when the body moves the parts move, and when the body is destroyed the parts disappear; parts with mdBssID advance their bullet patterns), and among enemies sharing dattID, when one is destroyed the sync countdown of the rest starts. Enemies hold a reference to the ship and aim at it. An enemy that moved to the past side appears in the next layer as a new enemy from the same spawn data (remaining shield and paradox multiplier) (the role of the same thing does not change). Difficulty is decided by the fixed spawn tables of Stage1–6, with no processing that changes it during a run (the random seed is fixed at 0). When each stage's time (2400–4200 frames) passes after the boss appears, the stage clears even without destroying the boss. The movement and bullet tables of individual enemies are not read.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [java-1-12-59b0bb0e-standard.json](java-1-12-59b0bb0e-standard.json) | draft | 主要15項目、全15項目第二読済み。補完で必要項目確認。 |
+| [java-1-12-59b0bb0e-standard.json](java-1-12-59b0bb0e-standard.json) | draft | Main 15 items; all 15 items second-read. Required items confirmed by completion. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

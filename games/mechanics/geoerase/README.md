@@ -1,19 +1,19 @@
 ---
-title: "GEOERASE — メカニクス記録"
+title: "GEOERASE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# GEOERASE — メカニクス記録
+# GEOERASE — mechanics record
 
-Holdで旋回laser範囲の敵をmark、Releaseでまとめて消去し旧combo倍率で得点。marked敵も接触危険を保つ。
+Hold to mark enemies in the range of a turning laser, and Release to erase them all, scoring with the old combo multiplier. Marked enemies also keep their contact danger.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-abf6f978-standard.json](web-abf6f978-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-abf6f978-standard.json](web-abf6f978-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

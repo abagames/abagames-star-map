@@ -1,19 +1,19 @@
 ---
-title: "DefeatMe — メカニクス記録"
+title: "DefeatMe — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=9ykQ"]
 status: draft
 ---
 
-# DefeatMe — メカニクス記録
+# DefeatMe — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読済み（14確認、記録配列の値型表現1slot保留）。stageをclearすると、その回の自分のshipが動きと発射の記録ごと敵になる。以後は過去の自分たち全員を倒す。被弾しても同stageからやり直せ、得点はない。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read (14 confirmed, 1 slot pending on the value-type expression of the record array). Clearing a stage turns your ship of that run into an enemy, together with the record of its movement and firing. From then on you defeat all your past selves. Being hit lets you retry from the same stage, and there is no scoring. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-a9b11bde-standard.json](flash-a9b11bde-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 著者判断の語彙0.3で操作記録を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [flash-a9b11bde-standard.json](flash-a9b11bde-standard.json) | draft | Main 15 items second-read, with slots having gaps. With vocabulary 0.3 decided by the author, the operation record is represented by value_type sequence of vocabulary 0.3, and required items are confirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "RING WALK — メカニクス記録"
+title: "RING WALK — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=wRyA"]
 status: draft
 ---
 
-# RING WALK — メカニクス記録
+# RING WALK — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。上から降りながら大きくなるringに乗っている。今のringに別のringが重なると移り先になり、上を押すとそこへ移る（移った先の半径が点、そのringは少し持ち上がる）。乗っているringが画面の下へ落ちきると終了。操作は1つのkeyだけ。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. You ride a ring that grows while descending from above. When another ring overlaps the current one it becomes a destination, and pressing up moves to it (the destination's radius is the score, and that ring is lifted a little). The game ends when the ring you ride falls off the bottom of the screen. The only control is one key. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-d7609e49-standard.json](flash-d7609e49-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-d7609e49-standard.json](flash-d7609e49-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

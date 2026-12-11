@@ -1,19 +1,19 @@
 ---
-title: "Pod Migration — メカニクス記録"
+title: "Pod Migration — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# Pod Migration — メカニクス記録
+# Pod Migration — mechanics record
 
-固定main主要15項目を型付き接続。同commit entry/linked1.4.0照合と必要15項目の第二読済み。詳細量/全生成/稀な例外は後段。
+The main 15 items of the fixed main are connected with types. Checked against the entry at the same commit / linked 1.4.0, and the required 15 items second-read. Detailed amounts / all spawning / rare exceptions are left for later.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-502834d3-standard.json](web-502834d3-standard.json) | draft | 追従/休止と同個体復帰、ice消費得点/阻害とknockback、全休止失敗。 |
+| [web-502834d3-standard.json](web-502834d3-standard.json) | draft | Following / pausing and the same object returning, ice consumption scoring / obstruction and knockback, failure when all pause. |

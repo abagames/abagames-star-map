@@ -1,17 +1,17 @@
 ---
-title: "SPIKE TUBES — メカニクス記録"
+title: "SPIKE TUBES — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=zgsg"]
 status: draft
 ---
 
-# SPIKE TUBES — メカニクス記録
+# SPIKE TUBES — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。上から5本の管が伸びてくる。自機は自動で真上へ撃ち、管に当てるとその時の長さが点になり管が縮む。管の中をspikeが降りてきて、下端から出ると自機めがけて飛ぶ。時間は、buttonを押しているか自機が動いている間だけ進む。spikeに触れるか、管が下端まで伸びると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. 5 pipes extend from above. The ship fires straight up automatically, and hitting a pipe scores its length at that time and shrinks it. Spikes come down inside the pipes and fly at the ship when they come out of the bottom. Time advances only while the button is pressed or the ship is moving. Touching a spike, or a pipe extending to the bottom, ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-6c928c0c-standard.json](flash-6c928c0c-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-6c928c0c-standard.json](flash-6c928c0c-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

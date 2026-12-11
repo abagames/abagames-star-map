@@ -1,17 +1,17 @@
 ---
-title: "DOT CAR — メカニクス記録"
+title: "DOT CAR — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/dc/main.js", "https://abagames.sakura.ne.jp/html5/dc/mgl.js"]
 status: draft
 ---
 
-# DOT CAR — メカニクス記録
+# DOT CAR — mechanics record
 
-公式掲載先の保存main.js/mgl.jsから主要入力・行動・相互作用・状態・得点・終了を型付き部分記録へ接続した。Git commitは不明でSHA-256により取得bytesを識別する。全15 slotを第二読し、主要因果を補修した。方向/角度等の主要state分類とboundary分類は不足を維持し、第1段階の必要項目確認済みへ昇格させない。実行は未実施。
+Main input, actions, interactions, states, scoring and termination from the stored main.js/mgl.js at the official listing were connected to a partial typed record. The Git commit is unknown, and the fetched bytes are identified by SHA-256. Second-read all 15 slots and repaired the main causality. Gaps in the main state classifications such as direction/angle and the boundary classification are kept, and it is not promoted to required items confirmed of stage 1. Not run.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-d5048505-standard.json](web-d5048505-standard.json) | draft | 主要typed因果と原資料claim、分類/未接続の不足。 |
+| [web-d5048505-standard.json](web-d5048505-standard.json) | draft | Main typed causality and claims from the original sources, with gaps in classification / unconnected items. |

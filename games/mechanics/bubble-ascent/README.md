@@ -1,19 +1,19 @@
 ---
-title: "Bubble Ascent — メカニクス記録"
+title: "Bubble Ascent — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/chat-craft-click"]
 status: draft
 ---
 
-# Bubble Ascent — メカニクス記録
+# Bubble Ascent — mechanics record
 
-Tapで上向き速度を加え、自動横泳ぎする魚を下退出から守る。泡回収で横泳ぎを速め岩を破壊できる状態になり、岩の連続破壊で加点する。通常岩接触はknockback、通常壁接触はpowerと連続破壊counterを消す。
+Tap adds upward speed, protecting a fish that swims sideways automatically from leaving at the bottom. Collecting bubbles speeds up the sideways swimming and makes it able to break rocks, and breaking rocks in a row scores. Contact with normal rocks knocks back, and contact with normal walls clears power and the consecutive-break counter.
 
-固定main/固有entry/local helperの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / own entry / local helper are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0ba8b2eb-standard.json](web-0ba8b2eb-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-0ba8b2eb-standard.json](web-0ba8b2eb-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

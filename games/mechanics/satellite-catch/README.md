@@ -1,17 +1,17 @@
 ---
-title: "SATELLITE CATCH — メカニクス記録"
+title: "SATELLITE CATCH — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/sc/"]
 status: draft
 ---
 
-# SATELLITE CATCH — メカニクス記録
+# SATELLITE CATCH — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mouse位置のplayer円へ加速接近するSt、近接tickで蓄積し離脱/退出/接触で精算する得点、接触で失う半径と枯渇終了、St同士の融合を区別。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Distinguishes St accelerating towards the player circle at the mouse position, a score accumulated by ticks of proximity and settled on leaving / exit / contact, the radius lost on contact and termination on depletion, and St merging with each other. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-f9b7a3cc-standard.json](flash-f9b7a3cc-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-f9b7a3cc-standard.json](flash-f9b7a3cc-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

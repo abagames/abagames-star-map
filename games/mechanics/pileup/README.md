@@ -1,21 +1,21 @@
 ---
-title: "PILEUP — メカニクス記録"
+title: "PILEUP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# PILEUP — メカニクス記録
+# PILEUP — mechanics record
 
-横へ動きながらboxを置き、全体の積み上がりに応じて上昇する。落下板がboxを壊し、自機接触又は上端退出で終了する。板が下へ抜けると旧自機高度に応じて加点する。
+Place boxes while moving sideways, rising according to the overall pile. Falling boards break boxes, and contact with the ship or leaving at the top ends the game. When a board passes out at the bottom, it scores according to the ship's previous height.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-f9d5d393-standard.json](web-f9d5d393-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-f9d5d393-standard.json](web-f9d5d393-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

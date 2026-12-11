@@ -1,19 +1,19 @@
 ---
-title: "boxed — メカニクス記録"
+title: "boxed — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=cOX2"]
 status: draft
 ---
 
-# boxed — メカニクス記録
+# boxed — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mouseで動かす箱の中を跳ね回るballを、箱ごと運んでbonusに当て（1点）、spikeから遠ざける。箱の大きさは勝手に変わる。spikeに触れると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Carry the whole box, moved by mouse, so that the ball bouncing around inside hits bonuses (1 point) and stays away from spikes. The box's size changes by itself. Touching a spike ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-f85da106-standard.json](flash-f85da106-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-f85da106-standard.json](flash-f85da106-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

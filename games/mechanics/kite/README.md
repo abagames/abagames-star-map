@@ -1,19 +1,19 @@
 ---
-title: "KITE — メカニクス記録"
+title: "KITE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# KITE — メカニクス記録
+# KITE — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-24dd78af-standard.json](web-24dd78af-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：凧と人を結ぶ糸を語彙0.3のlinked_to、糸の長さをconfiguration、距離をposition、spikeの長さをbody_size、scroll量をspeedに分類。処理順と凧の押し出しを記録。 |
+| [web-24dd78af-standard.json](web-24dd78af-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the string tying kite and person as linked_to of vocabulary 0.3, the string's length as configuration, distance as position, spike length as body_size, and the scroll amount as speed. Recorded the processing order and the kite being pushed out. |

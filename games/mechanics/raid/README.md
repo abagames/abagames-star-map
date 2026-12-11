@@ -1,19 +1,19 @@
 ---
-title: "RAID — メカニクス記録"
+title: "RAID — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# RAID — メカニクス記録
+# RAID — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-2d863c5a-standard.json](web-2d863c5a-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：降りる距離をposition、反動とscroll量をspeedに分類し、ビルの区画を得点と落下片に変える変換を加えた。落下片が配列から除かれないこと（forEachのreturn）を記録。 |
+| [web-2d863c5a-standard.json](web-2d863c5a-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the distance descended as position and the recoil and scroll amount as speed, and added the conversion of building sections into score and falling pieces. Recorded that falling pieces are not removed from the array (return in forEach). |

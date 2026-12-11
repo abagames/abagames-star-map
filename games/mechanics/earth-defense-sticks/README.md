@@ -1,17 +1,17 @@
 ---
-title: "EARTH DEFENSE STICKS — メカニクス記録"
+title: "EARTH DEFENSE STICKS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/eds/"]
 status: draft
 ---
 
-# EARTH DEFENSE STICKS — メカニクス記録
+# EARTH DEFENSE STICKS — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。Earthに付く4本のstickが常時ballを反射し、方向keyの押下で突いて捕獲する。捕獲ballは別instanceとして遅延精算され、同方向の連続精算で倍化する。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. 4 sticks attached to the Earth always reflect balls, and pressing a direction key thrusts to capture. Captured balls are settled later as separate instances, doubling with consecutive settlements in the same direction. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-f02a813b-standard.json](flash-f02a813b-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-f02a813b-standard.json](flash-f02a813b-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

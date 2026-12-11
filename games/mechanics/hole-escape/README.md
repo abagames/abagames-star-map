@@ -1,19 +1,19 @@
 ---
-title: "HOLE ESCAPE — メカニクス記録"
+title: "HOLE ESCAPE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=7riP"]
 status: draft
 ---
 
-# HOLE ESCAPE — メカニクス記録
+# HOLE ESCAPE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。上下のwallの穴に隠れている間は安全。右を押すと通路へ出て自動で走り出し、次の穴で上か下を押して隠れると、走った距離の2乗に応じた点が入る。通路ではspikeが飛んでくる。左で引き返せるがその走行は無得点。左端へ流されても終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. You are safe while hiding in the holes of the upper and lower walls. Pressing right goes out into the corridor and starts running automatically, and pressing up or down to hide in the next hole scores by the square of the distance run. Spikes fly at you in the corridor. You can turn back with left, but that run scores nothing. Being swept to the left edge also ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-e4652426-standard.json](flash-e4652426-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-e4652426-standard.json](flash-e4652426-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

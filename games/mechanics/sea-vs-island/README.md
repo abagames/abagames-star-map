@@ -1,19 +1,19 @@
 ---
-title: "SEA VS ISLAND — メカニクス記録"
+title: "SEA VS ISLAND — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=aRX0"]
 status: draft
 ---
 
-# SEA VS ISLAND — メカニクス記録
+# SEA VS ISLAND — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。中央から島が隆起し続ける海を、mouseを置いた場所を掘り下げて保つ。shipは外周から現れて直進し、海を進むほど点数値が増え陸に阻まれると減る。抜ければ加点、足元が陸になって座礁すると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Keep the sea, where islands keep rising from the centre, by digging down where the mouse is placed. Ships appear from the outer edge and go straight; their point value increases the farther they travel by sea and decreases when blocked by land. Getting through scores, and running aground when land forms under a ship ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-e35ada05-standard.json](flash-e35ada05-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-e35ada05-standard.json](flash-e35ada05-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

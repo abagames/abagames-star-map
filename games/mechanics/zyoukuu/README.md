@@ -1,21 +1,21 @@
 ---
-title: "zyoukuu — メカニクス記録"
+title: "zyoukuu — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/zyoukuu"]
 status: draft
 ---
 
-# zyoukuu — メカニクス記録
+# zyoukuu — mechanics record
 
-保存commitのHaxe sourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。障害物が上下2層に並んだ空間を奥から手前へ流され、buttonで上の層と下の層を行き来してよける。層を移っている間は当たらない。bonusは続けて取るほど点が上がり、見逃すと戻る。層に着いた場所にblockがあると終了。 保存commitのHaxe sourceを読解した。Random/Away3D/three.js/NMEの内部、乱数の値域、配信物（Flash/HTML5 build）との同一性・実行・戦略は未確認。
+The main rules of the Haxe source at the stored commit are connected with types; all 15 items second-read / required items confirmed. You are carried from the depth towards you through a space with obstacles in 2 layers, top and bottom, and move between the upper and lower layers with the button to avoid them. While moving between layers you cannot be hit. Bonuses score more the more you take in a row, and missing one resets it. The game ends if there is a block where you arrive in a layer. Read the Haxe source at the stored commit. The internals of Random/Away3D/three.js/NME, the range of random numbers, identity with the published builds (Flash/HTML5), running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [haxe-beb904a0-standard.json](haxe-beb904a0-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [haxe-beb904a0-standard.json](haxe-beb904a0-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

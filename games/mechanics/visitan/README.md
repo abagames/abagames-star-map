@@ -1,19 +1,19 @@
 ---
-title: "VISITAN — メカニクス記録"
+title: "VISITAN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.kongregate.com/games/abagames/visitan"]
 status: draft
 ---
 
-# VISITAN — メカニクス記録
+# VISITAN — mechanics record
 
-公式配信SWFの逆コンパイルASの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。自機はmouseの位置にそのまま付いてきて自動で撃ち続け、clickで撃つ向きを左右に切り替える。敵に当てるたび緑のbonusが出て、近くの敵弾をbonusへ変え、それが連鎖する。bonusは近づくと吸い寄せられ、大きいうちに取るほど点が高くshieldも少し戻る。得点はbonusだけ。弾や岩でshieldが尽きると終了。 原ソースではなく、保存した公式配信SWFの逆コンパイルASを読解した。逆コンパイラが局所変数の計算を落とした箇所（自機の射角の傾き量、sub shotの広がり、phaseごとの敵強度の基準値など）は(unverified)。採用範囲は自機/shot/弾/bonus/rock/phase進行で、敵の移動と弾幕の生成（ZakoSpec/ZakoMove/TurretSpec/Barrage）の中身、共通層、描画/音、実行、戦略は未確認。
+The main rules of the AS decompiled from the officially published SWF are connected with types; all 15 items second-read / required items confirmed. The ship follows the mouse position directly and keeps firing automatically, and clicking switches the firing direction left or right. Each hit on an enemy releases a green bonus, which turns nearby enemy bullets into bonuses, and that chains. Bonuses are drawn in when you approach, and the larger they are when taken, the higher the points, also restoring a little shield. Only bonuses give score. Running out of shield to bullets or rocks ends the game. Read the AS decompiled from the stored officially published SWF, not the original source. Places where the decompiler dropped the computation of local variables (the ship's firing angle tilt, the spread of sub shots, the base values of enemy strength per phase, and so on) are (unverified). The adopted scope is the ship / shots / bullets / bonuses / rocks / phase progression; the contents of enemy movement and barrage generation (ZakoSpec/ZakoMove/TurretSpec/Barrage), the shared layer, drawing / sound, running and strategy are unconfirmed.
 
-著者判断：逆コンパイルで受け手や局所変数の計算を確定できない箇所は、元のソースや実行で確かめず、(unverified)を付けたまま確定とする（エージェントが示した3案のうち「1. 今のまま残す」を著者が選んだ：「1. で進めよ」）。ラベルは外していない。
+The author's decision: places where decompilation cannot settle the receiver or the computation of local variables are settled with (unverified) attached, without checking against the original source or running (the author chose "1. Leave as it is" of the 3 options the agent showed: "Go ahead with 1."). The labels are not removed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [swf-30679fa8-standard.json](swf-30679fa8-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [swf-30679fa8-standard.json](swf-30679fa8-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

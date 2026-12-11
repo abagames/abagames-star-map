@@ -1,17 +1,17 @@
 ---
-title: "COT OFF LINE AMEBA — メカニクス記録"
+title: "COT OFF LINE AMEBA — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/cola/"]
 status: draft
 ---
 
-# COT OFF LINE AMEBA — メカニクス記録
+# COT OFF LINE AMEBA — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。線状に伸びる緑amebaをmouse位置で切り、小さい側を落として加点する。赤amebaが緑へ伸びると緑が全滅して終了。Main.hxのtitle文字列はCUT OFF LINE AMEBA、catalog題はCOT OFF LINE AMEBA。 MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. Cut the green ameba extending like a line at the mouse position, dropping the smaller side to score. When the red ameba extends to the green, all the green is wiped out and the game ends. The title string in Main.hx is CUT OFF LINE AMEBA; the catalog title is COT OFF LINE AMEBA. MGL refers to GitHub HEAD a999653 (the existence of short-name aliases confirmed). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-0fe3c38c-standard.json](flash-0fe3c38c-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-0fe3c38c-standard.json](flash-0fe3c38c-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "CHAIN DRIFT — メカニクス記録"
+title: "CHAIN DRIFT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.github.io/crisp-game-lib-12-games/chain-drift/"]
 status: draft
 ---
 
-# CHAIN DRIFT — メカニクス記録
+# CHAIN DRIFT — mechanics record
 
-保存commitのmain.jsの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。弾は撃てず、漂っている無害なmineを押し出す。押されたmineは飛んで壁や他のmineに当たると爆発し、巻き込まれたmineが次々に飛んで連鎖する。自分の起こした爆発1個ごとに倍率が上がる。mineを溜めすぎると全部が勝手に爆発する。自分の連鎖の爆発にも当たる。決められた数を爆発させるとround clearで、18 roundで終わる。 保存commit 8c71950のdocs/chain-drift/main.jsを読解した。採用範囲は自機/mine/blast/scavenger/overload/得点/round進行で、lodestone（mineを集め軌道を曲げる）とcapacitor（爆発を吸って遅れて返す）の内部式、shoverSafeの解除条件、音/描画、attractの自動操作、name entry、同梱の設計文書との照合、crisp-game-lib内部、配信pageとの同一性・実行・戦略は未確認。
+The main rules of main.js at the stored commit are connected with types; all 15 items second-read / required items confirmed. You cannot shoot; you push drifting harmless mines. A pushed mine flies and explodes when it hits a wall or another mine, and mines caught in it fly one after another in a chain. Each explosion you cause raises the multiplier. Holding too many mines makes them all explode by themselves. Your own chain's explosions can hit you too. Exploding the set number clears the round, and it ends after 18 rounds. Read docs/chain-drift/main.js at the stored commit 8c71950. The adopted scope is the ship / mines / blasts / scavengers / overload / scoring / round progression; the internal formulas of lodestones (gathering mines and bending their paths) and capacitors (absorbing explosions and returning them late), the release condition of shoverSafe, sound / drawing, attract-mode automatic play, name entry, checks against the bundled design documents, crisp-game-lib internals, identity with the published page, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-1460a569-standard.json](web-1460a569-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-1460a569-standard.json](web-1460a569-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

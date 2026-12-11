@@ -1,17 +1,17 @@
 ---
-title: "ATTT — メカニクス記録"
+title: "ATTT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/palm/attt.html"]
 status: draft
 ---
 
-# ATTT — メカニクス記録
+# ATTT — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。手を広げた指の間を順に指す遊び。スタイラスでマーカーのある指の間を指すと回数が増えてマーカーが隣へ移り、端で折り返す。手を指すとその場で終わり、300 updateで時間切れ。とり/ひと/ねこの手を選べる。 公式page配布のsource zip（attt0_1.zip）のC（gamemanager/attt/displaymanagerの該当部）と配布readmeを読解した。手の多角形の頂点表と当たり領域の塗り分けの細部、描画、Palm実機での実行・戦略は未確認。1 updateは5 tickごとで、秒への換算は機種のtick数に依存するため記録しない。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. A game of pointing between the fingers of a spread hand in turn. Pointing with the stylus between the fingers with the marker increases the count and moves the marker to the next gap, turning back at the ends. Pointing at the hand ends it on the spot, and time runs out at 300 updates. Bird, human or cat hands can be chosen. Read the C (the relevant parts of gamemanager/attt/displaymanager) in the source zip (attt0_1.zip) distributed on the official page, and the distributed readme. The vertex table of the hand polygons and the details of painting the hit areas, drawing, and running and strategy on real Palm hardware are unconfirmed. 1 update is every 5 ticks; the conversion to seconds depends on the device's tick count, so it is not recorded.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [palm-0-1-9718b337-standard.json](palm-0-1-9718b337-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [palm-0-1-9718b337-standard.json](palm-0-1-9718b337-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

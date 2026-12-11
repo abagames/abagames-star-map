@@ -1,17 +1,17 @@
 ---
-title: "The River Meguro — メカニクス記録"
+title: "The River Meguro — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/java3d/river.html"]
 status: draft
 ---
 
-# The River Meguro — メカニクス記録
+# The River Meguro — mechanics record
 
-公式page配布sourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。円筒に巻かれた川が回り、boatは自動で進む。左右で川幅方向に動いて岩をよけ、bonusを取る。進むだけで点が入り、岩に当たると逆向きに跳ね返されてその間は点が入らない。1500 updateで終わり、scoreを競う。 公式page配布のsource zip（river1_0.zip）のJavaを読解した。入力UI（RiverUI）とJava 3Dの描画、Timerの実際の周期、実行、戦略は未確認。雑誌記事（JAVA PRESS Vol.7）のsampleを拡張した版で、記事本文は未取得。
+The main rules of the source distributed on the official page are connected with types; all 15 items second-read / required items confirmed. A river wrapped around a cylinder turns, and the boat advances automatically. Move across the river's width with left and right to avoid rocks and take bonuses. Points come just by advancing, and hitting a rock bounces you back the other way, with no points during that time. It ends after 1500 updates, competing on score. Read the Java in the source zip (river1_0.zip) distributed on the official page. The input UI (RiverUI) and Java 3D drawing, the actual period of the Timer, running and strategy are unconfirmed. An extended version of the sample from a magazine article (JAVA PRESS Vol.7); the article text was not obtained.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [java-1-0-670fb8ad-standard.json](java-1-0-670fb8ad-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [java-1-0-670fb8ad-standard.json](java-1-0-670fb8ad-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

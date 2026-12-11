@@ -1,19 +1,19 @@
 ---
-title: "DIE IN EXTENDING — メカニクス記録"
+title: "DIE IN EXTENDING — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=i2Cs"]
 status: draft
 ---
 
-# DIE IN EXTENDING — メカニクス記録
+# DIE IN EXTENDING — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。弾を避けながら降ってくるbonusを集める（1個1点）。100点ごとに残機が1つ戻る（上限2）。difficultyは時間で上がり続け、被弾すると残機を失う代わりに下がる。残機0で被弾すると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Collect bonuses falling down while dodging bullets (1 point each). Every 100 points one life returns (up to 2). Difficulty keeps rising over time, and being hit loses a life but lowers it. Being hit at 0 lives ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-39452fb2-standard.json](flash-39452fb2-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-39452fb2-standard.json](flash-39452fb2-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

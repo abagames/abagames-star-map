@@ -1,17 +1,17 @@
 ---
-title: "BLOCKS FLYING AT ME — メカニクス記録"
+title: "BLOCKS FLYING AT ME — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=n8WZ"]
 status: draft
 ---
 
-# BLOCKS FLYING AT ME — メカニクス記録
+# BLOCKS FLYING AT ME — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。四方から飛んでくるblockにmouse位置の自機で触れると、そのblockが自機に付いて加点される（cell数×棒の本数）。付くほど大きくなり、自機のどこかが画面の外へ出ると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. When the ship at the mouse position touches blocks flying in from all sides, the block sticks to the ship and scores (number of cells × number of bars). The more stick, the larger it gets, and the game ends when any part of the ship goes off the screen. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-227e1d40-standard.json](flash-227e1d40-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-227e1d40-standard.json](flash-227e1d40-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

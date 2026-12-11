@@ -1,17 +1,17 @@
 ---
-title: "SPLASH BUBBLE — メカニクス記録"
+title: "SPLASH BUBBLE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=9Vho"]
 status: draft
 ---
 
-# SPLASH BUBBLE — メカニクス記録
+# SPLASH BUBBLE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。空中と水中を自由に動き、水面へ飛び込むとその勢いでbubbleが空中へ飛び散る。bubbleに触れたspikeは壊れ、1回の飛び込みで壊すほど1,2,3…と点が上がる。速く飛び込むほどbubbleが多く大きい。spikeに触れると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Move freely in the air and in the water; diving into the water surface scatters bubbles into the air with that momentum. Spikes touched by bubbles break, and the more broken in one dive, the higher the points, 1, 2, 3…. The faster the dive, the more and larger the bubbles. Touching a spike ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-b0ee9aad-standard.json](flash-b0ee9aad-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-b0ee9aad-standard.json](flash-b0ee9aad-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "astball — メカニクス記録"
+title: "astball — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=5fyy"]
 status: draft
 ---
 
-# astball — メカニクス記録
+# astball — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mouseへ向かって飛ぶ自機でballを撃つ。ballは半分ずつに割れ、最小のものは爆発して周囲のballを巻き込む（1個1点）。全て壊すと次はより大きく多いwave。ballに触れると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Shoot balls with a ship that flies towards the mouse. Balls split in halves, and the smallest explode and take in surrounding balls (1 point each). Destroying all brings a next wave with larger and more balls. Touching a ball ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-9bdc8bdc-standard.json](flash-9bdc8bdc-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-9bdc8bdc-standard.json](flash-9bdc8bdc-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

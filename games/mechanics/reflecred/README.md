@@ -1,17 +1,17 @@
 ---
-title: "REFLECRED — メカニクス記録"
+title: "REFLECRED — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/rr/main.js", "https://abagames.sakura.ne.jp/html5/rr/mgl.js"]
 status: draft
 ---
 
-# REFLECRED — メカニクス記録
+# REFLECRED — mechanics record
 
-公式保存main.js/mgl.jsのhash束から主要入力・行動・接触・得点・終了を部分接続した。全15 slotを第二読し、13 slot確認済み・色/方向stateと壁長modifierの2 slotに分類不足を記録した。第1段階の必要項目確認済みには昇格させない。実行は未実施。
+Main input, actions, contacts, scoring and termination from the hashed bundle of the officially stored main.js/mgl.js are partly connected. Second-read all 15 slots, recording 13 slots confirmed and classification gaps in 2 slots, the colour/direction state and the wall-length modifier. Not promoted to required items confirmed of stage 1. Not run.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-441a2eca-standard.json](web-441a2eca-standard.json) | draft | 17セクションの型付き部分記録。未接続/分類保留を維持。 |
+| [web-441a2eca-standard.json](web-441a2eca-standard.json) | draft | A typed partial record in 17 sections. Unconnected items / pending classifications are kept. |

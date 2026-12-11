@@ -1,19 +1,19 @@
 ---
-title: "Rocket Trail — メカニクス記録"
+title: "Rocket Trail — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# Rocket Trail — メカニクス記録
+# Rocket Trail — mechanics record
 
-保存mainと同commit root entry/linked1.4.0の主要機能を語彙0.2へ接続。必要15項目を原資料第二読で照合済み。詳細数値・全出現・稀な例外は後段。
+The main functions of the stored main and the root entry / linked 1.4.0 at the same commit are connected to vocabulary 0.2. The required 15 items are checked by a second read of the original sources. Detailed values, all appearances and rare exceptions are left for later.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-11764aad-standard.json](web-11764aad-standard.json) | draft | 主操作・攻撃残留/報酬・接触損失/退出終了と根拠。 |
+| [web-11764aad-standard.json](web-11764aad-standard.json) | draft | Main operation, attack residue / rewards, contact loss / termination on exit, and evidence. |

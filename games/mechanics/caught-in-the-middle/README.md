@@ -1,17 +1,17 @@
 ---
-title: "CAUGHT IN THE MIDDLE — メカニクス記録"
+title: "CAUGHT IN THE MIDDLE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/html5/citm/main.js"]
 status: draft
 ---
 
-# CAUGHT IN THE MIDDLE — メカニクス記録
+# CAUGHT IN THE MIDDLE — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。分類/依存処理補完と全15 slot第二読・実行は未完了。
+The main rules from the hashed version of the stored main.js are partly connected with types. Completing classifications / dependent processing and the second read of all 15 slots and running are not complete.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-a282ddcd-standard.json](web-a282ddcd-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：Ballの向きをorientation、境界をbounded、全Ball喪失の再生成とscroll加速を非終了penaltyとして確定。同priority（Block→Racket→Ball）の同時処理と複数Block同時接触を記録。 |
+| [web-a282ddcd-standard.json](web-a282ddcd-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the Ball's direction as orientation and the boundary as bounded, and settled regenerating when all Balls are lost and scroll acceleration as a non-terminating penalty. Recorded simultaneous processing at the same priority (Block→Racket→Ball) and simultaneous contact with several Blocks. |

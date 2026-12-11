@@ -1,35 +1,35 @@
 ---
-title: "METEORITE（PC-6001） — メカニクス記録"
+title: "METEORITE (PC-6001) — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://p6ers.net/hashi/bm198909.html", "http://p6ers.net/hashi/archive/meteorite.lzh"]
 status: draft
 ---
 
-# METEORITE（PC-6001） — メカニクス記録
+# METEORITE (PC-6001) — mechanics record
 
-マイコンBASIC Magazine 1989年9月号に掲載されたPC-6001用のBASIC＋machine codeのgame（作者表記「長 健太」、readmeの著作権表示はCopyright 1989 Kenta Cho）。24個のkeyの並びが画面を6列×4段に分けた区画に対応し、押した区画に爆風を書いて、落ちてくる隕石を消す。町（13行目の24文字）に落ちた隕石の文字は残り、その割合（DAMAGE）が60%に達するとGAME OVER。一定時間耐えると面のクリアで、全15面。scoreは無い。[Zaurus版のMETEORITE](../meteorite/README.md)とは別の作品idで、別のgame_idとして記録し、両者の関係は主張しない。
+A BASIC + machine code game for the PC-6001 published in the September 1989 issue of Micom BASIC Magazine (author credited as "長 健太" (Kenta Cho); the copyright notice in the readme is Copyright 1989 Kenta Cho). The layout of 24 keys corresponds to sections dividing the screen into 6 columns × 4 rows, and pressing one writes a blast into that section, erasing falling meteorites. The characters of meteorites that fall on the town (the 24 characters of line 13) remain, and when that share (DAMAGE) reaches 60% it is GAME OVER. Enduring a set time clears the stage, 15 stages in all. There is no score. It has a different work id from [the Zaurus METEORITE](../meteorite/README.md) and is recorded as a separate game_id; no relation between the two is claimed.
 
-資料の経路は著者が示した。PC-6001の第三者archive（Hashi）の紹介pageから、同siteの配布archive meteorite.lzhを取得し、listing（meteorite.txt、2005年にarchiveの管理者が追加）、readme（雑誌記事の本文を含む）、テープイメージ（meteorite.p6）を保存した。listingのDATA行10本（machine code・爆風の形・keyの表・動きの表）と画面の文字列はテープイメージと一致した。machine code（約90 byte）は手で逆アセンブルした。VRAMの配置は番地からの推定（inferred）で、ROMの処理（EXEC &H1058）・TIMEの単位・実行・戦略は未確認。
+The route to the materials was shown by the author. From the introduction page of a third-party PC-6001 archive (Hashi), fetched the distribution archive meteorite.lzh on the same site, and stored the listing (meteorite.txt, added in 2005 by the archive's maintainer), the readme (including the text of the magazine article) and the tape image (meteorite.p6). The 10 DATA lines of the listing (machine code, blast shapes, key table, movement table) and the screen strings matched the tape image. The machine code (about 90 bytes) was disassembled by hand. The VRAM layout is inferred from addresses (inferred), and the ROM processing (EXEC &H1058), the unit of TIME, running and strategy are unconfirmed.
 
-### 著者による直接の言明
+### The author's direct statement
 
-資料が残っているかという問いに対する、METEORITE（PC-6001）についての答え：
+The answer about METEORITE (PC-6001) to the question of whether materials remain:
 
 > 3. http://p6ers.net/hashi/bm198909.html
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
-game_idについての確認（エージェントがZaurus版METEORITEとは別のgame_id meteorite-pc6001にしてよいかを尋ねた）：
+Confirmation about game_id (the agent asked whether it could use the game_id meteorite-pc6001, separate from the Zaurus METEORITE):
 
-> pc-6001 は 別id
+> pc-6001 is a separate id
 >
-> — 著者による直接の言明
+> — The author's direct statement
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [pc6001-1989-5ea3094d-standard.json](pc6001-1989-5ea3094d-standard.json) | draft | 主要15項目、全15項目第二読済み、必要項目確認。listing・machine code・雑誌記事から記録（根拠はc-*）。 |
+| [pc6001-1989-5ea3094d-standard.json](pc6001-1989-5ea3094d-standard.json) | draft | Main 15 items; all 15 items second-read, required items confirmed. Recorded from the listing, machine code and magazine article (evidence c-*). |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

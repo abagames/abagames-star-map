@@ -1,24 +1,24 @@
 ---
-title: "PARSEC47 — メカニクス記録"
+title: "PARSEC47 — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/windows/p47_0_21.zip"]
 status: draft
 ---
 
-# PARSEC47 — メカニクス記録
+# PARSEC47 — mechanics record
 
-配布0.21のROLL/LOCKを独立variantとして接続。共通15項目の原資料第二読と役分類は継続。全敵・全生成・実プレイ・戦略は後段。
+Connected ROLL/LOCK of the distributed 0.21 as independent variants. The second read of the common 15 items against the original sources and role classification continue. All enemies, all spawning, actual play and strategy are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [windows-0-21-95cb5fae-roll.json](windows-0-21-95cb5fae-roll.json) | draft | ROLL主要ルールと根拠。 |
-| [windows-0-21-95cb5fae-lock.json](windows-0-21-95cb5fae-lock.json) | draft | LOCK主要ルールと根拠。 |
+| [windows-0-21-95cb5fae-roll.json](windows-0-21-95cb5fae-roll.json) | draft | ROLL main rules and evidence. |
+| [windows-0-21-95cb5fae-lock.json](windows-0-21-95cb5fae-lock.json) | draft | LOCK main rules and evidence. |
 
-各variantの入力・行動・主要state・消費出力4slotは原資料第二読済み。残11slot/役分類/全体第二読は継続。
+For each variant, the 4 slots input, actions, main state and consumption output are second-read against the original sources. The remaining 11 slots / role classification / the whole second read continue.
 
-継続：PARSEC47 ROLL/LOCKの時間・得点trigger/modifier・構造・進行・難度・終了各7slotを第二読。time窓をvariant限定、難度base/incとShip/Bonus rate、gameover加点拒否gateなしを補記。各累計11slot確認/残4slot相互作用・持続関係・役変更・空間。全体第二読未完了、222確認済み維持、全対象goal継続。
+Continued: second-read 7 slots each of time, score trigger/modifier, structure, progression, difficulty and termination for PARSEC47 ROLL/LOCK. Added that the time window is variant-limited, the difficulty base/inc and Ship/Bonus rate, and that there is no gate refusing scoring at gameover. Each has 11 slots confirmed in total / 4 slots remaining: interactions, ongoing relations, role changes and space. The whole second read is not complete; 222 confirmed is kept, and the goal for all targets continues.
 
-ROLL/LOCK双方の主要15項目を原資料第二読・必要項目確認済み。実行・戦略は未検証。
+The main 15 items of both ROLL/LOCK second-read against the original sources and required items confirmed. Running and strategy are unverified.

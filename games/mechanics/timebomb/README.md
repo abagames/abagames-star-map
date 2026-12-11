@@ -1,17 +1,17 @@
 ---
-title: "timebomb — メカニクス記録"
+title: "timebomb — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=tuh0C"]
 status: draft
 ---
 
-# timebomb — メカニクス記録
+# timebomb — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mouse位置の人の周りの円が、重なった時限bombや爆発の時間を遅らせ、やがて巻き戻す（円は縮む）。bombを誘爆でまとめて爆発させるほど高得点（連続数の2乗の1/4）。爆発に巻き込まれると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. The circle around the person at the mouse position slows the time of timed bombs and explosions it overlaps, and eventually rewinds it (the circle shrinks). The more bombs set off together by induced explosions, the higher the score (a quarter of the square of the consecutive count). Being caught in an explosion ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-809c3485-standard.json](flash-809c3485-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-809c3485-standard.json](flash-809c3485-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

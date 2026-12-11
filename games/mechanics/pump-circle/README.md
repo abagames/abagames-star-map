@@ -1,17 +1,17 @@
 ---
-title: "PUMP CIRCLE — メカニクス記録"
+title: "PUMP CIRCLE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=wFDl"]
 status: draft
 ---
 
-# PUMP CIRCLE — メカニクス記録
+# PUMP CIRCLE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。散らばった小さな円を見て、1回だけclickしてdotを置く。円が一斉に膨らんで互いにぶつかって止まり、その後dotが周りの円に触れるまで膨らむ。dotが膨らんだ分が点。円が膨らむ途中でdotに触れると0点で終わる。1回のgameは1回の判断で完結する。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Look at the scattered small circles and click once to place a dot. The circles swell all at once, stopping when they bump each other, and then the dot swells until it touches the surrounding circles. How much the dot swelled is the score. If a circle touches the dot while swelling, it ends with 0 points. One game is completed by one judgement. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-529740a6-standard.json](flash-529740a6-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-529740a6-standard.json](flash-529740a6-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

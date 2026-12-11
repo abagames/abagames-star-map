@@ -1,19 +1,19 @@
 ---
-title: "Wok — メカニクス記録"
+title: "Wok — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/linux/wok_src1_0.tar.gz"]
 status: draft
 ---
 
-# Wok — メカニクス記録
+# Wok — mechanics record
 
-Linux source1.0の主要ルールを接続。Windows binary1.0とのコード同一性は未確認。pan/ball反射、右消費加点/chain、描画単位rankとMISSを保存。原資料第二読は未完了。
+Connected the main rules of the Linux source 1.0. Code identity with the Windows binary 1.0 is unconfirmed. Kept pan/ball reflection, right-side consumption scoring / chains, the drawing-unit rank and MISS. The second read of the original sources is not complete.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [linux-source-1-0-c8a7571c-standard.json](linux-source-1-0-c8a7571c-standard.json) | draft | Linux source標準主要15項目。 著者判断の語彙0.3でgeneratorを語彙0.3の役sourceに分類し、必要項目確認。 |
+| [linux-source-1-0-c8a7571c-standard.json](linux-source-1-0-c8a7571c-standard.json) | draft | Linux source standard main 15 items. With vocabulary 0.3 decided by the author, the generator is classified as the role source of vocabulary 0.3, and required items are confirmed. |
 
-継続：Wok Linux source1.0全15slot原資料第二読完了、14確認/main_interactions generator供給actor役分類1保留。pan ownerなし/IN_GAME役固定、relative input/chain整数/score表示/rank render単位/MISSを補修。Windows binary/source対応未確認、他作品を止めない。第二読336completed/6not_completed、243候補確認済み維持。
+Continued: completed the second read of all 15 slots of the Wok Linux source 1.0 against the original sources; 14 confirmed / 1 pending on the role classification of the generator's supplying actor in main_interactions. Repaired no pan owner / fixed IN_GAME roles, relative input / integer chains / score display / rank render unit / MISS. The correspondence between the Windows binary and the source is unconfirmed; other works are not held up. Second read 336 completed / 6 not_completed; 243 candidates confirmed is kept.

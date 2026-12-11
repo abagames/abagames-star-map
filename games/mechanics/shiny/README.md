@@ -1,19 +1,19 @@
 ---
-title: "SHINY — メカニクス記録"
+title: "SHINY — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
 ---
 
-# SHINY — メカニクス記録
+# SHINY — mechanics record
 
-保持で雨を降らせ、歩行者を各自の時計に従って走らせる。強い雨は歩行者に吸収されなければ足場を削り、回復途中の足場は支持しない。右端退出は残る足場量と配列人数で加点し、最後の落下損失で終了。群補充とstock、実在人数を区別した。
+Holding makes rain fall, making pedestrians run according to their own clocks. Heavy rain wears away footing unless absorbed by pedestrians, and footing in recovery does not support. Leaving at the right edge scores by the amount of remaining footing and the number of people in the row, and the final falling loss ends the game. Distinguished group replenishment and stock from the number of people actually present.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-765f080a-standard.json](web-765f080a-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-765f080a-standard.json](web-765f080a-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

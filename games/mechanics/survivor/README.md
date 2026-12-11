@@ -1,19 +1,19 @@
 ---
-title: "SURVIVOR — メカニクス記録"
+title: "SURVIVOR — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games"]
 status: draft
 ---
 
-# SURVIVOR — メカニクス記録
+# SURVIVOR — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。同commit entryとlinked1.1.1 engineを照合し全15項目第二読済み。13確認・2不足。主要状態分類/重要typed効果と限定実結果不足を保持。
+The main rules from the hashed version of the stored main.js are partly connected with types. Checked against the entry at the same commit and the linked 1.1.1 engine, and all 15 items second-read. 13 confirmed, 2 with gaps. Gaps in main state classifications / important typed effects and limited real results are kept.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-b55352bd-standard.json](web-b55352bd-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-b55352bd-standard.json](web-b55352bd-standard.json) | draft | A partial record of the main rules in 17 sections. |
 
-全15項目第二読。stack linkとjump flagの確定順、樽pass得点と次wave補充を接続。全員消失end後の同frame処理継続を保持。
+All 15 items second-read. Connected the settling order of stack links and jump flags, scoring for passing barrels, and replenishing the next wave. Kept that processing continues in the same frame after end when all have vanished.

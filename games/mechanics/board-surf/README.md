@@ -1,17 +1,17 @@
 ---
-title: "BOARD SURF — メカニクス記録"
+title: "BOARD SURF — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/simple-game-actor"]
 status: draft
 ---
 
-# BOARD SURF — メカニクス記録
+# BOARD SURF — mechanics record
 
-保存commitのsrc/samples/surf/index.tsの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。上から流れてくるboardに乗り継いでいく。横位置はpointerに合わせ、押している間はゆっくり落ちる。初めて乗ったboardの点数が入り（速く動く細いboardほど高い）、乗った直後に押すと跳べて、蹴ったboardは速く落ちる。下へ落ちると終了。 保存sourceの読解による。配信物との同一性・外部library内部・実行・戦略は未確認。
+The main rules of src/samples/surf/index.ts at the stored commit are connected with types; all 15 items second-read / required items confirmed. Hop between boards flowing down from above. The horizontal position follows the pointer, and pressing makes you fall slowly. The points of a board are added the first time you ride it (thin boards moving fast are worth more); pressing just after landing jumps, and the kicked board falls fast. Falling to the bottom ends the game. Based on reading the stored source. Identity with the published build, external library internals, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-a8f63ef9-standard.json](web-a8f63ef9-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-a8f63ef9-standard.json](web-a8f63ef9-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

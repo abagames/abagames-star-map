@@ -1,19 +1,19 @@
 ---
-title: "SNAKE SHIFT — メカニクス記録"
+title: "SNAKE SHIFT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/snake-shift"]
 status: draft
 ---
 
-# SNAKE SHIFT — メカニクス記録
+# SNAKE SHIFT — mechanics record
 
-保存commitのsrc/client/index.tsの主要ルールを型付き接続、全15項目第二読。文字画面のsnake game。方向を1回入力すると、壁か自分の胴に当たるか、itemと同じ行/列に並ぶまで一気に進む。itemを取ると点が入り胴が伸びる。itemの点は取るたび積み上がり、時間で減る。壁や胴に当たっても死なず、頭の4方向が全て塞がると終了。胴の順序付き配列の値型を現行語彙で表せず1項目不足。 保存sourceの読解による。配信物との同一性・外部library内部・実行・戦略は未確認。
+The main rules of src/client/index.ts at the stored commit are connected with types; all 15 items second-read. A snake game on a character screen. Entering a direction once moves all the way until hitting a wall or your own body, or lining up in the same row / column as an item. Taking an item scores and extends the body. An item's points pile up with each take and decrease over time. Hitting a wall or the body does not kill you; the game ends when all 4 directions around the head are blocked. The value type of the body's ordered array cannot be expressed in the current vocabulary, leaving 1 item with a gap. Based on reading the stored source. Identity with the published build, external library internals, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-8339a13a-standard.json](web-8339a13a-standard.json) | draft | 主要15項目第二読済み、不足slotあり。 著者判断の語彙0.3で胴の列を語彙0.3のvalue_type sequenceで表し、必要項目確認。 |
+| [web-8339a13a-standard.json](web-8339a13a-standard.json) | draft | Main 15 items second-read, with slots having gaps. With vocabulary 0.3 decided by the author, the row of the body is represented by value_type sequence of vocabulary 0.3, and required items are confirmed. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

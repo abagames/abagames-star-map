@@ -1,17 +1,17 @@
 ---
-title: "SIDE SHOT BOOSTER — メカニクス記録"
+title: "SIDE SHOT BOOSTER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/flash/ssb/"]
 status: draft
 ---
 
-# SIDE SHOT BOOSTER — メカニクス記録
+# SIDE SHOT BOOSTER — mechanics record
 
-公式掲載Main.hxの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。機体は常に前進し、左右の側面shotを撃つと逆向きに回る。両方同時でboost。全turretを壊すとstage進行、武器かturretに触れると終了。到達stageが保存される。得点はない。 MGLは旧API形式に合うGitHub revision 141b3eeを参照（使用API名の存在で選択）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。
+The main rules of the officially listed Main.hx are connected with types; all 15 items second-read / required items confirmed. The craft always moves forward, and firing the left or right side shot turns it the opposite way. Both at once boost. Destroying all turrets advances the stage, and touching a weapon or turret ends the game. The stage reached is saved. There is no scoring. MGL refers to GitHub revision 141b3ee, which fits the old API form (chosen by the existence of the API names used). The MGL version at SWF build time, identity with the published SWF, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-c5d2052f-standard.json](flash-c5d2052f-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-c5d2052f-standard.json](flash-c5d2052f-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

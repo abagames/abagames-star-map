@@ -1,25 +1,25 @@
 ---
-title: "DARK CAVE — メカニクス記録"
+title: "DARK CAVE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# DARK CAVE — メカニクス記録
+# DARK CAVE — mechanics record
 
-視野範囲を回収で保ち、範囲外にも存在するspikeを避ける。
+Keep the field of view by collecting, and avoid spikes that also exist outside it.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-6fde6e0d-standard.json](web-6fde6e0d-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 著者判断の語彙0.3で視野rangeによる点を語彙0.3の修飾visibilityに分類し、必要項目確認。 |
+| [web-6fde6e0d-standard.json](web-6fde6e0d-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. With vocabulary 0.3 decided by the author, points by the field-of-view range are classified as the modifier visibility of vocabulary 0.3, and required items are confirmed. |
 
-全15slot原資料第二読、14確認/視野range点修飾語彙1保留。 input adapter/engine内部・実行は未確認。
+All 15 slots second-read against the original sources; 14 confirmed / 1 pending on the vocabulary for the field-of-view range point modifier. Input adapter / engine internals and running are unconfirmed.

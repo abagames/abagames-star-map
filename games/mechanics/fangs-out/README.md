@@ -1,17 +1,17 @@
 ---
-title: "Fangs Out — メカニクス記録"
+title: "Fangs Out — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/java3d/fomw.html"]
 status: draft
 ---
 
-# Fangs Out — メカニクス記録
+# Fangs Out — mechanics record
 
-公式page配布の自己展開file同梱sourceとmanualの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。宇宙での戦闘機の一騎打ち（Java3D）。roll/pitchで旋回し、ドッジ機動で加速して横滑り、ジャイレイト機動で推進を切って慣性で進みながら素早く向きを変える。energyを使う3種の武器で相手のshield 100を削る。相手を画面中央に60 update捉えるとlockし、誘導武器の動きが変わる。shieldを0にするか、124秒後に多い方が勝ち。勝つと残りshieldと残り時間に応じてlevelが上がり、相手が強くなる。負けか引き分けでgame over。得点はない。 公式pageのリンク先の実行file（LHAの自己展開形式、fomw_100_beta1.exe）に同梱されたJava source（Fomw/Craft/FG116/CraftKeyOperation/ComOperationと武器3種の該当部）と同梱manualを読解した。COMの行動pattern（ComOperationの各ptnTyp）と武器の追尾計算の細部、3D描画、Java3D環境での実行・戦略は未確認。
+The main rules of the source and manual bundled in the self-extracting file distributed on the official page are connected with types; all 15 items second-read / required items confirmed. A one-on-one fighter duel in space (Java3D). Turn with roll/pitch, accelerate and side-slip with the dodge manoeuvre, and with the gyrate manoeuvre cut thrust and turn quickly while moving by inertia. Wear down the opponent's shield of 100 with 3 kinds of weapons using energy. Holding the opponent in the centre of the screen for 60 updates locks on and changes how homing weapons move. Win by bringing the shield to 0, or by having more after 124 seconds. Winning raises the level according to remaining shield and time, and the opponent gets stronger. A loss or draw is game over. There is no scoring. Read the Java source (the relevant parts of Fomw/Craft/FG116/CraftKeyOperation/ComOperation and the 3 weapons) bundled in the executable linked from the official page (LHA self-extracting, fomw_100_beta1.exe) and the bundled manual. The COM's behaviour patterns (each ptnTyp of ComOperation) and the details of the weapons' tracking calculations, 3D drawing, and running and strategy in a Java3D environment are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [java3d-1-00b1-962e5a23-standard.json](java3d-1-00b1-962e5a23-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [java3d-1-00b1-962e5a23-standard.json](java3d-1-00b1-962e5a23-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

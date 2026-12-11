@@ -1,23 +1,23 @@
 ---
-title: "ANT LION — メカニクス記録"
+title: "ANT LION — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# ANT LION — メカニクス記録
+# ANT LION — mechanics record
 
-保持で旋回方向を変えながら中心の危険を避ける。棒へ触れると乗り、入力によらず外側へ登るが棒の内向き移動も加速する。搭乗で倍率を2増やして得点し、棒の消滅で倍率が減る。
+Avoid the danger in the centre while changing the turning direction by holding. Touching a bar boards it, climbing outward regardless of input, but the bar's inward movement also speeds up. Boarding scores and raises the multiplier by 2, and the bar disappearing lowers the multiplier.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-eacbe24a-standard.json](web-eacbe24a-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-eacbe24a-standard.json](web-eacbe24a-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

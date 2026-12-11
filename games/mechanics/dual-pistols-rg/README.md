@@ -1,17 +1,17 @@
 ---
-title: "DUAL PISTOLS RG — メカニクス記録"
+title: "DUAL PISTOLS RG — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=ilHX"]
 status: draft
 ---
 
-# DUAL PISTOLS RG — メカニクス記録
+# DUAL PISTOLS RG — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。W/A/S/Dで動きながら左のpistolを、矢印で右のpistolを向ける。2丁の射線が同時に同じ色の別々のballを捉えた時だけ撃てる。同じ色を壊し続けると点が倍々になり、itemを取ると全ballの色が入れ替わる。ballに触れると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。共通処理は実行時に読み込むmgl0_12.swfにあり、API名の合うMGL GitHub revision 1432398で読んだ（SWFは未保存、版の一致は未確認）。投稿当時のSWFとの同一性・実行・戦略は未確認。R.getはw/0x7fffffff（wはInt）で乱数の値域は未検証。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. While moving with W/A/S/D, aim the left pistol, and aim the right pistol with the arrows. You can fire only when the lines of fire of both guns catch separate balls of the same colour at the same time. Keeping destroying the same colour doubles the points, and taking an item swaps the colours of all balls. Touching a ball ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). The shared processing is in mgl0_12.swf loaded at run time, and it was read in MGL GitHub revision 1432398, whose API names match (the SWF is not stored, and the version match is unconfirmed). Identity with the SWF at the time of posting, running and strategy are unconfirmed. R.get is w/0x7fffffff (w is an Int), and the range of the random numbers is unverified.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-70f7f283-standard.json](flash-70f7f283-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-70f7f283-standard.json](flash-70f7f283-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

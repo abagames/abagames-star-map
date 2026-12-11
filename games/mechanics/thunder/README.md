@@ -1,17 +1,17 @@
 ---
-title: "THUNDER — メカニクス記録"
+title: "THUNDER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-11-games/blob/5f2086b6d8bab3a544d5b4e244c29da451e0389c/docs/thunder/main.js", "https://github.com/abagames/crisp-game-lib/tree/4042498623a174c30dc553acfcb11487eb888f51"]
 status: draft
 ---
 
-# THUNDER — メカニクス記録
+# THUNDER — mechanics record
 
-[第1段階調査記録](../../mechanics-stage1.md)と[共通チェック記録](../stage1-checks.json)に範囲・不足・根拠を保存する。コードの主要ルールを確認した記録であり、実プレイと全体戦略は未調査。別版や1x111収録版のルールを混ぜない。
+The scope, gaps and evidence are kept in [the stage 1 survey record](../../mechanics-stage1.md) and [the common check record](../stage1-checks.json). This record confirms the main rules of the code; actual play and overall strategy are not surveyed. Rules of other versions or the version included in 1x111 are not mixed in.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [thunder-web-5f2086b-standard.json](thunder-web-5f2086b-standard.json) | draft | 固定コミットの主要入力・効果・相互作用・資源・得点・進行・終了と根拠。 著者判断の語彙0.3でprevLineを語彙0.3の関係linked_toに分類し、必要項目確認（語彙0.3へ移行）。 （著者指示、Atlas試行2）：入力と自動の両方で発動していた`turn`を、入力の`turn`（automatic=false）と端での自動反転の`turn-at-edge`（automatic=true）へ分割した。 |
+| [thunder-web-5f2086b-standard.json](thunder-web-5f2086b-standard.json) | draft | Main input, effects, interactions, resources, scoring, progression, termination and evidence at the fixed commit. With vocabulary 0.3 decided by the author, prevLine is classified as the relation linked_to of vocabulary 0.3, and required items are confirmed (migrated to vocabulary 0.3). Repair (the author's instruction, Atlas trial 2): the `turn` that fired both by input and automatically was split into the input `turn` (automatic=false) and `turn-at-edge` (automatic=true), the automatic reversal at the edge. |

@@ -1,19 +1,19 @@
 ---
-title: "TURBO TUNNEL — メカニクス記録"
+title: "TURBO TUNNEL — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# TURBO TUNNEL — メカニクス記録
+# TURBO TUNNEL — mechanics record
 
-固定main主要15項目を型付き接続。同commit entry/linked1.4.0照合と必要15項目の第二読済み。詳細量/全生成/稀な例外は後段。
+The main 15 items of the fixed main are connected with types. Checked against the entry at the same commit / linked 1.4.0, and the required 15 items second-read. Detailed amounts / all spawning / rare exceptions are left for later.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-9acaff98-standard.json](web-9acaff98-standard.json) | draft | 径反転/同obstacle連鎖源/期限消費と倍率。 |
+| [web-9acaff98-standard.json](web-9acaff98-standard.json) | draft | Diameter reversal / chain source of the same obstacle / time-limit consumption and multiplier. |

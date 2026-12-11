@@ -1,17 +1,17 @@
 ---
-title: "pongpector — メカニクス記録"
+title: "pongpector — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/pongpector"]
 status: draft
 ---
 
-# pongpector — メカニクス記録
+# pongpector — mechanics record
 
-保存commitのC# sourceの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。Unityのinspectorの中で遊ぶPong。上下2本のracketをsliderで動かしてballを打ち返す。打つたび、その時に場にあるballの数が点になり、ballは時間で増える。上下へ逃すと残りが減り、3回で終了。同じcomponentを重ねると場が縦につながる。 保存commit c9674d3のC# sourceを読解した。Unity editor内部（Inspectorの更新頻度、component順）、scene/prefabの初期構成、描画utility、実行、戦略は未確認。Unityのcustom inspectorの中で動く作品で、build済みの配信物はない。
+The main rules of the C# source at the stored commit are connected with types; all 15 items second-read / required items confirmed. Pong played inside the Unity inspector. Move the 2 rackets at top and bottom with sliders to hit the ball back. Each hit scores the number of balls on the field at that time, and balls increase over time. Letting one past at the top or bottom reduces what remains, and 3 end the game. Stacking the same component joins fields vertically. Read the C# source at the stored commit c9674d3. Unity editor internals (the Inspector's update frequency, component order), the initial composition of scenes/prefabs, drawing utilities, running and strategy are unconfirmed. It is a work running inside Unity's custom inspector, with no built published build.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [unity-167ae10a-standard.json](unity-167ae10a-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [unity-167ae10a-standard.json](unity-167ae10a-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

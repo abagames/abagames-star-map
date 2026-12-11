@@ -1,17 +1,17 @@
 ---
-title: "fukuro — メカニクス記録"
+title: "fukuro — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/piece/fukuro.html"]
 status: draft
 ---
 
-# fukuro — メカニクス記録
+# fukuro — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。袋叩きにされるaction（P/ECE）。方向keyで棒人間を動かし、A/Bのパンチで近くの1人を吹き飛ばすと1点（倒れはしない）。周りの人々は群れて囲みに来て、近づくとパンチしてくる。殴られると体力gaugeが1/4減り、尽きると終わり。動かずパンチもしなければ少しずつ回復する。人数は時間とともに増え続ける。 公式page配布のsource zip（fukuro0_1.zip）のC（fukuroengine/hero/fukuro.cの該当部）と配布readmeを読解した。群れの動き（分離・整列・結束）の係数の細部、描画、P/ECE実機での実行・戦略は未確認。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. An action game of being ganged up on (P/ECE). Move a stick figure with the direction keys, and knocking one nearby person away with an A/B punch scores 1 point (they do not fall). The people around flock to surround you and punch when close. Being hit reduces the stamina gauge by 1/4, and running out ends it. Not moving and not punching recovers it little by little. The number of people keeps increasing over time. Read the C (the relevant parts of fukuroengine/hero/fukuro.c) in the source zip (fukuro0_1.zip) distributed on the official page and the distributed readme. The details of the coefficients of flocking (separation, alignment, cohesion), drawing, and running and strategy on real P/ECE hardware are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [piece-0-1-d9c2a297-standard.json](piece-0-1-d9c2a297-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [piece-0-1-d9c2a297-standard.json](piece-0-1-d9c2a297-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

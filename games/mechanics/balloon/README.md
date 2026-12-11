@@ -1,23 +1,23 @@
 ---
-title: "BALLOON — メカニクス記録"
+title: "BALLOON — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# BALLOON — メカニクス記録
+# BALLOON — mechanics record
 
-slide windでballoonを動かしbonusを運搬、carrier死亡後にまとめて回収する。
+Move balloons with slide wind to carry bonuses, collected together after the carrier dies.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-c6e6977b-standard.json](web-c6e6977b-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-c6e6977b-standard.json](web-c6e6977b-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+The game-local main 15 items second-read against the original sources and required items confirmed. Input adapter / engine internals and running are unconfirmed.

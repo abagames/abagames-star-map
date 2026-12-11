@@ -1,23 +1,23 @@
 ---
-title: "HOARD SPOUT — メカニクス記録"
+title: "HOARD SPOUT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# HOARD SPOUT — メカニクス記録
+# HOARD SPOUT — mechanics record
 
-固定main主要15項目を型付き接続。同commit entry/linked1.4.0照合と必要15項目の第二読済み。詳細量/全生成/稀な例外は後段。
+The main 15 items of the fixed main are connected with types. Checked against the entry at the same commit / linked 1.4.0, and the required 15 items second-read. Detailed amounts / all spawning / rare exceptions are left for later.
 
-自機と火花の接触2行のactor・targetを原資料で確かめて記入した（根拠c31）。
+Checked and filled in, from the original sources, the actor and target of the 2 rows of contact between the ship and sparks (evidence c31).
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-f0730f1b-standard.json](web-f0730f1b-standard.json) | draft | 色交替/成熟役変化/size維持/同色回収。 |
+| [web-f0730f1b-standard.json](web-f0730f1b-standard.json) | draft | Colour alternation / role change on maturing / keeping size / collecting the same colour. |

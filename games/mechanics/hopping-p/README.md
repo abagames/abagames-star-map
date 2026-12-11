@@ -1,19 +1,19 @@
 ---
-title: "HOPPING P — メカニクス記録"
+title: "HOPPING P — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# HOPPING P — メカニクス記録
+# HOPPING P — mechanics record
 
-自動跳躍する文字の横向きを押下で反転する。P回収は全nonplayerの方向を反転し、一定期間enemyを得点対象へ変える。期間中の自機は大きくなり空中更新を2回行い、連続回収で倍率が倍増する。期限後は通常の接触失敗へ戻る。
+Pressing reverses the horizontal direction of a letter that jumps automatically. Collecting P reverses the direction of all non-players and turns enemies into scoring targets for a while. During that period the ship grows and updates twice in the air, and consecutive collections double the multiplier. After the period, normal contact failure returns.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-6249ca40-standard.json](web-6249ca40-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-6249ca40-standard.json](web-6249ca40-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

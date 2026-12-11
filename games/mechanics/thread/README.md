@@ -1,21 +1,21 @@
 ---
-title: "thread — メカニクス記録"
+title: "thread — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/pixel-perfect-collider"]
 status: draft
 ---
 
-# thread — メカニクス記録
+# thread — mechanics record
 
-保存commitのsrc/samples/thread.tsの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。pointerを動かした量が自機の大きさになる。大きいほど毎frame多くの点が入る（段階の2乗）が、落ちてくるenemyの間を通りにくくなる。当たり判定は画像のpixel単位。止まっていれば小さく安全だが点は入らない。接触で終了。 保存sourceの読解による。配信物との同一性・外部library内部・実行・戦略は未確認。
+The main rules of src/samples/thread.ts at the stored commit are connected with types; all 15 items second-read / required items confirmed. The amount you move the pointer becomes the ship's size. The larger, the more points every frame (the square of the step), but the harder it is to pass between falling enemies. Collision is per pixel of the images. Staying still keeps you small and safe, but scores nothing. Contact ends the game. Based on reading the stored source. Identity with the published build, external library internals, running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-be8d555b-standard.json](web-be8d555b-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [web-be8d555b-standard.json](web-be8d555b-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,21 +1,21 @@
 ---
-title: "JUMP AND LASER — メカニクス記録"
+title: "JUMP AND LASER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/rewinders"]
 status: draft
 ---
 
-# JUMP AND LASER — メカニクス記録
+# JUMP AND LASER — mechanics record
 
-rewinders repository（保存commit 483c47a）の収録作。rewindersの2作は、失敗するとその場で止まり、押している間だけ時間を巻き戻してやり直せる。巻き戻すとscoreも戻り、押さずに300 tick放置すると終了する。保存commitのsrc/jumpandlaser/main.tsと、同梱crisp-game-libの巻き戻しに関わる部分（frameState/rewind/updateRewind、replay.ts）を読解した。描画色による衝突判定の内部、音、配信build（build/配下）との同一性・実行・戦略は未確認。
+A work in the rewinders repository (stored commit 483c47a). In the 2 rewinders works, failing stops on the spot, and you can retry by rewinding time only while pressing. Rewinding also brings the score back, and leaving it unpressed for 300 ticks ends the game. Read src/jumpandlaser/main.ts at the stored commit and the parts of the bundled crisp-game-lib involved in rewinding (frameState/rewind/updateRewind, replay.ts). The internals of collision by drawing colour, sound, and identity with the published build (under build/), running and strategy are unconfirmed.
 
-以前はrewindersの1作品・2 variantとして記録していたが、著者判断で別々の作品に分けた（もう1作は[BOMB RAIN](../bomb-rain/README.md)）。台帳ではrewinders repositoryの1候補が両方の記録を指す。
+Formerly recorded as 1 work with 2 variants of rewinders, it was split into separate works by the author's decision (the other is [BOMB RAIN](../bomb-rain/README.md)). In the ledger, one candidate of the rewinders repository points to both records.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-4610a511-standard.json](web-4610a511-standard.json) | draft | JUMP AND LASER。主要15項目、全15項目第二読済み。 |
+| [web-4610a511-standard.json](web-4610a511-standard.json) | draft | JUMP AND LASER. Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

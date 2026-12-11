@@ -1,19 +1,19 @@
 ---
-title: "TWIN ROCKETS — メカニクス記録"
+title: "TWIN ROCKETS — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=8tQu"]
 status: draft
 ---
 
-# TWIN ROCKETS — メカニクス記録
+# TWIN ROCKETS — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。左右2基のrocketを別々のkeyで噴かす。片方だけだと回りながら進み、両方で真っ直ぐ進む。画面は右へ流れ続け、重力もあるので、噴かし続けて左へ飛ぶ。obstacleに触れるか、上/下/右の端から出ると終了。bonusは速く取るほど高得点。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Fire the left and right rockets with separate keys. Only one makes you turn while advancing, and both go straight. The screen keeps flowing right and there is gravity too, so keep firing to fly left. Touching an obstacle, or leaving at the top, bottom or right edge, ends the game. Bonuses score more the sooner they are taken. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-62702cbc-standard.json](flash-62702cbc-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-62702cbc-standard.json](flash-62702cbc-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

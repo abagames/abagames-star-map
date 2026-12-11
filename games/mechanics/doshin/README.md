@@ -1,23 +1,23 @@
 ---
-title: "DOSHIN — メカニクス記録"
+title: "DOSHIN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# DOSHIN — メカニクス記録
+# DOSHIN — mechanics record
 
-4pressで赤だけを倒し青を逃し、type別の退出条件を扱う。
+Defeat only the red with 4 presses and let the blue pass, handling exit conditions by type.
 
-主要ルール型付き接続済み、原資料第二読と役分類は継続。
+The main rules are connected with types; the second read of the original sources and role classification continue.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-0ad035cd-standard.json](web-0ad035cd-standard.json) | draft | 操作/state/消費/得点/進行/終了と根拠。 |
+| [web-0ad035cd-standard.json](web-0ad035cd-standard.json) | draft | Operations / state / consumption / scoring / progression / termination and evidence. |
 
-game-local主要15項目を原資料第二読・必要項目確認済み。input adapter/engine内部・実行は未確認。
+The game-local main 15 items second-read against the original sources and required items confirmed. Input adapter / engine internals and running are unconfirmed.

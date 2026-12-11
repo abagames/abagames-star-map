@@ -1,17 +1,17 @@
 ---
-title: "FUTURE WAKE — メカニクス記録"
+title: "FUTURE WAKE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# FUTURE WAKE — メカニクス記録
+# FUTURE WAKE — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。13確認・2不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 13 confirmed, 2 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-968cf384-standard.json](web-968cf384-standard.json) | draft | 17セクションの主要ルール部分記録。 |
+| [web-968cf384-standard.json](web-968cf384-standard.json) | draft | A partial record of the main rules in 17 sections. |

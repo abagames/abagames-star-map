@@ -1,19 +1,19 @@
 ---
-title: "ZOOM IO — メカニクス記録"
+title: "ZOOM IO — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# ZOOM IO — メカニクス記録
+# ZOOM IO — mechanics record
 
-保持でzoomし向きを固定して前進する。放すとzoomを戻しながら旋回する。中心のcyanへ黄色arrowが接触すると倍率ceil分を得て消え、赤arrowなら終了する。非playerの接触判定には距離と画面内の描画gateがある。
+Holding zooms, fixes the direction and advances. Releasing turns while restoring the zoom. When a yellow arrow touches the cyan at the centre, it gives ceil of the multiplier and disappears; a red arrow ends the game. Contact checks for non-players have a distance gate and an on-screen drawing gate.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-12a14544-standard.json](web-12a14544-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-12a14544-standard.json](web-12a14544-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

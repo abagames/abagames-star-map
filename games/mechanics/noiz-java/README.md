@@ -1,17 +1,17 @@
 ---
-title: "Noiz (Java) — メカニクス記録"
+title: "Noiz (Java) — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/palm/noiz_java.html"]
 status: draft
 ---
 
-# Noiz (Java) — メカニクス記録
+# Noiz (Java) — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。mouseで遊ぶ弾幕避け（Java applet）。mouseの軌跡の線分が降ってくる線分の弾に当たるとmissで、同じlevelをやり直す。しばらく避けると次のlevelで、levelが上がると弾幕の種類が替わり、重なっていく（Palm版と同じ規則）。game overも保存もない。 公式page配布のsource zip（noiz_java_src0_5.zip）のJava（GameManager/Noiz/LevelStatusの該当部）と公式pageを読解した。各curtainmaker classの弾幕の形と乱数、texture描画、appletの実行・戦略は未確認。配布されたapplet classとsourceの一致も未確認。resetLevelのlvlTimeの減算は、Palm版と同じく直後のgotoNextLevelで80へ戻ると読める。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. Barrage dodging played with the mouse (Java applet). When a segment of the mouse's trail hits a falling segment bullet, it is a miss and the same level is redone. Dodging for a while moves to the next level, and as levels rise the kinds of barrage change and pile up (the same rules as the Palm version). There is no game over and no saving. Read the Java (the relevant parts of GameManager/Noiz/LevelStatus) in the source zip (noiz_java_src0_5.zip) distributed on the official page and the official page. The barrage shapes and randomness of each curtainmaker class, texture drawing, running and strategy of the applet are unconfirmed. Whether the distributed applet classes match the source is also unconfirmed. The subtraction of lvlTime in resetLevel reads, as in the Palm version, as returning to 80 by the gotoNextLevel right after.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [java-0-5-9213d63c-standard.json](java-0-5-9213d63c-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [java-0-5-9213d63c-standard.json](java-0-5-9213d63c-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

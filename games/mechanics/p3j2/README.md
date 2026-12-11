@@ -1,21 +1,21 @@
 ---
-title: "p3j2 — メカニクス記録"
+title: "p3j2 — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=yzl9"]
 status: draft
 ---
 
-# p3j2 — メカニクス記録
+# p3j2 — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。奥から迫ってくる柱の上を跳び移る。柱に乗っている間だけ加点され、手前の柱ほど高得点だがすぐ通り過ぎて消える。画面下へ落ちると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Jump across the tops of pillars approaching from the depth. Points are added only while on a pillar; nearer pillars score more but pass by and disappear quickly. Falling to the bottom of the screen ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-09f02b33-standard.json](flash-09f02b33-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-09f02b33-standard.json](flash-09f02b33-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

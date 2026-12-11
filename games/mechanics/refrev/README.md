@@ -1,19 +1,19 @@
 ---
-title: "REFREV — メカニクス記録"
+title: "REFREV — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/one-button-for-all"]
 status: draft
 ---
 
-# REFREV — メカニクス記録
+# REFREV — mechanics record
 
-Tapで現weaponを撃ち、保持で横往復を速める。敵弾にshotを当てると別Bonusを生成して回収で得点倍率を増やし、敵破壊では基礎1に倍率を掛ける。weapon itemはtypeを切り替えlevelを増やす。敵又は敵弾への自機接触で終了する。
+Tap fires the current weapon, and holding speeds up the sideways back-and-forth. Hitting an enemy bullet with a shot generates a separate Bonus, whose collection increases the score multiplier, and destroying an enemy multiplies a base of 1 by the multiplier. Weapon items switch the type and raise the level. Ship contact with an enemy or enemy bullet ends the game.
 
-固定main/TS/local ob helpersの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / TS / local ob helpers are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-b4cbff64-standard.json](web-b4cbff64-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-b4cbff64-standard.json](web-b4cbff64-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

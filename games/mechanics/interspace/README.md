@@ -1,21 +1,21 @@
 ---
-title: "INTERSPACE — メカニクス記録"
+title: "INTERSPACE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# INTERSPACE — メカニクス記録
+# INTERSPACE — mechanics record
 
-横へ滑らせて隙間へ合わせる。長い探査領域が壁を捉えないとbodyが伸び、scrollと得点速度も増える。実bodyが赤壁に触れると終了する。
+Slide sideways to line up with gaps. When the long probe area does not catch a wall, the body extends, and scroll and scoring speed also increase. The game ends when the real body touches a red wall.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-8bb7fbac-standard.json](web-8bb7fbac-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-8bb7fbac-standard.json](web-8bb7fbac-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

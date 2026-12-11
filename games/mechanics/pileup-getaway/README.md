@@ -1,25 +1,25 @@
 ---
-title: "PILEUP（agentic-gamedev-games）— メカニクス記録"
+title: "PILEUP (agentic-gamedev-games) — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# PILEUP（agentic-gamedev-games）— メカニクス記録
+# PILEUP (agentic-gamedev-games) — mechanics record
 
-カタログへ追加した、agentic-gamedev-gamesの迷路の逃走劇PILEUP（2026）。固定commit `f30b52a`のcore.js全体と、main.jsの入力からstepへの接続を対象にした。主要ルールを語彙0.3へ接続し、必要15項目を原資料との第二読で確認済み。2020年のcrisp-game-lib版[PILEUP](../pileup/README.md)（game_id `pileup`）とは題名が同じだけの別作品なので、game_idを`pileup-getaway`に分けた。
+PILEUP, a maze getaway from agentic-gamedev-games added to the catalog (2026). Targets the whole of core.js at the fixed commit `f30b52a` and the connection from input to step in main.js. The main rules are connected to vocabulary 0.3, and the required 15 items are confirmed by a second read against the original sources. It is a separate work that only shares its title with the 2020 crisp-game-lib [PILEUP](../pileup/README.md) (game_id `pileup`), so its game_id is separated as `pileup-getaway`.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-244cf91e-standard.json](web-244cf91e-standard.json) | draft | 自機が残すtyre tracksをパトカーが順にたどり（語彙0.3のfollows、trailはsequence）、交差・折り返しで正面・横から出会った車がwreckになり後続を引き込む。wreckのn台目は100×n×zone倍率、quotaで出口が開き、7×7のdistrictを出口の選択で進んで市外へ出ると勝ち。life/run/districtの終了と根拠。 |
+| [web-244cf91e-standard.json](web-244cf91e-standard.json) | draft | Police cars trace the tyre tracks the ship leaves in order (follows of vocabulary 0.3, with the trail a sequence), and cars meeting head-on or from the side at crossings and turnbacks become wrecks that pull in those behind. The nth car of a wreck is worth 100×n×zone multiplier, the quota opens the exit, and you win by advancing through the 7×7 districts by choosing exits and leaving the city. Termination by life/run/district and evidence. |
 
-各districtの迷路の形、乱数分布、稀な同tickの重なり、実行・実プレイ・戦略は後段。
+The maze shapes of each district, random distributions, rare overlaps in the same tick, running, actual play and strategy are left for later.
 
-## 前例への分類の統一
+## Aligning classifications with precedent
 
-PARALLAXIAの分類の見直しと同時に照合し、パトカー・dog unit・heavy vanの役を、PAKU PAKU・Labyracer・HEAD RUSHの追跡役と同じ`enemy`と`hazard`に直した（どれも接触で自機を捕まえる）。Atlasの最近傍は変わらず、近い作品はない（最も近いBurger Stackで0.666）。自機の通った跡を追う中心のルールに対応する作品がないためである。
+Checked alongside the reclassification of PARALLAXIA, the roles of police cars, dog units and heavy vans were corrected to `enemy` and `hazard`, the same as the chaser roles of PAKU PAKU, Labyracer and HEAD RUSH (all catch the ship on contact). The nearest neighbour in the Atlas did not change, and there is no close work (the closest is Burger Stack at 0.666). This is because no work corresponds to the central rule of chasing the trail the ship has passed.

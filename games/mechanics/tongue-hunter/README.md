@@ -1,21 +1,21 @@
 ---
-title: "TONGUE HUNTER — メカニクス記録"
+title: "TONGUE HUNTER — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/claude-one-button-game-creation"]
 status: draft
 ---
 
-# TONGUE HUNTER — メカニクス記録
+# TONGUE HUNTER — mechanics record
 
-保持で最寄りの獲物へ舌を向け、整列時に延長する。舌先で捕らえると長さとcomboに応じて加点。伸びた舌の線が落下障害に触れると終了する。
+Holding points the tongue at the nearest prey, extending it when aligned. Catching with the tongue's tip scores by length and combo. The game ends when the line of the extended tongue touches a falling obstacle.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ce5fb6c6-standard.json](web-ce5fb6c6-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-ce5fb6c6-standard.json](web-ce5fb6c6-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |
 
-採用engineは保存SHA256 dcd691df35c1b1ad7fdef449aa8f9b6bd8fc189ba39db782138df034d4ebcb63。固定revised entryの@latestを取得時に解決/保存した1.5.0 bytesであり、公開当時のlatest内容は未確定。 実プレイは未実施。
+The adopted engine is the stored SHA256 dcd691df35c1b1ad7fdef449aa8f9b6bd8fc189ba39db782138df034d4ebcb63. These are the 1.5.0 bytes resolved / stored at fetch time from @latest of the fixed revised entry, and the content of latest at the time of publication is unsettled. Actual play has not been carried out.

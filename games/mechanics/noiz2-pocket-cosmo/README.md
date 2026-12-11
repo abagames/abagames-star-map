@@ -1,17 +1,17 @@
 ---
-title: "Noiz2 (PocketCosmo) — メカニクス記録"
+title: "Noiz2 (PocketCosmo) — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/java/noiz2_cosmo.html"]
 status: draft
 ---
 
-# Noiz2 (PocketCosmo) — メカニクス記録
+# Noiz2 (PocketCosmo) — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。手のひらで遊べる弾幕shooter（PocketCosmo）。Java版と同じ規則を、スタイラスで自機を動かして遊ぶ。敵の正面に入るとhoming laserが自動でlockして壊し、周りの弾が緑の星に変わる。星を取り続けると1個の点が上がる。自機の軌跡が弾に当たると1機失う。10 sceneで1 stage、stage 1〜10とENDLESS。 公式page配布のsource zip（noiz2_cosmo0_21.zip）のJava（noiz2 packageのShip/BarrageManager/Bonus/HormingLaser/AttractManager/Noiz2と、bulletmlkxmlのBulletmlManager/BulletImplの該当部）と配布readmeを読解した。BulletMLの弾幕XML（zako/middle/boss）の個々の内容と解釈器、scene内の敵の出方の乱数、描画、PocketCosmo実機での実行・戦略は未確認。Java版とのShip/BarrageManager/BulletmlManagerの差分は表示色と弾幕fileの置き場所だけであることをdiffで確かめた。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. A barrage shooter playable in the palm of your hand (PocketCosmo). The same rules as the Java version, played by moving the ship with the stylus. Entering in front of an enemy makes the homing laser lock on and destroy it automatically, and the bullets around it turn into green stars. Keeping taking stars raises the points per star. The ship's trail being hit by a bullet loses a ship. 10 scenes make 1 stage; stages 1–10 and ENDLESS. Read the Java (the relevant parts of Ship/BarrageManager/Bonus/HormingLaser/AttractManager/Noiz2 in the noiz2 package and BulletmlManager/BulletImpl in bulletmlkxml) in the source zip (noiz2_cosmo0_21.zip) distributed on the official page and the distributed readme. The individual contents of the BulletML barrage XML (zako/middle/boss) and the interpreter, the randomness of how enemies appear within scenes, drawing, and running and strategy on real PocketCosmo hardware are unconfirmed. Confirmed by diff that the differences of Ship/BarrageManager/BulletmlManager from the Java version are only display colours and where barrage files are placed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [pocketcosmo-0-21-9b32dd97-standard.json](pocketcosmo-0-21-9b32dd97-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [pocketcosmo-0-21-9b32dd97-standard.json](pocketcosmo-0-21-9b32dd97-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,21 +1,21 @@
 ---
-title: "TOBURIED — メカニクス記録"
+title: "TOBURIED — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/tobitaro"]
 status: draft
 ---
 
-# TOBURIED — メカニクス記録
+# TOBURIED — mechanics record
 
-固定commitの主要TypeScriptとactor/terminal/common/input/random依存を照合し、全15項目を第二読した。12項目確認・3項目不足。第1段階完了扱いにはしていない。
+Checked the main TypeScript at the fixed commit against the actor/terminal/common/input/random dependencies, and second-read all 15 items. 12 items confirmed, 3 with gaps. Not treated as stage 1 complete.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-c3957e1f-standard.json](web-c3957e1f-standard.json) | draft | 主要入力・行動・相互作用・得点・進行・終了の部分記録。 補完で必要項目確認：extend要求flagをmode、金の跡をmovement_trace、掘った壁をterrain_changeに分類。接触の順と致命傷の後も続く判定（複数敵・heart）をコードから記録。 |
+| [web-c3957e1f-standard.json](web-c3957e1f-standard.json) | draft | A partial record of main input, actions, interactions, scoring, progression and termination. Required items confirmed by completion: classified the extend request flag as mode, the trail of gold as movement_trace, and dug walls as terrain_change. Recorded from the code the order of contacts and the checks that continue after a fatal hit (several enemies, hearts). |
 
-倍率はgold以外への移動で0、timer失効で1へ戻る。回復要求はlife満タン時にも消費される。状態分類・地形/金の保持scopeの型付き接続とfatal後の同時処理の実結果は不足として残す。
+The multiplier becomes 0 on moving to anything other than gold, and returns to 1 when the timer expires. Recovery requests are consumed even at full life. The typed connection of state classifications and the keeping scope of terrain / gold, and the real results of simultaneous processing after a fatal hit, remain as gaps.
 
-保存原資料の再読で不足だった項目を補完し、全15項目が必要項目確認になった（内容は表の要約と記録JSONのr3-*根拠）。上の段落にある不足の記述はそれ以前の状態である。
+Rereading the stored original sources filled in the items that had gaps, and all 15 items became required items confirmed (the content is in the table's summary and the r3-* evidence in the record JSON). The descriptions of gaps in the paragraph above are the earlier state.

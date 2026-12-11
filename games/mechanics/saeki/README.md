@@ -1,17 +1,17 @@
 ---
-title: "Saeki — メカニクス記録"
+title: "Saeki — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://www.asahi-net.or.jp/~cs8k-cyu/palm/saeki.html"]
 status: draft
 ---
 
-# Saeki — メカニクス記録
+# Saeki — mechanics record
 
-公式page配布sourceと配布readmeの主要ルールを型付き接続、全15項目第二読/必要項目確認済み。答案採点ゲーム。右の答案の式のかっこと左の正答を見比べ、合っていれば丸、違っていればレ字（readmeでは×）をスタイラスで書く。正しく採点するとlevelが1上がり、答案を全部採点すると次の答案。採点を間違えるか60秒で終わる。levelが上がるほど演算の種類と桁が増える。 公式page配布のsource zip（saeki0_1.zip）のC（gamemanager/drawpaper/saeki.cの該当部）と配布readmeを読解した。軌跡の形の判定（8方向の分類と回転の数え方）は条件だけを記録し、閾値の細部、描画、Palm実機での実行・戦略は未確認。
+The main rules of the source distributed on the official page and the distributed readme are connected with types; all 15 items second-read / required items confirmed. A game of marking answer sheets. Compare the brackets in the expression on the answer sheet on the right with the correct answer on the left, and write a circle with the stylus if it is right, or a check mark (× in the readme) if it is wrong. Marking correctly raises the level by 1, and marking all of a sheet brings the next sheet. It ends when you mark wrongly or after 60 seconds. The higher the level, the more kinds of operation and digits. Read the C (the relevant parts of gamemanager/drawpaper/saeki.c) in the source zip (saeki0_1.zip) distributed on the official page and the distributed readme. For judging the shape of the trail (classification into 8 directions and how rotations are counted), only the conditions were recorded; the details of thresholds, drawing, and running and strategy on real Palm hardware are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [palm-0-1-48c98657-standard.json](palm-0-1-48c98657-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [palm-0-1-48c98657-standard.json](palm-0-1-48c98657-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

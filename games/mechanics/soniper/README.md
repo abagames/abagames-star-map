@@ -1,25 +1,25 @@
 ---
-title: "soniper — メカニクス記録"
+title: "soniper — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/soniper"]
 status: draft
 ---
 
-# soniper — メカニクス記録
+# soniper — mechanics record
 
-固定commitの主要TypeScriptを型付き部分記録へ接続した。共通依存照合と全15項目第二読は未完了。
+The main TypeScript at the fixed commit is connected to a partial typed record. Checking against the shared dependencies and the second read of all 15 items are not complete.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-da683616-standard.json](web-da683616-standard.json) | draft | 主要入力・行動・相互作用・得点・進行・終了の部分記録。 補完で必要項目確認：盤面番号をlevel、段階をmode、選んだ箱をpositionに分類。animation中の入力停止、短いtapでの解放の消失、盤外解放、経路探索の上限（99展開・掃引9回）をコードから記録。 |
+| [web-da683616-standard.json](web-da683616-standard.json) | draft | A partial record of main input, actions, interactions, scoring, progression and termination. Required items confirmed by completion: classified the board number as level, the stage as mode, and the chosen box as position. Recorded from the code the input stop during animation, the loss of release on a short tap, release outside the board, and the limits of path search (99 expansions, 9 sweeps). |
 
-level経路/達成判定・button release・共通更新順を照合済み。generator/pointer接続と全15項目第二読は未完了。
+Checked the level path / achievement check, button release and the shared update order. The generator/pointer connection and the second read of all 15 items are not complete.
 
-generator/pointer/inputを照合しmouse/touch mappingを補完。random/pattern依存と全15項目第二読/実結果は未完了。
+Checked generator/pointer/input and completed the mouse/touch mapping. The random/pattern dependencies and the second read of all 15 items / real results are not complete.
 
-全15項目第二読済み、12確認・3不足。state/space分類と経路/生成/入力実結果の不足を保持。
+All 15 items second-read, 12 confirmed, 3 with gaps. Gaps in state/space classifications and real results of paths / generation / input are kept.
 
-保存原資料の再読で不足だった項目を補完し、全15項目が必要項目確認になった（内容は表の要約と記録JSONのr3-*根拠）。上の段落にある不足の記述はそれ以前の状態である。
+Rereading the stored original sources filled in the items that had gaps, and all 15 items became required items confirmed (the content is in the table's summary and the r3-* evidence in the record JSON). The descriptions of gaps in the paragraph above are the earlier state.

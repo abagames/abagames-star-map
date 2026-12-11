@@ -1,19 +1,19 @@
 ---
-title: "HOLES — メカニクス記録"
+title: "HOLES — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# HOLES — メカニクス記録
+# HOLES — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。11確認・4不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 11 confirmed, 4 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
-定期的な加点の得点イベントを原資料で確かめ、triggerを語彙0.4の`periodic`へ移した（記録の語彙版を0.4へ上げた）。
+Scoring events of periodic scoring were checked in the original sources and their trigger moved to `periodic` of vocabulary 0.4 (the record's vocabulary version was raised to 0.4).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-a391a66f-standard.json](web-a391a66f-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：coinと支えのwallの参照を語彙0.3のlinked_to、描く穴の組をmode、穴の印と支えをconfiguration、ballの数をinventoryなどに分類。穴のwallがtapで、全wallが上端近くで障害物でなくなる変化と、coinの同時取得で段が2回できることを記録。 |
+| [web-a391a66f-standard.json](web-a391a66f-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the references of coins and supporting walls as linked_to of vocabulary 0.3, the set of holes to draw as mode, the hole marks and supports as configuration, the number of balls as inventory, and so on. Recorded the change of hole walls ceasing to be obstacles on tap and all walls near the top, and that taking coins at the same time makes 2 tiers. |

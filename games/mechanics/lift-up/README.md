@@ -1,25 +1,25 @@
 ---
-title: "LIFT UP — メカニクス記録"
+title: "LIFT UP — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# LIFT UP — メカニクス記録
+# LIFT UP — mechanics record
 
-保持で洞窟の流れを速める代わりに横移動を遅くする。方向転換アイテムで自動移動方向を反転し、ボーナスで倍率と上端までの余裕を回復する。壁接触か上端退出で終了する。
+Holding speeds up the cave's flow at the cost of slower sideways movement. Direction-change items reverse the automatic movement direction, and bonuses restore the multiplier and the margin to the top. Wall contact or leaving at the top ends the game.
 
-固定main/共有entry/指定engineの主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the fixed main / shared entry / specified engine are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-難度で1 updateあたりの移動量が増える行のtargetを、位置から移動量を表すspeedの算出状態へ付け替えた（原資料で確認）。
+The target of rows where difficulty increases the movement per update was moved from the position to a computed speed state representing the movement (confirmed in the original sources).
 
-スクロール量・移動量で数える残り距離のstateを、原資料で確かめて語彙0.5のdistanceへ移した（記録の語彙版を0.5へ上げた）。
+States of remaining distance counted by the amount of scrolling or movement were checked in the original sources and moved to distance of vocabulary 0.5 (the record's vocabulary version was raised to 0.5).
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-4a9e4e3d-standard.json](web-4a9e4e3d-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-4a9e4e3d-standard.json](web-4a9e4e3d-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

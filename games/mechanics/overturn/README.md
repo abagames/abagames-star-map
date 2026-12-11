@@ -1,21 +1,21 @@
 ---
-title: "OVERTURN — メカニクス記録"
+title: "OVERTURN — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# OVERTURN — メカニクス記録
+# OVERTURN — mechanics record
 
-左右保持でtableを回し、画面下向き重力下のballを摩耗するrimとdrop targetsへ誘導する。bank完成で点灯数に応じてrimを修復し倍率を増やすが、進行により永久voidも増える。hubのlock/多球・循環roundを経て、stock枯渇で終了する。
+Turn the table by holding left or right, guiding the ball under gravity towards the bottom of the screen to the wearing rim and the drop targets. Completing a bank repairs the rim according to the number lit and increases the multiplier, but progression also increases permanent voids. Through the hub's lock / multiball and circulating rounds, it ends when the stock runs out.
 
-固定core全体/main入力接続の主要ルールを接続。共通15項目を第二読し必要項目確認済み。詳細量・全生成・稀な例外・実プレイは後段。
+The main rules of the whole fixed core / main input connection are connected. The common 15 items second-read and required items confirmed. Detailed amounts, all spawning, rare exceptions and actual play are left for later.
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-c0a36c5f-standard.json](web-c0a36c5f-standard.json) | draft | 主要操作・状態・相互作用・消費・得点・進行・終了と根拠。 |
+| [web-c0a36c5f-standard.json](web-c0a36c5f-standard.json) | draft | Main operations, states, interactions, consumption, scoring, progression, termination and evidence. |

@@ -1,26 +1,26 @@
 ---
-title: "Gunroar — メカニクス記録"
+title: "Gunroar — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://abagames.sakura.ne.jp/windows/gr0_15.zip"]
 status: draft
 ---
 
-# Gunroar — メカニクス記録
+# Gunroar — mechanics record
 
-公式0.15の4modeを接続。共有left/盾/親turret/撃破倍率/scroll rank/boss周期を記録。第二読は未完了。
+Connected the 4 modes of the official 0.15. Recorded the shared left / shields / parent turrets / destroy multiplier / scroll rank / boss cycle. The second read is not complete.
 
-時間の依存のduration行を、記録済みの説明のとおり処理順（sequence）または周期（frequency）へ移した。
+duration rows of the time dependencies were moved to processing order (sequence) or cycle (frequency), following their recorded descriptions.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [windows-0-15-6ec5cf6f-normal.json](windows-0-15-6ec5cf6f-normal.json) | draft | normal主要15項目。 |
-| [windows-0-15-6ec5cf6f-twin-stick.json](windows-0-15-6ec5cf6f-twin-stick.json) | draft | twin-stick主要15項目。 |
-| [windows-0-15-6ec5cf6f-double-play.json](windows-0-15-6ec5cf6f-double-play.json) | draft | double-play主要15項目。 |
-| [windows-0-15-6ec5cf6f-mouse.json](windows-0-15-6ec5cf6f-mouse.json) | draft | mouse主要15項目。 |
+| [windows-0-15-6ec5cf6f-normal.json](windows-0-15-6ec5cf6f-normal.json) | draft | Normal main 15 items. |
+| [windows-0-15-6ec5cf6f-twin-stick.json](windows-0-15-6ec5cf6f-twin-stick.json) | draft | Twin-stick main 15 items. |
+| [windows-0-15-6ec5cf6f-double-play.json](windows-0-15-6ec5cf6f-double-play.json) | draft | Double-play main 15 items. |
+| [windows-0-15-6ec5cf6f-mouse.json](windows-0-15-6ec5cf6f-mouse.json) | draft | Mouse main 15 items. |
 
-継続：Gunroar4variantのinput/action/same_instance_changes各3slot、計12/60slotを原資料第二読。mode無関係input除去/DOUBLE二boat制御/方向fireDeg対spread/boat無敵とenemy/turret/lance役停止を補修。残48slotと第二読全体は未完了、241確認済み維持。
+Continued: for the 4 Gunroar variants, second-read 3 slots each of input / action / same_instance_changes, 12/60 slots in all, against the original sources. Repaired removing mode-unrelated input / DOUBLE's control of two boats / direction fireDeg vs spread / boat invincibility and stopping the roles of enemy / turret / lance. The remaining 48 slots and the whole second read are not complete; 241 confirmed is kept.
 
-継続：Gunroar0.15残48slotを第二読、全4mode計60slot必要項目確認完了。親index/追従、SMALL即消去と他残留、盾/位置保持、actualScore対表示、部位mp1/body倍率、hasBoss残留gate/負荷時計を補修。候補242確認済み/80不足/194started、実variant250確認済み/81不足/6started、第二読331completed/6not_completed。全対象goal未達成。
+Continued: second-read the remaining 48 slots of Gunroar 0.15, completing required items confirmed for all 4 modes, 60 slots in all. Repaired parent index / following, SMALL erased immediately while others remain, shields / keeping position, actualScore vs display, part mp1 / body multiplier, hasBoss remaining gate / load clock. Candidates 242 confirmed / 80 with gaps / 194 started; actual variants 250 confirmed / 81 with gaps / 6 started; second read 331 completed / 6 not_completed. The goal for all targets is not reached.

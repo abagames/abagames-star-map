@@ -1,17 +1,17 @@
 ---
-title: "dimcom — メカニクス記録"
+title: "dimcom — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=fmrf"]
 status: draft
 ---
 
-# dimcom — メカニクス記録
+# dimcom — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。全てが1本の線の上で起こる。弾を撃ち、もう一度押した位置で爆発させてenemyを巻き込む。倒したenemyがさらに爆発して連鎖し倍率が上がるが、爆発は自分にも致死。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Everything happens on a single line. Fire a bullet and explode it at the position of the second press, catching enemies. Defeated enemies explode in turn, chaining and raising the multiplier, but explosions are also lethal to you. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-ba113917-standard.json](flash-ba113917-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-ba113917-standard.json](flash-ba113917-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

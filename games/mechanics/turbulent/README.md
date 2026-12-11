@@ -1,17 +1,17 @@
 ---
-title: "TURBULENT — メカニクス記録"
+title: "TURBULENT — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# TURBULENT — メカニクス記録
+# TURBULENT — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。12確認・3不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 12 confirmed, 3 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-ce7bf0ee-standard.json](web-ce7bf0ee-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：波の面に載る関係をattached_to、向きをorientation、段階をmode、波の位相をtime、機雷の横速度をspeedに分類。波の線分が自機の範囲を常に覆うこと（線分が見つからない枝に到達しない）を記録。 |
+| [web-ce7bf0ee-standard.json](web-ce7bf0ee-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified the relation of riding on the wave's surface as attached_to, direction as orientation, the stage as mode, the wave's phase as time, and the mines' sideways speed as speed. Recorded that the wave's segments always cover the ship's range (the branch where no segment is found is never reached). |

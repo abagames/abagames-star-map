@@ -1,21 +1,21 @@
 ---
-title: "ULTRA SUPER REFLECTION GUIDE — メカニクス記録"
+title: "ULTRA SUPER REFLECTION GUIDE — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=lV2v"]
 status: draft
 ---
 
-# ULTRA SUPER REFLECTION GUIDE — メカニクス記録
+# ULTRA SUPER REFLECTION GUIDE — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。発射台の向きを左右で変え、buttonでballを撃つ。撃つ前は反射込みの軌跡が表示される。ballは点数付きのpinを壊しながら跳ね、1発の中で壊すほど倍率が上がる。画面は上へ流れ、発射台は残った最上段のpinの上へしか降りられず、上端の外へ出ると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. Change the launcher's direction with left and right, and shoot a ball with the button. Before shooting, the trajectory including reflections is shown. The ball bounces while breaking pins with point values, and the more broken in one shot, the higher the multiplier. The screen flows upward, and the launcher can only come down onto the highest remaining row of pins; leaving above the top edge ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
-actor・targetがともにnullだった相互作用のtarget（効果の唯一の対象）、または入力の行のactor・理由を記入した。
+Filled in the target (the only object of the effect) of interactions whose actor and target were both null, or the actor and reason of input rows.
 
-得点以外で毎update行う継続処理のtriggerを、時間切れ（timeout）ではなくきっかけなし（null）にした。
+The trigger of ongoing processing done every update other than scoring was changed from running out of time (timeout) to no trigger (null).
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-cd27ef7e-standard.json](flash-cd27ef7e-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-cd27ef7e-standard.json](flash-cd27ef7e-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

@@ -1,17 +1,17 @@
 ---
-title: "commandmissile — メカニクス記録"
+title: "commandmissile — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["http://wa.zozuar.org/code.php?c=kqI2"]
 status: draft
 ---
 
-# commandmissile — メカニクス記録
+# commandmissile — mechanics record
 
-保存ページ埋め込みAS3の主要ルールを型付き接続、全15項目第二読/必要項目確認済み。Missile Commandの逆で、自分がmissileになり、迎撃の爆発をかわして地上へ着弾する（1000点、その後次のmissile）。爆発の縁をかすめるほど加点、巻き込まれると終了。 wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。
+The main rules of the AS3 embedded in the stored page are connected with types; all 15 items second-read / required items confirmed. The reverse of Missile Command: you become the missile, dodging interceptor explosions to strike the ground (1000 points, then the next missile). Grazing the edges of explosions scores more, and being caught ends the game. Uses the AS3 listing embedded in the stored page of the wonderfl post (wa.zozuar.org). Identity with the SWF at the time of posting, running and strategy are unconfirmed.
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [flash-10610f76-standard.json](flash-10610f76-standard.json) | draft | 主要15項目、全15項目第二読済み。 |
+| [flash-10610f76-standard.json](flash-10610f76-standard.json) | draft | Main 15 items; all 15 items second-read. |
 
-[上位の入口](../README.md)
+[Up to the index](../README.md)

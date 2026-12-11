@@ -1,17 +1,17 @@
 ---
-title: "M JAMMING — メカニクス記録"
+title: "M JAMMING — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/crisp-game-lib-games"]
 status: draft
 ---
 
-# M JAMMING — メカニクス記録
+# M JAMMING — mechanics record
 
-保存main.jsのhash版から主要ルールを型付き部分接続した。全15項目を第二読。11確認・4不足。分類/重要typed効果と限定実frame結果は残る。
+The main rules from the hashed version of the stored main.js are partly connected with types. All 15 items second-read. 11 confirmed, 4 with gaps. Classifications / important typed effects and limited real-frame results remain.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-b68fb55e-standard.json](web-b68fb55e-standard.json) | draft | 17セクションの主要ルール部分記録。 補完で必要項目確認：向きをorientation、回る速さをspeed、爆発の大きさをbody_size、最も近いmissileをpositionに分類。最も近いmissileによる押しは相互作用とし継続関係は無いとした。jamされたmissileが爆発を起こす役の変化を記録。 （著者指示、Atlas試行2）：入力と自動の両方で発動していた`jam`を、入力の`jam`（automatic=false）と半径上限での自動発動の`jam-at-limit`（automatic=true）へ分割した。 |
+| [web-b68fb55e-standard.json](web-b68fb55e-standard.json) | draft | A partial record of the main rules in 17 sections. Required items confirmed by completion: classified direction as orientation, turning speed as speed, explosion size as body_size, and the nearest missile as position. Treated pushing by the nearest missile as an interaction with no ongoing relation. Recorded the role change of a jammed missile causing an explosion. Repair (the author's instruction, Atlas trial 2): the `jam` that fired both by input and automatically was split into the input `jam` (automatic=false) and `jam-at-limit` (automatic=true), automatic firing at the radius limit. |

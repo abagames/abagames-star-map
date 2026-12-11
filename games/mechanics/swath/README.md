@@ -1,19 +1,19 @@
 ---
-title: "SWATH — メカニクス記録"
+title: "SWATH — mechanics record"
 type: game
 tags: [game, game-design, workflow]
 sources: ["https://github.com/abagames/agentic-gamedev-games"]
 status: draft
 ---
 
-# SWATH — メカニクス記録
+# SWATH — mechanics record
 
-カタログへ追加した、agentic-gamedev-gamesの見下ろし型アリーナシューティングSWATH（2026、推定）。固定commit `48d3526`の`docs/swath/core.js`（rulesの全体）と、`main.js`の入力から`step`への接続を対象にした。主要ルールを語彙0.6へ接続し、必要15項目を原資料との第二読で確認済み。42の船、level 0〜5、clear後の継続は、同じルールの設定として1つのvariantに含めた。
+SWATH, a top-down arena shooter from agentic-gamedev-games added to the catalog (2026, inferred). Targets `docs/swath/core.js` (the whole rules) at the fixed commit `48d3526` and the connection from input to `step` in `main.js`. The main rules are connected to vocabulary 0.6, and the required 15 items are confirmed by a second read against the original sources. The 42 ships, levels 0–5, and continuing after clear are included in one variant as settings of the same rules.
 
 ## Contents
 
 | Path | Status | Summary |
 | --- | --- | --- |
-| [web-1f7ff56b-standard.json](web-1f7ff56b-standard.json) | draft | 自機は動くだけで、武器が自動で狙って撃つ。倒した敵が落とすshardは3.5秒で消え、取ると硬貨1と倍率+1になる。倍率が目盛りを越えるとoverdriveで連射が上がり、被弾でhullと倍率の半分を失う。決まった長さのwaveを20（最後はboss）、wave間のショップで武器・item・familyの部品を買って組み立てる。runの終わりに残った硬貨は1枚10000点。 |
+| [web-1f7ff56b-standard.json](web-1f7ff56b-standard.json) | draft | The ship only moves, and weapons aim and fire automatically. Shards dropped by defeated enemies disappear after 3.5 seconds, and taking one gives 1 coin and multiplier +1. When the multiplier passes the gauge, overdrive raises the fire rate, and being hit loses hull and half the multiplier. 20 waves of fixed length (the last a boss); in the shop between waves you buy weapons, items and family parts to build your loadout. Coins left at the end of the run are worth 10000 points each. |
 
-42の船の特性、64のitem、22の武器、5つのfamilyの効果の個々、乱数分布、実行・実プレイ・戦略は後段。
+The individual traits of the 42 ships and effects of the 64 items, 22 weapons and 5 families, random distributions, running, actual play and strategy are left for later.
