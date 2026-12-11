@@ -46,6 +46,7 @@ The published site (`docs/`, served by GitHub Pages from the `main` branch's `/d
 
 - `docs/index.html`, `style.css`, `app.js`, `mechanics.js`, `layout.js`, `colors.js`: the app.
 - `docs/data/`: the generated data the browser reads (`works.json`, `colors.json`, `atlas/`).
+- `docs/og.png`: the image of the link card shown when the page is shared. Recapture it with `node scripts/capture-og.cjs` while the HTTP server runs, when the map changes.
 
 Tools:
 
