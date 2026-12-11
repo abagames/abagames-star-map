@@ -1,0 +1,1104 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "carpieces",
+  "variant_id": "flash-dbc178a1-standard",
+  "catalog_work_ids": [
+    "0c151e42e49f0e4a"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=3A4Yに埋め込まれたAS3 listing（page sha256 dbc178a1…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:dbc178a178c02021a7b4f49351c5c352ff19d6487a4b5a9fa1ff03e44b3a9379"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-782ad56f7af4dfdf5cc4",
+        "location": "page.html:page.html埋め込みAS3：initialize/addCar/update/Car.update/Tree/Tree.update/beginGame/endGame/updateGame"
+      },
+      {
+        "source_id": "s-782ad56f7af4dfdf5cc4",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/addCar/update/Car.update/Tree/Tree.update/beginGame/endGame/updateGame"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-782ad56f7af4dfdf5cc4",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=3A4Y",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:dbc178a178c02021a7b4f49351c5c352ff19d6487a4b5a9fa1ff03e44b3a9379"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "carpieces",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-dbc178a1-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "0c151e42e49f0e4a"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:car"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:multiple",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置（press→releaseは開始のみ）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "lead-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:lead"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "lead",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Car.update（crashしていない全car）",
+            "description": "Car.update（crashしていない全car）"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:car-velocity",
+            "value": null,
+            "expression": "mouse方向へ約.5（距離-大きさが5未満では強まる）、毎frame*.9",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "全carが同じmouseへ引かれる。重なったcar同士は100/大きさで離れる。画面端で反射。",
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "grow",
+        "category": "transform",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "毎frame",
+            "description": "毎frame"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:car-size",
+            "value": null,
+            "expression": ".03",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "car",
+        "original_name": "Car",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "開始時3台（大きさ25/15/15）。treeに当たって分かれると台数が増える。"
+      },
+      {
+        "id": "tree",
+        "original_name": "Tree",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "上から流れてくる（大きさ10〜29、1/7ずつの確率で2倍/4倍）。carより十分大きければcarを壊し、そうでなければ壊されてcarを2つに割る。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "tree-breakable",
+        "entity": "entity:tree",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [
+          "target"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "相手carの大きさ>=treeの大きさ*.7"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "判定は接触したcarごと。carは成長と分裂で大きさが変わるため同じtreeの扱いが変わる。"
+      },
+      {
+        "id": "tree-deadly",
+        "entity": "entity:tree",
+        "remove_roles": [
+          "target"
+        ],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "相手carの大きさ<treeの大きさ*.7"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "car-crash",
+          "actor": "entity:tree",
+          "target": "entity:car",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<(大きさの和)/2かつtree*.7>car"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:car-crashed",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "crashしたcarは流れに乗って画面外へ出て除去される。"
+        },
+        {
+          "id": "car-split",
+          "actor": "entity:car",
+          "target": "entity:tree",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<(大きさの和)/2かつtree*.7<=car"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:car-size",
+              "value": null,
+              "expression": "半分",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:car",
+              "value": null,
+              "expression": "同位置に同じ半分の大きさ、乱数方向へ速度10（元のcarは反対向きの反動）",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:tree-crashed",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "size-score",
+          "actor": null,
+          "target": "entity:car",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "30 frameごと"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "各carの大きさの整数部",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-periodic-20261105"
+          ]
+        },
+        {
+          "id": "tree-flow",
+          "actor": null,
+          "target": "entity:tree",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:tree",
+              "value": null,
+              "expression": "下へ3+ticks*.003",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ],
+          "notes": "流れた距離に応じて新しいtreeを上端に追加。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-periodic-20261105",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "car-size",
+        "original_name": "car-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:car",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "毎frame+.03、分裂で半分。"
+      },
+      {
+        "id": "car-velocity",
+        "original_name": "car-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:car",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "car-position",
+        "original_name": "car-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:car",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "car-crashed",
+        "original_name": "shape.isCrashed",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:car",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "car-count",
+        "original_name": "car-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 3,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "cars.length。0で終了。"
+      },
+      {
+        "id": "tree-size",
+        "original_name": "tree-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:tree",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "tree-crashed",
+        "original_name": "tree-crashed",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:tree",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 3,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "3+ticks*.003。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "car-split-conv",
+        "inputs": [
+          {
+            "ref": "entity:tree",
+            "quantity": null,
+            "expression": "1（壊れる）",
+            "consumed": true
+          },
+          {
+            "ref": "state:car-size",
+            "quantity": null,
+            "expression": "半分",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:car",
+            "quantity": null,
+            "expression": "+1（半分の大きさ）",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "car-split"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:car-split"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。carは画面端で反射。treeは上から下へ流れる。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "flow-speedup",
+          "target": "state:scroll-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "3+ticks*.003",
+          "description": "時間でtreeの流れが速くなる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "cars-empty",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "carが0台",
+              "description": "carが0台"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:car-crash"
+          ],
+          "continues_scope": "run",
+          "description": "crashしたcarは失われるが、他が残ればrun継続。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "size-points",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "size-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "各carの大きさの整数部",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-periodic-20261105"
+          ],
+          "describes": [
+            "interaction:size-score"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-periodic-20261105"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "carpieces主要型接続。mouseへ引かれる複数car、常時の成長、tree接触時の大きさ比較（破壊/分裂）、30frameごとの大きさ加点、全滅終了、流速の難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-782ad56f7af4dfdf5cc4",
+            "location": "page.html:page.html埋め込みAS3：initialize/addCar/update/Car.update/Tree/Tree.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "carpieces主要15slot原資料第二読。Car.updateの引力式と反発/端反射/減衰、size+=.03、ticks%30の加点、tree接触の距離条件とt.size*.7>sizeの分岐（crash／tree破壊と半分のcar生成/反動）、crash後の流下と除去、cars0でendGame、Treeの大きさ式と流速を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-782ad56f7af4dfdf5cc4",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/addCar/update/Car.update/Tree/Tree.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-periodic-20261105",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`size-points`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（page.html:埋め込みAS3 `if (ticks % 30 == 0)`（pre要素のAS3を連結した第104行））。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。参照する相互作用`size-score`も同じ現象なので揃えた。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events",
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-782ad56f7af4dfdf5cc4",
+            "location": "page.html:埋め込みAS3 `if (ticks % 30 == 0)`（pre要素のAS3を連結した第104行）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：tree-flow（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-782ad56f7af4dfdf5cc4",
+            "location": "page.html:page.html埋め込みAS3：initialize/addCar/update/Car.update/Tree/Tree.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作leadの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-782ad56f7af4dfdf5cc4",
+            "location": "page.html:page.html埋め込みAS3：initialize/addCar/update/Car.update/Tree/Tree.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：car-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグplayer:multipleに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-782ad56f7af4dfdf5cc4",
+            "location": "page.html:page.html埋め込みAS3：initialize/addCar/update/Car.update/Tree/Tree.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-782ad56f7af4dfdf5cc4",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/addCar/update/Car.update/Tree/Tree.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "木にぶつかると車が分かれて増え、全部を同時に導く（car spawn car）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

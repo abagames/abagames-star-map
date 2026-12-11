@@ -1,0 +1,2021 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "blaze-thrust",
+  "variant_id": "web-61eee7a7-standard",
+  "catalog_work_ids": [
+    "ea50ce086d8391de"
+  ],
+  "surveyed_at": "2026-10-09",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:61eee7a7c037c1cd8bbab2c3b17bdc3281e2c195f32169840cec43dffc54e06a",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:61eee7a7c037c1cd8bbab2c3b17bdc3281e2c195f32169840cec43dffc54e06a"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-a7d95cc208018c8cd42d",
+        "location": "docs/blaze-thrust/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-a7d95cc208018c8cd42d",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "version": "sha256:61eee7a7c037c1cd8bbab2c3b17bdc3281e2c195f32169840cec43dffc54e06a",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:61eee7a7c037c1cd8bbab2c3b17bdc3281e2c195f32169840cec43dffc54e06a"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "Blaze Thrust",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:61eee7a7c037c1cd8bbab2c3b17bdc3281e2c195f32169840cec43dffc54e06a",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-61eee7a7-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "ea50ce086d8391de"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c32"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c33"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Hold Thrust upward",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-thrust",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:thrust"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c35"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "thrust",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:flame-velocity",
+            "value": null,
+            "expression": "vy-=.2",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:hold-time",
+            "value": null,
+            "expression": "increment",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c21",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "auto-flame",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:hold-time",
+            "value": null,
+            "expression": "if nonhold decrease floor0",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:flame-velocity",
+            "value": null,
+            "expression": "gravity increment, after movement air damping",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:flame-position",
+            "value": null,
+            "expression": "add velocity after prior-position scroll correction; boundaries reposition/inward attenuated velocity",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c22"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c22",
+      "c35"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "wind",
+        "original_name": "wind",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "bubble",
+        "original_name": "bubble",
+        "roles": [
+          "collectible",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c35"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c35"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "wind-flame",
+          "actor": "entity:wind",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "transparent1x1 box query rect.cyan"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:flame-velocity",
+              "value": null,
+              "expression": "left if cyan else right using previous flame.windEffect",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "wind.force生成値は主要physicsで未使用、windParticlesはlight_cyan/light_green演出でcyan query対象外。",
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "shrink-flame",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame before flame drawing"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:flame-size",
+              "value": null,
+              "expression": "multiply 1-shrinkRate(difficulty,holdTime)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:flame-wind",
+              "value": null,
+              "expression": "size*.02",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:blink-clock",
+              "value": null,
+              "expression": "increment after size failure check",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c25",
+            "c38"
+          ]
+        },
+        {
+          "id": "collect-oxygen",
+          "actor": "entity:player",
+          "target": "entity:bubble",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "bubble arc query rect.red"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "old multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "increment cap16",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:flame-size",
+              "value": null,
+              "expression": "add bubble.size*.2*difficulty cap25",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:flame-wind",
+              "value": null,
+              "expression": "updated size*.02",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bubble",
+              "value": null,
+              "expression": "consume",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "light_red warning frame cannot match red。回復後同frameflameを描き直さない。先行endを取消さない。",
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "miss-oxygen",
+          "actor": null,
+          "target": "entity:bubble",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "bubble y>120 after no red collection"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bubble",
+              "value": null,
+              "expression": "consume",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "scroll-environment",
+          "actor": null,
+          "target": "entity:wind",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "old flame y<60 before movement"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:scroll-speed",
+              "value": null,
+              "expression": "(60-old flame.y)*.1 else0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:flame-position",
+              "value": null,
+              "expression": "add scroll y before velocity",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:wind-position",
+              "value": null,
+              "expression": "add scroll y",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:wind",
+              "value": null,
+              "expression": "y>=120 filter",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:wind",
+              "value": null,
+              "expression": "if scrolling/no wind above0/count<10 create at top using lastWindY",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c25",
+            "c37"
+          ]
+        },
+        {
+          "id": "auto-bubble",
+          "actor": null,
+          "target": "entity:bubble",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame before drawing"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:bubble-position",
+              "value": null,
+              "expression": "add scroll+fallSpeed y; signed bubble.windEffect x from numeric wind y-band; x clamp5..95",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bubble-distance",
+              "value": null,
+              "expression": "subtract scroll only if scroll>0 and bubble count<15",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bubble",
+              "value": null,
+              "expression": "distance<=0 under same gate, random size sets fixed fall/wind speeds, reset distance",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c25",
+            "c38"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c35",
+      "c37",
+      "c38"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "flame-position",
+        "original_name": "flame-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "flame-velocity",
+        "original_name": "flame-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "flame-size",
+        "original_name": "flame-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "flame-wind",
+        "original_name": "flame-wind",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "wind-position",
+        "original_name": "wind-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:wind",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "wind-width",
+        "original_name": "wind-width",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:wind",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "bubble-position",
+        "original_name": "bubble-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:bubble",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "bubble-size",
+        "original_name": "bubble-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:bubble",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "bubble-fall",
+        "original_name": "bubble-fall",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:bubble",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "bubble-wind",
+        "original_name": "bubble-wind",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:bubble",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "hold-time",
+        "original_name": "hold-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "blink-clock",
+        "original_name": "blink-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "bubble-distance",
+        "original_name": "bubble-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17",
+          "c36"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        "evidence_ids": [
+          "c19"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        "evidence_ids": [
+          "c20"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c35",
+      "c36"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "oxygen-reward",
+        "inputs": [
+          {
+            "ref": "entity:bubble",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "old multiplier added",
+            "consumed": false
+          },
+          {
+            "ref": "state:flame-size",
+            "quantity": null,
+            "expression": "bubble size scaled by difficulty, capped25",
+            "consumed": false
+          },
+          {
+            "ref": "state:multiplier",
+            "quantity": 1,
+            "expression": "increment only below16",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "collect-oxygen"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c26"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c35"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "flame上下左右再配置/反発、bubble横clamp/下退出、wind下退出",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c35"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:hold-time"
+          ],
+          "window": null,
+          "description": "held frames accumulate, nonhold reduces rather than instant reset; increases shrink rate",
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "hold/gravity→旧位置scroll→移動抵抗→wind更新/境界/描画→風query→shrink/失敗→blink色/描画→bubble移動/回収miss→spawn",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28",
+      "c35"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "difficultyでsize減少率とoxygen回復量が変化。holdTimeが減少率を増す。移動/scroll/風forceは直接difficulty factorなし。",
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29",
+      "c35"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "flame-depleted",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:flame-size"
+              ],
+              "expression": "size<=2 after shrink before bubbles",
+              "description": "flame生存量"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:miss-oxygen"
+          ],
+          "continues_scope": "run",
+          "description": "bubble missの倍率resetは直接終了でない。",
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30",
+      "c35"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "oxygen-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "collect-oxygen"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "old multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "oxygen-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "collect increment cap16; missed bubble reset1",
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略後段",
+        "evidence_ids": [
+          "c31"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c31",
+      "c35"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "flame sizeは生存/形状/風force共用。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "cyan風帯、領域判定で水平force方向。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "oxygen消費でsize回復/得点。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 flame-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 flame-velocity",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 flame-size",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 flame-wind",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 wind-position",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 wind-width",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 bubble-position",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 bubble-size",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 bubble-fall",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 bubble-wind",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 hold-time",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 blink-clock",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 scroll-speed",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 bubble-distance",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 multiplier",
+        "targets": [
+          "/state_variables/items/14"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/15"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/16"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "hold推力/holdTime増。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "自動gravity/移動/抵抗と境界。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "hold機能、独立press/releaseなし。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "flame size/警告色はplayer役維持。bubble即消費、同個体役変更なし。警告light_redは当frame回収を制限。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "領域集合風force/size減少と消費回復。保存owner/targets参照なし。bubbleは数値y帯、flameは描画cyan query。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "bubble消費→報酬/回復、flame非消費。miss消費は倍率損失。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "旧player上方位置によるscroll、機能的trace/設置terrainなし。風粒子演出は除外。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "global時間操作なし、失敗は回収前。警告色は回収可否のframe gate。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "endless、clear/次stageなし。difficulty engine照合未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "size失敗のみrun終了、境界接触は位置速度補正。後回復はend取消でない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "旧倍率点、回収増/失敗reset。警告色自体は倍率modifierでない。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "main全体を必要15項目で第二読。holdTime共用の推力/減少率、旧位置scrollと風領域集合/旧windEffect force、sizeの生存/形状/風共用、shrink失敗後警告描画、redのみoxygen消費/回復/倍率とmiss resetを確認。light_red警告frameはred queryに一致せず、回復後同frameflame hitbox更新なし。保存object関係/同個体役変更/stage進行なし。engine arc色集合/透明query非登録/end後caller継続を照合。同commit root entryは1.4.0。engine key/pointer OR、bar/line/boxはrect色query、difficulty=ticks/3600+1、end後caller継続",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "2026-11-05再照合（語彙0.5）：bubble-distance（configuration→distance）は、原資料でスクロール量・移動量によって減り、0を下回ると出現などが起きて値が戻る残り距離だった。著者判断（2026-11-05）で、stateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:348（nextBubbleDistance）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "2026-11-05：actor・targetがともにnullだった相互作用を見直した。scroll-environmentのtargetを効果の唯一の対象entity:windに。著者判断（2026-11-05）：時計・進行で起きる世界側の処理（timeout・periodic・state_threshold）はactorがnullでよく、効果がentity 1つだけに作用するならtargetをそのentityにする。対象は記録済みの効果から読み、入力の行は原資料で確かめた。ルールの読みは変えていない。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "2026-11-05再分類：shrink-flame（each frame before flame drawing）、auto-bubble（each frame before drawing）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作thrustの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-a7d95cc208018c8cd42d",
+            "location": "docs/blaze-thrust/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：flame-velocity、hold-time）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

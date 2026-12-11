@@ -1,0 +1,1773 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "baserunner-dash",
+  "variant_id": "web-949d4942-standard",
+  "catalog_work_ids": [
+    "24a5e628fd9a72a3"
+  ],
+  "surveyed_at": "2026-10-09",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:949d49426fd5634c75e8e64839c9927009315f4a031634d1448b868577c33027",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:949d49426fd5634c75e8e64839c9927009315f4a031634d1448b868577c33027"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-a8903065f5b37b81aa66",
+        "location": "docs/baserunnerdash/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-a8903065f5b37b81aa66",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "version": "sha256:949d49426fd5634c75e8e64839c9927009315f4a031634d1448b868577c33027",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:949d49426fd5634c75e8e64839c9927009315f4a031634d1448b868577c33027"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "BASERUNNER DASH",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:949d49426fd5634c75e8e64839c9927009315f4a031634d1448b868577c33027",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-949d4942-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "24a5e628fd9a72a3"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c28"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Hold Run forward / Release Run back",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-forward",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:run-forward"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c31"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "run-forward",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:runner-position",
+            "value": null,
+            "expression": "move toward targetBase at speed*difficulty",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:on-base",
+            "value": null,
+            "expression": "false before arrival check",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "run-back",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!input.isPressed",
+            "description": "非hold"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:runner-position",
+            "value": null,
+            "expression": "if old distance<speed snap currentBase else move toward it",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:on-base",
+            "value": null,
+            "expression": "true only on snap",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c31"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "ball",
+        "original_name": "ball",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "base",
+        "original_name": "base",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c31"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "throw-safe",
+        "entity": "entity:ball",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "nonthrown no arrival and random throw"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c20"
+        ]
+      },
+      {
+        "id": "arrival-hazard",
+        "entity": "entity:ball",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "ball arrival"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c20"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c31"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "forward-arrival",
+          "actor": "entity:player",
+          "target": "entity:base",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "after hold move distance to target < runnerSpeed"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:runner-position",
+              "value": null,
+              "expression": "snap targetBase",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:runner-current",
+              "value": null,
+              "expression": "targetBase",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:runner-target",
+              "value": null,
+              "expression": "(targetBase+1)%4",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:on-base",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "ball-motion",
+          "actor": null,
+          "target": "entity:ball",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:ball-position",
+              "value": null,
+              "expression": "toward targetBase at base speed * thrown?3:1 * difficulty",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21",
+            "c32"
+          ]
+        },
+        {
+          "id": "ball-arrival",
+          "actor": "entity:ball",
+          "target": "entity:base",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "after move distance to target < ballSpeed"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:ball-position",
+              "value": null,
+              "expression": "snap targetBase",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:thrown",
+              "value": null,
+              "expression": "false",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-current",
+              "value": null,
+              "expression": "targetBase",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-target",
+              "value": null,
+              "expression": "if old target==runner.current then runner.target else runner.current",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "ball-throw",
+          "actor": null,
+          "target": "entity:ball",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "else-if !thrown && rnd()<.05*difficulty after no arrival"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:thrown",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-target",
+              "value": null,
+              "expression": "if ball.current differs from both runner indices set runner.target",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "到達branchと排他的。確率値を1へclampするsource処理なし。",
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "tag-runner",
+          "actor": "entity:ball",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "ball box query rect.blue and !isThrown"
+          },
+          "conditions": [],
+          "effects": [],
+          "notes": "onBase runnerはlight_blue、thrown ballも明示条件で失敗抑止。個体消費なし。",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "runner-base-target",
+          "subject": "entity:player",
+          "relation": "targets",
+          "object": "entity:base",
+          "conditions": [],
+          "binding": {
+            "subject_selection": "controlled_instance",
+            "object_selection": "matching_instances",
+            "cardinality": "one_to_one",
+            "description": "hold targetBase、非hold currentBaseを毎frame座標参照"
+          },
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "ball-base-target",
+          "subject": "entity:ball",
+          "relation": "targets",
+          "object": "entity:base",
+          "conditions": [],
+          "binding": {
+            "subject_selection": "all_instances",
+            "object_selection": "matching_instances",
+            "cardinality": "one_to_one",
+            "description": "保存ball.targetBaseの座標。到達/throw時runner indexで変更、runner実位置追尾でない"
+          },
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c31",
+      "c32"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "runner-position",
+        "original_name": "runner-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "runner-current",
+        "original_name": "runner-current",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "runner-target",
+        "original_name": "runner-target",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "on-base",
+        "original_name": "on-base",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "runner-speed",
+        "original_name": "runner-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "ball-position",
+        "original_name": "ball-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "ball-current",
+        "original_name": "ball-current",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "ball-target",
+        "original_name": "ball-target",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "thrown",
+        "original_name": "thrown",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "ball-speed",
+        "original_name": "ball-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "base-position",
+        "original_name": "base-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:base",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c31"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "base-reward",
+        "inputs": [
+          {
+            "ref": "entity:player",
+            "quantity": 1,
+            "expression": "same runner arrival",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": 1,
+            "expression": "add one",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "forward-arrival"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c22"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c31"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "4固定baseのdiamond、runner前進は隣接base循環、ball指定baseへ直線移動",
+      "connectivity": [
+        "continuous",
+        "circular",
+        "network"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c31"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "runner move/到達score/index→ball move/到達target交換又はrandomthrow→base/runner/ball描画→接触失敗",
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c31"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "difficultyでrunner/ball移動速度とthrow抽選閾値が増加。thrown速度3倍、到達で通常へ。",
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c31"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "tag-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "state:thrown",
+                "state:on-base"
+              ],
+              "expression": "ball query rect.blue && !ball.isThrown",
+              "description": "非base runner/非thrown ball接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c31"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "base-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "forward-arrival"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略後段",
+        "evidence_ids": [
+          "c27"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c31"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "runnerはhold前進/非hold帰還の操作対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "非thrown時blue runner接触失敗。thrown時hazard休止。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "固定4base座標、current/target index参照。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 runner-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 runner-current",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 runner-target",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 on-base",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 runner-speed",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 ball-position",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 ball-current",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 ball-target",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 thrown",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 ball-speed",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 base-position",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "hold前進、到達判定は移動後。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "非hold帰還、独立release edge処理なし。帰還移動後同frame到達判定なし。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "hold前進/非hold自動帰還、press/release edgeは音のみ。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "同ball thrownでhazard休止、到達で復帰。runner onBaseはplayer役維持で接触免疫条件の変更。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "base indexへ継続targets、runner先更新/ball後更新。非base runnerと非thrown ball接触失敗。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "到達非消費→固定得点、base/ballも消費なし。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "位置は連続、base indexは離散。機能的移動trace/地形変更なし。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "global時間操作なし。前進到達/帰還snapで当frameonBase免疫、ball到達frameはthrow判定なし。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "endless、homeも循環一部でclear/次stageなし。difficulty engine照合未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "tagのみrun失敗、帰還は無得点でpenaltyなし。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "前進target到達ごと固定1、帰還到達無得点。独立modifier/倍率/連鎖なし。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "main全体を必要15項目で第二読。hold前進移動後到達と非hold帰還移動前snap、保存base index targets、ball移動後到達/排他的throw抽選、同ball hazard休止復帰、onBase runnerのlight_blue免疫と固定到達得点を確認。個体消費/独立score modifier/stage進行なし。engine normalize/distanceと色別rect queryを照合。同commit root entryは1.4.0。engine key/pointer OR、bar/line/boxはrect色query、difficulty=ticks/3600+1、end後caller継続",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "2026-11-05再分類：ball-motion（each frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作run-forwardの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：on-base、runner-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作run-backの目的はmove。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-a8903065f5b37b81aa66",
+            "location": "docs/baserunnerdash/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：自動、効果：on-base、runner-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

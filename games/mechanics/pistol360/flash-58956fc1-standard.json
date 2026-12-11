@@ -1,0 +1,1093 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "pistol360",
+  "variant_id": "flash-58956fc1-standard",
+  "catalog_work_ids": [
+    "fb07bf60c705b927"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=pIJTに埋め込まれたAS3 listing（page sha256 58956fc1…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:58956fc1ca47b258590081e8e8e2fae7ffad648a883fd083593d26b38ab35d78"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-6dd82f6a4b2379cc7b31",
+        "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Player.update/Enemy/Enemy.update/destroy/Bullet/Bullet.update、getWasdWay/getIjklWay/aim/sawtoothWave/isInScreen/setInScreen、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-6dd82f6a4b2379cc7b31",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/updateGame/Player.update/Enemy/Enemy.update/destroy/Bullet/Bullet.update、getWasdWay/getIjklWay/aim/sawtoothWave/isInScreen/setInScreen、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-6dd82f6a4b2379cc7b31",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=pIJT",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:58956fc1ca47b258590081e8e8e2fae7ffad648a883fd083593d26b38ab35d78"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PISTOL360",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-58956fc1-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "fb07bf60c705b927"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "W/A/S/D（矢印も同じ）とI/J/K/L",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "wasd",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "W/A/S/Dまたは矢印。"
+        },
+        {
+          "id": "ijkl",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "I/J/K/L。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:wasd"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "aim-map",
+          "signal_ids": [
+            "signal:ijkl"
+          ],
+          "action_ids": [
+            "action:aim-fire"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player.update",
+            "description": "Player.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "速度8（斜めは各軸.7倍）、画面内へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "aim-fire",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "I/J/K/L入力中",
+            "description": "I/J/K/L入力中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:aim-angle",
+            "value": null,
+            "expression": "入力方向へ.1 rad/frameで旋回",
+            "value_mode": "set"
+          },
+          {
+            "operation": "spawn",
+            "target": "entity:bullet",
+            "value": null,
+            "expression": "射線から20未満にいる、まだ狙われていないenemyごとに1発",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "入力中だけ、自機から画面端までの射線が表示される。射線が掛かったenemyへ自動で撃つ。発射buttonはない。",
+        "purpose": [
+          "shoot",
+          "adjust_angle"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "Enemy",
+        "roles": [
+          "enemy",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "画面の四辺のいずれかに現れ、中央寄りの乱数地点へ向かって直進し、そのまま反対側へ抜けようとする。速度2+randn(1+sawtoothWave(stage/10)*10)。"
+      },
+      {
+        "id": "bullet",
+        "original_name": "Bullet",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "速度32で射線の向きへ直進する。標的との距離が開き始めた時、または画面外へ出た時に、標的を壊す（撃たれた時点で撃破が決まる）。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "bullet-kill",
+          "actor": "entity:bullet",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "標的との距離が増え始める、またはbulletが画面外"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "stage-score",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "enemy-touch",
+          "actor": "entity:enemy",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<16"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "enemy-escape",
+          "actor": "entity:enemy",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "enemyが画面の外へ出る"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver。"
+        },
+        {
+          "id": "next-wave",
+          "actor": null,
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "enemyが0体"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": "1+sawtoothWave(stage/5, .2)*5を超えない数",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:stage",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:stage-score",
+              "value": null,
+              "expression": "100",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "bullet-target",
+          "subject": "entity:bullet",
+          "relation": "targets",
+          "object": "entity:enemy",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "飛行中",
+              "description": "飛行中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "Bullet.targetEnemy参照。狙われたenemyはisTargetedになり、二重には撃たれない。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "stage",
+        "original_name": "stage",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "stage-score",
+        "original_name": "stageScore",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 100,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "wave開始時100、毎frame-1、下限1。そのwaveのenemy 1体の点。"
+      },
+      {
+        "id": "aim-angle",
+        "original_name": "rra",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "開始は画面中央。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "enemy-position",
+        "original_name": "enemy-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "enemy-targeted",
+        "original_name": "isTargeted",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。playerは画面内にclamp。enemyが画面の外へ出ると終了。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:stage-score"
+          ],
+          "window": {
+            "value": 100,
+            "unit": "frame",
+            "expression": "wave開始から100 frameで撃破点が100から1へ下がる"
+          },
+          "description": "早く倒すほど高い。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "waves"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "wave-cleared",
+          "category": "destruction",
+          "refs": [
+            "entity:enemy"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "enemyが0体",
+              "description": "enemyが0体"
+            }
+          ],
+          "scope": "round",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "最終waveはない。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "wave-growth",
+          "target": "state:stage",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "wave clear"
+          },
+          "expression": "enemy数1+sawtoothWave(stage/5, .2)*5、速度の乱数幅1+sawtoothWave(stage/10)*10",
+          "description": "waveごとにenemyが増え速くなる。5 wave/10 waveごとに少し戻りながら上がっていく。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "touched",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "enemyがplayerに触れる",
+              "description": "enemyがplayerに触れる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frameの後titleへ。Escでも終了。開始はZ/./Space/X//。"
+        },
+        {
+          "id": "enemy-escaped",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "enemyが画面の外へ出る",
+              "description": "enemyが画面の外へ出る"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frameの後titleへ。Escでも終了。開始はZ/./Space/X//。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "kill-points",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "bullet-kill"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "stage-score",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:bullet-kill"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "wave-clock",
+          "category": "timing",
+          "refs": [
+            "state:stage-score"
+          ],
+          "conditions": [],
+          "expression": "100-wave開始からのframe数（下限1）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "PISTOL360主要型接続。W/A/S/D移動とI/J/K/Lでの照準、射線が掛かったenemyへの自動発射と必中のbullet、wave開始から下がる撃破点、enemy接触とenemyの画面外流出の2終了、wave構成と難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6dd82f6a4b2379cc7b31",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Player.update/Enemy/Enemy.update/destroy/Bullet/Bullet.update、getWasdWay/getIjklWay/aim/sawtoothWave/isInScreen/setInScreen、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "PISTOL360主要15slot原資料第二読。Player.updateの移動とclamp/ijkl入力時のaim(.1)と射線走査（Bullet.SIZE刻み、距離<SIZE*2、isDestroyed/isTargeted除外）/enemy距離<SIZEでstartGameOver、Enemy生成位置と速度式/updateの!isInScreenでstartGameOver/destroyの加点、Bulletの速度とd>prevDistまたは画面外でtarget.destroy、updateGameのwave生成数式/stage++/stageScore=100と毎frame減算を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6dd82f6a4b2379cc7b31",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/updateGame/Player.update/Enemy/Enemy.update/destroy/Bullet/Bullet.update、getWasdWay/getIjklWay/aim/sawtoothWave/isInScreen/setInScreen、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6dd82f6a4b2379cc7b31",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Player.update/Enemy/Enemy.update/destroy/Bullet/Bullet.update、getWasdWay/getIjklWay/aim/sawtoothWave/isInScreen/setInScreen、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作aim-fireの目的はshoot・adjust_angle。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6dd82f6a4b2379cc7b31",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Player.update/Enemy/Enemy.update/destroy/Bullet/Bullet.update、getWasdWay/getIjklWay/aim/sawtoothWave/isInScreen/setInScreen、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：aim-angle、bullet）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6dd82f6a4b2379cc7b31",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Player.update/Enemy/Enemy.update/destroy/Bullet/Bullet.update、getWasdWay/getIjklWay/aim/sawtoothWave/isInScreen/setInScreen、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6dd82f6a4b2379cc7b31",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/updateGame/Player.update/Enemy/Enemy.update/destroy/Bullet/Bullet.update、getWasdWay/getIjklWay/aim/sawtoothWave/isInScreen/setInScreen、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "敵が画面の外へ出ると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

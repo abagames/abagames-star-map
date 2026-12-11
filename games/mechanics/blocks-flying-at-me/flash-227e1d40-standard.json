@@ -1,0 +1,865 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "blocks-flying-at-me",
+  "variant_id": "flash-227e1d40-standard",
+  "catalog_work_ids": [
+    "54a35ab98a11d8c6"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=n8WZに埋め込まれたAS3 listing（page sha256 227e1d40…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:227e1d40966d8871f1a238b5b21faddd024cc453b80d5e7f325c6488dd1a4f32"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-eb15535a5f0927c9d952",
+        "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Block/createOffsets/addHorz/addVert/update/attach/checkHit/checkHitAll、beginGame/endGame/updateGame/drawScore/Random"
+      },
+      {
+        "source_id": "s-eb15535a5f0927c9d952",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Block/createOffsets/addHorz/addVert/update/attach/checkHit/checkHitAll、beginGame/endGame/updateGame/drawScore/Random"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-eb15535a5f0927c9d952",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=n8WZ",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:227e1d40966d8871f1a238b5b21faddd024cc453b80d5e7f325c6488dd1a4f32"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "BLOCKS FLYING AT ME",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3",
+        "SiON"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-227e1d40-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "54a35ab98a11d8c6"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置（press→releaseは開始のみ）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Block.update（player）",
+            "description": "Block.update（player）"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "mouse位置へ直接。付いたcellも一緒に動く",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Block (isPlayers)",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "開始時は辺15のcell 1個。当たったblockのcellを取り込んで大きくなる。"
+      },
+      {
+        "id": "block",
+        "original_name": "Block",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "1〜3本の棒（横/縦を交互）からなるcell群。画面の四辺のいずれかから反対側へ直進する。点数値=cell数の合計×棒の本数を表示する。このlistingのRandom.valueはNumber(w)/int.MAX_VALUE（wはint）で、乱数の値域は未検証。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "absorb",
+          "actor": "entity:player",
+          "target": "entity:block",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "playerのいずれかのcellとblockのいずれかのcellが縦横とも10.5未満"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "blockの点数値",
+              "value_mode": "add"
+            },
+            {
+              "operation": "absorb",
+              "target": "entity:block",
+              "value": null,
+              "expression": "blockの全cellを、前frameの相対位置のままplayerのcellへ加える",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:block",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "edge-death",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "playerのいずれかのcellの中心が画面端から7.5より外"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "block-arrive",
+          "actor": null,
+          "target": "entity:block",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "31 frameごと"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:block",
+              "value": null,
+              "expression": "四辺のいずれか、速度random.n(2, 2+ticks*.001)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "player-cells",
+        "original_name": "Block.offsets",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "offsetsの個数。原実装はcellごとの相対位置の配列。"
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "block-value",
+        "original_name": "Block.addScore",
+        "category": "score",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "block-speed",
+        "original_name": "block-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "random.n(2, 2+ticks*.001)。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "block-to-body",
+        "inputs": [
+          {
+            "ref": "entity:block",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:player-cells",
+            "quantity": null,
+            "expression": "blockのcell数",
+            "consumed": false
+          },
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "blockの点数値",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "absorb"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:absorb"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。playerの全cellが画面内（端から7.5内側）に収まっていなければならない。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:player"
+          ],
+          "kind": "placed_object",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "取り込んだcellはrun終了まで付いたまま",
+              "description": "取り込んだcellはrun終了まで付いたまま"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "block-speedup",
+          "target": "state:block-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "速度の基礎2+ticks*.001",
+          "description": "時間でblockが速くなる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "body-growth",
+          "target": "state:player-cells",
+          "direction": "increase",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "absorb"
+          },
+          "expression": "取り込むたびcellが増え、画面内に収められる位置が狭まる",
+          "description": "加点と同じ接触で自機が大きくなる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "edge-out",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "playerのcellが画面の外へ出る",
+              "description": "playerのcellが画面の外へ出る"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "absorb-points",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "absorb"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "cell数の合計×棒の本数",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:absorb"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "bar-count",
+          "category": "multiplier",
+          "refs": [
+            "state:block-value"
+          ],
+          "conditions": [],
+          "expression": "cell数の合計×そのblockの棒の本数（1〜3）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "BLOCKS FLYING AT ME主要型接続。mouse位置のcell群、飛来blockへの接触でcellを取り込み加点すること、取り込んだ分だけ大きくなる自機のcellが画面外へ出ると終了すること、棒の本数倍の点数値、block速度の難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-eb15535a5f0927c9d952",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Block/createOffsets/addHorz/addVert/update/attach/checkHit/checkHitAll、beginGame/endGame/updateGame/drawScore/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "BLOCKS FLYING AT ME主要15slot原資料第二読。blockAddTicks（--<0で30へ）、createOffsetsの棒生成とaddScore*=bn/出現辺/速度式、Block.updateのplayer移動→checkHitAll→cellごとのscreen.isIn(bPos,-size.x/2)でendGame、checkHitの判定幅size*.7、attachのoffset換算（前frame位置基準）と加点、isAttachedでの除去を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-eb15535a5f0927c9d952",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Block/createOffsets/addHorz/addVert/update/attach/checkHit/checkHitAll、beginGame/endGame/updateGame/drawScore/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-eb15535a5f0927c9d952",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Block/createOffsets/addHorz/addVert/update/attach/checkHit/checkHitAll、beginGame/endGame/updateGame/drawScore/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

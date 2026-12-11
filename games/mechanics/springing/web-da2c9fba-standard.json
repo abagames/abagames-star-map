@@ -1,0 +1,1979 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "springing",
+  "variant_id": "web-da2c9fba-standard",
+  "catalog_work_ids": [
+    "976ac0f9134f9f19"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "公式掲載先保存main/mgl bytes hash束。Git commitは不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:da2c9fbaced5a13fab1393e3b3ef70609d6fab88e33a1d3ad7eee6e17f4e42b7",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:da2c9fbaced5a13fab1393e3b3ef70609d6fab88e33a1d3ad7eee6e17f4e42b7"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-b6b143c86c72bad3f2e1",
+        "location": "main.js:主要更新/入力/生成/終了"
+      },
+      {
+        "source_id": "s-4dfe4bfbbaf211d93462",
+        "location": "mgl.js:主要更新/入力/生成/終了"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "主要state/空間時間/全15 slot第二読は未完了。取得時差と配信版同一性は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-b6b143c86c72bad3f2e1",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/spr/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:da2c9fbaced5a13fab1393e3b3ef70609d6fab88e33a1d3ad7eee6e17f4e42b7"
+    },
+    {
+      "id": "s-4dfe4bfbbaf211d93462",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/spr/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:afa976d261f380dd62ebf85f5312cc4dd8f65083a98680efc7cf1763bf617e93"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "SPRINGING",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "mgl.js"
+      ],
+      "version": "sha256:da2c9fbaced5a13fab1393e3b3ef70609d6fab88e33a1d3ad7eee6e17f4e42b7",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-da2c9fba-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "976ac0f9134f9f19"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:floors",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:bottomless",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-2"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "mouse/touch",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "held",
+          "device_id": "device:pointer-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "mapping0",
+          "signal_ids": [
+            "signal:held"
+          ],
+          "action_ids": [
+            "action:accelerate"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c16"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "accelerate",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:scroll-speed",
+            "value": null,
+            "expression": "G.ib && M.ip && mpn<60: scy+=(.05*G.df(2,3)-scy)*.05; otherwise target .005*G.df(2,3)",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:heat-clock",
+            "value": null,
+            "expression": "held and mpn<60: mpn++; !M.ip or !G.ib: if(mpn>0)mpn--",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "fall",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:velocity",
+            "value": null,
+            "expression": "v.y+=.002",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "common preUpdate: p+=v before actor.u",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "restore-body-height",
+        "category": "transform",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:body-height-speed",
+            "value": null,
+            "expression": "vsy += (1-sy)*.1; vsy *= .95",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:body-height",
+            "value": null,
+            "expression": "sy += vsy; d.sc(1,sy)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c33",
+          "c-action-category-20261106"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15",
+      "c33"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "floor",
+        "original_name": "floor",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "bonus",
+        "original_name": "bonus",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c26"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "floor-bounce",
+          "actor": "entity:player",
+          "target": "entity:floor",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "oc(Floor)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "v.y>0",
+              "description": "主要ルール成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": -0.033,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:body-height",
+              "value": 0.5,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17",
+            "c33"
+          ]
+        },
+        {
+          "id": "collect-bonus",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Bonus.oc(Spring)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": -0.033,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Bonus.sc",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-value",
+              "value": null,
+              "expression": "if(Bonus.sc<1000)Bonus.sc+=100",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:body-height",
+              "value": 0.5,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17",
+            "c33"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c26",
+      "c33"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "velocity",
+        "original_name": "velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "heat-clock",
+        "original_name": "heat-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "bonus-value",
+        "original_name": "bonus-value",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "body-height",
+        "original_name": "Spring.sy",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "body-height-speed",
+        "original_name": "Spring.vsy",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29"
+        ]
+      },
+      {
+        "id": "floor-position",
+        "original_name": "Floor.p",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        "evidence_ids": [
+          "c30"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bonus-position",
+        "original_name": "Bonus.p",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c31"
+          ]
+        },
+        "evidence_ids": [
+          "c31"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "scroll-target-scale",
+        "original_name": "G.df(2,3)",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        "evidence_ids": [
+          "c32"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要カテゴリは第二読確認済み。全内部変数/初期値/lifecycle詳細は第1段階外。"
+    ],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c28",
+      "c29",
+      "c30",
+      "c31",
+      "c32",
+      "c33"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bonus-to-score",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "Bonus.sc before increment",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "entity:player",
+            "entity:bonus"
+          ],
+          "description": "Bonus.oc(Spring)"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded",
+        "unbounded"
+      ],
+      "boundary_scope": "Springの横位置は.1固定。下端（p.y>1）はrun終了の境界、上端はclampがなく画面外へ出られる（重力v.y+.002で戻る）。Floor/Bonusは左端x<-.025で除去。生成は右側。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c34",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:heat-clock",
+            "action:accelerate"
+          ],
+          "window": {
+            "value": null,
+            "unit": "update-call",
+            "expression": null
+          },
+          "description": "mpn<60の保持中は強い加速。解除でmpnを1ずつ減らし加速可能期間を回復する。",
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c35"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-generation-scale",
+          "target": "state:scroll-target-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "Game.df(2,3)=sqrt(G.t*2*.0001)*3+1",
+          "description": "生成/速度/待ちのスカラー係数。実際の座標/抽選結果は別。",
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "dfのtarget/categoryと主要難易度差の接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c20",
+      "c27",
+      "c36"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "fall-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Spring.p.y>1",
+              "description": "主要ルール成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:bonus-value",
+            "entity:bonus"
+          ],
+          "continues_scope": "run",
+          "description": "Bonus見逃しで次の回収価値を減らし再生成。run終了を呼ばない。",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "終了しない損失の接続と全slot第二読は未完了。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c27"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "distance-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "asc.cn<=0 in repeating fiber"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib",
+              "description": "主要ルール成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "bonus-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "collect-bonus"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Bonus.sc before increment",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "miss-bonus",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "entity:bonus"
+            ],
+            "description": "Bonus.p.x<-.025"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "p.x<-.025",
+              "description": "原コードの成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-value",
+              "value": null,
+              "expression": "if(Bonus.sc>100) Bonus.sc-=100",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "bonus-streak",
+          "category": "chain",
+          "refs": [
+            "state:bonus-value"
+          ],
+          "conditions": [],
+          "expression": "collect +100 up to1000; miss -100 down to100",
+          "evidence_ids": [
+            "c24",
+            "r3-chain"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "得点と生存の全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c23",
+      "c24",
+      "r3-chain"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:window.update/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:actor/入力対象",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 floor",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:actor/入力対象",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 bonus",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:actor/入力対象",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 ticks",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 velocity",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 scroll-speed",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 heat-clock",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 bonus-value",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "保持はmpn<60で強いscroll目標、制限後/解除で低い目標。解除でmpnは徐々に回復。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:window.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "自動落下。個別依存のActor.preUpdateはu前の座標更新。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:Spring.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "M.ip/M.ipd/M.pの主要mouse/touch入力。条件/解除の全mappingは第二読待ち。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:window.update/actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要接触/反射/回収のtyped因果。全機能型の接続は第二読待ち。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "Floor/Bonusを-scyで水平scroll、Buildは背景の半分scroll。FloorとBonusはx<-.025で除去。Springはy>1で失敗。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:scroll/actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "共通updateFrameはwindow.update→Actor→fiber。mpnは保持中の強い加速を制限し、非保持で徐々に減少する。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:window.update/actor.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "生成fiberと距離加点fiberを反復。Game.df(2,3)はscroll目標へ作用。主要ルールにstage advancementなし。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:window.begin/update/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要失敗枝はG.e、共通getterはplay中endGameを呼びbeginTitleへ戻す。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "加点triggerと蓄積/確定を分ける。壁長依存やbonus連続回収修飾の分類は未接続。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:加点枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "Bonusが左端x<-.025へ出ると除去してBonus.scを下限100まで100減らし、次Bonusを生成する。runは終了しない。",
+        "targets": [
+          "/termination/data/penalties_without_termination",
+          "/scoring/data/events/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "Bonus.scは100から開始、回収で上限1000まで100増、見逃しで下限100まで100減。得点修飾のchain等への対応は分類保留。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要得点への変換を入力/出力/消費へ接続。Bonus除去により回収価値をscoreへ移す。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要型は生成/除去や速度・得点の変更を行うが、同じinstanceのroles変更はない。固定の個体間attached_to/owned_by/contains/targetsリンクもない。",
+        "targets": [
+          "/role_transitions/items",
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要main.jsはendless生成を反復し、別stage advancementがない。失敗はG.eでrun終了しタイトルへ戻る。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 Spring.sy を body_sizeへ接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 Spring.vsy を speedへ接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要状態 Floor.p を positionへ接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要状態 Bonus.p を positionへ接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要状態 G.df(2,3) を difficultyへ接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "syはd.sc(1,sy)を通じてDrawingRect.currentSizeへ反映され、接触判定にも使う。sprはsy=.5、uはvsy+=(1-sy)*.1; vsy*=.95; sy+=vsy。単なる画面演出として省略しない。",
+        "targets": [
+          "/actions/items/2",
+          "/interactions/data/items",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "Springの横位置は初期.1、上下へ自動運動してy>1でrun失敗。Floor/Bonusは左端x<-.025で除去。生成は右側、画面上端clampはない。対象別bounded/unboundedの集合化は分類保留。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "mpn<60の保持中は強い加速。解除でmpnを1ずつ減らし加速可能期間を回復する。 個別の速度更新とGame.dfを時計速度操作へ読み替えない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "Game.df(2,3)=sqrt(G.t*2*.0001)*3+1 スカラーはG.tとともに増える。scrollの強弱両目標へ作用するが、入力切替後の実際のscroll速度の単調増加を保証するものではない。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Spring.uはp.y>1で破片を出してG.e（run終了）。上方向のclampはなく、v.yに毎update .002を足すので上へ出ても戻る。Floor.u/Bonus.uはp.x<-.025で除去、addFloors/Bonusは右側（ox+…、x=1.025）に置く。境界は対象ごとにbounded（下端の失敗境界）とunbounded（上端）を持つ。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:Spring.u/Floor.u/Bonus.b/Bonus.u/addFloors",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-chain",
+        "claim": "Bonus.uは回収でG.sc+=Bonus.sc後にBonus.scを+100（上限1000）、取り逃し（p.x<-.025）で-100（下限100）。続けて取るほど1個の点が上がり、逃すと下がる連続回収の修飾なので、語彙のchainに分類した（同型のNoiz2星連鎖と同じ扱い、2026-10-20）。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:Bonus.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作accelerateの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:window.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：heat-clock、scroll-speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:floorsに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:window.update/Mouse",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "宙に浮く床（floor）を跳び移って進む。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-2",
+        "claim": "この作品は著者のタグfield:bottomlessに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:window.update/Mouse",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "自機が画面下（p.y>1）へ出ると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-action-category-20261106",
+        "claim": "操作restore-body-heightの分類はtransform。",
+        "targets": [
+          "/actions/items/2/category"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b6b143c86c72bad3f2e1",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4dfe4bfbbaf211d93462",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "元の分類はmanipulate。著者判断（2026-11-06）で、操作の分類transformとmanipulateの境目を定めた。transformは自機や物体の体（付いた腕・舌・紐・線を含む）の大きさ・長さ・形・色・相を変える操作、manipulateはそれ以外の状態（道筋・重力・場のマス・速さ・時間・視点・倍率・進行、効果の届く範囲）を変える操作とする。体の高さが自動で元へ戻るので、transformとした。調査者の判断。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

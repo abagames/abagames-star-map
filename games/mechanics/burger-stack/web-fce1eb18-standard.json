@@ -1,0 +1,2342 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "burger-stack",
+  "variant_id": "web-fce1eb18-standard",
+  "catalog_work_ids": [
+    "92e1f6c3ace90d21"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "保存main.js bytes hash版。固定commit/固有entry/local helperを照合。別移植版は混ぜない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:fce1eb18307dfbd7194c59b4f73872f5d2a181ae4cff9ba012ecd4fb359f982f",
+      "mode": "standard",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:fce1eb18307dfbd7194c59b4f73872f5d2a181ae4cff9ba012ecd4fb359f982f"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-7dc889278618f7f0701b",
+        "location": "docs/burger-stack/main.js:whole update/helpers"
+      },
+      {
+        "source_id": "s-35ddd50e9dd8c1cb94af",
+        "location": "docs/burger-stack/index.html:script src"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "主要15項目の型付き接続。原資料との第二読と採用Pointerは別チェック表。詳細量/全stage/稀な例外/実プレイ/戦略は後段。",
+      "固定main/helpersと同revision固有entry/p5.js依存指定/main local helperを共通15項目の範囲で第二読。詳細量/全生成/稀な例外/実プレイ/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-7dc889278618f7f0701b",
+      "type": "source_code",
+      "url": "https://github.com/abagames/chat-craft-click",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:fce1eb18307dfbd7194c59b4f73872f5d2a181ae4cff9ba012ecd4fb359f982f"
+    },
+    {
+      "id": "s-35ddd50e9dd8c1cb94af",
+      "type": "official_page",
+      "url": "https://github.com/abagames/chat-craft-click",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:af1854c9433c3c2251b6cc1a5de8d7c5f0974478f8286a7bad8bf5b7494e26b5"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "Burger Stack",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "p5.js@1.4.0"
+      ],
+      "version": "sha256:fce1eb18307dfbd7194c59b4f73872f5d2a181ae4cff9ba012ecd4fb359f982f",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-fce1eb18-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "92e1f6c3ace90d21"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "obstacle:stack",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "key/mouse/touch callbacks share button.pressed; any release clears it",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:button",
+          "category": "press",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "tap-drop",
+          "signal_ids": [
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:drop"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "currentIngredient && !falling",
+              "description": "currentIngredient && !falling"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29",
+      "c-local-helpers"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "drop",
+        "category": "place",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "currentIngredient && !falling && !(transitioning&&!currentIngredient)",
+            "description": "currentIngredient && !falling && !(transitioning&&!currentIngredient)"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:falling",
+            "value": true,
+            "expression": null,
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:ingredient-velocity",
+            "value": null,
+            "expression": "vy=1",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c27",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "fall"
+        ]
+      },
+      {
+        "id": "auto-ingredient",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:ingredient-position",
+            "value": null,
+            "expression": "非falling x+=vx/端vx反転、falling vy+=.2/y+=vy/x+=wind*1.5",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c28"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c28",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "stack-piece",
+        "original_name": "stack-piece",
+        "roles": [
+          "terrain",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "plate",
+        "original_name": "plate",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "burger",
+        "original_name": "burger",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c10"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c31",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "ingredient-generation",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "run初期又は着地/新burger"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:player",
+              "value": null,
+              "expression": "x200,y50,width70..90,type=指定recipe次位置、vx±rnd1..2,vy0,fallingfalse",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:wind-strength",
+              "value": null,
+              "expression": "init後(Math.random()*.8+.4)*difficulty*±1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "top previewは別descriptor。初期bottomBun、recipe3候補、通常は次必要typeを自動供給。",
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "id": "landing",
+          "actor": "entity:player",
+          "target": "entity:stack-piece",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "bottom>=支持top && 横strict overlap、空stackはplate"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:ingredient-position",
+              "value": null,
+              "expression": "plateならplate.y-plate.h/2-current.h/2、stackならtop.y-top.h-current.h/2",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor(旧stackCount*10*accuracy*comboMultiplier)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:stack-piece",
+              "value": null,
+              "expression": "currentIngredientの位置/寸法/type等コピー",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": "通常次currentIngredientへ置換/完成時null",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "安定性のcenter差条件より着地横overlap条件は広い。score計算はstack push前なので初回base0。",
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "id": "recipe-complete",
+          "actor": null,
+          "target": "entity:burger",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "push後recipe長がtarget長と一致/全type一致"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:recipe-completed",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:recipe-bonus-bank",
+              "value": null,
+              "expression": "targetSequence.length*50",
+              "value_mode": "add"
+            }
+          ],
+          "notes": "RECIPE popupに+と出るが即score加算ではなくtotalRecipeBonus bank、endGameで加点。",
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "id": "serve-burger",
+          "actor": null,
+          "target": "entity:burger",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "着地type topBun && recipeCompleted && !transitioning"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:transitioning",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": "currentIngredient=null",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "1500ms callbackでscore+=100/ingredients clear/新recipe、その500ms後bottomBun生成/transitionfalse。timeoutはdraw停止と独立で取消なし。",
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "id": "stack-instability",
+          "actor": null,
+          "target": "entity:burger",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "stack隣接i>0でabs(xi-xbelow)>below.width/2"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "id": "fall-exit",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "currentIngredient && y>500"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "burger-contains-piece",
+          "subject": "entity:burger",
+          "relation": "contains",
+          "object": "entity:stack-piece",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "piece in ingredients array",
+              "description": "piece in ingredients array"
+            }
+          ],
+          "notes": "配列組成がtop支持と隣接安定性、stack個数得点、完成時clearへ作用。保存supports参照はなく当frametop/隣接を探索。",
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "game-time",
+        "original_name": "game-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "ingredient-position",
+        "original_name": "ingredient-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "ingredient-velocity",
+        "original_name": "ingredient-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "ingredient-size",
+        "original_name": "ingredient-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "falling",
+        "original_name": "falling",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "ingredient-type",
+        "original_name": "ingredient-type",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": null,
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "stack-position",
+        "original_name": "stack-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:stack-piece",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "stack-size",
+        "original_name": "stack-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:stack-piece",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "stack-count",
+        "original_name": "stack-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "wind-strength",
+        "original_name": "wind-strength",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        "evidence_ids": [
+          "c19"
+        ]
+      },
+      {
+        "id": "combo",
+        "original_name": "combo",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        "evidence_ids": [
+          "c20"
+        ]
+      },
+      {
+        "id": "perfect-drops",
+        "original_name": "perfect-drops",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        "evidence_ids": [
+          "c21"
+        ]
+      },
+      {
+        "id": "recipe-sequence",
+        "original_name": "recipe-sequence",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": null,
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        "evidence_ids": [
+          "c22"
+        ]
+      },
+      {
+        "id": "current-recipe",
+        "original_name": "current-recipe",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": null,
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        "evidence_ids": [
+          "c23"
+        ]
+      },
+      {
+        "id": "recipe-completed",
+        "original_name": "recipe-completed",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "evidence_ids": [
+          "c24"
+        ]
+      },
+      {
+        "id": "recipe-bonus-bank",
+        "original_name": "recipe-bonus-bank",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        "evidence_ids": [
+          "c25"
+        ]
+      },
+      {
+        "id": "transitioning",
+        "original_name": "transitioning",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        "evidence_ids": [
+          "c26"
+        ]
+      }
+    ],
+    "gaps": [
+      "共通15項目の主要状態は分類済み。詳細初期値/全内部変数/全lifecycleは後段。"
+    ],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ingredient-stack",
+        "inputs": [
+          {
+            "ref": "entity:player",
+            "quantity": null,
+            "expression": "旧currentIngredient1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:stack-piece",
+            "quantity": null,
+            "expression": "位置/type等をコピーした別object1",
+            "consumed": false
+          },
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "着地算式",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "interaction:landing"
+          ],
+          "description": "landing"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:landing"
+        ],
+        "evidence_ids": [
+          "c32"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c32",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "unstable-ends-run",
+        "source": "interaction:stack-instability",
+        "relation": "triggers",
+        "target": "rule:unstable-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:stack-instability",
+          "rule:unstable-failure"
+        ],
+        "notes": "着地score/push/完成予約後の同frame全stack check。",
+        "evidence_ids": [
+          "c33"
+        ]
+      },
+      {
+        "id": "drop-ends-run",
+        "source": "interaction:fall-exit",
+        "relation": "triggers",
+        "target": "rule:drop-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:fall-exit",
+          "rule:drop-failure"
+        ],
+        "notes": "着地処理後条件。",
+        "evidence_ids": [
+          "c33"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要run失敗経路のみ。全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c33"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "400x500、current横端vx反転/clampなし、下y500退出終了、plate(200,460)、stack固定座標。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:stack-piece"
+          ],
+          "kind": "placed_object",
+          "scope": "round",
+          "duration": {
+            "value": null,
+            "unit": "frames",
+            "expression": "burger clear/resetまで"
+          },
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "1500ms serve callback OR resetGame",
+              "description": "1500ms serve callback OR resetGame"
+            }
+          ],
+          "evidence_ids": [
+            "c34"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c34",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "interaction:serve-burger"
+          ],
+          "window": null,
+          "description": "完成から1500msで100点/clear、新bottomBunはさらに500ms後。timer handle取消やrun identity guardなし、終了/再開始との交差実行は未確認。",
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:landing",
+            "interaction:recipe-complete",
+            "interaction:serve-burger",
+            "interaction:stack-instability"
+          ],
+          "window": null,
+          "description": "wind→current横/落下→landing score/copy/recipe→topBun完成timer OR次生成→stack長difficulty→current退出→全stack安定性→演出/time。endGame lastScoreはbonus加算前で、score/highScoreは加算後。",
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c35",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "next-burger",
+          "category": "objective_completion",
+          "refs": [
+            "state:recipe-completed"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "topBun landed && recipe complete",
+              "description": "topBun landed && recipe complete"
+            }
+          ],
+          "scope": "round",
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "stack-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:landing"
+            ],
+            "description": "成功landing処理後ingredients.length%5===0"
+          },
+          "expression": "difficulty+=.2、currentIngredient存在/非transitionなら新vx*=1.1",
+          "description": "完成callback clear前stack長を使う。",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "wind-difficulty",
+          "target": "state:wind-strength",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:ingredient-generation"
+            ],
+            "description": "createIngredient"
+          },
+          "expression": "抽選wind絶対値はdifficultyに比例",
+          "description": "difficultyはgameTimeで増えない。",
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要進行/難易度対象を接続。全生成表/乱数分布は後段。"
+    ],
+    "evidence_ids": [
+      "c37",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "unstable-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "adjacent stack center difference > below.width/2",
+              "description": "adjacent stack center difference > below.width/2"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "drop-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "currentIngredient.y>500",
+              "description": "currentIngredient.y>500"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c38"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c38",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "landing-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "interaction:landing"
+            ],
+            "description": "landing"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor(ingredients.length*10*accuracyMultiplier*comboMultiplier)、push前",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:landing"
+          ],
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        {
+          "id": "completion-score",
+          "trigger": {
+            "category": "timeout",
+            "refs": [
+              "interaction:serve-burger"
+            ],
+            "description": "serve-burgerの1500ms callback"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "100",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:serve-burger"
+          ],
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        {
+          "id": "end-bonus",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "rule:unstable-failure",
+              "rule:drop-failure"
+            ],
+            "description": "endGame call"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "totalRecipeBonus+perfectDrops*25",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "alignment-value",
+          "category": "accuracy",
+          "refs": [
+            "state:ingredient-position",
+            "state:stack-position"
+          ],
+          "conditions": [],
+          "expression": "中心差<5で2、<15で1.5、他1",
+          "notes": "perfectDropsは差<5時++。",
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        {
+          "id": "drop-chain",
+          "category": "chain",
+          "refs": [
+            "state:combo"
+          ],
+          "conditions": [],
+          "expression": "差<15でcombo++、他0；combo>=3なら1+combo*.1",
+          "notes": "score計算前にcounterを更新、新burgerでcombo resetなし。",
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        {
+          "id": "stack-base",
+          "category": "multiplier",
+          "refs": [
+            "state:stack-count"
+          ],
+          "conditions": [],
+          "expression": "push前stack length*10",
+          "notes": "first ingredient0点でもperfect count等は更新。",
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略/生存関係は後段。",
+        "evidence_ids": [
+          "c36"
+        ]
+      }
+    },
+    "gaps": [
+      "score_survival_relation/全体戦略は後段。"
+    ],
+    "evidence_ids": [
+      "c36",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 score を score に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 difficulty を difficulty に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 game-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "横移動するcurrentIngredient、Tapで落下、着地後コピーをstackへ。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "別objectコピー、次着地支持と安定性に使用。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "最初の着地支持。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "ingredients配列の支持/安定性を持つ集合。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 ingredient-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 ingredient-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 ingredient-size を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 falling を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 ingredient-type を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 stack-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 stack-size を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 stack-count を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要状態 wind-strength を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要状態 combo を multiplier に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要状態 perfect-drops を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要状態 recipe-sequence を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/14"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要状態 current-recipe を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/15"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 recipe-completed を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/16"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要状態 recipe-bonus-bank を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/17"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要状態 transitioning を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/18"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "Tapは横移動後、開始frameには落下物理なし。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "windはinit後fixedtrue、毎新ingredient生成で再抽選。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "ゲーム進行中の機能入力一覧。releaseの音だけはmapping/actionに含めない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要入力/接触/生成/回収/損失経路と関係を接続。burger配列contains、支持は当frametop/隣接参照。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "fallingはmode、着地は別stackコピー生成で同instance role変更ではない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要資源/対象の消費・非消費と出力。数量式は説明を保持し、初期比較へ式の同値性を要求しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要run失敗への明示的接続。その他因果の全列挙は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "400x500、current横端vx反転/clampなし、下y500退出終了、plate(200,460)、stack固定座標。主要残留物の有無は演出と区別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "入力なしにもupdateが進む。主要時間窓/処理順を記録、時間操作はゲーム主要ルールにはない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "主要score triggerを同一現象のinteractionへdescribesで対応付ける。主要修飾因子を分類。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "主要構造/段階進行と難易度対象。全生成/乱数分布は後段。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "主要run失敗と終了しない損失。endは自機/対象のdestroyを意味しない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "同revision固有indexはp5.js@1.4.0、game-audio.js、main.jsを指定。ページの操作説明とmainを照合。p5ライブラリ内部は未調査。",
+        "targets": [
+          "/game/data/implementation",
+          "/input/data",
+          "/survey_scope"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-35ddd50e9dd8c1cb94af",
+            "location": "docs/burger-stack/index.html:script src/controls",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-local-helpers",
+        "claim": "固有mainのbutton.updateは共有pressed/prevStateからedgeを生成し、key/mouse/touch callbacksの任意releaseでfalse。複数入力ORではない。drawはgameOverで分岐、addScoreはscore加算。pool/物理/衝突/endGame/game-local difficultyをmainから照合しcrisp-game-libの挙動を流用しない。",
+        "targets": [
+          "/input/data",
+          "/time/data",
+          "/interactions/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-read-core-20261011",
+        "claim": "保存main/helpersと記録の主要15項目を第二読。scoreはstack push前長なので初回base0、中心差<5でperfect/2倍、<15でgood/1.5倍、combo更新後>=3で1+.1combo。addIngredientToStackは別objectコピー、新current生成/完成nullなので同instance役変更にしない。plate landingYはhalfheight、stackはtopIngredient.height全高を引く原式を保持。着地overlapと安定性中心差判定は別で、加点/完成timer予約後に不安定終了し得る。RECIPE popupの額はbankへ蓄積、endGameでbank+perfect*25、lastScoreは加算前/highScore後。完成1500ms+500ms timerはgameOverでも取消guardなし、交差実行未確認。difficultyはlanding後stack長%5==0時+.2（新burgerでclearしても持続）、新wind抽選に影響、timerでは増えない。",
+        "targets": [
+          "/actions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data",
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作dropの目的はfall。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：falling、ingredient-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグobstacle:stackに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "具材を積み重ね、崩れると失敗する（stack-piece）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7dc889278618f7f0701b",
+            "location": "docs/burger-stack/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "具材が下へ落ちるか、積み方がずれると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

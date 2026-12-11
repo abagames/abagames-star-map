@@ -1,0 +1,2166 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "figure-of-eight",
+  "variant_id": "web-fcbaf83b-standard",
+  "catalog_work_ids": [
+    "5045cb35d6a282da"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:fcbaf83b5d36cbcb4adeb26a6006b5099a43155cf656c99891256306ef7b354a",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:fcbaf83b5d36cbcb4adeb26a6006b5099a43155cf656c99891256306ef7b354a"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-0bc57aa3afdc0dcb6694",
+        "location": "main.js:主要全体"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "全15 slot第二読実施済み。必要項目の不足と実行未実施を維持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-0bc57aa3afdc0dcb6694",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/foe/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:fcbaf83b5d36cbcb4adeb26a6006b5099a43155cf656c99891256306ef7b354a"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "FIGURE OF EIGHT",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "embedded framework"
+      ],
+      "version": "sha256:fcbaf83b5d36cbcb4adeb26a6006b5099a43155cf656c99891256306ef7b354a",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-fcbaf83b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "5045cb35d6a282da"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:automatic",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "CLICK / TOUCH",
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "touch",
+          "category": "touchscreen",
+          "original_name": "touchstart/touchend",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "held",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "touch-held",
+          "device_id": "device:touch",
+          "category": "hold",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "slow-control",
+          "signal_ids": [
+            "signal:held",
+            "signal:touch-held"
+          ],
+          "action_ids": [
+            "action:slow"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c17",
+            "c26"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読/分類接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c17",
+      "c26"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "slow",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:orbit-speed",
+            "value": null,
+            "expression": "held: mtv +=(.005-mtv)*.2; otherwise +=(.033-mtv)*.2",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "orbit",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "p=(sin(mt)*.4+.5,-sin(mt*2)*.15+.8); mt+=mtv",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": false,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": 3,
+            "expression": "every Player.t%5===0; w,w+mtv*1000,w-mtv*1000",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c16"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15",
+      "c16"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "shot",
+        "roles": [
+          "projectile",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "enemy",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "bullet",
+        "original_name": "bullet",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "bonus",
+        "original_name": "bonus",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c30"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-hit",
+          "actor": "entity:shot",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "En.ih(Shot, st=>st.r)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:shield",
+              "value": 1,
+              "expression": null,
+              "value_mode": "subtract"
+            }
+          ],
+          "evidence_ids": [
+            "c18",
+            "c28"
+          ],
+          "notes": "全接触Shotを除去要求するが、盾はEnの当該uで一回減る。"
+        },
+        {
+          "id": "enemy-death",
+          "actor": "entity:enemy",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "--shld<=0 after ih returns true"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "shld<=0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "if(G.ig) fShld*10",
+              "value_mode": "add"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": "fShld>1 or ++En.bCnt%7===0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "collect",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Bonus.ih(Player)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "state:bonus-instance-value (Bonus instance.sc)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-value",
+              "value": null,
+              "expression": "Bonus.sc=(instance.sc+100).c(100,1000)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18",
+            "c42"
+          ]
+        },
+        {
+          "id": "miss-bonus",
+          "actor": "entity:bonus",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "p.y>1.1"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-value",
+              "value": 100,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "bonus-targets-player",
+          "subject": "entity:bonus",
+          "relation": "targets",
+          "object": "entity:player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig && (ihc>0 || distance<.33)",
+              "description": "主要ルール条件"
+            }
+          ],
+          "notes": "一度近傍でihc=1となったBonusは現在Player.i.pへ距離とihcに応じて移動する。",
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "enemy-targets-player",
+          "subject": "entity:enemy",
+          "relation": "targets",
+          "object": "entity:player",
+          "conditions": [],
+          "notes": "発射時にPlayer.i.pを読む。生成済みBltは固定初期速度ベクトル。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c27",
+      "c28",
+      "c29",
+      "c42",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "orbit-speed",
+        "original_name": "orbit-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "shield",
+        "original_name": "shield",
+        "category": "health",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "bonus-value",
+        "original_name": "bonus-value",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "orbit-phase",
+        "original_name": "Player.mt",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "evidence_ids": [
+          "c24",
+          "r3-states"
+        ],
+        "notes": "8の字軌道上の位相。p=(sin(mt)*.4+.5, -sin(2mt)*.15+.8)で自機の位置を決める。"
+      },
+      {
+        "id": "bonus-attraction",
+        "original_name": "Bonus.ihc",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        "evidence_ids": [
+          "c25",
+          "r3-states"
+        ],
+        "notes": "自機から.33未満に来てからの経過update数。1以上の間、毎update距離×ihc×.05ずつ自機へ寄せる。"
+      },
+      {
+        "id": "ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33"
+        ]
+      },
+      {
+        "id": "generation-scale",
+        "original_name": "G.df(2)",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        "evidence_ids": [
+          "c34"
+        ]
+      },
+      {
+        "id": "bullet-speed",
+        "original_name": "Blt.v",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:bullet",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        "evidence_ids": [
+          "c35"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bonus-position",
+        "original_name": "Bonus.p",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:bonus",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        "evidence_ids": [
+          "c36"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bonus-instance-value",
+        "original_name": "Bonus.sc instance",
+        "category": "score",
+        "scope": "entity",
+        "owner": "entity:bonus",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        "evidence_ids": [
+          "c37"
+        ]
+      },
+      {
+        "id": "enemy-size",
+        "original_name": "En.sc",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:enemy",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        "evidence_ids": [
+          "c38"
+        ]
+      },
+      {
+        "id": "bonus-size",
+        "original_name": "1+this.sc/100*.2",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:bonus",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c39"
+          ]
+        },
+        "evidence_ids": [
+          "c39"
+        ]
+      },
+      {
+        "id": "bullet-count",
+        "original_name": "En.bwn",
+        "category": "difficulty",
+        "scope": "entity",
+        "owner": "entity:enemy",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c40"
+          ]
+        },
+        "evidence_ids": [
+          "c40",
+          "r3-states"
+        ],
+        "notes": "大型敵の1回の弾数。1..rri((G.df(3)-1)*7)で経過時間の難度係数から決まる。"
+      },
+      {
+        "id": "bullet-spread",
+        "original_name": "En.bww",
+        "category": "orientation",
+        "scope": "entity",
+        "owner": "entity:enemy",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c41"
+          ]
+        },
+        "evidence_ids": [
+          "c41",
+          "r3-states"
+        ],
+        "notes": "大型敵の弾の扇の角度幅（45..120度）。"
+      }
+    ],
+    "gaps": [
+      "主要stateの分類は確定。内部の初期値の一部は未記入。"
+    ],
+    "evidence_ids": [
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c24",
+      "c25",
+      "c33",
+      "c34",
+      "c35",
+      "c36",
+      "c37",
+      "c38",
+      "c39",
+      "c40",
+      "c41",
+      "c42",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bonus-to-score",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": 1,
+            "expression": "Bonus instance whose ih(Player) is true",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "Bonus instance.sc; separate from shared Bonus.sc",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "interaction:collect"
+          ],
+          "description": "Bonus.ih(Player)"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c31",
+          "c42"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c31",
+      "c42"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "自機は8の字の固定軌道。Shot/Bltは余白.05の画面外で除去、Bonusはy>1.1で除去（取り逃し）、Enは上から入り180 update後に上へ退出して除去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c43",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "frequency",
+          "refs": [
+            "action:fire"
+          ],
+          "window": {
+            "value": 5,
+            "unit": "actor-update-call",
+            "expression": "Player.t%5===0"
+          },
+          "description": "自動射撃の周期。",
+          "evidence_ids": [
+            "c44"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c44"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-generation-scale",
+          "target": "state:generation-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "sqrt(G.t*2/(60*60*3))+1; r=1/3 for other En parameters",
+          "description": "時間経過の生成/攻撃係数。",
+          "evidence_ids": [
+            "c45"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要スカラーは第二読。全弾幕/乱数分布は第1段階外。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c32",
+      "c45"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Player.ih(Blt)",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:bonus-value",
+            "entity:bonus"
+          ],
+          "continues_scope": "run",
+          "description": "Bonus下方見逃しで除去し共有次価値を100へ戻すがrunは継続。",
+          "evidence_ids": [
+            "c32"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読/分類接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c23",
+      "c32"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "enemy-score",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "enemy-death"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "fShld*10",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        {
+          "id": "bonus-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "collect"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "instance.sc",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "bonus-value-sequence",
+          "category": "chain",
+          "refs": [
+            "state:bonus-value"
+          ],
+          "conditions": [],
+          "expression": "spawn copies shared Bonus.sc; collect sets shared from instance.sc+100 capped1000; miss resets100",
+          "evidence_ids": [
+            "c29",
+            "r3-chain"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "得点と生存の全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c19",
+      "c29",
+      "r3-chain"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:update/Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:title/Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:title/Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player/Shot/En/Blt/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 shot",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player/Shot/En/Blt/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 enemy",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player/Shot/En/Blt/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要機能型 bullet",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player/Shot/En/Blt/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要機能型 bonus",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player/Shot/En/Blt/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:actor b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:actor b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 orbit-speed",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:actor b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 shield",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:actor b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 bonus-value",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:actor b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "保持で自機軌道の速度を低い目標へ追従させる。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "自機は8字軌道を自動移動する。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "5更新ごとに3 Shotを自動生成する。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要入力と機能行動の対応。物理同義入力は未調査。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:update/Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要照合/接触と得点・除去。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:update/En.u/Bonus.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要加点triggerと量。modifier分類は未完了。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:加点枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "Playerは固定8字軌道。Shot/Bltは!p.ii(.05)で除去、Bonusはy>1.1で除去し共有Bonus.sc=100。背景Star scrollはgameplayへ数えない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要配置/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "Player.t%5で自動射撃、Enはt<60で侵入、t>120で退出しt>180で除去。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "生成待ち(20..40)/G.df(2)、敵弾速度/発射待ちなどはG.dfと盾値に依存。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:生成/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "失敗条件 Player.ih(Blt)でend()/G.eg。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 Player.mtを分類保留で保存。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要状態 Bonus.ihcを分類保留で保存。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "Mouse mouse/touch handlersは同じM.ipを設定し、Player.uは座標を読まず保持だけで減速する。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Mouse.onMouseDown/onMouseUp/onTouchStart/onTouchEnd/Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "En発射fiberは発射時のPlayer.i.pへ向きを計算し、その方向のBltを生成する。Bltは生成後にPlayer参照を追尾しない。Bonusは距離.33未満でihc=1、以後Player.i.pを毎更新参照して加速吸引する。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:En.b firing fiber/Blt.b/Bonus.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "En.ihは全接触Shotをcallbackで除去要求しbooleanを返す。盾減少は返値trueの場合に一回。ActorGroupはpreUpdate移動/描画→u→postUpdate。Bonus priority.5、Player/Shot/En default1、Blt1.5。同priorityの同時接触順は原実行環境で未確認。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Actor.ih/ActorGroup.update/En.u/Bonus.i/Blt.i",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "Bonus.sc共有値はbeginで100。個体bは共有値をthis.scへ保存。回収は個体値を加点して次共有値=(this.sc+100).c(100,1000)、個体y>1.1で共有100へ戻す。既存他個体の保存値は変更しない。",
+        "targets": [
+          "/scoring/data/modifiers",
+          "/interactions/data/items",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:begin/Bonus.b/Bonus.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要個体の状態は変わるが同instanceの機能roles変更はない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要回収/照合で消費される個体を得点/生成出力へ接続する。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:成功/回収枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要反復生成はendless。別stage advancementはない。失敗はend/G.egへ接続し、終了しない損失を区別する。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要生成/終了/損失",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要状態 G.tをtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "主要状態 G.df(2)をtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "主要状態 Blt.vをtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "主要状態 Bonus.pをtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "主要状態 Bonus.sc instanceをtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "主要状態 En.scをtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "主要状態 1+this.sc/100*.2をtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "主要状態 En.bwnをtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/14"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "主要状態 En.bwwをtyped stateへ接続。",
+        "targets": [
+          "/state_variables/items/15"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:主要初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "敵/BonusのscaleはDrawingRect.setのcurrentSizeへ反映し接触矩形を変える。個体Bonus価値を別stateへ接続し共有次価値と区別する。",
+        "targets": [
+          "/state_variables/items",
+          "/interactions/data/items/2",
+          "/conversions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:En.b/Bonus.b/DrawingRect.set",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "Playerはx=sin(mt)*.4+.5,y=-sin(2mt)*.15+.8。Shot/Bltは!p.ii(.05)で除去、Bonusはy>1.1で除去、Enは画面上側で生成してt>180で除去。新runのActor.clearでactor一覧を消す。gameplay残留設置物/軌跡は主要ルールにない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player/Shot/Blt/Bonus/En/Game.initializeGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c44",
+        "claim": "入力なしでもactor/game clocksとfiber生成が進む。Player.t%5で3発を自動生成。保持はmtvの目標だけを変え全体時計をslowにしない。En発射fiberのwaitは生成時の盾/弾数とG.dfを使う。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Game.updateFrame/Actor.postUpdate/Player.u/En.b/Fiber.w",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c45",
+        "claim": "G.df(r)=sqrt(G.t*r/(60*60*3))+1。時間増加でスカラーが増え、生成待ちの除数、通常敵弾初速上限、強敵の速度増分上限/弾数上限と発射waitへ作用する。抽選値や実軌道自体の単調増加は意味しない。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Game.df/begin/En.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "Actor.updateはActorGroupをdisplayPriority順（Array.sort、ES2019以降は安定）に更新する。Bonus（dp .5）、Player・Star・Shot・En（dp 1、group生成順）、Blt（dp 1.5）の順なので、同じupdateではBonusが自機との接触を先に判定し、Playerは当該updateで動く前のBltと、Enは当該updateで動いた後のShotと判定する。En.uのih(Shot)は接触した全Shotを除去しshldは1回だけ減らす。敵本体との接触判定はない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Actor.update/ActorGroup.update/Actor.ih/Actor.sortGroups/Player.u/En.u/Bonus.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Player.uはmtをmtv（押していれば.005、離せば.033へ寄る）ずつ進め、p.xy(sin(mt)*.4+.5,-sin(mt*2)*.15+.8)とする。Bonus.uはG.ig中、自機から.33未満でihc=1とし、以後毎update ihc++して距離×ihc×.05ずつ寄せる。それぞれ既存語彙のposition（軌道位相）とtime（経過カウンタ）に分類した。En.bはisLの敵でbwn=1..rri((G.df(3)-1)*7)、bww=45..rr(120)とし、扇状にbwn発を撃つ。bwnは難度係数から決まるのでdifficulty、bwwは角度幅なので語彙0.2のorientationに分類し、記録を語彙0.2へ移行した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player.b/Player.u/Bonus.b/Bonus.u/En.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Shot.u/Blt.uは!p.ii(.05)で除去、Bonus.uはp.y>1.1で除去しBonus.sc=100、En.uはt>180で除去。対象別に画面の縁で除去される閉領域としてboundedに分類した。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Shot.u/Blt.u/Bonus.u/En.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-chain",
+        "claim": "Bonus.bは生成時のBonus.scを個体のscとして固定し、回収でG.sc+=sc、Bonus.sc=(sc+100).c(100,1000)、取り逃しでBonus.sc=100。続けて取るほど次の価値が上がり逃すと戻る連続回収の修飾なのでchainに分類した（SPRINGING/Noiz2と同じ扱い）。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Bonus.b/Bonus.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作slowの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：orbit-speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグplayer:automaticに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:update/Player.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0bc57aa3afdc0dcb6694",
+            "location": "main.js:title/Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "自機は8の字の軌道を自動で回り、入力は速さを変えるだけ。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

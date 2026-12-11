@@ -1,0 +1,1873 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "top-edge-scroll",
+  "variant_id": "web-bc8921e3-standard",
+  "catalog_work_ids": [
+    "4022f1dec2456000"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:bc8921e317afc0660d4d4b93cd12b3886a67a66f778aaba4cafb49548cda69df",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:bc8921e317afc0660d4d4b93cd12b3886a67a66f778aaba4cafb49548cda69df"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-a22fac71c77ce8bc4da0",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-a22fac71c77ce8bc4da0",
+        "location": "main.js:Actor.preUpdate/ActorGroup.update/Actor.oc/Actor.sortGroups/Game.df/Mouse/Game.eg"
+      },
+      {
+        "source_id": "s-a22fac71c77ce8bc4da0",
+        "location": "行動フラグ再照合: Ship.prototype.b:fiber"
+      },
+      {
+        "source_id": "s-a22fac71c77ce8bc4da0",
+        "location": "main.js:Ship.prototype.b:fiber"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "全15 slot第二読実施済み。state分類と同priority処理、実行確認に不足。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-a22fac71c77ce8bc4da0",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/tes/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:bc8921e317afc0660d4d4b93cd12b3886a67a66f778aaba4cafb49548cda69df"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "TOP EDGE SCROLL",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "external framework not yet bound"
+      ],
+      "version": "sha256:bc8921e317afc0660d4d4b93cd12b3886a67a66f778aaba4cafb49548cda69df",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-bc8921e3-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "4022f1dec2456000"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "M.p.x",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "position-signal",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-control",
+          "signal_ids": [
+            "signal:position-signal"
+          ],
+          "action_ids": [
+            "action:move-ship"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Ship.scrDst<=0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c16",
+      "c30"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-ship",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:ship-position",
+            "value": null,
+            "expression": "if scrDst<=0: x+=clamp(M.p.x-x,-.02,.02); y-=.003; no Tanks additional y-=.01",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:ship-angle",
+            "value": null,
+            "expression": "if scrDst<=0: w=(w+vx*100)*.9",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "auto-fire",
+        "category": "attack",
+        "continuous": false,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "Ship fiber emits Shot(p,0) and Shot(p,180), wait5",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "c39"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15",
+      "c30",
+      "c39"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "tank",
+        "original_name": "tank",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "bullet",
+        "original_name": "bullet",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "forest",
+        "original_name": "forest",
+        "roles": [
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c32"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "tank-in-forest",
+          "actor": "entity:tank",
+          "target": "entity:forest",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "Tank.u four probe corners"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Ship.scrDst<=0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:forest-cover",
+              "value": null,
+              "expression": "isInFrs=true only if all four corner probes hit Forest; false if any corner has no Forest",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17",
+            "c23"
+          ]
+        },
+        {
+          "id": "kill-tank",
+          "actor": "entity:tank",
+          "target": "entity:shot",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Tank.oc(Shot)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!isInFrs && Ship.scrDst<=0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:tank",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "if G.ig Tank.sc*Tank.mlt",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:kill-multiplier",
+              "value": null,
+              "expression": "if G.ig mlt++",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17",
+            "r3-order"
+          ],
+          "notes": "同じupdateで先に処理されたTankが当てたShotは除去flagだけ立ち、後のTankとも接触する。1発で重なった複数Tankを倒し、倒すたびにmlt++。"
+        },
+        {
+          "id": "top-transition",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "Ship.p.y<0"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "scrDst<=0 on entry",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:scroll-distance",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:tank-score",
+              "value": null,
+              "expression": "Tank.sc+=10",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:kill-multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": "all current Bullets flagged removal",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:tank",
+              "value": null,
+              "expression": "random integer3..(4+G.df()*5) above screen",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:forest",
+              "value": null,
+              "expression": "random integer -1..5; spawn only if>0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "tank-aim-player",
+          "subject": "entity:tank",
+          "relation": "targets",
+          "object": "entity:player",
+          "conditions": [],
+          "notes": "Tank.tw turns toward Ship.i.p with twv bound; bullet creation uses current tw.",
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c31",
+      "c36",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship-position",
+        "original_name": "ship-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "scroll-distance",
+        "original_name": "scroll-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10",
+          "c40"
+        ]
+      },
+      {
+        "id": "tank-score",
+        "original_name": "tank-score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "kill-multiplier",
+        "original_name": "kill-multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "forest-cover",
+        "original_name": "Tank.isInFrs",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:tank",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        "evidence_ids": [
+          "c23",
+          "r3-states"
+        ],
+        "notes": "4隅すべてが森に重なる間true。被弾判定と射撃を止める。"
+      },
+      {
+        "id": "elapsed-ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "evidence_ids": [
+          "c24"
+        ]
+      },
+      {
+        "id": "difficulty-scale",
+        "original_name": "G.df()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        "evidence_ids": [
+          "c25"
+        ]
+      },
+      {
+        "id": "ship-angle",
+        "original_name": "Ship.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        "evidence_ids": [
+          "c26",
+          "r3-states"
+        ],
+        "notes": "横移動量で傾き*.9で戻る。判定図形も回る。"
+      },
+      {
+        "id": "tank-heading",
+        "original_name": "Tank.tw",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:tank",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c27"
+          ]
+        },
+        "evidence_ids": [
+          "c27",
+          "r3-states"
+        ],
+        "notes": "自機方向へtwv以内で回る砲の向き。Bulletの方向。"
+      },
+      {
+        "id": "tank-turn-limit",
+        "original_name": "Tank.twv",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:tank",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "evidence_ids": [
+          "c28",
+          "r3-states"
+        ],
+        "notes": "生成時1〜3度/updateの乱数、以後不変。"
+      },
+      {
+        "id": "tank-fire-wait",
+        "original_name": "Tank.b fi",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c28",
+      "c29",
+      "r3-states",
+      "c40"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "tank-shot-score",
+        "inputs": [
+          {
+            "ref": "entity:tank",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          },
+          {
+            "ref": "entity:shot",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "Tank.sc*Tank.mlt before mlt++",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "Tank-Shot"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!isInFrs && scrDst<=0 && G.ig",
+            "description": "撃破/加点条件"
+          }
+        ],
+        "reversible": false,
+        "evidence_ids": [
+          "c32"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c32"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "上端でscrDst1を設定し、続くShip.uは指定Actor群をy+.05してscrDst-=.05後return。Bulletはscroll対象に含まず全除去flag。Tank/Forestはscroll中uをreturnするがactor共通移動/fiberは未照合。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:forest"
+          ],
+          "kind": "placed_object",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "!p.ii(.15) when scrDst<=0 or Actor.clear at new run",
+              "description": "Forest退出/初期化"
+            }
+          ],
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c37"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:scroll-distance",
+            "state:tank-fire-wait"
+          ],
+          "window": {
+            "value": null,
+            "unit": "update-call",
+            "expression": "scrDst>0; decrement.05 / Tank fiber waits wc and fi-wc"
+          },
+          "description": "ActorはpreUpdate移動/fiber/描画/t++後u。Tank優先度1、Forest1.1、Shot1.2、Ship1.3、Bullet1.4。scroll中Tank.u/Forest.uはreturnするがpreUpdateは動く。Tank射撃fiberは前回isInFrsを読み、ShipがscrDstを減らす前に実行する。Ship上端検出更新はBullet除去flag後も接触判定へ進み、ocはflagをfilterしない。",
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c36"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "waves"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "top-reached",
+          "category": "distance",
+          "refs": [
+            "state:ship-position",
+            "state:scroll-distance"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Ship.p.y<0 in non-scroll branch",
+              "description": "上端到達"
+            }
+          ],
+          "scope": "wave",
+          "evidence_ids": [
+            "c34"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-scale",
+          "target": "state:difficulty-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:elapsed-ticks"
+            ],
+            "description": "t進行"
+          },
+          "expression": "sqrt(G.t/10800)+1",
+          "description": "生成数/速度/生成時待機の抽選範囲へ作用。",
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c34",
+      "c35"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Ship.oc(Bullet) in non-scroll branch",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "entity:tank"
+          ],
+          "continues_scope": "run",
+          "description": "Tank域外で除去し撃破得点機会を失うがrun終了なし。",
+          "evidence_ids": [
+            "c38"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c38"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "tank-kill-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Tank-Shot"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!isInFrs && G.ig",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Tank.sc*Tank.mlt",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "kill-chain-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:tank-score",
+            "state:kill-multiplier"
+          ],
+          "conditions": [],
+          "expression": "score=Tank.sc*Tank.mlt; kill mlt++; top resets mlt1 and adds10 to base sc",
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c18",
+      "c33"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Shot/Tank/Bullet/Forest",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 shot",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Shot/Tank/Bullet/Forest",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 tank",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Shot/Tank/Bullet/Forest",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要機能型 bullet",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Shot/Tank/Bullet/Forest",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要機能型 forest",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Shot/Tank/Bullet/Forest",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 ship-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 scroll-distance",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 tank-score",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 kill-multiplier",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "横pointer位置で移動、縦方向は自動上昇。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "上下両方向へ自動射撃。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要論理入力と機能対応。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要連鎖/照合と直接効果、継続関係は未接続。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要加点triggerと量。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "上端でscrDst1を設定し、続くShip.uは指定Actor群をy+.05してscrDst-=.05後return。Bulletはscroll対象に含まず全除去flag。Tank/Forestはscroll中uをreturnするがactor共通移動/fiberは未照合。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "scroll branch中Ship.uは入力/接触を実行しない。上端到達を検出した同updateはその後Bullet接触判定へ進むので全体の無敵とは断定しない。Tankのforest判定は四cornerすべてForest接触で有効。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "Tank.sc初期10、上端到達で+10、mlt初期1/上端でreset1/撃破で++。Tank全消滅でShip上昇加速とBullet除去を行うが次wave生成は上端条件。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "失敗条件 Ship.oc(Bullet) in non-scroll branchでG.e。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "Tank.isInFrsは4cornerの小判定矩形がすべてForestに接触する場合true。shot-hit/射撃を抑制する。",
+        "targets": [
+          "/state_variables/items/5",
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Tank.b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 G.tを接続。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要状態 G.df()を接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要状態 Ship.wを接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要状態 Tank.twを接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 Tank.twvを接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 Tank.b fiを接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "pointer x移動と自動上下Shotを第二読。Ship角度更新も状態効果へ接続。",
+        "targets": [
+          "/input/data",
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "TankはShip.iの位置を参照し砲身を旋回。Forestは遮蔽probeを受けるがTankに特定Forest所有参照を保存しない。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要消費付き変換はTank+Shot消費から得点。同個体role変更は主要scopeで見当たらない。",
+        "targets": [
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "基礎Tank.scと同区間撃破mltを掛けて加点。上端到達でsc+=10/mlt=1、撃破でmlt++。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "次群の生成はShip.y<0。全Tank消滅は上昇加速とBullet除去を起こすが次群生成の直接triggerではない。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "G.df(r)=sqrt(t*r/10800)+1。新Tank群数抽選上限4+df*5、Tank移動/弾速抽選上限へ作用。Tank.bでfi=60/random(1,df)を保存する。抽選値や射撃周期の単調性は保証しない。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "ActorはpreUpdate移動/fiber/描画/t++後u。Tank優先度1、Forest1.1、Shot1.2、Ship1.3、Bullet1.4。scroll中Tank.u/Forest.uはreturnするがpreUpdateは動く。Tank射撃fiberは前回isInFrsを読み、ShipがscrDstを減らす前に実行する。Ship上端検出更新はBullet除去flag後も接触判定へ進み、ocはflagをfilterしない。",
+        "targets": [
+          "/time/data",
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "対象別境界はbounded/退出。Forestは画面送りで移動し、域外条件で除去まで残る。新runでActor一覧をclear。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "主要run失敗は非scroll枝のShip-Bullet接触。Tank/Shot/Bullet/Forest域外除去はrun終了を呼ばない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship/Tank/Forest/Shot/Bullet/Actor/Game/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "Ship.bのfiberがShot(p,0)/Shot(p,180)を生成しwait5。pointer移動と独立した自動射撃。",
+        "targets": [
+          "/actions/items/1/automatic"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship.prototype.b:fiber",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Tank.uは4隅の小矩形がすべてForestに重なるときisInFrs=trueとし、その間はoc(Shot)を行わず射撃fiberもBulletを作らない（処理の分岐）。Ship.wは横移動量vx*100を足して*.9で戻す機体の傾きで、Ship.dの判定図形もこの角度で回る。Tank.twは毎update自機方向へtwv（生成時1〜3度の乱数、以後不変）以内で回る砲の向きで、Bulletはこの向きに撃たれる。isInFrsをmode、Ship.w/Tank.twをorientation、twvをspeed（旋回の速さの上限）に分類した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship.u/Tank.b/Tank.u/Actor.preUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "groupはdisplayPriority順に更新する（Tankは既定1、Forest1.1、Shot1.2、Ship1.3、Bullet1.4。同値は生成順）。Tank.uのoc(Shot, s.r)は当たった全Shotに除去flagを立てるだけで、Shotはその後のShot groupのupdateでspliceされる。Actor.sはflagを除外しないので、同じupdateで後に処理されるTankも同じShotと接触して破壊され、そのたびにsc*mltを加点してmlt++する（1発で重なった複数Tankを倒せる）。1台に複数Shotが当たったときは全Shotが除去され、Tankは1回だけ加点される。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Actor.s/Actor.oc/ActorGroup.update/Tank.u/Shot.i",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "2026-11-05再照合（語彙0.5）：scroll-distance（position→distance）は、原資料でスクロール量・移動量によって減り、0を下回ると出現などが起きて値が戻る残り距離だった。著者判断（2026-11-05）で、stateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:2564（scrDst）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作move-shipの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-a22fac71c77ce8bc4da0",
+            "location": "main.js:Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：ship-angle、ship-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

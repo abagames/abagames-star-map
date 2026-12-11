@@ -1,0 +1,834 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "bouncy-balls",
+  "variant_id": "petitcom3-bouncy-author-20261022-standard",
+  "catalog_work_ids": [
+    "e8a963d2131abd5b"
+  ],
+  "surveyed_at": "2026-10-22",
+  "variant_split_reason": "資料が残っていないため、著者の2026-10-22の言明（README引用）だけで記録した。版の区別はできない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Petitcom 3 (Nintendo 3DS)",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": null
+    },
+    "methods": [
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "author-20261022",
+        "location": "games/mechanics/bouncy-balls/README.md:著者による直接の言明（2026-10-22）"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実装・数値・実行",
+        "reason": "unavailable",
+        "detail": "著者によれば資料は残っていない。"
+      }
+    ],
+    "limitations": [
+      "著者の記憶による言明だけが根拠。数値・判定の細部・実装は未確認。",
+      "methodsのdocument_readingは、READMEに引用した著者の言明を読んだことを指す（言明を聞き取る方法を表す値は語彙に無い）。",
+      "機種名は2026-11-05に英語表記（Petitcom 3 (Nintendo 3DS)、日本版のプチコン3号）へ統一した。著者の判断（「a」）。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "author-20261022",
+      "type": "author_commentary",
+      "url": null,
+      "local_path": "games/mechanics/bouncy-balls/README.md",
+      "retrieved_at": "2026-10-22",
+      "version": null,
+      "revision": null,
+      "notes": "著者による直接の言明（2026-10-22）をREADMEに引用して保存。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "BOUNCY BALLS",
+      "author": null,
+      "platforms": [
+        "Petitcom 3 (Nintendo 3DS)"
+      ],
+      "implementation": [
+        "SmileBASIC"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "petitcom3-bouncy-author-20261022-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "e8a963d2131abd5b"
+        }
+      ],
+      "year": 2014,
+      "date_basis": "provisional",
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が上下左右キーで操作",
+            "evidence_ids": [
+              "a-core"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "dpad",
+          "category": "dpad",
+          "original_name": "上下左右キー",
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dpad-direction",
+          "device_id": "device:dpad",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dpad-direction"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "上下左右に動く（見下ろしの地面の上）",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "a-core",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "プレイヤー",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "a-core"
+        ]
+      },
+      {
+        "id": "ball",
+        "original_name": "ボール",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "a-core",
+          "a-hit"
+        ],
+        "notes": "地面に当たって跳ねるときだけ当たる。"
+      },
+      {
+        "id": "item",
+        "original_name": "得点アイテム",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "a-score"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ball-grounds",
+        "entity": "entity:ball",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:ball-height"
+          ],
+          "description": "奥の地面に当たって跳ねる"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "a-hit"
+        ]
+      },
+      {
+        "id": "ball-airborne",
+        "entity": "entity:ball",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:ball-height"
+          ],
+          "description": "地面から跳ね上がっている間"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "a-hit"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-hit"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "ball-hit",
+          "actor": "entity:ball",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "地面に当たって跳ねるときのボールに触れる"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:ball-height"
+              ],
+              "expression": "ボールが地面にある",
+              "description": "そのときだけ当たり判定"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:lives",
+              "value": null,
+              "expression": "-1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "当たったボールは消える",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "a-hit"
+          ]
+        },
+        {
+          "id": "collect-item",
+          "actor": "entity:player",
+          "target": "entity:item",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "得点アイテムを取る"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "一定の点",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "a-score"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [
+      "アイテムを取った後の次の出方（一度に1つか、時間で消えるか）と、当たった後の無敵時間の有無は未確認。"
+    ],
+    "evidence_ids": [
+      "a-hit",
+      "a-score",
+      "a-none"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "lives",
+        "original_name": "残機",
+        "category": "health",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-hit"
+          ]
+        },
+        "evidence_ids": [
+          "a-hit"
+        ],
+        "notes": "0でgame over。初期の数は未確認。"
+      },
+      {
+        "id": "score",
+        "original_name": "得点",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-score"
+          ]
+        },
+        "evidence_ids": [
+          "a-score"
+        ],
+        "notes": "アイテム1つにつき一定。"
+      },
+      {
+        "id": "ball-height",
+        "original_name": "ボールの高さ（地面からの跳ね）",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-hit"
+          ]
+        },
+        "evidence_ids": [
+          "a-hit"
+        ],
+        "notes": "地面にあるときだけ当たる。"
+      },
+      {
+        "id": "ball-count",
+        "original_name": "ボールの数",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-diff"
+          ]
+        },
+        "evidence_ids": [
+          "a-diff"
+        ],
+        "notes": "時間で増える。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "a-none"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "3d",
+      "rendering": "pseudo3d",
+      "boundaries": null,
+      "boundary_scope": "見下ろし式の固定画面で、playerは地面の上を上下左右に動き、ボールは地面から手前（上）へ跳ねる。高さは当たり判定に関わる。playerが画面の端に来たときの扱いは未確認。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [
+      "画面の端の扱いは未確認。"
+    ],
+    "evidence_ids": [
+      "a-core",
+      "a-hit",
+      "a-none"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "reaction_window",
+          "refs": [
+            "interaction:ball-hit"
+          ],
+          "window": null,
+          "description": "ボールは地面で跳ねる瞬間だけ当たるので、そのときにボールの下にいなければよい。",
+          "evidence_ids": [
+            "a-hit"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-hit"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "more-balls",
+          "target": "state:ball-count",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "時間で"
+          },
+          "expression": null,
+          "description": "時間でボールが増える。",
+          "evidence_ids": [
+            "a-diff"
+          ]
+        }
+      ],
+      "random_processes": [
+        {
+          "id": "item-position",
+          "target_refs": [
+            "entity:item"
+          ],
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "アイテムが出る"
+          },
+          "mechanism": "random_parameter",
+          "outcomes": null,
+          "distribution": null,
+          "frequency": null,
+          "evidence_ids": [
+            "a-score"
+          ]
+        },
+        {
+          "id": "ball-random",
+          "target_refs": [
+            "entity:ball"
+          ],
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ボールが出る"
+          },
+          "mechanism": "random_parameter",
+          "outcomes": null,
+          "distribution": null,
+          "frequency": null,
+          "evidence_ids": [
+            "a-diff"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core",
+      "a-diff",
+      "a-score"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "lives-empty",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:lives"
+              ],
+              "expression": "残機0",
+              "description": "残機0でgame over"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "a-hit"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:ball-hit"
+          ],
+          "continues_scope": "run",
+          "description": "当たると残機が1減ってボールが消え、残機があれば続く。",
+          "evidence_ids": [
+            "a-hit"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-hit"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "item-point",
+          "trigger": {
+            "category": "collection",
+            "refs": [
+              "interaction:collect-item"
+            ],
+            "description": "アイテムを取る"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "一定",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "a-score"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": [
+          "a-score"
+        ]
+      }
+    },
+    "gaps": [
+      "得点と生存の関係は未調査。"
+    ],
+    "evidence_ids": [
+      "a-score"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "a-core",
+        "claim": "著者によれば、見下ろし式の固定画面で、上下左右キーでplayerを動かし、画面中を立体視で手前へ跳ねるボールを避けながら、ランダムな位置に出る得点アイテムを取るgame。",
+        "targets": [
+          "/game/data",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/bouncy-balls/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-hit",
+        "claim": "著者によれば、ボールは奥の地面に当たって跳ねるときだけ当たり判定がある。当たると残機が減り、そのボールは消える。残機0でgame over。終わり方は当たることだけ（「当たるだけ」）。",
+        "targets": [
+          "/interactions/data",
+          "/role_transitions/items",
+          "/entities/items",
+          "/state_variables/items",
+          "/termination/data",
+          "/time/data",
+          "/space"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/bouncy-balls/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-score",
+        "claim": "著者によれば、得点アイテムはランダムな位置に出て、点数は一定（「一定」）。bonusや倍率は無いとした。",
+        "targets": [
+          "/scoring/data",
+          "/interactions/data",
+          "/progression/data",
+          "/entities/items",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/bouncy-balls/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-diff",
+        "claim": "著者によれば、時間でボールが増え（「時間で増える」）、出方はランダム。",
+        "targets": [
+          "/progression/data",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/bouncy-balls/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-none",
+        "claim": "著者の答え（「当たるだけ」、他に動くもの・減るもの・残るものの言明なし）から、継続関係、資源の変換、画面に残る物は無いとした。画面は固定（「固定」）。",
+        "targets": [
+          "/interactions/data/object_relationships",
+          "/conversions/items",
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/bouncy-balls/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/bouncy-balls/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

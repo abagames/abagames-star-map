@@ -1,0 +1,1153 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "defeatme",
+  "variant_id": "flash-a9b11bde-standard",
+  "catalog_work_ids": [
+    "deebb3dd37c41fad"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=9ykQに埋め込まれたAS3 listing（page sha256 a9b11bde…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:a9b11bde7167eb3af1a8f8266546ba75bd6f8e5bcc8436a5fda71467c2452a62"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-a42ad8dd6195c874c045",
+        "location": "page.html:page.html埋め込みAS3：update/isFirePressed/Ship.update/updatePlayer/checkHit/goToNextStage/resetStage/Shot.update/addShot/startGameOver"
+      },
+      {
+        "source_id": "s-a42ad8dd6195c874c045",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/isFirePressed/Ship.update/updatePlayer/checkHit/goToNextStage/resetStage/Shot.update/addShot/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-a42ad8dd6195c874c045",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=9ykQ",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:a9b11bde7167eb3af1a8f8266546ba75bd6f8e5bcc8436a5fda71467c2452a62"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "DefeatMe",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-a9b11bde-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "deebb3dd37c41fad"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player-ship"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD、Z/X/./ / key",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "fire-key",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "4 keyのいずれかの押下edge（共有flagで1回）。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame相当（player shipが存在）",
+              "description": "isInGame相当（player shipが存在）"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "fire-map",
+          "signal_ids": [
+            "signal:fire-key"
+          ],
+          "action_ids": [
+            "action:fire"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "押下edge",
+              "description": "押下edge"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "updatePlayer",
+            "description": "updatePlayer"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player-ship",
+            "value": null,
+            "expression": "8方向、速度5（斜めは*.7）、画面端から10内側へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "stageによって速度が1.4倍のshipになる。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "押下edge",
+            "description": "押下edge"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "上向きにfireWay本（扇角±fireWayAngle）、速度shotSpeed",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "本数/角度/速度はstage番号で決まるshipごとの値。",
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player-ship",
+        "original_name": "Ship (isPlayer)",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "ghost-ship",
+        "original_name": "Ship (!isPlayer)",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "過去stageのplayer shipそのもの。記録した位置（上下反転）と発射をloop再生する。最初の1隻だけは固定位置で撃たない。"
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "playerのshotはghostだけ、ghostのshotと開始時の弾幕はplayerだけに当たる。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player-becomes-ghost",
+        "entity": "entity:player-ship",
+        "remove_roles": [
+          "player"
+        ],
+        "add_roles": [
+          "enemy"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "stage clear（全ghost撃破）"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "同じShip objectのisPlayerをfalseにし、その回のposRecord/fireRecordを以後再生する。新しいplayer shipは別に生成。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "record",
+          "actor": "entity:player-ship",
+          "target": null,
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ship-record",
+              "value": null,
+              "expression": "上下反転した現在位置と発射有無を末尾へ追加",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012",
+            "c-20261105"
+          ]
+        },
+        {
+          "id": "ghost-replay",
+          "actor": null,
+          "target": "entity:ghost-ship",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:ghost-ship",
+              "value": null,
+              "expression": "記録位置[index]へ",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:shot",
+              "value": null,
+              "expression": "記録が発射なら自分のshot parameterで下向きに",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:record-index",
+              "value": null,
+              "expression": "+1、末尾で0へ",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012",
+            "c-20261105"
+          ]
+        },
+        {
+          "id": "shot-ghost",
+          "actor": "entity:shot",
+          "target": "entity:ghost-ship",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "playerのshotとの距離<15"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ship-exists",
+              "value": null,
+              "expression": "false",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "shot-player",
+          "actor": "entity:shot",
+          "target": "entity:player-ship",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "ghostのshot/弾幕との距離<15"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ship-exists",
+              "value": null,
+              "expression": "false",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "startGameOver。shotは消えず進み続ける。"
+        },
+        {
+          "id": "stage-reset",
+          "actor": null,
+          "target": "entity:shot",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "stage開始と再挑戦"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:shot",
+              "value": null,
+              "expression": "上端y=30に15刻みで横一列、下向き速度5/(stage+1)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ship-record",
+              "value": null,
+              "expression": "playerの記録を空に",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ship-exists",
+              "value": null,
+              "expression": "全shipをtrue",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:record-index",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "stage",
+        "original_name": "stage",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "ships.length-1。page reloadまで1へ戻らない。"
+      },
+      {
+        "id": "ship-record",
+        "original_name": "Ship.posRecord/fireRecord",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "sequence",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012",
+          "r4-sequence"
+        ],
+        "notes": "frameごとのposRecord（Vector3D）とfireRecord（Boolean）の列。語彙0.3のsequenceで表す（2026-10-20著者判断で追加）。",
+        "domain": {
+          "element_type": "vector",
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "z",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "fire",
+              "value_type": "boolean",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "record-index",
+        "original_name": "recordIndex",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:ghost-ship",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "ship-exists",
+        "original_name": "Ship.exists",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": true,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "ship-spec",
+        "original_name": "speed/shotSpeed/fireWay/fireWayAngle",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "stage番号の剰余で決まる。ghostになっても同じ値で撃つ。",
+        "domain": {
+          "components": [
+            {
+              "name": "speed",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "shot-speed",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "fire-way",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "fire-way-angle",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player-ship",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "開始(232.5,348.75)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "gameover-clock",
+        "original_name": "gameOverTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012",
+      "r4-sequence"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。playerは端から10内側へclamp。shotは画面外で除去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:ghost-ship"
+          ],
+          "kind": "movement_trace",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "clearした回の移動/発射記録が以後の全stageで再生される。再挑戦では現在の記録だけ取り直す",
+              "description": "clearした回の移動/発射記録が以後の全stageで再生される。再挑戦では現在の記録だけ取り直す"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:stage"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "開始時の弾幕が速度5/(stage+1)で降りてくるまで"
+          },
+          "description": "弾幕が届く前に全ghostを倒す必要がある。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "all-ghosts-destroyed",
+          "category": "destruction",
+          "refs": [
+            "entity:ghost-ship"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "player以外のshipが全てexists=false",
+              "description": "player以外のshipが全てexists=false"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "有限の最終stageはない。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "past-selves",
+          "target": "state:ship-record",
+          "direction": "adaptive",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "stage clear"
+          },
+          "expression": "clearするたび、その回の自分の動きと発射がghostとして1隻加わる",
+          "description": "敵の強さはplayer自身の過去の操作で決まる。弾幕の降下は逆に遅くなる。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "player-shot-down",
+          "scope": "stage",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ghostのshotまたは弾幕が距離15以内",
+              "description": "ghostのshotまたは弾幕が距離15以内"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "20 frame後、発射keyで同じstageをやり直す。"
+        }
+      ],
+      "no_termination_scopes": [
+        {
+          "scope": "run",
+          "description": "被弾しても同じstageから再開でき、listing上runを終える経路はない（stage 1へ戻るにはpage reload）。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "DefeatMe主要型接続。8方向移動と発射edge、毎frameの位置/発射記録、stage clearで同Ship objectがghostへ変わり記録をloop再生すること、shotの陣営別命中、開始時の降下弾幕、同stage再挑戦を接続。得点はない。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a42ad8dd6195c874c045",
+            "location": "page.html:page.html埋め込みAS3：update/isFirePressed/Ship.update/updatePlayer/checkHit/goToNextStage/resetStage/Shot.update/addShot/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "DefeatMe主要15slot原資料第二読。updatePlayerの記録（y反転）とisFirePressedのedge、Ship.updateの再生loop、checkHitの距離15とstartGameOver、Shot.updateの陣営分岐と消滅条件、goToNextStageのisPlayer切替と剰余によるparameter、resetStageの弾幕/記録reset、score変数がないことを照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a42ad8dd6195c874c045",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/isFirePressed/Ship.update/updatePlayer/checkHit/goToNextStage/resetStage/Shot.update/addShot/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r4-sequence",
+        "claim": "順序付き配列のstate（ship-record）を、2026-10-20の著者判断で追加した語彙0.3のvalue_type sequenceで表した。要素の型はdomain.element_type（vectorならcomponents）。原実装が配列の順序を使うことは既存の第二読で確認済み。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a42ad8dd6195c874c045",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/isFirePressed/Ship.update/updatePlayer/checkHit/goToNextStage/resetStage/Shot.update/addShot/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：record（毎frame）、ghost-replay（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-a42ad8dd6195c874c045",
+            "location": "page.html:page.html埋め込みAS3：update/isFirePressed/Ship.update/updatePlayer/checkHit/goToNextStage/resetStage/Shot.update/addShot/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-a42ad8dd6195c874c045",
+            "location": "page.html:page.html埋め込みAS3：update/isFirePressed/Ship.update/updatePlayer/checkHit/goToNextStage/resetStage/Shot.update/addShot/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player-ship）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fireの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-a42ad8dd6195c874c045",
+            "location": "page.html:page.html埋め込みAS3：update/isFirePressed/Ship.update/updatePlayer/checkHit/goToNextStage/resetStage/Shot.update/addShot/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

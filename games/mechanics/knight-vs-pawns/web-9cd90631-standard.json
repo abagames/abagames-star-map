@@ -1,0 +1,1510 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "knight-vs-pawns",
+  "variant_id": "web-9cd90631-standard",
+  "catalog_work_ids": [
+    "0d9d902e9cd8542f"
+  ],
+  "surveyed_at": "2026-10-09",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:9cd9063148219633ae6be6ad7a7b0a3ad67dd125b9a098b11488b420c3467f79",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:9cd9063148219633ae6be6ad7a7b0a3ad67dd125b9a098b11488b420c3467f79"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-d40e559f7ca2573a9cf2",
+        "location": "docs/knightvspawns/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-d40e559f7ca2573a9cf2",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "version": "sha256:9cd9063148219633ae6be6ad7a7b0a3ad67dd125b9a098b11488b420c3467f79",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:9cd9063148219633ae6be6ad7a7b0a3ad67dd125b9a098b11488b420c3467f79"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "KNIGHT VS. PAWNS",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:9cd9063148219633ae6be6ad7a7b0a3ad67dd125b9a098b11488b420c3467f79",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-9cd90631-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "0d9d902e9cd8542f"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c24"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Tap",
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:button",
+          "category": "press",
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "press-move",
+          "signal_ids": [
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:move-knight"
+          ],
+          "temporal_mode": [
+            "instantaneous",
+            "timing_sensitive"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c15",
+      "c27"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-knight",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:knight-position",
+            "value": null,
+            "expression": "copy current ghost position",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:ghost-position",
+            "value": null,
+            "expression": "next valid L candidate relative new knight",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:candidate-index",
+            "value": null,
+            "expression": "advance through attempted offsets",
+            "value_mode": "set"
+          },
+          {
+            "operation": "score",
+            "target": "state:score",
+            "value": null,
+            "expression": "8-knight.y",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c13",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "jump_into_another"
+        ]
+      },
+      {
+        "id": "candidate-cycle",
+        "category": "select",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:ghost-position",
+            "value": null,
+            "expression": "periodic next valid L candidate relative knight",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:candidate-index",
+            "value": null,
+            "expression": "advance through attempted offsets",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c13",
+      "c14",
+      "c27"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "ghost",
+        "original_name": "ghost",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c2"
+        ],
+        "notes": "移動先targetの情報表示。敵/攻撃対象でない。"
+      },
+      {
+        "id": "pawn",
+        "original_name": "pawn",
+        "roles": [
+          "enemy",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c27"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c16",
+      "c27"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "ghost-update",
+          "actor": "entity:ghost",
+          "target": "entity:player",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "moveInterval<=0 OR press after knight move"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ghost-position",
+              "value": null,
+              "expression": "first valid offset attempted from saved moveIndex",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:candidate-index",
+              "value": null,
+              "expression": "increment mod8 per attempt",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "候補時計はtimer枝でのみreset、press枝はresetしない。",
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "pawn-move",
+          "actor": "entity:pawn",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "pawnInterval<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:pawn-position",
+              "value": null,
+              "expression": "y+1",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "pawn-spawn",
+          "actor": null,
+          "target": "entity:pawn",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "spawnInterval<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:pawn",
+              "value": null,
+              "expression": "random integer x, y0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "clocks",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:move-clock",
+              "value": null,
+              "expression": "decrement; reset30/difficulty when reached",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:pawn-clock",
+              "value": null,
+              "expression": "decrement; reset60/difficulty when reached",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:spawn-clock",
+              "value": null,
+              "expression": "decrement; reset120/difficulty when reached",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17",
+            "c28"
+          ]
+        },
+        {
+          "id": "pawn-exit",
+          "actor": "entity:pawn",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "pawn.y>=8 after player failure test"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:pawn",
+              "value": null,
+              "expression": "remove",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "ghost-knight-reference",
+          "subject": "entity:ghost",
+          "relation": "targets",
+          "object": "entity:player",
+          "conditions": [],
+          "notes": "情報候補は毎更新knight.pos基準、保存固定参照でなくglobal knightを読む。",
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c27",
+      "c28"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "knight-position",
+        "original_name": "knight-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "ghost-position",
+        "original_name": "ghost-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:ghost",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "pawn-position",
+        "original_name": "pawn-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:pawn",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "candidate-index",
+        "original_name": "candidate-index",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:ghost",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "move-clock",
+        "original_name": "move-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "pawn-clock",
+        "original_name": "pawn-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "spawn-clock",
+        "original_name": "spawn-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c27"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-score",
+        "inputs": [
+          {
+            "ref": "entity:player",
+            "quantity": null,
+            "expression": "press movement",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "8-knight.y",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "press move"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c18"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c27"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "8x8 board、候補はboard内L jumpのみ、pawn下退出除去",
+      "connectivity": [
+        "grid"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c27"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "候補timer巡回/描画→press位置copy/次候補/score→knight描画→pawn前進→pawn生成→位置一致失敗→下退出除去",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c27"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "候補巡回/pawn移動/生成の三intervalを短縮。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c27"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "pawn-knight-overlap",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "state:knight-position",
+                "state:pawn-position"
+              ],
+              "expression": "board x/y both equal",
+              "description": "pawn前進/生成後"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c27"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "move-reward",
+          "trigger": {
+            "category": "input",
+            "refs": [],
+            "description": "press move"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "8-knight.y",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c23"
+          ],
+          "notes": "8-knight.yが加点量。独立倍率/連鎖修飾を創作せず、基礎報酬式として保持。"
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略後段",
+        "evidence_ids": [
+          "c23"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c27"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "knight、整数board座標の操作対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "ghostKnightは有効L字移動候補、捕獲対象/敵でない。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "毎interval下へ進み同位置で失敗。knightで取らない。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 knight-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 ghost-position",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 pawn-position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 candidate-index",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 move-clock",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 pawn-clock",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 spawn-clock",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "pressで候補へ移動、次候補更新と位置得点。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "timer巡回、無効offsetはskip。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "進行pressのみ。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "knight/ghost位置変更は同役維持、pawn下退出消費。捕獲/変身なし。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "情報候補/periodic pawn移動・生成・退出とclock。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "移動は個体消費なしで得点。pawn消費得点なし。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "離散board、ghostは情報表示。経路trace/terrain残留なし。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "board離散でもrealtime、press候補clock resetなし。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "endless、上端成功処理なし。difficultyで三interval短縮、engine照合未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "整数位置一致で失敗、char hitbox queryでない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "加点式は上方位置による基礎報酬。独立倍率/連鎖修飾なし。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "main全体とisValidMove/moveGhostKnight/movePawns/spawnPawnを必要15項目へ第二読。整数board位置/合法L候補巡回、press候補位置copyと次候補更新/8-y基礎得点、pawn移動/生成後の同位置失敗と下退出を確認。ghostは移動先target情報でenemy/捕獲対象でない。pressで候補clockをresetせず、上端成功やpawn捕獲を創作しない。同commit root entryは1.4.0、engine key/pointer OR、difficulty=ticks/3600+1、end後caller継続",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "2026-11-05再分類：clocks（each frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作move-knightの目的はjump_into_another。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d40e559f7ca2573a9cf2",
+            "location": "docs/knightvspawns/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：candidate-index、ghost-position、knight-position、score）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

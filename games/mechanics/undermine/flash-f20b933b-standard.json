@@ -1,0 +1,1221 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "undermine",
+  "variant_id": "flash-f20b933b-standard",
+  "catalog_work_ids": [
+    "29cb53936ba43ab6"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=bv3wに埋め込まれたAS3 listing（page sha256 f20b933b…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:f20b933b94804a3bf59ae9e3f69985a2a1b2207f2a89c065e5a03d72beb0422f"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-99e3abd596e2d884810d",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame"
+      },
+      {
+        "source_id": "s-99e3abd596e2d884810d",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-99e3abd596e2d884810d",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=bv3w",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:f20b933b94804a3bf59ae9e3f69985a2a1b2207f2a89c065e5a03d72beb0422f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "undermine",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-f20b933b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "29cb53936ba43ab6"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置とbutton",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "click",
+          "device_id": "device:mouse",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "押下edge。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "aim-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:aim"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "fire-map",
+          "signal_ids": [
+            "signal:click"
+          ],
+          "action_ids": [
+            "action:fire"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "shotが存在しない",
+              "description": "shotが存在しない"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player.update",
+            "description": "Player.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "速度=stick*9、軸ごとにblockと画面端で止まる",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "scrollで毎frame左へ流され、x<10は10へ戻される。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "aim",
+        "category": "aim",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "毎frame",
+            "description": "毎frame"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:sight",
+            "value": null,
+            "expression": "mouse位置",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "adjust_angle"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "押下edge&&shotなし",
+            "description": "押下edge&&shotなし"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "player位置からsight方向へ10/frame",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-3"
+        ],
+        "notes": "同時に1発。",
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "sight",
+        "original_name": "Sight",
+        "roles": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "mouse位置に表示される照準。当たり判定はなく、shotの向きを決めるだけ。"
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "block",
+        "original_name": "Block",
+        "roles": [
+          "obstacle",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "積み重なった矩形。下の支えがなくなると落下する。それぞれ点数値を持ち、左端から出ると加点される。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-block",
+          "actor": "entity:shot",
+          "target": "entity:block",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "shot（半径7）とblock矩形の重なり"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:block",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "block-fall",
+          "actor": null,
+          "target": "entity:block",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "直下に支えるblock/地面がない"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:block-vy",
+              "value": null,
+              "expression": "毎frame+(sqrt(ticks*.0002)+.5)、*.9",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:block-value",
+              "value": null,
+              "expression": "画面内で落下速度>3の間、毎frame*(1+.01*速度)、上限1000",
+              "value_mode": "multiply"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "block-exit",
+          "actor": "entity:block",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "blockの右端が画面左端より左"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame&&block.y>0",
+              "description": "isInGame&&block.y>0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "int(block-value)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:block",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "crushed",
+          "actor": "entity:block",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "移動処理の後もplayer（半径10）がblockと重なる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "落下blockの下敷きや、scrollで押し付けられた場合。"
+        },
+        {
+          "id": "scroll",
+          "actor": null,
+          "target": "entity:block",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:block",
+              "value": null,
+              "expression": "全block/playerを左へsqrt(ticks*.0002)+.5、player.x>画面幅60%なら超過分の10%追加",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105",
+            "c-20261105-2"
+          ],
+          "notes": "画面高ぶん進むごとに右へ新しいblock群（矩形を再帰分割して生成、一部を間引く）。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105",
+      "c-20261105-2"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "block-value",
+        "original_name": "Block.sc",
+        "category": "score",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "初期(半幅+半高)*.01+1。"
+      },
+      {
+        "id": "block-vy",
+        "original_name": "block-vy",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "block-rect",
+        "original_name": "block-rect",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "half-width",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "half-height",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "開始(画面幅30%,中央)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "shot-position",
+        "original_name": "shot-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:shot",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0.5,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "sqrt(ticks*.0002)+.5。blockの落下加速にも同じ値を使う。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "block-to-score",
+        "inputs": [
+          {
+            "ref": "entity:block",
+            "quantity": null,
+            "expression": "左端から出た1個",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "int(block-value)",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "block-exit"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:block-exit"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465画面。playerは画面内でblockに遮られる。全体が左へ流れ、右から新しいblock群が来る。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "mixed",
+      "camera": "mixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:block"
+          ],
+          "kind": "destruction_trace",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "壊したblockの跡と崩れた配置は左端へ流れ出るまで残る",
+              "description": "壊したblockの跡と崩れた配置は左端へ流れ出るまで残る"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "scroll-accel",
+          "target": "state:scroll-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "sqrt(ticks*.0002)+.5",
+          "description": "時間でscrollと落下が速くなる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "crush-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "playerがblockと重なる",
+              "description": "playerがblockと重なる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "exit-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "block-exit"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "int(block-value)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:block-exit"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "fall-boost",
+          "category": "speed",
+          "refs": [
+            "state:block-vy",
+            "state:block-value"
+          ],
+          "conditions": [],
+          "expression": "速く落ちたframeごとに点数値が*(1+.01*落下速度)。大きいblockほど初期値が高い",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "undermine主要型接続。方向移動とmouse照準/click単発shot、shotでのblock破壊、支えを失ったblockの落下と点数値の増加、左端から出たblockの加点、blockとの重なり終了、強制/追従scrollを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-99e3abd596e2d884810d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "undermine主要15slot原資料第二読。Player.updateの軸別移動判定/x clamp/重なり時endGame、追加scroll条件、shot発射のedgeとsight方向、Shot.updateのisShot破壊、Block.updateの支え判定(getMinY)と落下式/sc増加条件(pos.y>0&&vy>3)/上限、左端通過時の加点条件、scroll式と生成周期を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-99e3abd596e2d884810d",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05：actor・targetがともにnullだった相互作用を見直した。scrollのtargetを効果の唯一の対象entity:blockに。著者判断（2026-11-05）：時計・進行で起きる世界側の処理（timeout・periodic・state_threshold）はactorがnullでよく、効果がentity 1つだけに作用するならtargetをそのentityにする。対象は記録済みの効果から読み、入力の行は原資料で確かめた。ルールの読みは変えていない。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-99e3abd596e2d884810d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105-2",
+        "claim": "2026-11-05再分類：scroll（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-99e3abd596e2d884810d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-99e3abd596e2d884810d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作aimの目的はadjust_angle。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-99e3abd596e2d884810d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：sight）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作fireの目的はshoot。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-99e3abd596e2d884810d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/scroll/Block.initialize/update/checkHit/getMinY/addBlocks/removeBlocks/checkBlocksHit/Player.update/Sight/Shot.update/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

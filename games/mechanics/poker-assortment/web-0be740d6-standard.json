@@ -1,0 +1,1892 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "poker-assortment",
+  "variant_id": "web-0be740d6-standard",
+  "catalog_work_ids": [
+    "3d064e411e2cc072"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:0be740d6cbb6ece081d07283f447ce76674b6d73ecab968c207f8a15143b5865",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:0be740d6cbb6ece081d07283f447ce76674b6d73ecab968c207f8a15143b5865"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-c9b78e87787831022584",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-0f1d96499ffb11a2bf90",
+        "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "全15 slot第二読実施済み。不足分類/同時処理と実行未実施を維持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-c9b78e87787831022584",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/pa/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:0be740d6cbb6ece081d07283f447ce76674b6d73ecab968c207f8a15143b5865"
+    },
+    {
+      "id": "s-0f1d96499ffb11a2bf90",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/pa/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:2d5d5609b4439be0f1bccfe1a43d6cc0dd50b12277fd86c378496bb07d4e69cd"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "POKER ASSORTMENT",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "external framework not yet bound"
+      ],
+      "version": "sha256:0be740d6cbb6ece081d07283f447ce76674b6d73ecab968c207f8a15143b5865",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-0be740d6-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "3d064e411e2cc072"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "rule:match",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "MOUSE position",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "position",
+          "device_id": "device:pointer",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "select-control",
+          "signal_ids": [
+            "signal:position"
+          ],
+          "action_ids": [
+            "action:select-hand",
+            "action:fast-fall"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c16",
+      "c32"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "select-hand",
+        "category": "select",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:selection-index",
+            "value": null,
+            "expression": "targetHand=floor(M.p.x/(1/typeNum)).c(0,typeNum-1)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "select"
+        ]
+      },
+      {
+        "id": "fast-fall",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:fall-speed",
+            "value": null,
+            "expression": "isFallingFast=M.p.y>.9; unresolved Cards.v.y=.02 else fallSpeed",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "fall"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15",
+      "c32"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "cards",
+        "original_name": "cards",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "hand",
+        "original_name": "hand",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c31"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "lock-selection",
+          "actor": "entity:cards",
+          "target": "entity:hand",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "unresolved p.y>.565"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "tx==null && p.y>.6-.035",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:cards-position",
+              "value": null,
+              "expression": "lock th from targetHand and tx=(targetHand+.5)/typeNum; later x+=(tx-x)*.2",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "correct",
+          "actor": "entity:cards",
+          "target": "entity:hand",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "locked p.y>.665"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "tx!=null && p.y>.7-.035 && handIndex===th",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10*nn",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:cards",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "incorrect",
+          "actor": "entity:cards",
+          "target": "entity:hand",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "locked p.y>.665"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "tx!=null && p.y>.7-.035 && handIndex!==th",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:cards",
+              "value": null,
+              "expression": "other Cards are rmv; erroneous Cards retained for result",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "locked-destination",
+          "subject": "entity:cards",
+          "relation": "targets",
+          "object": "entity:hand",
+          "conditions": [],
+          "notes": "Cards.th/txに役値と横位置を保存。Hand instanceへの参照は保持しない。",
+          "evidence_ids": [
+            "c27",
+            "r3-rel"
+          ],
+          "binding": {
+            "subject_selection": "matching_instances",
+            "object_selection": "matching_instances",
+            "cardinality": "many_to_one",
+            "description": "y>.565で選択中の列を役値th・横位置txとして札に固定し、以後x+=(tx-x)*.2で寄りながら落ちる。Hand instanceへの参照ではなく値で保持する。"
+          }
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c27",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "selection-position",
+        "original_name": "selection-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "cards-position",
+        "original_name": "cards-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "fall-speed",
+        "original_name": "fall-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "fall-wait",
+        "original_name": "fall-wait",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "stage",
+        "original_name": "stage",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "card-count",
+        "original_name": "card-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "locked-hand",
+        "original_name": "Cards.th",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        "evidence_ids": [
+          "c23",
+          "r3-states"
+        ],
+        "notes": "固定した行き先の役（y>.565で選択列から決まる）。handIndexと照合する。"
+      },
+      {
+        "id": "generated-hand",
+        "original_name": "Cards.handIndex",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "evidence_ids": [
+          "c24",
+          "r3-states"
+        ],
+        "notes": "札が実際に作る役（生成時に決め、5枚で並びが続けばSTRAIGHTに直す）。"
+      },
+      {
+        "id": "selection-index",
+        "original_name": "targetHand",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        "evidence_ids": [
+          "c25",
+          "r3-states"
+        ],
+        "notes": "mouseの横位置で選んでいる役の列（0..typeNum-1へclamp）。"
+      },
+      {
+        "id": "fast-mode",
+        "original_name": "isFallingFast",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        "evidence_ids": [
+          "c26",
+          "r3-states"
+        ],
+        "notes": "mouseが下端（y>.9）にある間true。落下速度.02、毎update+1点。"
+      }
+    ],
+    "gaps": [
+      "主要stateの分類は確定。初期値の一部は未記入。"
+    ],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "correct-cards-to-score",
+        "inputs": [
+          {
+            "ref": "entity:cards",
+            "quantity": 1,
+            "expression": "correctly sorted Cards with th==handIndex",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "10*nn",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:correct"
+          ],
+          "description": "locked Cards pass result line"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c30"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c30"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "Cardsは中心上端から落下し、y>.565で選択固定、y>.665で評価。選択区画indexをclampする。Cards配置と選択領域の対象別boundary分類は保留。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c34",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "reaction_window",
+          "refs": [
+            "action:select-hand"
+          ],
+          "window": {
+            "value": null,
+            "unit": "update-call",
+            "expression": "selection remains changeable until y>.565"
+          },
+          "description": "未確定Cardsはy>.565で現在targetHandをth/txへ固定する。以後pointerを動かしても当該thは変えず、y>.665で評価する。fast modeは未確定枝でのみ速度と得点へ作用し、全体時計は減速しない。",
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c33"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "batch-cleared",
+          "category": "objective_completion",
+          "refs": [
+            "entity:cards"
+          ],
+          "conditions": [
+            {
+              "refs": [
+                "entity:cards"
+              ],
+              "expression": "fallNum<=0 && A.s(Cards).length<=0",
+              "description": "生成済みの全群除去"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "stage-parameters",
+          "target": "state:fall-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:stage"
+            ],
+            "description": "beginStage（stageの全札を処理）"
+          },
+          "expression": "dfc()=U^(10/(stage+1))。札数=floor(2+5*dfc)（2..5）、落下速度=.005*(1+stage*.2)/札数、間隔=50/(1+stage*.2)*札数、札の入れ替え回数=4+8*dfc",
+          "description": "stageが進むほど1枚当たりの落下速度係数が上がり、札数（役の選択肢）と並びの乱れの抽選も大きい側へ寄る。",
+          "evidence_ids": [
+            "r3-diff"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布の細部は範囲外。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c29",
+      "c32",
+      "c35",
+      "r3-diff"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "locked Cards.p.y>.665 && handIndex!==th",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "stage-clear",
+          "scope": "stage",
+          "outcome": "success",
+          "category": "stage_clear",
+          "conditions": [
+            {
+              "refs": [
+                "entity:cards"
+              ],
+              "expression": "fallNum<=0 && A.s(Cards).length<=0",
+              "description": "batch cleared"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c29",
+      "c32"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "correct-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "correct"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10*nn",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "fast-fall-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "unresolved isFallingFast"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "tx==null on entry of unresolved branch && isFallingFast",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c18",
+      "c28"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Spike.u/window.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "playerは選択制御、Cardsは落下する数札群、Handは役選択区画。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:update/Cards/Hand",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "playerは選択制御、Cardsは落下する数札群、Handは役選択区画。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:update/Cards/Hand",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "playerは選択制御、Cardsは落下する数札群、Handは役選択区画。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:update/Cards/Hand",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 selection-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 cards-position",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 fall-speed",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 fall-wait",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 stage",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 card-count",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "横位置から役区画を選択。比較に用いるth/txは境界通過で固定する。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:window.update/Cards.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "下部へpointerを置くと未確定Cardsを高速落下。保持buttonは読まない。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:window.update/Cards.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要論理入力と機能対応。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要連鎖/照合と直接効果、継続関係は未接続。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要加点triggerと量。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "Cardsは(.5,-.035)から落下。x区画選択はclamp、y>.565で選択確定、y>.665で評価。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "落下位置の境界を越す時点で役を固定し、その後のpointer移動では確定したthを変更しない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "stageでcardNum/許可役/落下速度/生成間隔が変わる。2..4 Cards生成後すべて除去で次stage。dfcは各呼出しの乱数累乗。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "失敗条件 locked Cards.p.y>.665 && handIndex!==thでG.e。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要状態 Cards.thをカテゴリ保留で接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 Cards.handIndexをカテゴリ保留で接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要状態 targetHandをカテゴリ保留で接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要状態 isFallingFastをカテゴリ保留で接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "y>.565でCards.thとtxを保存し、以後はtargetHandを読まず固定先へ移動する。thは当時handTypesから得た役値で、後の選択区画を参照し直さない。継続関係の語彙分類は保留。",
+        "targets": [
+          "/interactions/data/object_relationships",
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "札数nnは正答量10*nnの基本量、fast fallは未確定枝の各updateで+1。主要追加倍率/chain等modifierはない。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "fallNum<=0かつActor.s(Cards).length<=0で次stage。最後の正答群の除去を待ち、生成完了だけで進行しない。stage clearとrun誤答失敗を分ける。",
+        "targets": [
+          "/progression/data/advancement_conditions",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要消費付き変換。加点条件を除去条件から区別する。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "Cardsの未確定→固定選択→結果phaseは同instance target役割を維持し、正答で除去する。別機能型rolesへの変換はない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要入力/行動、反復構造、得点/終了を第二読。Game.eはplay中にendGame/beginTitle。専用のrun非終了penaltyは主要ルールで確認されない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/progression/data/structure",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "未確定Cardsはy>.565で現在targetHandをth/txへ固定する。以後pointerを動かしても当該thは変えず、y>.665で評価する。fast modeは未確定枝でのみ速度と得点へ作用し、全体時計は減速しない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "Cardsは中心上端から落下し、y>.565で選択固定、y>.665で評価。選択区画indexをclampする。Cards配置と選択領域の対象別boundary分類は保留。 新runはActor.clearで主要actorを消す。主要persistenceは演出を除けばない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "stage/cardNumからfallSpeed=.005*(1+stage*.2)/cardNum、fallItv=50/(1+stage*.2)*cardNum。cardNumはstage依存抽選で2..5へclamp。札数変化を含む実速度/待ちの単調性は保証せずdirection分類を保留する。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "Cards.uは固定済み（tx有り）で.665を越えると、役が一致すれば10×札数を加点して自分を消し、違えば他の全Cardsを消して正解の役を点灯しG.eで終わる。未固定で.565を越えると選択列を固定する。札はgroupの配列順に処理され、最初に誤答した札でrunが終わる。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Cards.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-0f1d96499ffb11a2bf90",
+            "location": "mgl.js:ActorGroup.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-rel",
+        "claim": "Cards.uはy>.6-.035でth=handTypes[nn-2][targetHand]、tx=(targetHand+.5)/typeNumを保存し、以後x+=(tx-x)*.2で選んだ列へ寄る。値で保持した行き先へ向かい続ける関係なのでtargetsに分類した。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Cards.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "updateはtargetHand=floor(M.p.x*typeNum)をclampし、isFallingFast=M.p.y>.9。Cards.bはhandIndexを役の候補から選び、Cards.uはthを固定してhandIndexと比べる。役の値と選択列をconfiguration、高速落下をmodeに分類し、記録を語彙0.2へ移行した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:update/Cards.b/Cards.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "札はx=.5の上端外（y=-.035）から落ち、.565で列を固定、.665で判定して消える。選択列はmouse xをclampした区画。縁のある固定画面としてboundedに分類した。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Cards.b/Cards.u/update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-diff",
+        "claim": "beginStageはcardNum=floor(2+5*dfc()).c(2,5)、fallSpeed=.005*(1+stage*.2)/cardNum、fallItv=50/(1+stage*.2)*cardNum、Cards.bはsn=4+8*dfc()回の入れ替え。dfc=pow(rr(1),10/(stage+1))はstageが進むほど期待値が上がる。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:beginStage/dfc/Cards.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作select-handの目的はselect。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:window.update/Cards.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：selection-index）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fast-fallの目的はfall。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:window.update/Cards.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：fall-speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグrule:matchに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Spike.u/window.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "落ちてくるカードで役をそろえる。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Spike.u/window.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c9b78e87787831022584",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "固定したカードの役が合わないと失敗する（自機がやられる以外の終了条件）。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

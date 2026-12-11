@@ -1,0 +1,1767 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "criss-cross-bomb",
+  "variant_id": "flash-fba65233-standard",
+  "catalog_work_ids": [
+    "42f5ab071c4c960d"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "公式掲載ページhttps://abagames.sakura.ne.jp/flash/ccb/がlinkするMain.hx（sha256 fba65233…）のルールを採用。配信SWF/title画面の背景動作と区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:fba65233e9d30d9ca94479afc1a356a3d4597614f503761678dd219c7d2d8471"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-48b76516839aab81174d",
+        "location": "Main.hx:Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed"
+      },
+      {
+        "source_id": "s-48b76516839aab81174d",
+        "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "MGLのSound/DotPixelArt/Text/Particle内部、乱数分布、稀な同frame多重、配信SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "公式掲載Main.hxとMGL HEAD選択ファイルによる主要15slot原資料第二読済み。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-48b76516839aab81174d",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/flash/ccb/Main.hx",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:fba65233e9d30d9ca94479afc1a356a3d4597614f503761678dd219c7d2d8471"
+    },
+    {
+      "id": "s-d47ddf406b35804dd1c7",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:027cbcb2fe0aa26c1709dfdfeae224cdbb6e7f0e4e8f5e581709b1f1c33f1fa7"
+    },
+    {
+      "id": "s-fcc8fbb34816c433e388",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:868122fa3e83dccd3972bbbc26775ab08f0fa00e87d2d73086206f7e77b69df8"
+    },
+    {
+      "id": "s-e5fd0d38877c4889716f",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:73c6a77bd381f2037c17423102b478c50050509aeb9fe9a0f57559b95e5a677d"
+    },
+    {
+      "id": "s-670ec011fcefc44879ee",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:6e491ab47a703f7b246d119ebbdb4ea8d2ae2de3f496209e990846ad3316f800"
+    },
+    {
+      "id": "s-26c1d21c4f38bd2c4770",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:77332f460aeb09adfa0ae3a45ae9d6aaa7b2bf768a2aa8b234bce6a59c774516"
+    },
+    {
+      "id": "s-71c665e4d5f1d7c54533",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:cd0bc976376207f5ad61ab9c5f5571bfc4301e098ea9313f5be8e6257ce41c91"
+    },
+    {
+      "id": "s-41b2655cea23dfd59201",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:147c0f3ef6b1acc7b831cac423c87e6b0020b473ddaf87a79d6fc28d6472ae5e"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "CRISS CROSS BOMB",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "Haxe",
+        "MGL"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-fba65233-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "42f5ab071c4c960d"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:turret"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "weapon:explosion",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "rule:chain",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-2"
+          ]
+        },
+        {
+          "tag": "field:spike",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "左右/上（矢印/WASD）、button（Z/X系、K.ipb）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "lr-press",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "左右の押下edge（K.ipl/K.ipr）。"
+        },
+        {
+          "id": "up-hold",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "K.iu。"
+        },
+        {
+          "id": "btn",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "step-map",
+          "signal_ids": [
+            "signal:lr-press"
+          ],
+          "action_ids": [
+            "action:step"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "G.ig"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "forward-map",
+          "signal_ids": [
+            "signal:up-hold"
+          ],
+          "action_ids": [
+            "action:forward"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "G.ig"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "shot-map",
+          "signal_ids": [
+            "signal:btn"
+          ],
+          "action_ids": [
+            "action:shoot"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "画面内にShotが0個",
+              "description": "画面内にShotが0個"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "step",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "押下edge、列0..11の範囲内",
+            "description": "押下edge、列0..11の範囲内"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:turret-column",
+            "value": null,
+            "expression": "±1",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "位置は(列*.08+.06,.9)。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "forward",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "上保持",
+            "description": "上保持"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:bomb",
+            "value": null,
+            "expression": "毎tick全体を.01下へ追加scroll",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      },
+      {
+        "id": "shoot",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "押下edge&&Shot0個",
+            "description": "押下edge&&Shot0個"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "turret位置、上へ速度.04",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:recoil-scroll",
+            "value": null,
+            "expression": ".005",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "発射ごとにscrollが一時的に加速（毎tick*.9減衰）。",
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "turret",
+        "original_name": "Turret",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "bomb",
+        "original_name": "Bomb",
+        "roles": [
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "縦(w0)/横(w90)の向きを持つ。接触でturret死亡、shot/爆発で起爆。"
+      },
+      {
+        "id": "explosion",
+        "original_name": "Exp",
+        "roles": [
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "向きに沿って10 tickごとに両隣cellへ広がる。age 11..19の間だけturretに致死。"
+      },
+      {
+        "id": "wall",
+        "original_name": "Wall",
+        "roles": [
+          "obstacle",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "shot/爆発を止めて壊れる。接触でturret死亡。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "explosion-lethal-on",
+        "entity": "entity:explosion",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "Exp.t>10"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "同instanceのage条件。"
+      },
+      {
+        "id": "explosion-lethal-off",
+        "entity": "entity:explosion",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "Exp.t>=20"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "t>30でremove。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-bomb",
+          "actor": "entity:shot",
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Bomb\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bomb",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "同位置、向き=bombの向き、倍率1",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "shot-wall",
+          "actor": "entity:shot",
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Wall\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:wall",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "explosion-spread",
+          "actor": "entity:explosion",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "Exp.t==10"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "向き±方向へ.08の2つ、向き/倍率を引き継ぐ",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "explosion-bomb",
+          "actor": "entity:explosion",
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Exp.t==0でisHit(\"Bomb\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bomb",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "bomb位置、向き=bombの向き、bombの向きが爆発の向きと異なれば倍率+1",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "explosion-wall",
+          "actor": "entity:explosion",
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Exp.t==0でisHit(\"Wall\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:wall",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "explosion-overlap",
+          "actor": "entity:explosion",
+          "target": "entity:explosion",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Exp.t==0で他Expと重なる、または画面外"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "remove指定後も同tickのwall/bomb判定は実行される。"
+        },
+        {
+          "id": "explosion-score",
+          "actor": "entity:explosion",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "Exp.t==1"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "G.ig"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "倍率sc",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "turret-crash",
+          "actor": "entity:bomb",
+          "target": "entity:turret",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Bomb\")またはisHit(\"Wall\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:turret",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "turret-burned",
+          "actor": "entity:explosion",
+          "target": "entity:turret",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Exp\")かつ10<e.t<20"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:turret",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "line-add",
+          "actor": null,
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "scroll距離.08ごと"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bomb",
+              "value": null,
+              "expression": "12列各cellで乱数0..N（N=clamp(int(50-G.dc()*25),4,99)）が0..3ならbomb（奇数は横向き）、4ならwall",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "chain-multiplier",
+        "original_name": "Exp.sc",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": "entity:explosion",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "爆発が運ぶ倍率。向きの違うbombを起爆するたび+1。"
+      },
+      {
+        "id": "bomb-way",
+        "original_name": "Bomb.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:bomb",
+        "value_type": "enum",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "allowed_values": [
+            0,
+            90
+          ]
+        }
+      },
+      {
+        "id": "explosion-way",
+        "original_name": "Exp.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:explosion",
+        "value_type": "enum",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "allowed_values": [
+            0,
+            90
+          ]
+        }
+      },
+      {
+        "id": "explosion-age",
+        "original_name": "Exp.t",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:explosion",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "turret-column",
+        "original_name": "xi",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:turret",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 6,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      },
+      {
+        "id": "recoil-scroll",
+        "original_name": "Main.svy",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "line-accumulator",
+        "original_name": "line-accumulator",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "line追加Fiberの残count。"
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "保存変数ではなく毎tickの算出値(.0002+recoil-scroll)*G.dc()。"
+      },
+      {
+        "id": "cell-roll-range",
+        "original_name": "cell-roll-range",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 25,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "保存変数ではなくline生成時の算出値N=clamp(int(50-G.dc()*25),4,99)。乱数0..Nのうち0..3がbomb、4がwall。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bomb-to-explosion",
+        "inputs": [
+          {
+            "ref": "entity:bomb",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:explosion",
+            "quantity": null,
+            "expression": "1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "shot-bomb/explosion-bomb"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "12列×.08刻みのcell列が連続scrollで下へ流れる。turretは列0..11の離散位置でy.9固定。shotは画面外で除去。",
+      "connectivity": [
+        "grid"
+      ],
+      "scrolling": "mixed",
+      "camera": "mixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:explosion-age"
+          ],
+          "window": {
+            "value": 10,
+            "unit": "tick",
+            "expression": "10 tickで隣cellへ、11..19が致死、30超で消滅"
+          },
+          "description": "爆発の伝播速度と致死時間帯。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "scroll-accel",
+          "target": "state:scroll-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "G.t"
+          },
+          "expression": "(.0002+recoil)*G.dc()、G.dc()=sqrt(G.t*.0001)+1",
+          "description": "時間でscrollが速くなる。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "density",
+          "target": "state:cell-roll-range",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "G.t"
+          },
+          "expression": "Nが25から4へ下がる",
+          "description": "Nが小さいほどbomb/wallの密度が上がる。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "crash-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isHit(\"Bomb\")||isHit(\"Wall\")",
+              "description": "isHit(\"Bomb\")||isHit(\"Wall\")"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "G.eg：save→Main.end→beginTitle（actorは残り背景動作を続ける）。click/touch/key押下後の解放でbeginGame（Actor/Fiber clear、ticks0）。"
+        },
+        {
+          "id": "burn-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isHit(\"Exp\")&&10<e.t<20",
+              "description": "isHit(\"Exp\")&&10<e.t<20"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "G.eg：save→Main.end→beginTitle（actorは残り背景動作を続ける）。click/touch/key押下後の解放でbeginGame（Actor/Fiber clear、ticks0）。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "explosion-points",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "explosion-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "倍率sc",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:explosion-score"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "cross-chain",
+          "category": "chain",
+          "refs": [
+            "state:chain-multiplier"
+          ],
+          "conditions": [],
+          "expression": "爆発の向きと異なる向きのbombを起爆すると倍率+1、以後その連鎖の各cellが倍率分加点",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "CRISS CROSS BOMB主要型接続。列単位の左右step/上保持の前進/単発shotと反動scroll、bomb起爆と向きに沿う爆発伝播、向きの違うbombでの倍率増加、cellごと倍率加点、bomb/wall接触と爆発age窓の終了、密度とscrollの難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48b76516839aab81174d",
+            "location": "Main.hx:Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "CRISS CROSS BOMB主要15slot原資料第二読。Shot0個条件とsvy+=.005/*.9、Bomb.dstのew!=wでsc++、Exp.tの0/1/10/>30分岐とt==0でのremove後も続く判定、致死がe.t>10&&e.t<20、addLineの乱数上限式と奇数=横向き、alFの距離駆動を照合。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48b76516839aab81174d",
+            "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作stepの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-48b76516839aab81174d",
+            "location": "Main.hx:Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：turret-column）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作shootの目的はshoot。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-48b76516839aab81174d",
+            "location": "Main.hx:Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：recoil-scroll、shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグweapon:explosionに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-48b76516839aab81174d",
+            "location": "Main.hx:Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "弾が爆発を起こす（explosion）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-2",
+        "claim": "この作品は著者のタグrule:chainに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-48b76516839aab81174d",
+            "location": "Main.hx:Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "爆発が爆発を呼んで連鎖する（explosion spawn explosion）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:spikeに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/2"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-48b76516839aab81174d",
+            "location": "Main.hx:Main.begin/update/scroll/addLine、Bomb.dst、Exp.update、Wall.dst、Turret.update/dst、Shot.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "壁（wall、hazard）に触れると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

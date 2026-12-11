@@ -1,0 +1,874 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "pump-circle",
+  "variant_id": "flash-529740a6-standard",
+  "catalog_work_ids": [
+    "cce93c35aaf1abdc"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=wFDlに埋め込まれたAS3 listing（page sha256 529740a6…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:529740a6389c943a5cf968a50847185423c4809cc59ef4ce893795585cafbe1e"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-d6eba24e0ba7f63ab30b",
+        "location": "page.html:page.html埋め込みAS3：initialize/startStage/update/Circle/Circle.update/checkHit/grow/destroy/Dot/Dot.pump/destroy、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-d6eba24e0ba7f63ab30b",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/startStage/update/Circle/Circle.update/checkHit/grow/destroy/Dot/Dot.pump/destroy、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-d6eba24e0ba7f63ab30b",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=wFDl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:529740a6389c943a5cf968a50847185423c4809cc59ef4ce893795585cafbe1e"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PUMP CIRCLE",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-529740a6-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "cce93c35aaf1abdc"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:dot"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "click 1回",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "click",
+          "device_id": "device:mouse",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "place-map",
+          "signal_ids": [
+            "signal:click",
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:place-dot"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "dotをまだ置いていない",
+              "description": "dotをまだ置いていない"
+            },
+            {
+              "refs": [],
+              "expression": "mouseが画面内",
+              "description": "mouseが画面内"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "place-dot",
+        "category": "place",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "click",
+            "description": "click"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:dot",
+            "value": null,
+            "expression": "mouse位置、大きさ20",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "1回のgameで操作はこの1回だけ。以後は自動で進む。",
+        "purpose": [
+          "locate"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "dot",
+        "original_name": "Dot",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "circle",
+        "original_name": "Circle",
+        "roles": [
+          "hazard",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "開始時に乱数で散らばる小さな円（大きさ20、10〜29個から重なりを避けて整えた配置）。dotを置くと一斉に毎frame2ずつ膨らみ、他の円に触れた時点で互いに止まる。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "circle-hits-dot",
+          "actor": "entity:circle",
+          "target": "entity:dot",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "膨らんでいる円がdotに触れる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:dot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver。scoreは0のまま。"
+        },
+        {
+          "id": "circles-stop",
+          "actor": "entity:circle",
+          "target": "entity:circle",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "膨らんでいる円が他の円に触れる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:circle-pumping",
+              "value": null,
+              "expression": "両方false",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "dot-pump",
+          "actor": null,
+          "target": "entity:dot",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "全ての円が止まった後の毎frame"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "dotがどの円にも触れていない",
+              "description": "dotがどの円にも触れていない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:dot-size",
+              "value": null,
+              "expression": "2",
+              "value_mode": "add"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "いずれかの円に触れた時点で止まり、そのgameは終わる。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "phase",
+        "original_name": "isSettingDot/isPumping/isPumpingDot",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "enum",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0 dot配置待ち/1 円が膨らむ/2 dotが膨らむ/3 終了。",
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "id": "dot-size",
+        "original_name": "dot-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:dot",
+        "value_type": "number",
+        "unit": null,
+        "initial": 20,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "dot-position",
+        "original_name": "dot-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:dot",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "circle-size",
+        "original_name": "circle-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:circle",
+        "value_type": "number",
+        "unit": null,
+        "initial": 20,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "circle-pumping",
+        "original_name": "Circle.isPumping",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:circle",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": true,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "space-to-score",
+        "inputs": [
+          {
+            "ref": "state:dot-size",
+            "quantity": null,
+            "expression": "膨らんだ分（2/frame）",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "1/frame",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "dot-pump"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:dot-pump"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。円は画面の10〜90%の範囲に散らばる。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:dot"
+          ],
+          "kind": "placed_object",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "置いたdotは動かせない",
+              "description": "置いたdotは動かせない"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "action_advances",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "single_run"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "dot-touched",
+          "scope": "run",
+          "outcome": "neutral",
+          "category": "objective_completion",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "膨らんだdotが円に触れる",
+              "description": "膨らんだdotが円に触れる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "膨らんだ段数がそのgameのscoreになる。startGameOver：score履歴へ追加、GAME OVER表示180 frame（30 frame以降はmouse pressで）の後titleへ。"
+        },
+        {
+          "id": "dot-crushed",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "膨らんでいる円がdotに触れる",
+              "description": "膨らんでいる円がdotに触れる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frame（30 frame以降はmouse pressで）の後titleへ。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "pump-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "dot-pump"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "dotが1段膨らむごとに1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:dot-pump"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "PUMP CIRCLE主要型接続。1回のclickでdotを置くだけの操作、円が一斉に膨らんで互いに触れて止まること、その途中でdotに触れると失敗、全円が止まった後dotが膨らみ段数が点になり円に触れて終わること、1回のgameが1決定で完結する構成を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d6eba24e0ba7f63ab30b",
+            "location": "page.html:page.html埋め込みAS3：initialize/startStage/update/Circle/Circle.update/checkHit/grow/destroy/Dot/Dot.pump/destroy、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "PUMP CIRCLE主要15slot原資料第二読。startStageの配置（個数、growでの整形、大きさ初期化、1個除去）、updateの4段階（配置待ち→円の膨張→dotの膨張→終了）、Circle.updateのsize+=2/dot接触でdestroyとstartGameOver/他円接触で双方停止、Dot.pumpの接触判定とsize+=2・score++、終了時の処理を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d6eba24e0ba7f63ab30b",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/startStage/update/Circle/Circle.update/checkHit/grow/destroy/Dot/Dot.pump/destroy、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作place-dotの目的はlocate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d6eba24e0ba7f63ab30b",
+            "location": "page.html:page.html埋め込みAS3：initialize/startStage/update/Circle/Circle.update/checkHit/grow/destroy/Dot/Dot.pump/destroy、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・press、効果：dot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

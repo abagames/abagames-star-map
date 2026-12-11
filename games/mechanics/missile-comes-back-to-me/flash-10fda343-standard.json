@@ -1,0 +1,1425 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "missile-comes-back-to-me",
+  "variant_id": "flash-10fda343-standard",
+  "catalog_work_ids": [
+    "0f63330266393998"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "公式掲載ページhttps://abagames.sakura.ne.jp/flash/mcbtm/がlinkするMain.hx（sha256 10fda343…）のルールを採用。配信SWF/title画面の背景動作と区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:10fda343e85b020f172794231f294200b61e05bc8e657fccc0b00ccdc1d911f3"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-d3fbad5639c3fb811509",
+        "location": "Main.hx:Main.begin/update、Player.update、Enemy.begin/update、MissileSpec.new、Missile.set/update/checkInRange、Range.update"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed"
+      },
+      {
+        "source_id": "s-d3fbad5639c3fb811509",
+        "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/update、Player.update、Enemy.begin/update、MissileSpec.new、Missile.set/update/checkInRange、Range.update"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "MGLのSound/DotPixelArt/Text/Particle内部、乱数分布、稀な同frame多重、配信SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "公式掲載Main.hxとMGL HEAD選択ファイルによる主要15slot原資料第二読済み。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-d3fbad5639c3fb811509",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/flash/mcbtm/Main.hx",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:10fda343e85b020f172794231f294200b61e05bc8e657fccc0b00ccdc1d911f3"
+    },
+    {
+      "id": "s-d47ddf406b35804dd1c7",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:027cbcb2fe0aa26c1709dfdfeae224cdbb6e7f0e4e8f5e581709b1f1c33f1fa7"
+    },
+    {
+      "id": "s-fcc8fbb34816c433e388",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:868122fa3e83dccd3972bbbc26775ab08f0fa00e87d2d73086206f7e77b69df8"
+    },
+    {
+      "id": "s-e5fd0d38877c4889716f",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:73c6a77bd381f2037c17423102b478c50050509aeb9fe9a0f57559b95e5a677d"
+    },
+    {
+      "id": "s-670ec011fcefc44879ee",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:6e491ab47a703f7b246d119ebbdb4ea8d2ae2de3f496209e990846ad3316f800"
+    },
+    {
+      "id": "s-26c1d21c4f38bd2c4770",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:77332f460aeb09adfa0ae3a45ae9d6aaa7b2bf768a2aa8b234bce6a59c774516"
+    },
+    {
+      "id": "s-71c665e4d5f1d7c54533",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:cd0bc976376207f5ad61ab9c5f5571bfc4301e098ea9313f5be8e6257ce41c91"
+    },
+    {
+      "id": "s-41b2655cea23dfd59201",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:147c0f3ef6b1acc7b831cac423c87e6b0020b473ddaf87a79d6fc28d6472ae5e"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "MISSILE COMES BACK TO ME",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "Haxe",
+        "MGL"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-10fda343-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "0f63330266393998"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "obstacle:chase",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "rule:friendly fire",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-2"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD（MGL Key.st）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "G.ig"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player update",
+            "description": "Player update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "p+=正規化stick*.02、yは0..1へclamp。xは中央から.1以上離れた分の20%だけ世界ごと戻す",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "攻撃操作はない。",
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "Enemy",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "機体自体にはplayerとの接触判定がない。missileでのみ倒せる。"
+      },
+      {
+        "id": "missile",
+        "original_name": "Missile",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "発射後.2進むまでは誘導も接触判定もない。以後は視野内の最も近い対象（playerまたはenemy）へ旋回する。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "missile-armed",
+        "entity": "entity:missile",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard",
+          "weapon"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "飛行距離が.2に達する"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "以後playerに致死、enemyを破壊。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "enemy-fire",
+          "actor": "entity:enemy",
+          "target": "entity:missile",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "enemy別Fiber firItv tickごと"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "playerとの距離>=.2",
+              "description": "playerとの距離>=.2"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:missile",
+              "value": null,
+              "expression": "enemy位置。isAimならplayer方向、そうでなければ真下",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "firItv=int(120/(1+dc))、速度.01+dc*.01、視野半角30〜90度、射程.3〜.6、旋回2+dc*4度/tick。dcはspec通番をstageとする乱数。"
+        },
+        {
+          "id": "missile-seek",
+          "actor": "entity:missile",
+          "target": "entity:player",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "視野半角内かつ射程内で最も近い対象"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "armed",
+              "description": "armed"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:missile-way",
+              "value": null,
+              "expression": "対象方向へ最大vw度/tick",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:aim-status",
+              "value": null,
+              "expression": "1=player/2=enemy/0=なし",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:pending-points",
+              "value": null,
+              "expression": "playerを追う毎tick+1（上限256）",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "対象は毎tick選び直す。playerはG.ig時のみ候補。"
+        },
+        {
+          "id": "missile-kills-enemy",
+          "actor": "entity:missile",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Enemy\")"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "armed",
+              "description": "armed"
+            },
+            {
+              "refs": [],
+              "expression": "加点はG.ig&&pending-points>0",
+              "description": "加点はG.ig&&pending-points>0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "pending-points",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "missile-hits-player",
+          "actor": "entity:missile",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Player\")"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "armed",
+              "description": "armed"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "enemy-spawn",
+          "actor": null,
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "120 tickごと、enemy数<=sqrt(G.t*.0001)*5"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": "上方から30 tickで降下し揺れる",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "enemyが0なら待ちを0へ。"
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "missile-targets",
+          "subject": "entity:missile",
+          "relation": "targets",
+          "object": "entity:player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "armedかつ視野/射程内",
+              "description": "armedかつ視野/射程内"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "対象はplayerまたはenemyで、毎tick最も近いものを選び直す。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "pending-points",
+        "original_name": "Missile.scr",
+        "category": "score",
+        "scope": "session",
+        "owner": "entity:missile",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "playerを追った累積tick。enemy命中時に加点。"
+      },
+      {
+        "id": "aim-status",
+        "original_name": "aimStat",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:missile",
+        "value_type": "enum",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "id": "arming-distance",
+        "original_name": "dsRg",
+        "category": "distance",
+        "scope": "session",
+        "owner": "entity:missile",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0.2,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012",
+          "c-20261105"
+        ],
+        "notes": "毎tick速度分減り<=0でarmed。"
+      },
+      {
+        "id": "missile-way",
+        "original_name": "missile-way",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:missile",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "missile-spec",
+        "original_name": "MissileSpec",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "enemyごとに固定。",
+        "domain": {
+          "components": [
+            {
+              "name": "fire-interval",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "speed",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "view-half-angle",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "range",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "turn-rate",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "spec-serial",
+        "original_name": "MissileSpec.count",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "spec生成ごと++。dcのstage。"
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "初期(.5,.8)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012",
+      "c-20261105"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "tracking-to-score",
+        "inputs": [
+          {
+            "ref": "state:pending-points",
+            "quantity": null,
+            "expression": "全量",
+            "consumed": true
+          },
+          {
+            "ref": "entity:missile",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "同量",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "missile-kills-enemy"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "describes": [
+          "interaction:missile-kills-enemy"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "wrap",
+        "bounded"
+      ],
+      "boundary_scope": "正規化画面。x方向は-.05〜1.05でloopし、playerが中央から.1以上離れると世界全体をscrollして追う。yはplayerを0..1へclamp、missileは上下外で除去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:pending-points"
+          ],
+          "window": {
+            "value": 256,
+            "unit": "tick",
+            "expression": "playerを追う1 tickごと+1、上限256"
+          },
+          "description": "長く追わせるほどそのmissileの価値が上がる。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "enemy-cap",
+          "target": "state:spec-serial",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "G.t"
+          },
+          "expression": "enemy上限sqrt(G.t*.0001)*5、spec通番でdcが上がり発射間隔/速度/旋回が強まる",
+          "description": "時間でenemy数とmissile性能が増す。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "missile-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "armed missileがplayerに接触",
+              "description": "armed missileがplayerに接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "G.eg：save→Main.end→beginTitle（actorは残り背景動作を続ける）。click/touch/key押下後の解放でbeginGame（Actor/Fiber clear、ticks0）。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "enemy-points",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "missile-kills-enemy"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "pending-points",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:missile-kills-enemy"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "tracking-time",
+          "category": "timing",
+          "refs": [
+            "state:pending-points"
+          ],
+          "conditions": [],
+          "expression": "missileがplayerを追った累積tick数（上限256）がそのまま撃破点",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "MISSILE COMES BACK TO ME主要型接続。方向移動のみの操作、enemy別specのmissile発射、.2飛行後の誘導/接触有効化、視野内最近対象への旋回、player追尾tickの累積点、enemy命中での加点、player命中終了、x方向loopと追従scrollを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d3fbad5639c3fb811509",
+            "location": "Main.hx:Main.begin/update、Player.update、Enemy.begin/update、MissileSpec.new、Missile.set/update/checkInRange、Range.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "MISSILE COMES BACK TO ME主要15slot原資料第二読。dsRg>0のreturnが誘導/接触判定より前にあること、checkInRangeの角度/距離条件と候補（G.ig時player＋全Enemy）、aimStat==1でscr++(<256)、Enemy命中の加点条件、Player命中、MissileSpecの各式、発射時の距離<.2抑止、aeFの条件と即時化、Playerのscx式とloopを照合。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d3fbad5639c3fb811509",
+            "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/update、Player.update、Enemy.begin/update、MissileSpec.new、Missile.set/update/checkInRange、Range.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再照合（語彙0.5）：arming-distance（position→distance）は、原資料でスクロール量・移動量によって減り、0を下回ると出現などが起きて値が戻る残り距離だった。著者判断（2026-11-05）で、stateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d3fbad5639c3fb811509",
+            "location": "Main.hx:182（dsRg）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d3fbad5639c3fb811509",
+            "location": "Main.hx:Main.begin/update、Player.update、Enemy.begin/update、MissileSpec.new、Missile.set/update/checkInRange、Range.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグobstacle:chaseに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d3fbad5639c3fb811509",
+            "location": "Main.hx:Main.begin/update、Player.update、Enemy.begin/update、MissileSpec.new、Missile.set/update/checkInRange、Range.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "敵のミサイルが自機を追う（missile targets player）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-2",
+        "claim": "この作品は著者のタグrule:friendly fireに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d3fbad5639c3fb811509",
+            "location": "Main.hx:Main.begin/update、Player.update、Enemy.begin/update、MissileSpec.new、Missile.set/update/checkInRange、Range.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "自機を追うミサイルを敵に当てて倒す（missile destroy enemy）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1145 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "p3j2",
+  "variant_id": "flash-09f02b33-standard",
+  "catalog_work_ids": [
+    "17a78f8c353e8dbb"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=yzl9に埋め込まれたAS3 listing（page sha256 09f02b33…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:09f02b331d0be1de4a7238d4e0a0fe7e5fde3d33f62ca75a0047f346bbda20f6"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-d3c3657aaee86938c40c",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key"
+      },
+      {
+        "source_id": "s-d3c3657aaee86938c40c",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-d3c3657aaee86938c40c",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=yzl9",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:09f02b331d0be1de4a7238d4e0a0fe7e5fde3d33f62ca75a0047f346bbda20f6"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "p3j2",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-09f02b33-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "17a78f8c353e8dbb"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:3D",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:floors",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-2"
+          ]
+        },
+        {
+          "tag": "field:bottomless",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-3"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "左右（矢印/A/D）、button（Z/./Space、X//）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "lr",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "btn",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:lr"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "jump-map",
+          "signal_ids": [
+            "signal:btn"
+          ],
+          "action_ids": [
+            "action:jump"
+          ],
+          "temporal_mode": [
+            "continuous",
+            "duration_sensitive"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "pillar上で押下。空中では保持で落下が遅れる",
+              "description": "pillar上で押下。空中では保持で落下が遅れる"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player.update",
+            "description": "Player.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "空中はx+=stick.x*5（画面内へclamp）、pillar上はpillarに対するoffsetを±5",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "jump",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "pillar上&&button押下",
+            "description": "pillar上&&button押下"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vy",
+            "value": null,
+            "expression": "-20",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:standing",
+            "value": null,
+            "expression": "false",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "空中の重力はbutton保持で+1、離すと+2。pillar上で画面端に達しても同じjumpが出る。",
+        "purpose": [
+          "jump"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "pillar",
+        "original_name": "Pillar",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "奥(z=3)から手前へ近づく柱。画面上の位置と大きさは1/zで拡大し、z<.1で消える。横方向へも全体が流れる。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "land",
+          "actor": "entity:player",
+          "target": "entity:pillar",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "落下中に画面上の柱矩形へ重なる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:standing",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "柱の参照と横offsetを保持し、以後は柱の上面に固定。"
+        },
+        {
+          "id": "ride-score",
+          "actor": "entity:pillar",
+          "target": "entity:player",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "pillar上の毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "int累積：10/(1+pillar.z)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012",
+            "c-periodic-20261105"
+          ]
+        },
+        {
+          "id": "step-off",
+          "actor": "entity:player",
+          "target": "entity:pillar",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "横offsetの絶対値が柱幅/2+10を超える（柱がz<.1で消えた時を含む）"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:standing",
+              "value": null,
+              "expression": "false",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "pillar-flow",
+          "actor": null,
+          "target": "entity:pillar",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:pillar",
+              "value": null,
+              "expression": "z-=scroll-speed、x+=横流れ（60〜120 frameごとに目標値が変わり5%ずつ追従）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012",
+            "c-20261105"
+          ],
+          "notes": "scroll距離.1〜.2ごとに新しい柱を奥へ追加。"
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "player-on-pillar",
+          "subject": "entity:player",
+          "relation": "attached_to",
+          "object": "entity:pillar",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "standing中",
+              "description": "standing中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "Player.pillar参照。位置を柱の画面座標+offsetへ毎frame合わせる。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012",
+      "c-periodic-20261105",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "開始(中央,0)から落下。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "player-vy",
+        "original_name": "player-vy",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "standing",
+        "original_name": "Player.pillar != null",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "pillar-offset",
+        "original_name": "ox",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "pillar-position",
+        "original_name": "pillar-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:pillar",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "z",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scrollSpeed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0.01,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": ".01*(1+sqrt(ticks*.01))。"
+      },
+      {
+        "id": "side-drift",
+        "original_name": "scrollX",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "横流れ。目標は±rand(sqrt(ticks*.01))。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "pseudo3d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465画面上の2D判定。柱は奥行きzを持ち1/zで投影される。playerのxは画面内、画面下端より下で終了。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "forced_scroll",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:pillar-position"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "柱がz<.1で消えるまで"
+          },
+          "description": "近い柱ほど高得点だが早く消える。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "approach-speed",
+          "target": "state:scroll-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": ".01*(1+sqrt(ticks*.01))、横流れ幅sqrt(ticks*.01)",
+          "description": "時間で柱が速く近づき、横流れが大きくなる。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "fall-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "player.y>画面下端+10",
+              "description": "player.y>画面下端+10"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "ride-points",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "ride-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10/(1+pillar.z)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012",
+            "c-periodic-20261105"
+          ],
+          "describes": [
+            "interaction:ride-score"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "nearness",
+          "category": "proximity",
+          "refs": [
+            "state:pillar-position"
+          ],
+          "conditions": [],
+          "expression": "乗っている柱が手前（zが小さい）ほど毎frameの点が大きい（最大約9）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012",
+      "c-periodic-20261105"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "p3j2主要型接続。左右移動とbutton jump（保持で滞空）、奥から近づく柱への着地と柱参照、乗車中の毎frame加点（手前ほど大）、柱の消滅/踏み外し、落下終了、接近速度と横流れの難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "p3j2主要15slot原資料第二読。Player.updateの空中処理（重力1/2、stick*5、vel.y>0時のみ着地判定）と柱上処理（score+=10/(1+z)、offset更新、踏み外し条件、button/画面端でvel.y=-20）、Pillarの投影とz<.1除去、scrollSpeed式と横流れ、落下終了条件を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-periodic-20261105",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`ride-points`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（page.html:埋め込みAS3 `score += 10 / (1 + pillar.pos.z)`（pre要素のAS3を連結した第503行））。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。参照する相互作用`ride-score`も同じ現象なので揃えた。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events",
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:埋め込みAS3 `score += 10 / (1 + pillar.pos.z)`（pre要素のAS3を連結した第503行）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：pillar-flow（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作jumpの目的はjump。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：player-vy、standing）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:3Dに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "柱は奥行きzを持ち1/zで投影される、奥行きのある視界。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-2",
+        "claim": "この作品は著者のタグfield:floorsに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "奥から来る柱（pillar）を足場にして跳び移る。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-3",
+        "claim": "この作品は著者のタグfield:bottomlessに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/2"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d3c3657aaee86938c40c",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Pillar/scroll/checkHitPillars/Player.update/beginGame/endGame/updateGame/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "自機が画面下端より下へ落ちると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

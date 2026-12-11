@@ -1,0 +1,1596 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "plasma-splitter",
+  "variant_id": "web-f88db2d7-standard",
+  "catalog_work_ids": [
+    "9ce8c4f81e8ec2c8"
+  ],
+  "surveyed_at": "2026-10-10",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:f88db2d7199723bb064ce6e94fa43e8bc5459b1bf5010a9a242763851bccfa13",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:f88db2d7199723bb064ce6e94fa43e8bc5459b1bf5010a9a242763851bccfa13"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-18e0a6c3fa46b0fe6ef7",
+        "location": "docs/plasmasplitter/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-18e0a6c3fa46b0fe6ef7",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "version": "sha256:f88db2d7199723bb064ce6e94fa43e8bc5459b1bf5010a9a242763851bccfa13",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:f88db2d7199723bb064ce6e94fa43e8bc5459b1bf5010a9a242763851bccfa13"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PLASMA SPLITTER",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:f88db2d7199723bb064ce6e94fa43e8bc5459b1bf5010a9a242763851bccfa13",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-f88db2d7-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "9ce8c4f81e8ec2c8"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c25"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Hold Stop",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        {
+          "id": "release",
+          "device_id": "device:button",
+          "category": "release",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-stop-map",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:hold-stop"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        {
+          "id": "release-anchor-map",
+          "signal_ids": [
+            "signal:release"
+          ],
+          "action_ids": [
+            "action:release-anchor"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c16",
+      "c28"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "hold-stop",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:scroll-speed",
+            "value": null,
+            "expression": "+=sqrt difficulty*.01",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c13",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "stop"
+        ]
+      },
+      {
+        "id": "release-anchor",
+        "category": "place",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:saved-x",
+            "value": null,
+            "expression": "current moving endpoint x",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "locate"
+        ]
+      },
+      {
+        "id": "travel",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "not held",
+            "description": "nonhold"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "x += vx*sqrt difficulty",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:vx",
+            "value": null,
+            "expression": "reverse outside size/2..100-size/2",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:scroll-speed",
+            "value": null,
+            "expression": "approach .2 sqrt difficulty",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c13",
+      "c14",
+      "c15",
+      "c28"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "bridge",
+        "original_name": "bridge",
+        "roles": [
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "wall",
+        "original_name": "wall",
+        "roles": [
+          "obstacle",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c28"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c28"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "wall-destroy",
+          "actor": "entity:bridge",
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "gap前segment query light_blue and no cyan"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor((scrollingY/.2)*segmentWidth)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:wall",
+              "value": null,
+              "expression": "after all segments if any qualifying segment",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "各gap前segment独立加点、末尾segmentはlightbluequeryなし。破壊予定でも後段segment失敗判定続く。",
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "body-hit",
+          "actor": "entity:wall",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "any segment query cyan"
+          },
+          "conditions": [],
+          "effects": [],
+          "notes": "gap前segmentはcyan優先で同segment得点なし。末尾もcyanqueryのみ。",
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "wall-flow",
+          "actor": null,
+          "target": "entity:wall",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:wall-position",
+              "value": null,
+              "expression": "y += scrollingY",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:wall",
+              "value": null,
+              "expression": "distance clock random gaps, new moves/draws same frame",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:wall",
+              "value": null,
+              "expression": "conditional y>103 after queries",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18",
+            "c30"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "bridge-endpoints",
+          "subject": "entity:bridge",
+          "relation": "attached_to",
+          "object": "entity:player",
+          "conditions": [],
+          "binding": {
+            "subject_selection": "all_instances",
+            "object_selection": "controlled_instance",
+            "cardinality": "one_to_one",
+            "description": "毎frameplayer.pos.xと同player.saved splitPosから接続rectを再計算"
+          },
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c28",
+      "c30"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "saved-x",
+        "original_name": "saved-x",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "vx",
+        "original_name": "vx",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "wall-position",
+        "original_name": "wall-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:wall",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "wall-distance",
+        "original_name": "wall-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9",
+          "c29"
+        ]
+      },
+      {
+        "id": "size",
+        "original_name": "size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "gap-start",
+        "original_name": "gap-start",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:wall",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "gap-end",
+        "original_name": "gap-end",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:wall",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c28",
+      "c29"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "segment-reward",
+        "inputs": [
+          {
+            "ref": "entity:wall",
+            "quantity": 1,
+            "expression": "whole wall consumed if any segment qualifies",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "sum qualifying gap前segments width-speed reward",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "wall-destroy"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c19"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c28"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "moving endpoint x反射/位置clampなし、saved endpoint初期0/以後release指定固定、wall下退出。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c28"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "hold加速又はrelease copy/nonhold移動→lightblue線/yellow演出/二cyan box→壁生成/移動→gap前segmentquery/末尾query→全wall消費/退出",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c28"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "sqrt difficultyでnonhold端点移動/scroll速度目標/hold累積加速増分が増加。scroll速度がwall移動/生成時計と報酬速度倍率へ作用。",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c28"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "cyan-wall-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:body-hit"
+              ],
+              "expression": "segment query cyan",
+              "description": "両端点"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c28"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "segment-score",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "wall-destroy"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor((scrollingY/.2)*segmentWidth)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "scroll-speed-reward",
+          "category": "speed",
+          "refs": [
+            "state:scroll-speed"
+          ],
+          "conditions": [],
+          "expression": "scrollingY/.2",
+          "notes": "segmentWidth基礎量に共有scroll速度倍率、hold世界加速で増。",
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略後段",
+        "evidence_ids": [
+          "c24"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c28"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "同player内の移動端点と保存splitPos端点、両cyan box。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "二端点を結ぶlightblue rect、yellow lightningは装飾。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "複数gap前segmentと末尾segment、破壊時全wall消費。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 saved-x",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 vx",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 scroll-speed",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 wall-position",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 wall-distance",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 size",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "hold移動端点停止/下scroll累積加速、線機能維持。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "release保存端点を現在位置に置換、その後同frame移動。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "nonhold自動移動/反射。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "press音のみ。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "hold/releaseでもplayer/線役維持、wall破壊は全instance消費で役変化なし。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "線は現端点の機能武器、移動軌跡残留でない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "部分segment線接触で全wall消費、player/bridge非消費。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "保存端点は同player状態、線毎frame再計算。機能trace/置き物残留なし。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "hold停止はplayer局所移動だけ、世界scrollは継続加速。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "有限stage/clearなし。engine照合未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "線破壊で後段失敗取消なし、端点上下退出判定なし。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "gap前segments幅基礎量と速度修飾、末尾無得点。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "固定main/helpers全体の必要15項目をtyped Pointerと第二読。hold移動端点停止/scroll累積加速、release保存端点copy後nonhold移動/反射/scroll目標補間。同player二cyan端点とlightblue接続rect、yellow lightningは壁機能queryなし。gap前各壁segmentはcyan失敗優先、else lightblue接触で幅基礎量×scroll速度倍率得点/全壁除去予定。後続segmentsと末尾cyanqueryは継続し破壊で失敗取消なし、末尾lightblueは無得点。新wall同frame移動描画、全wall消費で部分残留なし。線player attachmentあり、同役変化/機能残留物/有限stageなし。root entry1.4.0とengine rect負幅正規化/色query/remove/入力/difficulty/endを照合。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "2026-11-05再照合（語彙0.5）：wall-distance（configuration→distance）は、原資料でスクロール量・移動量によって減り、0を下回ると出現などが起きて値が戻る残り距離だった。著者判断（2026-11-05）で、stateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:73（nextWallDist）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "2026-11-05再分類：wall-flow（each frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作hold-stopの目的はstop。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：scroll-speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作release-anchorの目的はlocate。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-18e0a6c3fa46b0fe6ef7",
+            "location": "docs/plasmasplitter/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：release、効果：saved-x）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

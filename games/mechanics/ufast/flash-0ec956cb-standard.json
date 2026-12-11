@@ -1,0 +1,1195 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "ufast",
+  "variant_id": "flash-0ec956cb-standard",
+  "catalog_work_ids": [
+    "fb2b23c59bdc6669"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=8Ylgに埋め込まれたAS3 listing（page sha256 0ec956cb…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:0ec956cb58db560f3e358696efd81dcaa62afe4d8411373c65714cd86ef85cb1"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-4caa7de95dfe992d59f4",
+        "location": "page.html:page.html埋め込みAS3：initialize/startStageSelect/startStage/update/updateStageSelect/updateStage/stageClear/openStage/getState/saveState/Button/StageBox/OnOffButton/Enemy/Turret/Bullet/Player、beginGame/endGame/updateGame"
+      },
+      {
+        "source_id": "s-4caa7de95dfe992d59f4",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/startStageSelect/startStage/update/updateStageSelect/updateStage/stageClear/openStage/getState/saveState/Button/StageBox/OnOffButton/Enemy/Turret/Bullet/Player、beginGame/endGame/updateGame"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-4caa7de95dfe992d59f4",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=8Ylg",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:0ec956cb58db560f3e358696efd81dcaa62afe4d8411373c65714cd86ef85cb1"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "ufast",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3",
+        "SiON"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-0ec956cb-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "fb2b23c59bdc6669"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置とbutton",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "click",
+          "device_id": "device:mouse",
+          "category": "release",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "button上で押して離す。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage中",
+              "description": "stage中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "select-map",
+          "signal_ids": [
+            "signal:click",
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:select-stage"
+          ],
+          "temporal_mode": [
+            "release_triggered"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage選択画面",
+              "description": "stage選択画面"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "indicator-map",
+          "signal_ids": [
+            "signal:click",
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:toggle-indicator"
+          ],
+          "temporal_mode": [
+            "release_triggered"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage選択画面",
+              "description": "stage選択画面"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player.update",
+            "description": "Player.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "mouse位置へ最大2/frame（stage開始60 frameは0から加速）",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "select-stage",
+        "category": "select",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "解放済み/clear済みのstageの枠で離す",
+            "description": "解放済み/clear済みのstageの枠で離す"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:stage",
+            "value": null,
+            "expression": "選んだ番号",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "未解放の枠はLOCKED表示。 語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      },
+      {
+        "id": "toggle-indicator",
+        "category": "select",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "ON/OFF buttonで離す",
+            "description": "ON/OFF buttonで離す"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:indicator-on",
+            "value": null,
+            "expression": "反転",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "Enemy",
+        "roles": [
+          "enemy",
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "黄色。上部を周期的に揺れ動き、付属のturretが弾幕を撃つ。触れると取れる（\"GET YELLOW ENEMY\"）。数と配置はstage番号を種とする固定の乱数。"
+      },
+      {
+        "id": "bullet",
+        "original_name": "Bullet",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "直進弾。表示と当たり判定は、内部で進めた位置の30 frame前の位置で行われる。"
+      },
+      {
+        "id": "warning",
+        "original_name": "Bullet.drawWarn",
+        "roles": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "indicatorがONの時、各bulletの今後30 frameぶんの軌跡が線で表示される。当たり判定はない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "get-enemy",
+          "actor": "entity:player",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "enemyの表示位置との距離<5"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "int((100/sqrt(stageTicks*.1+1)+1)×(stage+1))",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": "そのenemyが撃ったbulletを全て",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "bullet-hit",
+          "actor": "entity:bullet",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "bulletの表示位置（進行方向の後ろへ5点を補間）との距離<2"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "出現後30 frame以降",
+              "description": "出現後30 frame以降"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "turret-fire",
+          "actor": "entity:enemy",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "turretごとの発射期間/休止期間の周期"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": "角度と速度を1発ごとに変えながら連射",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "stage-clear",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "enemyが0体"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:stage",
+              "value": null,
+              "expression": "30 frame後に+1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:stage-states",
+              "value": null,
+              "expression": "そのstageの得点を記録し、次のstageを解放",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "bullet-of-enemy",
+          "subject": "entity:bullet",
+          "relation": "owned_by",
+          "object": "entity:enemy",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "bulletが存在する間",
+              "description": "bulletが存在する間"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "Bullet.parentEnemy参照。enemyを取るとそのbulletが全て消える。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "stage",
+        "original_name": "stage",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0〜24。game開始時に選択画面で選ぶ。"
+      },
+      {
+        "id": "stage-ticks",
+        "original_name": "stageTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "stage-states",
+        "original_name": "stageStates",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "stageごとの解放/clear状態（0未解放、-1解放済み、それ以外はclear時のstage得点）。SharedObjectへ保存され次回起動へ持ち越す。stage*2^20+値の整数集合として表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "indicator-on",
+        "original_name": "isIndicatorOn",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": true,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "開始(中央,画面高95%)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "enemy-position",
+        "original_name": "enemy-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bullet-position",
+        "original_name": "bullet-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:bullet",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "enemy-to-safety",
+        "inputs": [
+          {
+            "ref": "entity:enemy",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "時間とstageに応じた点",
+            "consumed": false
+          },
+          {
+            "ref": "entity:bullet",
+            "quantity": null,
+            "expression": "そのenemyの弾が消える",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [],
+          "description": "get-enemy"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:get-enemy"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "低解像度のdot画面（固定）。bulletは画面外で消える。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "entity:bullet",
+            "entity:enemy"
+          ],
+          "window": {
+            "value": 30,
+            "unit": "frame",
+            "expression": "表示と判定は内部位置の30 frame遅れ"
+          },
+          "description": "stage開始時に30 frameぶん先に進めてあり、indicatorはその差の30 frameぶんの弾道を先に見せる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "all-enemies-got",
+          "category": "collection",
+          "refs": [
+            "entity:enemy"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "enemyが0体",
+              "description": "enemyが0体"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "全25 stage。開始stageは解放済みの中から選べる。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "stage-rank",
+          "target": "state:stage",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "stage clear"
+          },
+          "expression": "rank=stage+1：enemy数rnd.i(sqrt(rank), 1)、turret数と弾速がrankから決まる",
+          "description": "stageが進むほどenemy/turret/弾速が増す。stage内では変わらない。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "bullet-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "bulletがplayerに当たる",
+              "description": "bulletがplayerに当たる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。解放状態は保存される。"
+        },
+        {
+          "id": "all-stages-clear",
+          "scope": "run",
+          "outcome": "success",
+          "category": "objective_completion",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage 25をclear",
+              "description": "stage 25をclear"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "enemy-points",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "get-enemy"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "int((100/sqrt(stageTicks*.1+1)+1)×(stage+1))",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:get-enemy"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "quick-get",
+          "category": "timing",
+          "refs": [
+            "state:stage-ticks"
+          ],
+          "conditions": [],
+          "expression": "100/sqrt(stageTicks*.1+1)+1：stage開始から早く取るほど高い",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "stage-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:stage"
+          ],
+          "conditions": [],
+          "expression": "×(stage+1)",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "ufast主要型接続。mouse追従の自機、enemyへの接触取得と早取り×stage倍の加点、取ったenemyの弾が消える所有関係、30 frame遅れの表示/判定とその差を見せるindicator、全enemy取得でのstage進行、stage選択と解放状態の保存、被弾終了/全25 stage clearを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4caa7de95dfe992d59f4",
+            "location": "page.html:page.html埋め込みAS3：initialize/startStageSelect/startStage/update/updateStageSelect/updateStage/stageClear/openStage/getState/saveState/Button/StageBox/OnOffButton/Enemy/Turret/Bullet/Player、beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "ufast主要15slot原資料第二読。startStageの種/enemy数/30 frame先行更新、updateStageの順序とclear判定/30 frame後のstage++、Enemy.updateのposHist遅延位置での距離5判定/弾の除去/加点式、Bullet.updateの30 frame未満無判定と5点補間の距離2判定、drawWarnの履歴描画、Player.updateの速度、StageBoxのstate条件とLOCKED、stageStates/openStage/SharedObject保存、stage>=25でendGameを照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4caa7de95dfe992d59f4",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/startStageSelect/startStage/update/updateStageSelect/updateStage/stageClear/openStage/getState/saveState/Button/StageBox/OnOffButton/Enemy/Turret/Bullet/Player、beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-4caa7de95dfe992d59f4",
+            "location": "page.html:page.html埋め込みAS3：initialize/startStageSelect/startStage/update/updateStageSelect/updateStage/stageClear/openStage/getState/saveState/Button/StageBox/OnOffButton/Enemy/Turret/Bullet/Player、beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

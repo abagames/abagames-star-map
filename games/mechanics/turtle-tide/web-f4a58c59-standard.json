@@ -1,0 +1,1796 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "turtle-tide",
+  "variant_id": "web-f4a58c59-standard",
+  "catalog_work_ids": [
+    "8fe5dcb0a828a1e7"
+  ],
+  "surveyed_at": "2026-10-10",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:f4a58c59d31151ade978c9842351e1fb500dc8f45fa29f9afbfa7ded4ae21fa8",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:f4a58c59d31151ade978c9842351e1fb500dc8f45fa29f9afbfa7ded4ae21fa8"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-594a4e4bdf1bcbcaaaf9",
+        "location": "docs/turtletide/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-594a4e4bdf1bcbcaaaf9",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "version": "sha256:f4a58c59d31151ade978c9842351e1fb500dc8f45fa29f9afbfa7ded4ae21fa8",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:f4a58c59d31151ade978c9842351e1fb500dc8f45fa29f9afbfa7ded4ae21fa8"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "TURTLE TIDE",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:f4a58c59d31151ade978c9842351e1fb500dc8f45fa29f9afbfa7ded4ae21fa8",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-f4a58c59-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "8fe5dcb0a828a1e7"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c29"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Hold Dive & Speed up",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-dive",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:dive-speed"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c32"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "dive-speed",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:underwater",
+            "value": null,
+            "expression": "true",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:speed",
+            "value": null,
+            "expression": "increment .01 clamp1..9",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "surface-slow",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!input.isPressed",
+            "description": "非hold"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:underwater",
+            "value": null,
+            "expression": "false",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:speed",
+            "value": null,
+            "expression": "approach1",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "water-follow",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "y approaches waterLevel+15 underwater else waterLevel-5, difficulty factor",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:body-width",
+            "value": null,
+            "expression": "2*speed",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c19",
+      "c32"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "obstacle",
+        "original_name": "obstacle",
+        "roles": [
+          "obstacle",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "water",
+        "original_name": "water",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c32"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c32"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "water-update",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:wave-amplitude",
+              "value": null,
+              "expression": "bounded random walk with difficulty limits",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:wave-frequency",
+              "value": null,
+              "expression": "bounded random walk with difficulty limits",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:water-level",
+              "value": null,
+              "expression": "approach sinusoidal target",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22",
+            "c37"
+          ]
+        },
+        {
+          "id": "surface-correction",
+          "actor": "entity:player",
+          "target": "entity:water",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "turtle drawn box query water && !underwater"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:position",
+              "value": null,
+              "expression": "y=waterLevel-half fixed turtle height",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22",
+            "c33"
+          ]
+        },
+        {
+          "id": "scroll-update",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:scroll-speed",
+              "value": null,
+              "expression": "difficulty*speed",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:obstacle-position",
+              "value": null,
+              "expression": "x subtract scroll speed",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:spawn-distance",
+              "value": null,
+              "expression": "subtract scroll speed",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22",
+            "c37"
+          ]
+        },
+        {
+          "id": "obstacle-exit",
+          "actor": null,
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "x<-10 before draw"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:obstacle",
+              "value": null,
+              "expression": "remove",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22",
+            "c36"
+          ]
+        },
+        {
+          "id": "obstacle-spawn",
+          "actor": null,
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "spawn distance<0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:obstacle",
+              "value": null,
+              "expression": "x110, random size/above or below current water y",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:spawn-distance",
+              "value": null,
+              "expression": "random fixed range",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22",
+            "c36"
+          ]
+        },
+        {
+          "id": "obstacle-hit",
+          "actor": "entity:obstacle",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "obstacle box query prior green turtle"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "c22",
+            "c33"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c32",
+      "c33",
+      "c36",
+      "c37"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "speed",
+        "original_name": "speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "body-width",
+        "original_name": "body-width",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "water-level",
+        "original_name": "water-level",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:water",
+        "value_type": "number",
+        "unit": null,
+        "initial": 50,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "wave-amplitude",
+        "original_name": "wave-amplitude",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:water",
+        "value_type": "number",
+        "unit": null,
+        "initial": 10,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "wave-frequency",
+        "original_name": "wave-frequency",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:water",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0.05,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "obstacle-position",
+        "original_name": "obstacle-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "obstacle-size",
+        "original_name": "obstacle-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "spawn-distance",
+        "original_name": "spawn-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 60,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12",
+          "c35"
+        ]
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "underwater",
+        "original_name": "underwater",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c32",
+      "c35"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c32"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "固定100x100、turtle x20/y水位追従、world強制左scroll/左退出。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c32"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "water更新/描画→turtle mode速度/y/横幅/描画→水面補正→得点/obstacle移動退出/生成/描画接触",
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c32"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "sqrt difficultyでwater振幅/周波数の乱数歩行幅と上限、difficultyでturtle y追従とscroll移動。hold速度増分/非hold速度補間自体はdifficulty係数なし。",
+          "evidence_ids": [
+            "c32"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c32"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "contact-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:obstacle-hit"
+              ],
+              "expression": "obstacle query green",
+              "description": "mode不問接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c32"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "travel-score",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "each frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": ".1*scrollSpeed",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c28",
+            "c34"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略後段",
+        "evidence_ids": [
+          "c28"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28",
+      "c32",
+      "c34"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "turtle水位追従、hold潜水加速。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "水上/水中生成色にかかわらず接触終了。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "共有water level/揺れ、非潜水水面接触でy補正。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 speed",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 body-width",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 water-level",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 wave-amplitude",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 wave-frequency",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 obstacle-position",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 obstacle-size",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 spawn-distance",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 scroll-speed",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "潜水mode",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "hold潜水/加速。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "非hold浮上/減速。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "潜水mode目標へy追従、x20固定、加速で横幅も増加。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "press/release edgeは音のみ。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "潜水mode/速度/横幅だけ変更、主要役維持。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "水位は共有状態基準、保存個体attachment/owner/targetなし。turtle補正後再描画しない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "移動量毎frame得点、消費を要しない。obstacle退出無報酬。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "機能残留物なし。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "obstacle接触は補正前turtle描画hitbox。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "有限clearなし。依存根拠接続/第二読未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "水接触は補正、obstacleのみ失敗。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "実装は移動量基礎得点。speedは移動量自体を変え、独立得点modifierとして二重計上しない。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "固定main/update/helpers全体の共通15項目をtyped Pointerへ第二読。hold潜水mode/速度蓄積、非hold浮上減速、揺れる水位の共有状態へy追従、速度比例横幅、非潜水water接触補正、速度とdifficultyによる世界左scroll/毎frame移動量得点、障害物生成と左退出、色/mode不問green接触終了を確認。水位変更に既存障害物yは追従しない。turtle描画後位置補正は保存hitboxを変えず、後続obstacle判定は補正前描画を使う。主要役変化/保存個体関係/変換/機能残留物/独立得点modifier/有限clearなし。entry固定1.4.0のinput/frame clear/rect描画hitbox/remove/difficulty/endを照合。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "2026-11-05再照合：水面補正は亀（player）のbox判定が水のrectに触れ、潜っていないとき亀のyを水面へ合わせる（104-113行）。障害物接触は障害物のbox判定が亀の色に触れるとend()（146-151行）。前例（着地・支えはactor=player/target=terrain、hazard被弾はactor=hazard/target=player）に合わせ、水面補正をactor=player/target=water、障害物接触をactor=obstacle/target=playerとした。障害物接触のeffectsは空のまま（終了はterminationに記録）。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:103-113,146-151",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`travel-score`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（docs/turtletide/main.js:119）。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:119",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "2026-11-05再照合（語彙0.5）：spawn-distance（configuration→distance）は、原資料でスクロール量・移動量によって減り、0を下回ると出現などが起きて値が戻る残り距離だった。著者判断（2026-11-05）で、stateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:128（nextObstacleDist）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "2026-11-05：actor・targetがともにnullだった相互作用を見直した。obstacle-exitのtargetを効果の唯一の対象entity:obstacleに、obstacle-spawnのtargetを効果の唯一の対象entity:obstacleに。著者判断（2026-11-05）：時計・進行で起きる世界側の処理（timeout・periodic・state_threshold）はactorがnullでよく、効果がentity 1つだけに作用するならtargetをそのentityにする。対象は記録済みの効果から読み、入力の行は原資料で確かめた。ルールの読みは変えていない。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "2026-11-05再分類：water-update（each frame）、scroll-update（each frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作dive-speedの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：speed、underwater）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作surface-slowの目的はmove。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-594a4e4bdf1bcbcaaaf9",
+            "location": "docs/turtletide/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：自動、効果：speed、underwater）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

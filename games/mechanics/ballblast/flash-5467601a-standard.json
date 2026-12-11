@@ -1,0 +1,1111 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "ballblast",
+  "variant_id": "flash-5467601a-standard",
+  "catalog_work_ids": [
+    "5b03ca8ef1ab8d39"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=euqwに埋め込まれたAS3 listing（page sha256 5467601a…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:5467601a9e097336c688b2198e2db958ba48a89e637c15fda6f751445dd6fe0a"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-f3a291fb558b02e4010f",
+        "location": "page.html:page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field"
+      },
+      {
+        "source_id": "s-f3a291fb558b02e4010f",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-f3a291fb558b02e4010f",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=euqw",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:5467601a9e097336c688b2198e2db958ba48a89e637c15fda6f751445dd6fe0a"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "BallBlast",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-5467601a-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "5b03ca8ef1ab8d39"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:blast-ring"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        },
+        {
+          "tag": "obstacle:well up",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "rule:physics",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-2"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置とclick",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "click",
+          "device_id": "device:mouse",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "ring-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:move-ring"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "game中",
+              "description": "game中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "blast-map",
+          "signal_ids": [
+            "signal:click"
+          ],
+          "action_ids": [
+            "action:blast"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "game中（gameOverTicks<0）",
+              "description": "game中（gameOverTicks<0）"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-ring",
+        "category": "aim",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "毎frame",
+            "description": "毎frame"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:blast-ring",
+            "value": null,
+            "expression": "mouse位置（画面中心原点）",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "blast",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "click",
+            "description": "click"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "destroy",
+            "target": "entity:white-ball",
+            "value": null,
+            "expression": "ring中心から64+半径以内の全ball",
+            "value_mode": "set"
+          },
+          {
+            "operation": "score",
+            "target": "state:score",
+            "value": null,
+            "expression": "消したball数",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "範囲に赤ballが1つでもあると何も消さずgame over。回数/間隔の制限なし。",
+        "purpose": [
+          "erase"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "blast-ring",
+        "original_name": "赤い輪 (半径64)",
+        "roles": [
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-entity-role-20261106"
+        ],
+        "notes": "消す範囲を示す輪。球に触れても何も起きず、click時に範囲内の球を消すだけなので、自機（player）ではない（著者判断、2026-11-06）。"
+      },
+      {
+        "id": "white-ball",
+        "original_name": "Ball (isRed=false)",
+        "roles": [
+          "target",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "5 frameごとに下から現れて積み上がる（半径20〜40）。天井へ届くと終了。"
+      },
+      {
+        "id": "red-ball",
+        "original_name": "Ball (isRed=true)",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "256 frameごとに上部中央へ現れ、山に混ざる（半径20）。blastに巻き込むと終了。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "ball-spawn",
+          "actor": null,
+          "target": "entity:white-ball",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks%5==0、赤はticks%256==50"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:white-ball",
+              "value": null,
+              "expression": "下端外の乱数xから上昇して場へ入る",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:red-ball",
+              "value": null,
+              "expression": "上部中央",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "ball-physics",
+          "actor": "entity:white-ball",
+          "target": "entity:white-ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "重なり（ball同士/壁/床）"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:white-ball",
+              "value": null,
+              "expression": "重なりの半分だけ押し戻し、速度をその軸で減らす",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "場内は毎frame重力+.5、速度*.95。出現中のballは衝突処理を受けない。"
+        },
+        {
+          "id": "ceiling-reach",
+          "actor": "entity:white-ball",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "ballのyが天井-半径を越える"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:white-ball",
+              "value": null,
+              "expression": "全ballを消す",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "赤/白を問わない。startGameOver。"
+        },
+        {
+          "id": "blast-red",
+          "actor": "entity:blast-ring",
+          "target": "entity:red-ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "click時に赤ballが範囲内"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:red-ball",
+              "value": null,
+              "expression": "全ballを消す",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "startGameOver。加点なし。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "ball-position",
+        "original_name": "ball-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "ball-velocity",
+        "original_name": "ball-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "ball-radius",
+        "original_name": "ball-radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "白20〜40、赤20。"
+      },
+      {
+        "id": "red-ball-count",
+        "original_name": "red-ball-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "保存変数ではなく場にある赤ballの数。赤は消せないため増える一方。"
+      },
+      {
+        "id": "gameover-clock",
+        "original_name": "gameOverTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 150,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "balls-to-score",
+        "inputs": [
+          {
+            "ref": "entity:white-ball",
+            "quantity": null,
+            "expression": "範囲内の全て",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "消した数",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "blast"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "画面中心原点、半幅209の正方形の場。ballは左右の壁と床で押し戻され、上端（天井）へ届くと終了。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "red-accumulation",
+          "target": "state:red-ball-count",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "256 frameごと"
+          },
+          "expression": "赤ball+1",
+          "description": "消せない赤ballが山に増え、安全にblastできる場所が減る。生成間隔自体は一定。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "red-blasted",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "blast範囲に赤ball",
+              "description": "blast範囲に赤ball"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "150 frameのGAME OVER表示（30 frame以降のclickで再開）の後title。"
+        },
+        {
+          "id": "ceiling-overflow",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "いずれかのballが天井へ届く",
+              "description": "いずれかのballが天井へ届く"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "同上。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "blast-points",
+          "trigger": {
+            "category": "input",
+            "refs": [],
+            "description": "blast"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1回のblastで消したball数",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "BallBlast主要型接続。mouse位置の輪とclickのblast、範囲内の白ball消去と個数加点、赤ballを巻き込む終了、下から積み上がるballの物理と天井到達の終了、赤ballの蓄積を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "BallBlast主要15slot原資料第二読。blastBallsの赤判定が先でreturnすること、bc加点と除去、Ball.updateの出現/重力/減衰/天井判定とlastBall、hitの押し戻し、生成周期（5 frame/256 frameの50）とtitle中も生成する条件、startGameOverのblastAllBallsを照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作move-ringの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：blast-ring）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作blastの目的はerase。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：score、white-ball）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "いずれかの球が天井へ届くと失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグobstacle:well upに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "白い球が5 frameごとに下端の外から上昇して場へ入り、積み上がる。その球を輪に入れて消す。著者の説明「下方向から上方向へ湧き出すキャラクタを避けたり消したりする」に当たり、代表作B BLASTと同じ形。著者のタグはなく、調査者が記録から判断した。著者判断（2026-11-06）で付けた。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-2",
+        "claim": "この作品は著者のタグrule:physicsに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/2"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "球は重力を受け、球同士・壁・床との重なりを押し戻して積み上がる（ball-physics）。どこを消すかは、崩れた後の山の形を考えて選ぶことになる。著者の説明「物と物の衝突や反発を考えて操作する」に当たる。著者のタグはなく、調査者が記録から判断した。著者判断（2026-11-06）で付けた。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-entity-role-20261106",
+        "claim": "輪blast-ringの役割はweaponだけで、playerではない。",
+        "targets": [
+          "/entities/items/0/roles"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f3a291fb558b02e4010f",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/startTitle/startGame/startGameOver/Ball/Ball.update/hit/blastBalls/blastAllBalls/Field",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者の言明（2026-11-06）：「ballblast の輪は接触しても何も起きないので自機ではない」。原資料でも、輪と球の関係はclick時の範囲判定（blastBalls）だけで、輪への接触による処理はない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

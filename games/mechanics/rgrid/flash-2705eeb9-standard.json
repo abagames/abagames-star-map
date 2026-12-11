@@ -1,0 +1,1155 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "rgrid",
+  "variant_id": "flash-2705eeb9-standard",
+  "catalog_work_ids": [
+    "686acced55690d60"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=v0kJに埋め込まれたAS3 listing（page sha256 2705eeb9…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:2705eeb97cc6b4fe636a287337a268dcb9c4423e412c2e5473edd08a14d76391"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-aa54b81f3c52bd5359eb",
+        "location": "page.html:page.html埋め込みAS3：initialize/start/update/Ship.update/getScreenPos/drawGrid/Shot.update/Enemy.update(static)/Enemy.update"
+      },
+      {
+        "source_id": "s-aa54b81f3c52bd5359eb",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/start/update/Ship.update/getScreenPos/drawGrid/Shot.update/Enemy.update(static)/Enemy.update"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-aa54b81f3c52bd5359eb",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=v0kJ",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:2705eeb97cc6b4fe636a287337a268dcb9c4423e412c2e5473edd08a14d76391"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "rgrid",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-2705eeb9-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "686acced55690d60"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:ship"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置とbutton",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "btn",
+          "device_id": "device:mouse",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "pilot-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:pilot"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ship生存",
+              "description": "ship生存"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "fire-map",
+          "signal_ids": [
+            "signal:btn"
+          ],
+          "action_ids": [
+            "action:fire"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "energy>0、5 frame間隔",
+              "description": "energy>0、5 frame間隔"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "pilot",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Ship.update",
+            "description": "Ship.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:ship-velocity",
+            "value": null,
+            "expression": "前後：mouseがshipより上ほど前へ（係数ry*.5、下なら後ろへ）。横：mouseの中央からのずれ*-.002*(1-ry)。毎frame*.98",
+            "value_mode": "add"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:ship-angle",
+            "value": null,
+            "expression": "mouseの中央からのずれ*.0002*max(ry,0)だけ旋回",
+            "value_mode": "subtract"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "ry=(shipの画面y-mouse y)/shipの画面y。前進中ほど旋回が効き、止まっているほど横滑りが効く。",
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "button保持&&energy>0&&cooldown<=0",
+            "description": "button保持&&energy>0&&cooldown<=0"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "shipの向きへ10/frame",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:energy",
+            "value": null,
+            "expression": "5",
+            "value_mode": "subtract"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:fire-cooldown",
+            "value": null,
+            "expression": "5",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship",
+        "original_name": "Ship",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "Enemy",
+        "roles": [
+          "enemy",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "shipの周囲、画面高ぶん離れた所に現れ、加速しながらshipの方へ旋回する。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-enemy",
+          "actor": "entity:shot",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "画面上の距離<25"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10000",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "enemy-ship",
+          "actor": "entity:enemy",
+          "target": "entity:ship",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "画面上の距離<15"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ship",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "isDestroyed→title表示。"
+        },
+        {
+          "id": "speed-score",
+          "actor": null,
+          "target": "entity:ship",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "shipの前方向の速度成分（整数scoreへ加算）",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-periodic-20261105"
+          ]
+        },
+        {
+          "id": "enemy-spawn",
+          "actor": null,
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "間隔20/(sqrt(ticks*.005)+1)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": "加速.05〜.25、減衰.9〜1.0、旋回.01〜.05 rad/frame",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "一度画面内（+20）へ入ってから外へ出ると消える。"
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "enemy-targets-ship",
+          "subject": "entity:enemy",
+          "relation": "targets",
+          "object": "entity:ship",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "毎frame",
+              "description": "毎frame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "ship.gposへの方位へ向きを合わせて加速する。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-periodic-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "energy",
+        "original_name": "Ship.enemy",
+        "category": "energy",
+        "scope": "session",
+        "owner": "entity:ship",
+        "value_type": "number",
+        "unit": null,
+        "initial": 100,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "発射で-5、毎frame+.25、上限100。listing上の変数名はenemy。"
+      },
+      {
+        "id": "fire-cooldown",
+        "original_name": "fireTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:ship",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "ship-world-position",
+        "original_name": "gpos",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:ship",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "ship-velocity",
+        "original_name": "gvel",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:ship",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "ship-angle",
+        "original_name": "Ship.angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:ship",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "enemy-world-position",
+        "original_name": "enemy-world-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "enemy-angle",
+        "original_name": "enemy-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "enemy-wait",
+        "original_name": "Enemy.appTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "energy-to-shot",
+        "inputs": [
+          {
+            "ref": "state:energy",
+            "quantity": null,
+            "expression": "5",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:shot",
+            "quantity": null,
+            "expression": "1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "fire"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "unbounded"
+      ],
+      "boundary_scope": "無限に続くgrid平面。shipは画面下寄りに固定表示され、世界がshipの位置と向きに合わせて回転/移動して描かれる。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "enemy-rate",
+          "target": "state:enemy-wait",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "間隔20/(sqrt(ticks*.005)+1)",
+          "description": "時間でenemyが増える。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "ship-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "enemyと画面上の距離<15",
+              "description": "enemyと画面上の距離<15"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "title表示へ戻り、clickで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "speed-points",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "speed-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "前方向の速度成分",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-periodic-20261105"
+          ],
+          "describes": [
+            "interaction:speed-score"
+          ]
+        },
+        {
+          "id": "kill-points",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "shot-enemy"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10000",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:shot-enemy"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "forward-speed",
+          "category": "speed",
+          "refs": [
+            "state:ship-velocity"
+          ],
+          "conditions": [],
+          "expression": "毎frameの加点が前方向の速度そのもの",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-periodic-20261105"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "rgrid主要型接続。mouse位置による前後加速/旋回/横滑り、button保持の連射とenergy消費/回復、前方向速度の毎frame加点、enemy撃破10000点、shipを追うenemyの接触終了、enemy頻度の難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-aa54b81f3c52bd5359eb",
+            "location": "page.html:page.html埋め込みAS3：initialize/start/update/Ship.update/getScreenPos/drawGrid/Shot.update/Enemy.update(static)/Enemy.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "rgrid主要15slot原資料第二読。Ship.updateのry式と加速/旋回/横加速、発射条件（energy変数名enemy、5 frame、-5/+.25/上限100）、sv=gvelをangle回転しscore+=sv.y、Shotの速度と命中距離25/10000点、Enemyの出現位置と旋回/加速、接触距離15、生成間隔式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-aa54b81f3c52bd5359eb",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/start/update/Ship.update/getScreenPos/drawGrid/Shot.update/Enemy.update(static)/Enemy.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-periodic-20261105",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`speed-points`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（page.html:埋め込みAS3 `score += sv.y;`（pre要素のAS3を連結した第111行））。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。参照する相互作用`speed-score`も同じ現象なので揃えた。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events",
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-aa54b81f3c52bd5359eb",
+            "location": "page.html:埋め込みAS3 `score += sv.y;`（pre要素のAS3を連結した第111行）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作pilotの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-aa54b81f3c52bd5359eb",
+            "location": "page.html:page.html埋め込みAS3：initialize/start/update/Ship.update/getScreenPos/drawGrid/Shot.update/Enemy.update(static)/Enemy.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：ship-angle、ship-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fireの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-aa54b81f3c52bd5359eb",
+            "location": "page.html:page.html埋め込みAS3：initialize/start/update/Ship.update/getScreenPos/drawGrid/Shot.update/Enemy.update(static)/Enemy.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：energy、fire-cooldown、shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

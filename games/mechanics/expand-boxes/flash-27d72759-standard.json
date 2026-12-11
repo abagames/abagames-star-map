@@ -1,0 +1,1034 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "expand-boxes",
+  "variant_id": "flash-27d72759-standard",
+  "catalog_work_ids": [
+    "fb37363a0846ae48"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=cimMに埋め込まれたAS3 listing（page sha256 27d72759…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:27d727591782e6c267f11c260a67a8d81c732d30c23a7fe552da221c13c86332"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-51b7122f58059707cbee",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-51b7122f58059707cbee",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-51b7122f58059707cbee",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=cimM",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:27d727591782e6c267f11c260a67a8d81c732d30c23a7fe552da221c13c86332"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "EXPAND BOXES",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-27d72759-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "fb37363a0846ae48"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:box"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:scaffold",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:bottomless",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "右（または下）と上（または左）：矢印またはD/S、W/A",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "wide",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "右/下。"
+        },
+        {
+          "id": "tall",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "上/左。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "wide-map",
+          "signal_ids": [
+            "signal:wide"
+          ],
+          "action_ids": [
+            "action:expand-horizontally"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "tall-map",
+          "signal_ids": [
+            "signal:tall"
+          ],
+          "action_ids": [
+            "action:expand-vertically"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "expand-horizontally",
+        "category": "transform",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "右/下を保持&&shape-scale<1.8",
+            "description": "右/下を保持&&shape-scale<1.8"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:shape-scale",
+            "value": null,
+            "expression": ".05",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "全てのboxが同時に、幅=元の幅×scale、高さ=元の高さ×(2-scale)になる（横に広く平たく）。",
+        "purpose": [
+          "extend"
+        ]
+      },
+      {
+        "id": "expand-vertically",
+        "category": "transform",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "上/左を保持&&shape-scale>.2",
+            "description": "上/左を保持&&shape-scale>.2"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:shape-scale",
+            "value": null,
+            "expression": "-.05",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "全てのboxが縦に高く細くなる。humanがboxの上にいる時に押していると、humanが上へ跳ね上げられる（vy-=7）。",
+        "purpose": [
+          "extend"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "human",
+        "original_name": "Human",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "直接は操作できない。重力で落ち、xは画面幅1/3へ戻ろうとする（左へ押されると毎frame5戻る）。上端では跳ね返る。"
+      },
+      {
+        "id": "box",
+        "original_name": "Box",
+        "roles": [
+          "player",
+          "terrain",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "右から左へ流れる箱（元の幅/高さは画面の10〜30%）。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "land",
+          "actor": "entity:box",
+          "target": "entity:human",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "humanがboxと重なり、上側から近い"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:human",
+              "value": null,
+              "expression": "boxの上面へ載せる",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:human-vy",
+              "value": null,
+              "expression": "下向きなら-.5倍、上/左を押していればさらに-7",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "head-hit",
+          "actor": "entity:human",
+          "target": "entity:box",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "humanがboxと重なり、下側から近い"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:box",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:human-vy",
+              "value": null,
+              "expression": "上向きなら-.5倍",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "side-push",
+          "actor": "entity:box",
+          "target": "entity:human",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "humanがboxと重なり、横から近い"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:human",
+              "value": null,
+              "expression": "boxの側面の外へ（左側なら左へ押し出される）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "out",
+          "actor": null,
+          "target": "entity:human",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "human.x<-12、またはhuman.y>画面下端+12"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:human",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "scroll",
+          "actor": null,
+          "target": "entity:box",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:box",
+              "value": null,
+              "expression": "左へrank*2",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-periodic-20261105"
+          ],
+          "notes": "画面高10%進むごとに右へ新しいbox。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-periodic-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "rank",
+        "original_name": "rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "1+sawtoothWave(score/1000, .4)*2。scoreで決まる。"
+      },
+      {
+        "id": "shape-scale",
+        "original_name": "wScale",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": ".2〜1.8。全boxの形を同時に決める。"
+      },
+      {
+        "id": "human-position",
+        "original_name": "human-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:human",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "開始(画面幅1/3,上端)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "human-vy",
+        "original_name": "Human.vy",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:human",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "毎frame+.2、*.95。位置へは2倍で加わる。"
+      },
+      {
+        "id": "box-base-size",
+        "original_name": "box-base-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:box",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "base-width",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "base-height",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465画面。boxが右から左へ流れる。humanが左端の外へ押し出されるか、下端より下へ落ちると終了。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "forced_scroll",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "rank-by-score",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "score"
+          },
+          "expression": "rank=1+sawtoothWave(score/1000, .4)*2：scroll rank*2",
+          "description": "scoreに応じて流れが速くなる。1000点ごとに少し戻りながら上がっていく。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "human-lost",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "humanが左端の外へ押し出される、または下端より下へ落ちる",
+              "description": "humanが左端の外へ押し出される、または下端より下へ落ちる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frameの後titleへ。Escでも終了。開始はZ/./Space/X//。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "survive-points",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "scroll"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "毎frame 1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-periodic-20261105"
+          ],
+          "describes": [
+            "interaction:scroll"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-periodic-20261105"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "EXPAND BOXES主要型接続。全boxの形を同時に変える2つの操作（横に広げる/縦に伸ばす）、操作できないhumanの落下とboxへの着地/頭突きでの破壊/横からの押し出し、縦に伸ばす入力中の跳ね上げ、毎frameの加点、左端/下端での終了、score依存のrankを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "EXPAND BOXES主要15slot原資料第二読。updateのwScale増減条件（D/Sで+.05<1.8、W/Aで-.05>.2）とscroll(rank*2)/score++、Human.updateのx復帰/落下式/上端反射/終了条件、Box.updateの幅・高さ式/重なり判定/上下か横かの選択（補正距離の小さい方）/上側（vy反転、W/A押下でvy-=7）/下側（box破壊）/横（押し出し）、scrollの追加間隔、rank式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-periodic-20261105",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`survive-points`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（page.html:埋め込みAS3 `score++;`（pre要素のAS3を連結した第50行））。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。参照する相互作用`scroll`も同じ現象なので揃えた。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events",
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:埋め込みAS3 `score++;`（pre要素のAS3を連結した第50行）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作expand-horizontallyの目的はextend。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：shape-scale）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作expand-verticallyの目的はextend。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：shape-scale）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグplayer:scaffoldに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "箱を伸縮させて、自動で動く人を導く（box move human）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:bottomlessに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51b7122f58059707cbee",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Human/Human.update/Box/Box.update/scroll、isWPressed等/sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "人が下端より下へ落ちると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

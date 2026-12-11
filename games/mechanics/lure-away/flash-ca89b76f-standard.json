@@ -1,0 +1,1604 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "lure-away",
+  "variant_id": "flash-ca89b76f-standard",
+  "catalog_work_ids": [
+    "130ea2b48e2a78e9"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "公式掲載ページhttps://abagames.sakura.ne.jp/flash/la/がlinkするMain.hx（sha256 ca89b76f…）のルールを採用。配信SWF/title画面の背景動作と区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:ca89b76f9821db6c5903cc902a61386ef18c6df8e5defc96672661e18563499f"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-f0efc6ea374a324fd53d",
+        "location": "Main.hx:Main.begin/update/scr、Bug.begin/update、Player.update、Lure.update、Bonus.update"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed"
+      },
+      {
+        "source_id": "s-f0efc6ea374a324fd53d",
+        "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/update/scr、Bug.begin/update、Player.update、Lure.update、Bonus.update"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "MGLのSound/DotPixelArt/Text/Particle内部、乱数分布、稀な同frame多重、配信SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "公式掲載Main.hxとMGL HEAD選択ファイルによる主要15slot原資料第二読済み。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-f0efc6ea374a324fd53d",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/flash/la/Main.hx",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:ca89b76f9821db6c5903cc902a61386ef18c6df8e5defc96672661e18563499f"
+    },
+    {
+      "id": "s-d47ddf406b35804dd1c7",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:027cbcb2fe0aa26c1709dfdfeae224cdbb6e7f0e4e8f5e581709b1f1c33f1fa7"
+    },
+    {
+      "id": "s-fcc8fbb34816c433e388",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:868122fa3e83dccd3972bbbc26775ab08f0fa00e87d2d73086206f7e77b69df8"
+    },
+    {
+      "id": "s-e5fd0d38877c4889716f",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:73c6a77bd381f2037c17423102b478c50050509aeb9fe9a0f57559b95e5a677d"
+    },
+    {
+      "id": "s-670ec011fcefc44879ee",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:6e491ab47a703f7b246d119ebbdb4ea8d2ae2de3f496209e990846ad3316f800"
+    },
+    {
+      "id": "s-26c1d21c4f38bd2c4770",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:77332f460aeb09adfa0ae3a45ae9d6aaa7b2bf768a2aa8b234bce6a59c774516"
+    },
+    {
+      "id": "s-71c665e4d5f1d7c54533",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:cd0bc976376207f5ad61ab9c5f5571bfc4301e098ea9313f5be8e6257ce41c91"
+    },
+    {
+      "id": "s-41b2655cea23dfd59201",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:147c0f3ef6b1acc7b831cac423c87e6b0020b473ddaf87a79d6fc28d6472ae5e"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "LURE AWAY",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "Haxe",
+        "MGL"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-ca89b76f-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "130ea2b48e2a78e9"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD、button（Z/X系、K.ipb）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "btn",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "G.ig"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "lure-map",
+          "signal_ids": [
+            "signal:btn"
+          ],
+          "action_ids": [
+            "action:place-lure"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "押下edge、個数/間隔の制限なし",
+              "description": "押下edge、個数/間隔の制限なし"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player update",
+            "description": "Player update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "p+=正規化stick*.01、0..1へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "x>.6の間は(x-.6)*.05だけ追加scrollする。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "place-lure",
+        "category": "place",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "押下edge",
+            "description": "押下edge"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:lure",
+            "value": null,
+            "expression": "player位置",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "locate"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "bug",
+        "original_name": "Bug",
+        "roles": [
+          "enemy",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "lure",
+        "original_name": "Lure",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "bugを引き寄せる設置物。playerとの接触判定はない。"
+      },
+      {
+        "id": "bonus",
+        "original_name": "Bonus",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "bug-spawn",
+          "actor": null,
+          "target": "entity:bug",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "scroll距離が.1/(1+sqrt(G.t*.001))進むごと"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bug",
+              "value": null,
+              "expression": "x1.1..2.15、y0..1。速度係数sp=1+dc*2（stage=int(sqrt(G.t*.0001)*100)）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "bug-wander",
+          "actor": null,
+          "target": "entity:bug",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎tick"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:bug-velocity",
+              "value": null,
+              "expression": "各軸±rand(.001*sp)を加算、v*=.9、y0/1で反射",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012",
+            "c-20261105-2"
+          ]
+        },
+        {
+          "id": "bug-attracted",
+          "actor": "entity:lure",
+          "target": "entity:bug",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "毎tick 全Lure"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:bug-velocity",
+              "value": null,
+              "expression": "lure方向へ.00005*sp/clamp(距離,.1,1)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "bug-eats",
+          "actor": "entity:bug",
+          "target": "entity:lure",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Lure\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:lure-got",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:lure-points",
+              "value": null,
+              "expression": "接触tickごと+1（bugごと）",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "lure-converts",
+          "actor": null,
+          "target": "entity:lure",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "初接触後60 tick"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:lure",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": "同位置、値=lure-points",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "bonus-get",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "isHit(\"Bonus\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "bonus-value",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "bug-hit",
+          "actor": "entity:bug",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Bug\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "scroll",
+          "actor": null,
+          "target": "entity:bug",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎tick"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:bug",
+              "value": null,
+              "expression": "Bug/Player/Lure/Bonusを.001*(1+sqrt(G.t*.00002))左へ",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012",
+            "c-20261105",
+            "c-20261105-2"
+          ],
+          "notes": "playerも一緒に流される。x<-.05のbug、x<-.1のlure/bonusは除去。"
+        },
+        {
+          "id": "distance-score",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "scroll距離.01ごと"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "G.ig"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "bug-targets-lure",
+          "subject": "entity:bug",
+          "relation": "targets",
+          "object": "entity:lure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "毎tick",
+              "description": "毎tick"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "全Lureを走査してその方向へ加速する。保持参照ではない。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012",
+      "c-20261105",
+      "c-20261105-2"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "lure-points",
+        "original_name": "Lure.scr",
+        "category": "score",
+        "scope": "session",
+        "owner": "entity:lure",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "bug接触tickの累計。bonusへ引き継ぐ。"
+      },
+      {
+        "id": "lure-got",
+        "original_name": "isGot",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:lure",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "lure-clock",
+        "original_name": "hp",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:lure",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 60,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "got後毎tick--、0でbonus化。"
+      },
+      {
+        "id": "bonus-value",
+        "original_name": "Bonus.scr",
+        "category": "score",
+        "scope": "session",
+        "owner": "entity:bonus",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "bug-velocity",
+        "original_name": "bug-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:bug",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bug-speed-factor",
+        "original_name": "Bug.sp",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:bug",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "初期(.2,.5)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "保存変数ではなく毎tickの算出値.001*(1+sqrt(G.t*.00002))。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "lure-to-bonus",
+        "inputs": [
+          {
+            "ref": "entity:lure",
+            "quantity": null,
+            "expression": "bugが触れた1個",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": null,
+            "expression": "値=接触tick累計",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "lure-converts"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "describes": [
+          "interaction:lure-converts"
+        ]
+      },
+      {
+        "id": "bonus-to-score",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "bonus-value",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [],
+          "description": "bonus-get"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "describes": [
+          "interaction:bonus-get"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "正規化画面。playerは0..1へclampされつつ強制scrollで左へ流される。bugは右外から生成、yは0/1で反射。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "mixed",
+      "camera": "mixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:lure"
+          ],
+          "kind": "placed_object",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "bonus化、x<-.1、beginGameで除去",
+              "description": "bonus化、x<-.1、beginGameで除去"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:lure-clock"
+          ],
+          "window": {
+            "value": 60,
+            "unit": "tick",
+            "expression": "初接触から60 tick"
+          },
+          "description": "この間にbugが触れたtick数がbonus値になる。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "scroll-accel",
+          "target": "state:scroll-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "G.t"
+          },
+          "expression": ".001*(1+sqrt(G.t*.00002))",
+          "description": "時間で速くなる。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "bug-growth",
+          "target": "state:bug-speed-factor",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "G.t"
+          },
+          "expression": "sp=1+dc*2、生成距離間隔.1/(1+sqrt(G.t*.001))",
+          "description": "後から生成されるbugほど速く、生成間隔も縮む。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "bug-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isHit(\"Bug\")",
+              "description": "isHit(\"Bug\")"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "G.eg：save→Main.end→beginTitle（actorは残り背景動作を続ける）。click/touch/key押下後の解放でbeginGame（Actor/Fiber clear、ticks0）。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "distance-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "distance-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:distance-score"
+          ]
+        },
+        {
+          "id": "bonus-points",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "bonus-get"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "bonus-value（lureへのbug接触tick累計）",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:bonus-get"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "LURE AWAY主要型接続。方向key移動/button edgeのlure設置、bugの乱歩とlureへの加速、接触tick累計と60tick後の別Bonus生成、bonus取得とscroll距離加点、bug接触終了、強制/追従scrollを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f0efc6ea374a324fd53d",
+            "location": "Main.hx:Main.begin/update/scr、Bug.begin/update、Player.update、Lure.update、Bonus.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "LURE AWAY主要15slot原資料第二読。scrがPlayerも含めて左へ動かすこと、aeF/asFの距離駆動、Bugのsp式とlure引力のclamp、l.scr++がbug接触tickごと、hp60後に別Bonusへ値を渡してlureをremove、x>.6の追加scrollを照合。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f0efc6ea374a324fd53d",
+            "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/update/scr、Bug.begin/update、Player.update、Lure.update、Bonus.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05：actor・targetがともにnullだった相互作用を見直した。scrollのtargetを効果の唯一の対象entity:bugに。著者判断（2026-11-05）：時計・進行で起きる世界側の処理（timeout・periodic・state_threshold）はactorがnullでよく、効果がentity 1つだけに作用するならtargetをそのentityにする。対象は記録済みの効果から読み、入力の行は原資料で確かめた。ルールの読みは変えていない。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f0efc6ea374a324fd53d",
+            "location": "Main.hx:Main.begin/update/scr、Bug.begin/update、Player.update、Lure.update、Bonus.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105-2",
+        "claim": "2026-11-05再分類：bug-wander（毎tick）、scroll（毎tick）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f0efc6ea374a324fd53d",
+            "location": "Main.hx:Main.begin/update/scr、Bug.begin/update、Player.update、Lure.update、Bonus.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f0efc6ea374a324fd53d",
+            "location": "Main.hx:Main.begin/update/scr、Bug.begin/update、Player.update、Lure.update、Bonus.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作place-lureの目的はlocate。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f0efc6ea374a324fd53d",
+            "location": "Main.hx:Main.begin/update/scr、Bug.begin/update、Player.update、Lure.update、Bonus.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：lure）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

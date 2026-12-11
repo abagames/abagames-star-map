@@ -1,0 +1,1779 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "catching-wheel",
+  "variant_id": "web-74e42dd0-standard",
+  "catalog_work_ids": [
+    "ea4819d408b46792"
+  ],
+  "surveyed_at": "2026-10-09",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:74e42dd07461e0c3b154e70116828886c566d3b3877351b962f3c7760a1e7969",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:74e42dd07461e0c3b154e70116828886c566d3b3877351b962f3c7760a1e7969"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-4c2997f3afe671b20042",
+        "location": "docs/catchingwheel/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-4c2997f3afe671b20042",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "version": "sha256:74e42dd07461e0c3b154e70116828886c566d3b3877351b962f3c7760a1e7969",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:74e42dd07461e0c3b154e70116828886c566d3b3877351b962f3c7760a1e7969"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "CATCHING WHEEL",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:74e42dd07461e0c3b154e70116828886c566d3b3877351b962f3c7760a1e7969",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-74e42dd0-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "ea4819d408b46792"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c28"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Hold Rotate wheel",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-rotate",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:rotate-wheel"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c31"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "rotate-wheel",
+        "category": "rotate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:angle",
+            "value": null,
+            "expression": "angle + rotationSpeed*difficulty",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "rotate"
+        ]
+      },
+      {
+        "id": "auto-fall",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:human-velocity",
+            "value": null,
+            "expression": "gravity increment",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:human-position",
+            "value": null,
+            "expression": "add human velocity without direct difficulty factor",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:obstacle-velocity",
+            "value": null,
+            "expression": "gravity increment",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:obstacle-position",
+            "value": null,
+            "expression": "add obstacle velocity.y*difficulty",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c31"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "basket",
+        "original_name": "basket",
+        "roles": [
+          "attachment",
+          "target"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "human",
+        "original_name": "human",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "obstacle",
+        "original_name": "obstacle",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c31"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "basket-disable",
+        "entity": "entity:basket",
+        "remove_roles": [
+          "target"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "basket text.* contact or human miss selects alive basket"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c20"
+        ]
+      },
+      {
+        "id": "basket-revive",
+        "entity": "entity:basket",
+        "remove_roles": [],
+        "add_roles": [
+          "target"
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [],
+          "description": "human collect selects first disabled index from random starting index"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c20"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c31"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "basket-hit",
+          "actor": "entity:obstacle",
+          "target": "entity:basket",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "alive basket char.a query text.*"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:basket-alive",
+              "value": null,
+              "expression": "false for this index",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "obstacle非消費。描画済みbasket hitboxは当frame残る。",
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "human-hazard",
+          "actor": "entity:obstacle",
+          "target": "entity:human",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "human char.b query text.*"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:human",
+              "value": null,
+              "expression": "consume without score or multiplier reset",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "collect-human",
+          "actor": "entity:basket",
+          "target": "entity:human",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "human char.b query any char.a, no text.*"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "old multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "multiplier+1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:basket-alive",
+              "value": null,
+              "expression": "revive first disabled index from random start if any",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:human",
+              "value": null,
+              "expression": "consume",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "char.aは集合query。接触basketを特定するloopではない。",
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "miss-human",
+          "actor": null,
+          "target": "entity:human",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "human.y>100 after no hazard or basket contact"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:basket-alive",
+              "value": null,
+              "expression": "disable first alive index from random start if any",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "reset 1 only if basket disabled",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:human",
+              "value": null,
+              "expression": "consume",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "spawn-falling",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "both clocks decrement difficulty"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:human",
+              "value": null,
+              "expression": "on human clock expiry, reset randomized interval",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:obstacle",
+              "value": null,
+              "expression": "on obstacle clock expiry, reset randomized interval",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:obstacle",
+              "value": null,
+              "expression": "after drawing if y>95",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "basket-wheel",
+          "subject": "entity:basket",
+          "relation": "attached_to",
+          "object": "entity:player",
+          "conditions": [],
+          "notes": "position=center+radius at angle+index offset。休止中index拘束維持。",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c31"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "angle",
+        "original_name": "angle",
+        "category": "orientation",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "basket-alive",
+        "original_name": "basket-alive",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:basket",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "basket-position",
+        "original_name": "basket-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:basket",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "human-position",
+        "original_name": "human-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:human",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "human-velocity",
+        "original_name": "human-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:human",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "obstacle-position",
+        "original_name": "obstacle-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "obstacle-velocity",
+        "original_name": "obstacle-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "human-clock",
+        "original_name": "human-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "obstacle-clock",
+        "original_name": "obstacle-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c31"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "human-reward",
+        "inputs": [
+          {
+            "ref": "entity:human",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "old multiplier added",
+            "consumed": false
+          },
+          {
+            "ref": "state:multiplier",
+            "quantity": 1,
+            "expression": "increment",
+            "consumed": false
+          },
+          {
+            "ref": "state:basket-alive",
+            "quantity": null,
+            "expression": "one disabled basket revived if available",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "collect-human"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c22"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c31"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "human y>100/obstacle y>95除去、basket円周拘束",
+      "connectivity": [
+        "continuous",
+        "circular"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c31"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "obstacle生成/移動/描画→hold回転→basket描画/休止→human生成/移動→危険優先/回収/下退出→全basket休止検査",
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c31"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "difficultyでhold回転/obstacle位置更新/両spawn時計が変化。human位置積分と重力に直接掛けない。",
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c31"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "all-disabled",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:basket-alive"
+              ],
+              "expression": "no alive basket after all humans updated",
+              "description": "全basket休止"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:basket-hit",
+            "interaction:miss-human"
+          ],
+          "continues_scope": "run",
+          "description": "basket休止は直接endを呼ばず全休止を後で検査。",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c31"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "catch-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "collect-human"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "old multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "catch-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "human catch reward = current multiplier",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略後段",
+        "evidence_ids": [
+          "c27"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c31"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "wheelはhold回転の操作対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "basketは固定indexとwheel拘束を保持。alive時はhuman回収の受け口target、休止時target役を停止。自身は非消費。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "回収で消費/得点、危険/下退出でも消費。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "text.*がbasket休止/human消費。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 angle",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 basket-alive",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 basket-position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 human-position",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 human-velocity",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 obstacle-position",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 obstacle-velocity",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 human-clock",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 obstacle-clock",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 multiplier",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "holdで回転、非hold角度保持。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "自動落下、humanとobstacleのdifficulty適用は異なる。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "hold回転、独立press/release機能なし。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "同basket indexが休止/復帰する、別生成でない。target役をhuman回収の有効な受け口として定義。attachment役は休止中も維持。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "危険優先/集合回収/非消費basket休止と復帰、wheelへの継続位置拘束。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "human消費→報酬/倍率増/同basket復帰。basket/obstacleは回収や接触で個体消費しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "固定画面、basket circular位置拘束。機能的地形/移動trace残留なし。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "wheel非hold停止はglobal時間停止でない。復帰はbasket描画loop後なので復帰hitboxは次frame。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "endless、stage clear/次stageなし。difficulty engine照合未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "全basket休止run失敗、休止直後にhuman回収で復帰する余地あり。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "回収ごと倍率増加、basket休止でreset。危険でhumanだけ消費する場合はresetなし。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "main全体/destroyBasketを必要15項目で第二読。hold回転とbasketのwheel拘束、同index休止/復帰、text危険優先とchar.a集合回収、human消費/倍率/回復、全basket休止後の失敗を確認。obstacle非消費、休止frame既描画hitbox保持/復帰描画は次frame。stage進行なし。同commit root entryは1.4.0。engine key/pointer OR、bar/line/boxはrect色query、difficulty=ticks/3600+1、end後caller継続",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作rotate-wheelの目的はrotate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-4c2997f3afe671b20042",
+            "location": "docs/catchingwheel/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：angle）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

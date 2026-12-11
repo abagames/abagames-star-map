@@ -1,0 +1,1806 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "vine-climber",
+  "variant_id": "web-72956aa5-standard",
+  "catalog_work_ids": [
+    "c704669e9fa12363"
+  ],
+  "surveyed_at": "2026-10-09",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:72956aa5a5ae6432ec63f8fbf0d7be3ca3a03f1cebb2106484cc57951b5b1c48",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:72956aa5a5ae6432ec63f8fbf0d7be3ca3a03f1cebb2106484cc57951b5b1c48"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-2fdef9def03e2e582f8b",
+        "location": "docs/vineclimber/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-2fdef9def03e2e582f8b",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "version": "sha256:72956aa5a5ae6432ec63f8fbf0d7be3ca3a03f1cebb2106484cc57951b5b1c48",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:72956aa5a5ae6432ec63f8fbf0d7be3ca3a03f1cebb2106484cc57951b5b1c48"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "VINE CLIMBER",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:72956aa5a5ae6432ec63f8fbf0d7be3ca3a03f1cebb2106484cc57951b5b1c48",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-72956aa5-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "c704669e9fa12363"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c29"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Hold Climb / Release Slide",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-climb",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:climb"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c32"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "climb",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-position",
+            "value": null,
+            "expression": "y decreases with difficulty; clamp y then x constrained by old vine shape/phase",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "slide",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!input.isPressed",
+            "description": "非hold"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-position",
+            "value": null,
+            "expression": "y increases with difficulty; clamp y then x constrained by old vine shape/phase",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "deform-vine",
+        "category": "transform",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:vine-phase",
+            "value": null,
+            "expression": "advance phase and wrap after drawing",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:vine-shape",
+            "value": null,
+            "expression": "interpolate toward target shape; occasional random target renewal",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19",
+          "c-action-category-20261106"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c19",
+      "c32"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "vine",
+        "original_name": "vine",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "obstacle",
+        "original_name": "obstacle",
+        "roles": [
+          "obstacle",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "coin",
+        "original_name": "coin",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c32"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c32"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "coin-collect",
+          "actor": "entity:player",
+          "target": "entity:coin",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "coin char.d query char.a or char.b"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "old multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "increment with cap9",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:coin",
+              "value": null,
+              "expression": "coin=undefined",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "coin-miss",
+          "actor": null,
+          "target": "entity:coin",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "else-if coin x outside horizontal bounds"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:coin",
+              "value": null,
+              "expression": "coin=undefined",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "obstacle-motion",
+          "actor": null,
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame before player draw"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:obstacle-speed",
+              "value": null,
+              "expression": "increase with sqrt difficulty",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:obstacle-position",
+              "value": null,
+              "expression": "add current speed to y",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22",
+            "c33"
+          ]
+        },
+        {
+          "id": "obstacle-exit",
+          "actor": null,
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "after draw y>105"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:obstacle",
+              "value": null,
+              "expression": "remove from obstacles",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "obstacle-hit",
+          "actor": "entity:player",
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "player char.a/b query char.c"
+          },
+          "conditions": [],
+          "effects": [],
+          "notes": "green vineは対象外。障害物接触は即消費でない。",
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "vine-attachment",
+          "subject": "entity:player",
+          "relation": "attached_to",
+          "object": "entity:vine",
+          "conditions": [],
+          "binding": {
+            "subject_selection": "controlled_instance",
+            "object_selection": "matching_instances",
+            "cardinality": "one_to_one",
+            "description": "同vineの更新前phase/shapeとplayer yからxを毎frame算出。yはhold操作。表示vineは更新後値で完全同時一致とは主張しない。"
+          },
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c32",
+      "c33"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "vine-phase",
+        "original_name": "vine-phase",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:vine",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "vine-shape",
+        "original_name": "vine-shape",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:vine",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "amplitude",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "frequency",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "bending",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "vine-target-shape",
+        "original_name": "vine-target-shape",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:vine",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "amplitude",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "frequency",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "bending",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "obstacle-position",
+        "original_name": "obstacle-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "obstacle-speed",
+        "original_name": "obstacle-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "coin-position",
+        "original_name": "coin-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:coin",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "coin-speed",
+        "original_name": "coin-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:coin",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "spawn-clock",
+        "original_name": "spawn-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c32"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "coin-reward",
+        "inputs": [
+          {
+            "ref": "entity:coin",
+            "quantity": 1,
+            "expression": "contact coin",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "old multiplier",
+            "consumed": false
+          },
+          {
+            "ref": "state:multiplier",
+            "quantity": null,
+            "expression": "increment up to cap",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "coin-collect"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c23"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c32"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "固定画面。player y0..99 clamp、xはvine拘束。coin横退出、obstacle下退出。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c32"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "player旧vineで位置→vine時計/形状更新/描画/wrap→既存obstacle移動描画/退出→spawn→player描画接触失敗→coin補充/移動/回収又はmiss",
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c32"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "difficultyでplayer上下速度、obstacle初速/加速/生成clock、coin生成時vx。既存coin vx固定、vine時計/形状更新は直接factorなし。",
+          "evidence_ids": [
+            "c32"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c32"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "obstacle-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:obstacle-hit"
+              ],
+              "expression": "player query char.c",
+              "description": "obstacle接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:coin-miss",
+            "state:multiplier"
+          ],
+          "continues_scope": "run",
+          "description": "coin横missで倍率1へreset、run継続。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c32"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "coin-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "coin-collect"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "old multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "coin-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "coin score = old multiplier; collect increments with cap9; miss resets1",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略後段",
+        "evidence_ids": [
+          "c28"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28",
+      "c32"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "hold上下操作対象、vine関数へ拘束。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "player横位置を決める変形vine。green描画は失敗query対象でない。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "char.cがplayer接触失敗源。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "横移動する回収対象。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 player-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 vine-phase",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 vine-shape",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 vine-target-shape",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 obstacle-position",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 obstacle-speed",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 coin-position",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 coin-speed",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 spawn-clock",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 multiplier",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "hold上昇、横位置はvine形状へ拘束。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "非hold下降、release edgeは音だけ。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "自動vine変形。playerは更新前vine、表示は更新後vine値。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "hold上昇、非hold自動下降。release edge音に独立機能なし。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "player animation a/bは同じplayer役。vine変形でもterrain/拘束役を維持、coin/obstacleは回収退出消費、同個体役変化なし。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "vineへの継続位置拘束、coin接触回収/横miss、obstacle接触失敗と下退出。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "coin消費で旧倍率点と次回倍率増。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "vineは現在形状の拘束で、機能的移動trace/置き物/地形変更の残留なし。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "新obstacleは次frame描画、新coinは同frame移動/判定。既存coin速度は生成時difficulty値を保持。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "endless、上端clear/次stageなし。difficulty engine照合未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "obstacle接触のみ失敗、上下端clampは失敗でない。coin missは継続損失。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "coin接触のみ倍率得点、回収で増加/missでreset。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "main全体を必要15項目で第二読。hold上昇/非hold下降と境界clamp、旧vine shape/phaseからplayer x拘束、新vine描画/wrapの順を確認。既存obstacle移動描画後除去/新spawn翌frame描画、char.a/b querychar.c失敗、coin補充即移動/char.d querya/b消費→旧倍率点/倍率増、横miss消費/倍率resetを確認。同個体役変化/機能的trace/有限stageなし。root entry1.4.0とlinked engineのkey/pointer OR、char ID query/既描画hitbox残留、difficulty=ticks/3600+1、end後caller継続を照合",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "2026-11-05再分類：obstacle-motion（each frame before player draw）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作climbの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：player-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作slideの目的はmove。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：自動、効果：player-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-action-category-20261106",
+        "claim": "操作deform-vineの分類はtransform。",
+        "targets": [
+          "/actions/items/2/category"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-2fdef9def03e2e582f8b",
+            "location": "docs/vineclimber/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "元の分類はmanipulate。著者判断（2026-11-06）で、操作の分類transformとmanipulateの境目を定めた。transformは自機や物体の体（付いた腕・舌・紐・線を含む）の大きさ・長さ・形・色・相を変える操作、manipulateはそれ以外の状態（道筋・重力・場のマス・速さ・時間・視点・倍率・進行、効果の届く範囲）を変える操作とする。蔓（物体）の形が自動で変わるので、transformとした。調査者の判断。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

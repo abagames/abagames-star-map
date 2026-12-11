@@ -1,0 +1,2491 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "lava-surfing",
+  "variant_id": "web-5a4613f9-standard",
+  "catalog_work_ids": [
+    "7e9bce454b618e81"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "保存main.js bytes hash版。固定commit/固有entry/local helperを照合。別移植版は混ぜない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:5a4613f97a08005b28b220725307fe1bec3982b644eb9af3871ebdbbbbb3256a",
+      "mode": "standard",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:5a4613f97a08005b28b220725307fe1bec3982b644eb9af3871ebdbbbbb3256a"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-8abc640ea4011bff0c91",
+        "location": "docs/lava-surfing/main.js:whole update/helpers"
+      },
+      {
+        "source_id": "s-8892e1c3ed1f9533256d",
+        "location": "docs/lava-surfing/index.html:script src"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "固定main/helpersと同revision固有entry/p5.js依存指定/main local helperを共通15項目の範囲で第二読。詳細量/全生成/稀な例外/実プレイ/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-8abc640ea4011bff0c91",
+      "type": "source_code",
+      "url": "https://github.com/abagames/chat-craft-click",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:5a4613f97a08005b28b220725307fe1bec3982b644eb9af3871ebdbbbbb3256a"
+    },
+    {
+      "id": "s-8892e1c3ed1f9533256d",
+      "type": "official_page",
+      "url": "https://github.com/abagames/chat-craft-click",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:bcf800c88b3c4df19ff9e8c91b914e1a92c309accd63065d7cf8ba4d147fc0c8"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "LAVA SURFING",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "p5.js@1.4.0"
+      ],
+      "version": "sha256:5a4613f97a08005b28b220725307fe1bec3982b644eb9af3871ebdbbbbb3256a",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-5a4613f9-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "7e9bce454b618e81"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:lanes",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "key/mouse/touch callbacks share button.pressed; any release clears it",
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:button",
+          "category": "press",
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "tap-jump",
+          "signal_ids": [
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:jump"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "old onLava",
+              "description": "old onLava"
+            }
+          ],
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        {
+          "id": "hold-dive",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:dive"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c33",
+      "c-local-helpers"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "jump",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "old onLava",
+            "description": "old onLava"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vertical-speed",
+            "value": -8,
+            "expression": null,
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:on-lava",
+            "value": false,
+            "expression": null,
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c30",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "jump"
+        ]
+      },
+      {
+        "id": "dive",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vertical-speed",
+            "value": null,
+            "expression": ".375",
+            "value_mode": "add"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:pass-through",
+            "value": true,
+            "expression": null,
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c31",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "fall"
+        ]
+      },
+      {
+        "id": "auto-player",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vertical-speed",
+            "value": null,
+            "expression": "gravity後*.99",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:player-y",
+            "value": null,
+            "expression": "vy加算、y>410なら-10、y<-10なら410",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c32"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c30",
+      "c31",
+      "c32",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "stream",
+        "original_name": "stream",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "obstacle",
+        "original_name": "obstacle",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "mineral",
+        "original_name": "mineral",
+        "roles": [
+          "resource",
+          "target"
+        ],
+        "evidence_ids": [
+          "c10"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c35",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "stream-motion",
+          "actor": null,
+          "target": "entity:stream",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "update先頭"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:stream-y",
+              "value": null,
+              "expression": "baseY+sin(gameTime*frequency+offset)*amplitude",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "描画waveHeightは支持判定yに含めない。",
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "land-stream",
+          "actor": "entity:player",
+          "target": "entity:stream",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "!passThrough && vy>0 && player底がstream.yとy+heightのstrict間"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:player-y",
+              "value": null,
+              "expression": "stream.y-player.height/2",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-vertical-speed",
+              "value": 0,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:on-lava",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "notes": "player末尾物理で最初の一致streamを採用、currentStream保存値は以後物理に使わず、毎frame支持query。",
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "obstacle-generation",
+          "actor": null,
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "gameTime>120 && timeSinceLast>minSpacing && random<.1difficulty"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:obstacle",
+              "value": null,
+              "expression": "前生成streamIndex以外へ、右端、speed1+.3difficulty",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:last-obstacle-time",
+              "value": null,
+              "expression": "gameTime",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:min-obstacle-spacing",
+              "value": null,
+              "expression": "max(60,120-10difficulty)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "mineral-generation",
+          "actor": null,
+          "target": "entity:mineral",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "gameTime-lastMineral>60 && random<.01difficulty"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:mineral",
+              "value": null,
+              "expression": "任意stream、右端、speed1+.2difficulty、value=max(5,floor(10*(1-streamIndex/4)))",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:last-mineral-time",
+              "value": null,
+              "expression": "gameTime",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "object-motion",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "自機物理前の各pool逆順"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:obstacle-position",
+              "value": null,
+              "expression": "x-=speed,y=保存stream.y-height/2",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:mineral-position",
+              "value": null,
+              "expression": "x-=speed,y=保存stream.y-size/2",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "obstacle-contact",
+          "actor": "entity:obstacle",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "自機移動前位置とのcenterAABB、player寸法*.8/obstacle*.9"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "collect-mineral",
+          "actor": "entity:player",
+          "target": "entity:mineral",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "自機移動前位置circle distance<player.width/2+.8mineral.size/2"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "min(9,old+1)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "mineral.value*新multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:mineral",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "miss-mineral",
+          "actor": null,
+          "target": "entity:mineral",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "x<-size && !collected && !missed"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:missed-minerals",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "max(1,old-1)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:mineral",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "notes": "未回収左退出ごと一回、miss count自体の終了条件なし。",
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "obstacle-exit",
+          "actor": null,
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "x<-width"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:obstacle",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c34"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "obstacle-stream",
+          "subject": "entity:obstacle",
+          "relation": "attached_to",
+          "object": "entity:stream",
+          "conditions": [],
+          "notes": "保存streamIndexを毎updatelookupしyを支持帯へ追従。",
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "mineral-stream",
+          "subject": "entity:mineral",
+          "relation": "attached_to",
+          "object": "entity:stream",
+          "conditions": [],
+          "notes": "保存streamIndexがy/value/生成位置へ作用。",
+          "evidence_ids": [
+            "c34"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c34",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "game-time",
+        "original_name": "game-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "player-y",
+        "original_name": "player-y",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "player-vertical-speed",
+        "original_name": "player-vertical-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "on-lava",
+        "original_name": "on-lava",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "pass-through",
+        "original_name": "pass-through",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "stream-y",
+        "original_name": "stream-y",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:stream",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "stream-amplitude",
+        "original_name": "stream-amplitude",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:stream",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "stream-frequency",
+        "original_name": "stream-frequency",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:stream",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "obstacle-position",
+        "original_name": "obstacle-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "obstacle-speed",
+        "original_name": "obstacle-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        "evidence_ids": [
+          "c19"
+        ]
+      },
+      {
+        "id": "obstacle-size",
+        "original_name": "obstacle-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c20"
+        ]
+      },
+      {
+        "id": "mineral-position",
+        "original_name": "mineral-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:mineral",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c21"
+        ]
+      },
+      {
+        "id": "mineral-size",
+        "original_name": "mineral-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:mineral",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        "evidence_ids": [
+          "c22"
+        ]
+      },
+      {
+        "id": "mineral-value",
+        "original_name": "mineral-value",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:mineral",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        "evidence_ids": [
+          "c23"
+        ]
+      },
+      {
+        "id": "mineral-speed",
+        "original_name": "mineral-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:mineral",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "evidence_ids": [
+          "c24"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        "evidence_ids": [
+          "c25"
+        ]
+      },
+      {
+        "id": "last-obstacle-time",
+        "original_name": "last-obstacle-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        "evidence_ids": [
+          "c26"
+        ]
+      },
+      {
+        "id": "min-obstacle-spacing",
+        "original_name": "min-obstacle-spacing",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c27"
+          ]
+        },
+        "evidence_ids": [
+          "c27"
+        ]
+      },
+      {
+        "id": "last-mineral-time",
+        "original_name": "last-mineral-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "missed-minerals",
+        "original_name": "missed-minerals",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29"
+        ]
+      }
+    ],
+    "gaps": [
+      "共通15項目の主要状態は分類済み。詳細初期値/全内部変数/全lifecycleは後段。"
+    ],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c28",
+      "c29",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "mineral-score",
+        "inputs": [
+          {
+            "ref": "entity:mineral",
+            "quantity": null,
+            "expression": "回収1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "value*incremented multiplier",
+            "consumed": false
+          },
+          {
+            "ref": "state:multiplier",
+            "quantity": null,
+            "expression": "min(9,old+1)",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [
+            "interaction:collect-mineral"
+          ],
+          "description": "collect-mineral"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:collect-mineral"
+        ],
+        "evidence_ids": [
+          "c36"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c36",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "obstacle-ends-run",
+        "source": "interaction:obstacle-contact",
+        "relation": "triggers",
+        "target": "rule:contact-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:obstacle-contact",
+          "rule:contact-failure"
+        ],
+        "notes": "callbackだけreturn、updateGameは鉱石/自機/timeまで続く。",
+        "evidence_ids": [
+          "c37"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要run失敗経路のみ。全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c37"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "wrap",
+        "bounded"
+      ],
+      "boundary_scope": "400x400、自機x50、縦±height余白wrap、4stream支持、obstacle/mineral左退出消去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c38",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:stream-motion",
+            "interaction:obstacle-contact",
+            "interaction:collect-mineral",
+            "action:jump"
+          ],
+          "window": null,
+          "description": "button→stream更新→obstacle生成/移動/旧自機query→mineral生成/移動/旧自機query/miss→演出→player旧支持Tap/Holdgravity/damping/ywrap/新支持→time/difficulty/UI。",
+          "evidence_ids": [
+            "c39"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c39",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "time-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [
+              "state:game-time"
+            ],
+            "description": "gameTime++後%600===0"
+          },
+          "expression": "difficulty+=.05",
+          "description": "difficultyIncreaseRateはreset/init .05、収集で変更されない。",
+          "evidence_ids": [
+            "c41"
+          ]
+        },
+        {
+          "id": "new-obstacle-speed",
+          "target": "state:obstacle-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "generation"
+          },
+          "expression": "1+.3difficulty",
+          "description": "生成時設定。",
+          "evidence_ids": [
+            "c41"
+          ]
+        },
+        {
+          "id": "new-mineral-speed",
+          "target": "state:mineral-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "generation"
+          },
+          "expression": "1+.2difficulty",
+          "description": "生成時設定。",
+          "evidence_ids": [
+            "c41"
+          ]
+        },
+        {
+          "id": "generation-density",
+          "target": "state:min-obstacle-spacing",
+          "direction": "decrease",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "generation"
+          },
+          "expression": "max(60,120-10difficulty)、確率.1difficulty/.01difficulty",
+          "description": "mineral間隔条件60固定、player gravity/jump/stream sinはdifficulty非依存。",
+          "evidence_ids": [
+            "c41"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要進行/難易度対象を接続。全生成表/乱数分布は後段。"
+    ],
+    "evidence_ids": [
+      "c41",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "contact-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "obstacle AABB old player",
+              "description": "obstacle AABB old player"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c42"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:multiplier",
+            "state:missed-minerals"
+          ],
+          "continues_scope": "run",
+          "description": "鉱石missは倍率-1/count+1、run終了でない。",
+          "evidence_ids": [
+            "c42"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c42",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "mineral-score-event",
+          "trigger": {
+            "category": "collection",
+            "refs": [
+              "interaction:collect-mineral"
+            ],
+            "description": "collect-mineral"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "value*min(9,old multiplier+1)",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:collect-mineral"
+          ],
+          "evidence_ids": [
+            "c40"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "mineral-chain",
+          "category": "chain",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "回収前+1上限9、missで-1下限1",
+          "notes": "初回回収倍率2。",
+          "evidence_ids": [
+            "c40"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略/生存関係は後段。",
+        "evidence_ids": [
+          "c40"
+        ]
+      }
+    },
+    "gaps": [
+      "score_survival_relation/全体戦略は後段。"
+    ],
+    "evidence_ids": [
+      "c40",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 score を score に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 difficulty を difficulty に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 game-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "x50固定、Tap jump/Hold pass through、縦wrap。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "上下sin支持帯、4本。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "保存streamIndexに追従する左進障害物。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "保存streamIndexに追従する左進鉱石。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 player-y を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 player-vertical-speed を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 on-lava を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 pass-through を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 stream-y を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 stream-amplitude を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 stream-frequency を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 obstacle-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要状態 obstacle-speed を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要状態 obstacle-size を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要状態 mineral-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要状態 mineral-size を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/14"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要状態 mineral-value を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/15"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 mineral-speed を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/16"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要状態 multiplier を multiplier に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/17"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要状態 last-obstacle-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/18"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要状態 min-obstacle-spacing を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/19"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 last-mineral-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/20"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 missed-minerals を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/21"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "Tapは前updateの支持状態、同frameHold処理も作用。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "Holdなら支持帯を通過、非Holdはgravity .25/passThrough false。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "横入力/移動なし、縦wrapは終了でない。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "ゲーム進行中の機能入力一覧。releaseの音だけはmapping/actionに含めない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "主要入力/接触/生成/回収/損失経路と関係を接続。obstacle/mineralの保存streamIndex attached_to、playerは毎frame支持queryでcurrentStreamは物理未使用。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "passThrough/onLavaは同player modeで役変更なし。mineral消費は除去。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "主要資源/対象の消費・非消費と出力。数量式は説明を保持し、初期比較へ式の同値性を要求しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "主要run失敗への明示的接続。その他因果の全列挙は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "400x400、自機x50、縦±height余白wrap、4stream支持、obstacle/mineral左退出消去。主要残留物の有無は演出と区別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "入力なしにもupdateが進む。主要時間窓/処理順を記録、時間操作はゲーム主要ルールにはない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "主要score triggerを同一現象のinteractionへdescribesで対応付ける。主要修飾因子を分類。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "主要構造/段階進行と難易度対象。全生成/乱数分布は後段。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "主要run失敗と終了しない損失。endは自機/対象のdestroyを意味しない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "同revision固有indexはp5.js@1.4.0、game-audio.js、main.jsを指定。ページの操作説明とmainを照合。p5内部は未調査。",
+        "targets": [
+          "/game/data/implementation",
+          "/input/data",
+          "/survey_scope"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8892e1c3ed1f9533256d",
+            "location": "docs/lava-surfing/index.html:script src/controls",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-local-helpers",
+        "claim": "固有mainのbutton.updateは共有pressed/prevStateからedge生成、各key/mouse/touch callbackの任意releaseでfalse、複数入力ORでない。drawはgameOverで分岐、poolは逆順callback後predicate、endGameはgameOver trueだが呼出元全体を中断しない。衝突/燃料/score/difficultyはmainの固有実装。",
+        "targets": [
+          "/input/data",
+          "/time/data",
+          "/interactions/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-read-core-20261011",
+        "claim": "保存main/helpersと記録の主要15項目を第二読。stream更新/obstacle旧player接触/鉱石旧player接触後にplayer.update。Tapは旧onLava、同frameHold gravity.375/passThroughも作用、非Hold .25、*.99後縦wrap、支持は新底位置/下降/非passのstrict帯条件。障害物/mineralは保存streamIndex lookupでy追従、player currentStreamは設定のみで以後物理未使用。鉱石は倍率先+1上限9で加点、missは-1下限1/終了なし。endGameはobstacle callbackだけreturnで鉱石/自機/timeは続く。生成間隔は前stream回避/minSpacingと確率、player gravity/stream sinはdifficulty非依存。 上段の基礎mineral.valueはsource算式として保存し、未実証のlane危険度をrisk modifierへ割り当てない。",
+        "targets": [
+          "/actions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data",
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作jumpの目的はjump。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：on-lava、player-vertical-speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作diveの目的はfall。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：pass-through、player-vertical-speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:lanesに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-8abc640ea4011bff0c91",
+            "location": "docs/lava-surfing/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "自機は4本の流れ（stream）の間を移る。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

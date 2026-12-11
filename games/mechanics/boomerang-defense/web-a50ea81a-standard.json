@@ -1,0 +1,2132 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "boomerang-defense",
+  "variant_id": "web-a50ea81a-standard",
+  "catalog_work_ids": [
+    "77206beb8389b7fd"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:a50ea81a5000d8a5fc5aa32ddd15d44b998ce5fe9f0523befaa098784802b9d6",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:a50ea81a5000d8a5fc5aa32ddd15d44b998ce5fe9f0523befaa098784802b9d6"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-c72811f6047adba36185",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-c72811f6047adba36185",
+        "location": "main.js:Actor.preUpdate/postUpdate/ActorGroup.update/Actor.ih/Game.eg/Vector.d/Game.df/Bmr.b/u/Man.u"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "ゼロ距離仮軌道は限定算術probeのみ。300更新に上限を置いた数値経路再現で、browser実行/完全再生ではない。",
+      "全15 slot第二読実施済み。分類/同時処理と仮軌道退化、browser実行未確認は保持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-c72811f6047adba36185",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/bd/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:a50ea81a5000d8a5fc5aa32ddd15d44b998ce5fe9f0523befaa098784802b9d6"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "BOOMERANG DEFENSE",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "external framework not yet bound"
+      ],
+      "version": "sha256:a50ea81a5000d8a5fc5aa32ddd15d44b998ce5fe9f0523befaa098784802b9d6",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-a50ea81a-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "77206beb8389b7fd"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "M.p/M.ip",
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "position-signal",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "held-signal",
+          "device_id": "device:pointer-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "release-signal",
+          "device_id": "device:pointer-device",
+          "category": "release",
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-control",
+          "signal_ids": [
+            "signal:position-signal"
+          ],
+          "action_ids": [
+            "action:move-man"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "throw-control",
+          "signal_ids": [
+            "signal:held-signal",
+            "signal:release-signal"
+          ],
+          "action_ids": [
+            "action:charge-throw"
+          ],
+          "temporal_mode": [
+            "duration_sensitive",
+            "release_triggered"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "A.s(Bmr).length===0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c18",
+      "c37"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-man",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-position",
+            "value": null,
+            "expression": "x+=(M.p.x-x)*(.003 if M.ip && no Bmr else .03)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c16",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "charge-throw",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:charge-count",
+            "value": null,
+            "expression": "while no Bmr and M.ip, count increments if<30; release after count1..30 spawns real Bmr; reset0",
+            "value_mode": "set"
+          },
+          {
+            "operation": "spawn",
+            "target": "entity:boomerang",
+            "value": null,
+            "expression": "release with charge1..30; wr=charge*.02; held creates isWk preview and loops u until removal",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "r3-preview",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "charge",
+          "throw"
+        ]
+      }
+    ],
+    "gaps": [
+      "投点が開始位置と完全に一致する仮軌道ではwhileが終わらないことをコードから確認した。その入力が実際の操作で起きるか、起きたときの画面の止まり方は未実行（未確認）。"
+    ],
+    "evidence_ids": [
+      "c16",
+      "c17",
+      "c27",
+      "c37",
+      "r3-preview"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "boomerang",
+        "original_name": "boomerang",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "green-item",
+        "original_name": "green-item",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "red-item",
+        "original_name": "red-item",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "hit-check",
+        "original_name": "hit-check",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c34"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "green-hit",
+          "actor": "entity:green-item",
+          "target": "entity:boomerang",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Item.ih(Bmr)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "sc*Bmr.mlt",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:flight-multiplier",
+              "value": null,
+              "expression": "mlt++",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:green-item",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c19",
+            "r3-order"
+          ]
+        },
+        {
+          "id": "red-near",
+          "actor": "entity:hit-check",
+          "target": "entity:red-item",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Hc.ih(Item) virtual swept checks"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Bmr.chkd does not already contain item",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:flight-multiplier",
+              "value": null,
+              "expression": "mlt++",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:red-multiplier",
+              "value": null,
+              "expression": "item.mlt++",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c19",
+            "r3-order"
+          ]
+        },
+        {
+          "id": "red-hit",
+          "actor": "entity:red-item",
+          "target": "entity:boomerang",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Item.ih(Bmr)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:flight-multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:red-item",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "entity:green-item",
+              "value": null,
+              "expression": "all green item v.y *= 2+G.df()",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c19",
+            "r3-order"
+          ]
+        },
+        {
+          "id": "red-pass",
+          "actor": "entity:red-item",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "p.y>.8"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "300*item.mlt",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:red-item",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c19",
+            "r3-order"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "hit-check-owner",
+          "subject": "entity:hit-check",
+          "relation": "owned_by",
+          "object": "entity:boomerang",
+          "conditions": [],
+          "notes": "Bmr.hc retains Hc; removed when real Bmr returns to Man.",
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        {
+          "id": "checked-red-set",
+          "subject": "entity:boomerang",
+          "relation": "targets",
+          "object": "entity:red-item",
+          "conditions": [],
+          "notes": "Bmr.chkd stores per-flight red Item identities; repeated chk same item returns without bonus.",
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c25",
+      "c35",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "charge-count",
+        "original_name": "charge-count",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "flight-position",
+        "original_name": "flight-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "flight-multiplier",
+        "original_name": "flight-multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "red-multiplier",
+        "original_name": "red-multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "green-value",
+        "original_name": "green-value",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "elapsed-ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "difficulty-scale",
+        "original_name": "dc/df",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29"
+        ]
+      },
+      {
+        "id": "preview-kind",
+        "original_name": "Bmr.isWk",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        "evidence_ids": [
+          "c30",
+          "r3-states"
+        ],
+        "notes": "生成時に決まる仮軌道/実弾の種類。"
+      },
+      {
+        "id": "return-phase",
+        "original_name": "Bmr.lvpm",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c31"
+          ]
+        },
+        "evidence_ids": [
+          "c31",
+          "r3-states"
+        ],
+        "notes": "往路1・復路-1。目標を過ぎると反転。"
+      },
+      {
+        "id": "trajectory-curvature",
+        "original_name": "Bmr.wr",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        "evidence_ids": [
+          "c32",
+          "r3-states"
+        ],
+        "notes": "押した長さ×.02で生成時に決まる曲がり具合。"
+      },
+      {
+        "id": "target-distance",
+        "original_name": "Bmr.tld",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c28",
+      "c29",
+      "c30",
+      "c31",
+      "c32",
+      "c33",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "green-to-score",
+        "inputs": [
+          {
+            "ref": "entity:green-item",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "green.sc*Bmr.mlt",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "green-Bmr while G.ig"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c34"
+        ]
+      },
+      {
+        "id": "red-pass-to-score",
+        "inputs": [
+          {
+            "ref": "entity:red-item",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "300*red.mlt",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "red.y>.8 while G.ig"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c34"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c34"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "Manはy=.99、Bmr帰還時y>.97 && lvpm=-1でp.x clamp.05..95、Man接触でBmr/Hc除去。Item横は.1/.9条件反転、green下端見逃しは終了、red.y>.8通過は得点。Stoneだけ基礎scroll。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c41",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:charge-count"
+          ],
+          "window": {
+            "value": null,
+            "unit": "update-call",
+            "expression": "charge<=30 / preview synchronous while"
+          },
+          "description": "charge countはidle保持中最大30、releaseで実弾生成。仮軌道は同期whileで全軌道を描き、距離0で停止できない可能性を限定probeで記録。飛行中chargeを更新しない。",
+          "evidence_ids": [
+            "c40",
+            "r3-preview"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c25",
+      "c27",
+      "c40",
+      "r3-preview"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty-scale",
+          "target": "state:difficulty-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:elapsed-ticks"
+            ],
+            "description": "t進行"
+          },
+          "expression": "sqrt(G.t/10800)+1",
+          "description": "df(r)=sqrt(t*r/10800)+1。Item生成wait random(50,70)/df(2)はbeginのfiber構築時評価なので経過中の毎生成再評価ではない。Item横速度抽選上限clamp((df()-1)*.002,0,.005)、red hitでgreen.v.y*=2+df()。",
+          "evidence_ids": [
+            "c39"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c26",
+      "c38",
+      "c39"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "green Item.p.y>1 && G.ig",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "entity:red-item",
+            "state:flight-multiplier",
+            "entity:green-item"
+          ],
+          "continues_scope": "run",
+          "description": "赤直接接触は飛行倍率resetと全green下降加速。赤接触だけではrun終了しない。",
+          "evidence_ids": [
+            "c42"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c24",
+      "c25",
+      "c42"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "green-hit-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "green-Bmr"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "green.sc*Bmr.mlt",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "red-pass-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "red.y>.8"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "300*red.mlt",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "flight-chain",
+          "category": "multiplier",
+          "refs": [
+            "state:flight-multiplier"
+          ],
+          "conditions": [],
+          "expression": "initial1; green hit scores then ++; first red proximity++; direct red hit resets1",
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        {
+          "id": "red-proximity-chain",
+          "category": "multiplier",
+          "refs": [
+            "state:red-multiplier"
+          ],
+          "conditions": [],
+          "expression": "initial1; each Bmr first chk(item) increments; red pass300*mlt",
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        {
+          "id": "green-age-decay",
+          "category": "timing",
+          "refs": [
+            "state:green-value"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "green.y>.05",
+              "description": "進入後"
+            }
+          ],
+          "expression": "sc=floor(sc*.997) each Item.u",
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c20",
+      "c36"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Player.u/Man.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man/Bmr/Item/Hc",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 boomerang",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man/Bmr/Item/Hc",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 green-item",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man/Bmr/Item/Hc",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要機能型 red-item",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man/Bmr/Item/Hc",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要機能型 hit-check",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man/Bmr/Item/Hc",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 player-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 charge-count",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 flight-position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 flight-multiplier",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 red-multiplier",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 green-value",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "横pointerへ追従。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "保持中は仮軌道、離した時に実弾。飛行中はMan.uでcharge処理をreturn。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man.u/Bmr.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要論理入力と機能対応。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要連鎖/照合と直接効果、継続関係は未接続。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要加点triggerと量。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "Manはy=.99、Bmr帰還時y>.97 && lvpm=-1でp.x clamp.05..95、Man接触でBmr/Hc除去。Item横は.1/.9条件反転、green下端見逃しは終了、red.y>.8通過は得点。Stoneだけ基礎scroll。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "保持時間count最大30が軌道曲率wrへ作用。飛行中保持入力はBmr.uで読まない。greenはy>.05で毎更新floor(sc*.997)へ減価。preview同期whileと退化した投点距離は未検証。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "Item生成wait=random(50,70)/G.df(2)はfiber構築時に評価。横速度抽選上限clamp((G.df()-1)*.002,0,.005)。Red hitは全green下降速度を2+df倍。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "失敗条件 green Item.p.y>1 && G.igでG.e。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "ActorGroupはpreUpdateで移動/描画後u、除去flagならsplice、残る場合postUpdateでfiber/t++。ihは対象集合の保存描画矩形を検査し除去flagを明示filterしない。Game.egはplay中にscore送信/endGame後beginTitle。",
+        "targets": [
+          "/interactions/data",
+          "/time/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Actor.preUpdate/postUpdate/ActorGroup.update/Actor.ih/Game.eg/Vector.d/Game.df/Bmr.b/u/Man.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "Game.df(r)=sqrt(G.t*r/(60*60*3))+1。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Actor.preUpdate/postUpdate/ActorGroup.update/Actor.ih/Game.eg/Vector.d/Game.df/Bmr.b/u/Man.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "仮軌道で開始位置と投点が一致するとtld=0、lv.d(lv.l)は0/0でNaNとなる。Man.uはBmr.isRemovingが真になるまで同期whileを続ける。ゼロ距離の除去経路は静的コードから確認できない。",
+        "targets": [
+          "/actions/items",
+          "/time/data"
+        ],
+        "status": "uncertain",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Actor.preUpdate/postUpdate/ActorGroup.update/Actor.ih/Game.eg/Vector.d/Game.df/Bmr.b/u/Man.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "sources/boomerang-defense-preview-probe.jsonの限定算術確認では300更新でも除去されなかった。Vector.dは保存コードを抽出実行、軌道経路は数値再現。browser全体の実行確認ではない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 G.tを接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 dc/dfを接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要状態 Bmr.isWkを接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要状態 Bmr.lvpmを接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要状態 Bmr.wrを接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要状態 Bmr.tldを接続。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "消費付き変換と別個体生成を接続。同instance役割転換は主要コードに見当たらない。",
+        "targets": [
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "保存参照と対象個体の再照合。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "得点triggerと近接/時間/倍率modifierを再照合。",
+        "targets": [
+          "/scoring/data/events",
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "主要論理入力/行動を第二読。保持位置と相対差分を分ける。",
+        "targets": [
+          "/input/data",
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "endless構造で独立stage advancementなし。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "df(r)=sqrt(t*r/10800)+1。Item生成wait random(50,70)/df(2)はbeginのfiber構築時評価なので経過中の毎生成再評価ではない。Item横速度抽選上限clamp((df()-1)*.002,0,.005)、red hitでgreen.v.y*=2+df()。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "charge countはidle保持中最大30、releaseで実弾生成。仮軌道は同期whileで全軌道を描き、距離0で停止できない可能性を限定probeで記録。飛行中chargeを更新しない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "境界/退出と演出以外の残留設置物なしを主要scopeで再照合。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "主要終了triggerと非終了penaltyを再照合。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:主要ゲーム処理/Actor/Mouse/Game",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-preview",
+        "claim": "押している間、Man.uは投点M.pで仮軌道Bmr（isWk）を作り、isRemovingが立つまで同じ呼び出しの中でb.u()を繰り返す。仮軌道の除去はu先頭の「p.y>.97かつlvpm===-1」の枝だけにある。投点が開始位置（Man.p）と完全に一致するとtld=0で、lv=(0,0)はVector.dで0/0となりNaN、lp・pもNaNになる。以後lr=NaNで「lvpm===1かつlr>plr」の反転は起きずlvpmは1のまま、p.y>.97もNaNの比較で偽なので、このwhileは終わらない（JavaScriptの数値の規則から決まる）。Manはy=.99に固定でxはmouseへ.003の割合で寄るので、mouseがこの点に正確に一致する入力が実際の操作で起きるか、そのときの画面の止まり方は実行していない（未確認）。一致しない限り仮軌道は往路の後に復路へ反転し、下端で除去される。",
+        "targets": [
+          "/actions/items",
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man.u/Bmr.b/Bmr.u/Vector.d/Vector.dt/Vector.aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "dpを設定するclassはなく生成順。title中のbeginでStone（直接生成）とItem（G.fi）のgroupができ、game開始時にMan、最初の押下で仮軌道のBmr、最初の投擲でBmr.bが作るHcのgroupができる。game中はStone→Item→Man→Bmr→Hc。仮軌道はMan.uの中で除去flagまで回され、同じupdateのBmr groupでspliceされるので、先に更新されるItemとは接触しない（描画図形も持たない）。Item.uのih(Bmr, hit)は前のupdate位置の実Bmrに対してItemの配列順に判定するので、同じupdateで緑と赤に当たるとその順で倍率が変わる（緑→赤なら緑はmltで加点してから1へ戻り、赤→緑なら1へ戻ってから加点）。赤に当たると全ての緑の落下速度が(2+df)倍になる。Hc.chはBmr.uの中で軌道の中心lpから現在位置pの向きへ.04刻みで（pの先まで）調べ、赤Itemごとに1回だけ（chkd）Itemとbmrの倍率を上げる。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:begin/Man.u/Bmr.u/Bmr.hit/Bmr.chk/Hc.ch/Item.u/Actor.ih/ActorGroup.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Bmr.isWkは生成時に決まる仮軌道か実弾かの種類で、音・描画・接触・除去の分岐を選び以後変わらないのでconfiguration。Bmr.lvpmは往路1・復路-1の段階で、lr>plr（目標を過ぎた）で-1へ反転し、横ずれの符号と帰還判定を切り替える処理分岐の状態なのでmode。Bmr.wrは押した長さ×.02で生成時に決まる曲がり具合（横ずれの係数）で以後変わらないので、Orbit Jumperのorbit-radius等と同じconfigurationに分類した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Bmr.b/Bmr.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Manはy=.99、xはmouseへ寄る。実Bmrは復路でy>.97になるとy=.98・x∈[.05,.95]にとどまり、Manに触れるまで待つ（触れると除去）。Itemはx<.1/x>.9で横速度を反転し、緑はy>1で終了、赤はy>.8で通過加点して除去。Stoneは背景で周回する。境界は止める・反転・除去なのでboundedとした。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man.u/Bmr.u/Item.u/update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作move-manの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：player-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作charge-throwの目的はcharge・throw。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man.u/Bmr.b",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Man.u/Bmr.b/Bmr.u/Vector.d/Vector.dt/Vector.aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold・release、効果：boomerang、charge-count）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Player.u/Man.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c72811f6047adba36185",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "緑のアイテムを下端で取り逃すと失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

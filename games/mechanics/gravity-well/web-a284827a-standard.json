@@ -1,0 +1,1757 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "gravity-well",
+  "variant_id": "web-a284827a-standard",
+  "catalog_work_ids": [
+    "87b4e145ca97262e"
+  ],
+  "surveyed_at": "2026-10-10",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:a284827a26745bf2669050ea1426787b9c85c785e205784dbef04d0ae90b4c07",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:a284827a26745bf2669050ea1426787b9c85c785e205784dbef04d0ae90b4c07"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-1cd76d99be46732f2837",
+        "location": "docs/gravitywell/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-1cd76d99be46732f2837",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "version": "sha256:a284827a26745bf2669050ea1426787b9c85c785e205784dbef04d0ae90b4c07",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:a284827a26745bf2669050ea1426787b9c85c785e205784dbef04d0ae90b4c07"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "GRAVITY WELL",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:a284827a26745bf2669050ea1426787b9c85c785e205784dbef04d0ae90b4c07",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-a284827a-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "87b4e145ca97262e"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c27"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:gravity",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Tap Anti Gravity Pulse",
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:button",
+          "category": "press",
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "press-emit",
+          "signal_ids": [
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:emit-pulse"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c30"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "emit-pulse",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [
+              "state:radius"
+            ],
+            "expression": "radius>2",
+            "description": "発射可能半径"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:radius",
+            "value": null,
+            "expression": "radius -= 1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "spawn",
+            "target": "entity:pulse",
+            "value": null,
+            "expression": "new pulse at planet position; radius0",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c16",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "change_field"
+        ]
+      },
+      {
+        "id": "inertial-move",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:planet-position",
+            "value": null,
+            "expression": "position += old velocity",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c16",
+      "c17",
+      "c30"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "black-hole",
+        "original_name": "black-hole",
+        "roles": [
+          "hazard",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "pulse",
+        "original_name": "pulse",
+        "roles": [
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c30"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c30"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "gravity-force",
+          "actor": "entity:black-hole",
+          "target": "entity:player",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame distance>0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": null,
+              "expression": "boundary inverse-square forces, damping and hole attraction",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20",
+            "c31"
+          ]
+        },
+        {
+          "id": "repulse",
+          "actor": "entity:pulse",
+          "target": "entity:black-hole",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "distance < pulse.radius + hole.radius"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": null,
+              "expression": "add opposite radial force",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:hole-position",
+              "value": null,
+              "expression": "add outward radial force",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "contact-loss",
+          "actor": "entity:black-hole",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "planet yellow arc query purple"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:radius",
+              "value": null,
+              "expression": "radius -= .2",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "radius-recovery",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "no purple collision"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:radius",
+              "value": null,
+              "expression": "clamp(radius+.05,1,9)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "pulse-life",
+          "actor": null,
+          "target": "entity:pulse",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame; remove radius>20 after force"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:pulse-position",
+              "value": null,
+              "expression": "set current planet position",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:pulse-radius",
+              "value": null,
+              "expression": "radius +=1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:pulse",
+              "value": null,
+              "expression": "conditional radius>20",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20",
+            "c31"
+          ]
+        },
+        {
+          "id": "hole-scroll",
+          "actor": null,
+          "target": "entity:black-hole",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:hole-position",
+              "value": null,
+              "expression": "x -= .5 sqrt(difficulty)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:black-hole",
+              "value": null,
+              "expression": "conditional x<-10",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:black-hole",
+              "value": null,
+              "expression": "distance-clock controlled new instance",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20",
+            "c31"
+          ]
+        },
+        {
+          "id": "boundary-reflection",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:planet-position",
+              "state:velocity"
+            ],
+            "description": "outside x/y 0..100 and outward velocity"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": null,
+              "expression": "reverse offending x/y component; no position clamp",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "pulse-follows",
+          "subject": "entity:pulse",
+          "relation": "attached_to",
+          "object": "entity:player",
+          "conditions": [],
+          "binding": {
+            "subject_selection": "all_instances",
+            "object_selection": "controlled_instance",
+            "cardinality": "many_to_one",
+            "description": "each existing pulse.pos.set(planet.pos), creation copyだけではない"
+          },
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c30",
+      "c31"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "planet-position",
+        "original_name": "planet-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "velocity",
+        "original_name": "velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "radius",
+        "original_name": "radius",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "hole-position",
+        "original_name": "hole-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:black-hole",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "hole-radius",
+        "original_name": "hole-radius",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:black-hole",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "pulse-position",
+        "original_name": "pulse-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:pulse",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "pulse-radius",
+        "original_name": "pulse-radius",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:pulse",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "spawn-clock",
+        "original_name": "spawn-clock",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "score-clock",
+        "original_name": "score-clock",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c30"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "radius-to-pulse",
+        "inputs": [
+          {
+            "ref": "state:radius",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:pulse",
+            "quantity": 1,
+            "expression": "new instance",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "emit-pulse"
+        },
+        "conditions": [
+          {
+            "refs": [
+              "state:radius"
+            ],
+            "expression": "radius>2",
+            "description": "press"
+          }
+        ],
+        "reversible": null,
+        "evidence_ids": [
+          "c21"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c30"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "planet画面外かつ外向きvelocityのみ反射、位置clampなし。blackHole左退出。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c30"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "距離得点→hole scroll生成除去→planet移動/力→press→pulse追従拡大/反発/期限除去→描画接触/回復→終了/境界反射",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c30"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "sqrt difficultyがhole左scrollと距離時計経由の生成/得点頻度を増加。planet慣性移動・引力/反発・pulse拡大・半径損失回復に直接factorなし。",
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c30"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "radius-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:radius"
+              ],
+              "expression": "radius<1",
+              "description": "接触損失後"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:contact-loss",
+            "state:radius"
+          ],
+          "continues_scope": "run",
+          "description": "半径損失後も1以上なら継続、非接触回復。",
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c30"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "distance-reward",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "score distance clock <0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor planet.radius before press/contact",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略後段",
+        "evidence_ids": [
+          "c26"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c30"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "planet半径を耐久/発射資源/報酬量に共用。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "引力と接触損失、pulse押出対象。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "別生成しplanetへ追従して反発力を与える。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 planet-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 velocity",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 radius",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 hole-position",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 hole-radius",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 pulse-position",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 pulse-radius",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 spawn-clock",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 score-clock",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 scroll-speed",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "pressで半径一部消費、別pulse生成。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "自動慣性移動。境界力/引力/反発は次回移動速度へ。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "press発射のみ、hold機能なし。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "半径変化でもplanet役維持、pulse別生成/期限消費、blackHole役維持。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "引力/反発、接触耐久損失/非接触回復、pulse追従と期限。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "半径一部消費でpulse生成、pulse反発はblackHole非消費。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "pulseは追従武器で軌跡でない、stars表示のみ。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "新pulse同frame作用、最後の期限超えpulseは力を与えてから除去。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "有限stage/clearなし。engine照合未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "半径<1だけ失敗、境界退出そのものは反射。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "scroll距離基礎報酬、独立modifierなし。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "固定main全体と必要15項目のtyped Pointerを第二読。planet旧velocity移動、境界力/減衰/blackHole引力後press発射。radius部分消費で別pulse生成、全pulse中心は毎frame planetへ追従。拡大範囲内holeに対しplanetへ逆速度加算/hole位置押出、期限判定は力作用後。紫arc接触でradius損失、非接触回復、radius<1でrun失敗。境界は外向き速度反転、位置clampなし。半径共用の基礎距離時計報酬はpress/接触前。主要継続attachmentあり、同個体役変更/機能残留物/独立modifier/有限stageなし。root entry固定1.4.0、linkedengine arc外周rectangle接触/remove/input/difficulty/endを照合。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "2026-11-05再分類：gravity-force（each frame distance>0）、pulse-life（each frame; remove radius>20 after force）、hole-scroll（each frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作emit-pulseの目的はchange_field。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：pulse、radius）から調査者が判断した。著者のタグはない。著者判断（2026-11-06）で、著者のタグの定義（shootは弾を撃つ、attackは武器を伸ばすなどして範囲の敵を攻撃する、eraseは範囲のものを消す）と、著者が付けた例（SIGHT ON、BOMB UP、B BLAST）に照らして直した。原資料（docs/gravitywell/main.js、操作説明「[Tap] Anti Gravity Pulse」）で確かめた：タップで惑星から広がる波がブラックホールを押しのけ、惑星も反対へ押す。何も壊さないのでshootではなく、場の引力を打ち消す操作としてchange_fieldとした。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:gravityに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-1cd76d99be46732f2837",
+            "location": "docs/gravitywell/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "ブラックホールの引力が働く。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

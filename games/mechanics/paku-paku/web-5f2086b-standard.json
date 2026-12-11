@@ -1,0 +1,2359 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "paku-paku",
+  "variant_id": "web-5f2086b-standard",
+  "catalog_work_ids": [
+    "af6a15335cfd1215"
+  ],
+  "surveyed_at": "2026-10-07",
+  "variant_split_reason": "単一のWeb実装を固定コミットで調査。他機種移植版は同一variantに混ぜない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "mode": "standard",
+      "revision": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "artifact_hash": null
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "p-code",
+        "location": "docs/pakupaku/main.js:1-189"
+      },
+      {
+        "source_id": "p-code",
+        "location": "docs/index.html:script tags"
+      },
+      {
+        "source_id": "p-code",
+        "location": "LICENSE.txt:copyright"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/main.ts:_update（difficulty=ticks/3600+1）,initInGame（score=0）,addScore,end"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/input.ts:update（keyboard/pointerのisJustPressedを合成）"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      },
+      {
+        "area": "crisp-game-lib@1.1.1内部・他機種移植",
+        "reason": "out_of_scope",
+        "detail": "ゲームローカルのupdate/addDotsと固定index.htmlの依存指定を確認。2026-10-20の第二読でcrisp-game-lib 1.1.1（固定revision）のmain.tsのdifficulty式・score初期化とinput.tsの入力合成を読んだ。keyboard.ts/pointer.tsの個々のkey対応、乱数APIの分布、score保存、配信bundleとのbyte同一性は未調査。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "p-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-11-games",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "revision": "5f2086b6d8bab3a544d5b4e244c29da451e0389c"
+    },
+    {
+      "id": "cgl-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "1.1.1",
+      "revision": "4042498623a174c30dc553acfcb11487eb888f51"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PAKU PAKU",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.1.1"
+      ],
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-5f2086b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "af6a15335cfd1215"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c44"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "obstacle:chase",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        },
+        {
+          "tag": "field:1D",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-field-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c45"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "turn-button",
+          "category": "button",
+          "original_name": "[Tap]（crisp-game-libがkeyboardとpointerの押下をinput.isJustPressedへ合成）",
+          "evidence_ids": [
+            "c13"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "turn-press",
+          "device_id": "device:turn-button",
+          "category": "press",
+          "evidence_ids": [
+            "c13"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "tap-turn",
+          "signal_ids": [
+            "signal:turn-press"
+          ],
+          "action_ids": [
+            "action:turn"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "keyboard.ts/pointer.tsの個々のkey・touch対応と再開UIは未調査（ゲームは合成済みの押下だけを読む）。"
+    ],
+    "evidence_ids": [
+      "c13",
+      "c16",
+      "r2-input"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "turn",
+        "category": "rotate",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vx",
+            "value": -1,
+            "expression": null,
+            "value_mode": "multiply",
+            "notes": "向きの符号を反転。画面上の回転角ではない。"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "turn"
+        ]
+      },
+      {
+        "id": "auto-move",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-x",
+            "value": null,
+            "expression": "player.vx * 0.5 * difficulty",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c15"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "ghost",
+        "original_name": "enemy",
+        "roles": [
+          "enemy",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "dot",
+        "original_name": "dots entry (isPower=false)",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "power-dot",
+        "original_name": "dots entry (isPower=true)",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ghost-to-eyes",
+        "entity": "entity:ghost",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "collection",
+          "refs": [
+            "interaction:eat-ghost"
+          ],
+          "description": "食べられてeyesになる"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c24"
+        ]
+      },
+      {
+        "id": "eyes-revive",
+        "entity": "entity:ghost",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:ghost-x",
+            "state:eye-vx"
+          ],
+          "description": "指定端への到達"
+        },
+        "conditions": [
+          {
+            "refs": [
+              "state:power-ticks"
+            ],
+            "expression": "powerTicks <= 0",
+            "description": "power状態でないとき危険役を再開"
+          }
+        ],
+        "evidence_ids": [
+          "c25"
+        ]
+      },
+      {
+        "id": "power-disables-hazard",
+        "entity": "entity:ghost",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "collection",
+          "refs": [
+            "interaction:collect-power"
+          ],
+          "description": "power dotでpowerTicks>0"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c26"
+        ]
+      },
+      {
+        "id": "power-expires",
+        "entity": "entity:ghost",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:power-ticks"
+          ],
+          "description": "powerTicks <= 0"
+        },
+        "conditions": [
+          {
+            "refs": [
+              "state:eye-vx"
+            ],
+            "expression": "enemy.eyeVx == 0",
+            "description": "eyesではないときのみ"
+          }
+        ],
+        "evidence_ids": [
+          "c27"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c25",
+      "c26",
+      "c27"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "collect-dot",
+          "actor": "entity:player",
+          "target": "entity:dot",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:player",
+              "entity:dot"
+            ],
+            "description": "描画collisionのc.a/c.b/c.c"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:dot",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "collect-power",
+          "actor": "entity:player",
+          "target": "entity:power-dot",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:player",
+              "entity:power-dot"
+            ],
+            "description": "power dotへの接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:eye-vx"
+              ],
+              "expression": "enemy.eyeVx == 0",
+              "description": "timer設定の条件。eyes中も回収・加点は成立"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:power-ticks",
+              "value": 120,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:power-dot",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c19",
+            "c-item-purpose-20261106"
+          ],
+          "purpose": [
+            "power_up"
+          ]
+        },
+        {
+          "id": "collect-power-eyes",
+          "actor": "entity:player",
+          "target": "entity:power-dot",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:player",
+              "entity:power-dot"
+            ],
+            "description": "eyes中のpower dot接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:eye-vx"
+              ],
+              "expression": "enemy.eyeVx != 0",
+              "description": "timerは設定しない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:power-dot",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "eat-ghost",
+          "actor": "entity:player",
+          "target": "entity:ghost",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:player",
+              "entity:ghost"
+            ],
+            "description": "ghostと接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:power-ticks",
+                "state:eye-vx"
+              ],
+              "expression": "powerTicks > 0 && enemy.eyeVx == 0",
+              "description": "power中・eyes以外"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10 * multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:eye-vx",
+              "value": null,
+              "expression": "player.x > 50 ? -1 : 1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:power-ticks",
+              "value": 0,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "ghost-hit",
+          "actor": "entity:ghost",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:ghost",
+              "entity:player"
+            ],
+            "description": "通常ghostと接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:power-ticks",
+                "state:eye-vx"
+              ],
+              "expression": "powerTicks <= 0 && enemy.eyeVx == 0",
+              "description": "逃走・eyes以外"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "refill",
+          "actor": null,
+          "target": "entity:dot",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "entity:dot",
+              "entity:power-dot"
+            ],
+            "description": "dots.length == 0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:dot",
+              "value": 15,
+              "expression": null,
+              "notes": "通常dot15個、power dot1個。x=i*6+5。"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:power-dot",
+              "value": 1,
+              "expression": null,
+              "notes": "遠い半面へランダム配置"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "r2-relations"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "player-x",
+        "original_name": "player.x",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": "game-coordinate",
+        "initial": 40,
+        "bounded": true,
+        "minimum": -3,
+        "maximum": 103,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 40,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "player-vx",
+        "original_name": "player.vx",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "enum",
+        "unit": "direction-sign",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 1,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "domain": {
+          "allowed_values": [
+            -1,
+            1
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "power-ticks",
+        "original_name": "powerTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "difficulty-scaled-tick",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": 120,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "factor",
+        "initial": 1,
+        "bounded": null,
+        "minimum": 1,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 1,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "ghost-x",
+        "original_name": "enemy.x",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:ghost",
+        "value_type": "number",
+        "unit": "game-coordinate",
+        "initial": 100,
+        "bounded": true,
+        "minimum": 0,
+        "maximum": 100,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 100,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "eye-vx",
+        "original_name": "enemy.eyeVx",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:ghost",
+        "value_type": "enum",
+        "unit": "direction-sign",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "allowed_values": [
+            -1,
+            0,
+            1
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score (library)",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "point",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "crisp-game-libのinitInGameでscore=0"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "r2-library"
+          ]
+        },
+        "evidence_ids": [
+          "c11",
+          "r2-library"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty (library)",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "ticks/3600+1",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 1,
+              "expression": "ticks=0",
+              "description": "initInGame後のticks=0からticks/3600+1"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "r2-library"
+          ]
+        },
+        "evidence_ids": [
+          "c12",
+          "r2-library"
+        ]
+      }
+    ],
+    "gaps": [
+      "score保存・replayの内部は未調査。全内部変数（animTicks等の演出用）を列挙するレコードではない。"
+    ],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "r2-library"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c28"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "turn-direction",
+        "source": "action:turn",
+        "relation": "triggers",
+        "target": "state:player-vx",
+        "conditions": [],
+        "describes": [
+          "action:turn"
+        ],
+        "evidence_ids": [
+          "c29"
+        ]
+      },
+      {
+        "id": "power-enables-eating",
+        "source": "state:power-ticks",
+        "relation": "enables",
+        "target": "interaction:eat-ghost",
+        "conditions": [
+          {
+            "refs": [
+              "state:power-ticks"
+            ],
+            "expression": "powerTicks > 0",
+            "description": "power中"
+          }
+        ],
+        "evidence_ids": [
+          "c30"
+        ]
+      },
+      {
+        "id": "eat-increases-multiplier",
+        "source": "interaction:eat-ghost",
+        "relation": "increases",
+        "target": "state:multiplier",
+        "conditions": [],
+        "describes": [
+          "interaction:eat-ghost"
+        ],
+        "evidence_ids": [
+          "c31"
+        ]
+      },
+      {
+        "id": "normal-hit-ends",
+        "source": "interaction:ghost-hit",
+        "relation": "triggers",
+        "target": "rule:ghost-run-end",
+        "conditions": [],
+        "describes": [
+          "interaction:ghost-hit",
+          "rule:ghost-run-end"
+        ],
+        "evidence_ids": [
+          "c38"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c29",
+      "c30",
+      "c31",
+      "c38"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "1d",
+      "rendering": "2d",
+      "boundaries": [
+        "wrap",
+        "bounded"
+      ],
+      "boundary_scope": "player x<-3→103 / x>103→-3。ghostは0..100 clamp。",
+      "connectivity": [
+        "continuous",
+        "circular",
+        "linear"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c32"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:power-ticks"
+          ],
+          "window": null,
+          "description": "powerTicks=120から各updateにdifficultyを引く。実秒への換算は未調査。",
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c33"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "ticksの増加（毎update）"
+          },
+          "expression": "ticks/3600+1",
+          "description": "自機の速さ0.5×difficulty、ghostの速さ（追跡0.55/逃走0.25/eyes0.75）×difficulty、powerTicksの毎update減少量がdifficultyに比例する。時間とともに全体が速く、power時間は短くなる。",
+          "evidence_ids": [
+            "r2-difficulty"
+          ]
+        }
+      ],
+      "random_processes": [
+        {
+          "id": "power-position-random",
+          "target_refs": [
+            "entity:power-dot"
+          ],
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:refill"
+            ],
+            "description": "addDots呼出し"
+          },
+          "mechanism": "random_selection",
+          "outcomes": null,
+          "distribution": null,
+          "frequency": null,
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "乱数APIの端点包含・分布は未調査。"
+    ],
+    "evidence_ids": [
+      "c34",
+      "c35",
+      "r2-difficulty"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "ghost-run-end",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:ghost-hit"
+              ],
+              "expression": "powerTicks <= 0 && enemy.eyeVx == 0",
+              "description": "通常ghost接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c36",
+      "c37"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "dot-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [
+              "interaction:collect-dot",
+              "interaction:collect-power",
+              "interaction:collect-power-eyes"
+            ],
+            "description": "dot回収"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:collect-dot",
+            "interaction:collect-power",
+            "interaction:collect-power-eyes"
+          ],
+          "evidence_ids": [
+            "c40"
+          ]
+        },
+        {
+          "id": "ghost-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [
+              "interaction:eat-ghost"
+            ],
+            "description": "ghost回収"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10 * multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:eat-ghost"
+          ],
+          "evidence_ids": [
+            "c41"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "multiplier-modifier",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "dot=multiplier; ghost=10*multiplier",
+          "evidence_ids": [
+            "c42"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "局所加点とpower条件は記録済み。全体戦略は未調査。",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "得点と生存の全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c39",
+      "c40",
+      "c41",
+      "c42"
+    ],
+    "field_coverage": {
+      "/score_survival_relation": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c43"
+    ]
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "playerはxとvxを持つ操作対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:81-110",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "enemyはxとeyeVxを持つ。同じオブジェクトが追跡・逃走・eyes状態を取る。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:83-87,125-173",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "通常dotは回収で除去され加点。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:111-128,185-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "16個中1個のpower dotはenemyがeyesでないときpowerTicksを120へ設定する。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:111-128,185-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "初期x=40。左右を越すと反対側へwarp。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:91-110",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "初期vx=1。押下で符号を反転。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:91-105",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "powerTicksは0で開始し、power dotで120へ。各update末尾でdifficultyを引くため負値にもなる。ghost回収時は0へ。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:95-96,116-119,168-180",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "初期0に対してaddDotsが1加算するので初回updateの初期化完了時は1。dot再配置・ghost回収で増える。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:91-96,165-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "enemy初期x=100。move時に0..100へclampしwarpしない。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:92,129-144",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "0は通常/逃走。回収時はplayer側で-1/+1を選び、端へ到達すると0へ戻す。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:92,129-147,164-170",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "ゲームはaddScoreを呼ぶ。scoreの初期化と保存は未読のライブラリ側。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:123,166",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "difficultyは移動とpowerTicks減少の係数として使われる。更新式はこのゲームファイルにない。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:97,105,136-142,180",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "公式操作説明とコードの論理入力。キーの同義入力はoriginal_nameへ保存し、別actionとして数えない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:3-5,102-104",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "押下でvx *= -1。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:102-104",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "毎updateにxへ速度を加算する。停止入力はない。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:105-110",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "単一の押下信号がturnへ対応する。",
+        "targets": [
+          "/input/data/mappings/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:102-104",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "このゲームファイルでは継続する付着・所有・包含関係を定義しない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:81-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "通常dot接触でmultiplier点、配列から除去。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:111-128",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "enemy.eyeVx==0のpower dot回収でtimer=120、除去、加点。",
+        "targets": [
+          "/interactions/data/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:111-128",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "eyes中のpower dotは回収と加点だけ。",
+        "targets": [
+          "/interactions/data/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:111-128",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "power中の接触は10倍加点、同じenemyをeyesにし、powerを消費し倍率を増やす。",
+        "targets": [
+          "/interactions/data/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:163-170",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "通常ghost接触でendを呼ぶ。",
+        "targets": [
+          "/interactions/data/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:163-176",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "dot全回収で16個を即再配置、倍率+1。",
+        "targets": [
+          "/interactions/data/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:181-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "同じenemyのeyeVxを変更。eyes中は衝突終了判定の対象外。",
+        "targets": [
+          "/role_transitions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:163-176",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "端でeyeVx=0。通常時の衝突終了対象に復帰。",
+        "targets": [
+          "/role_transitions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:145-176",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "power中のghostは逃走して食べられる対象となり、接触終了は起こさない。",
+        "targets": [
+          "/role_transitions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:129-176",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "power終了・eyes以外で通常の危険なghostへ戻る。",
+        "targets": [
+          "/role_transitions/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:129-180",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "この試行ではdot消去と加点は報酬イベントとして扱う。ゲームローカルに資源交換処理は確認しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:81-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "押下が方向の符号変更を起こす。",
+        "targets": [
+          "/causal_relations/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:102-104",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "timer>0でghost接触が報酬へ切り替わる。",
+        "targets": [
+          "/causal_relations/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:163-176",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "ghost回収が以後の得点倍率を増加。",
+        "targets": [
+          "/causal_relations/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:166-170",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "自機とghostで境界規則が非対称。位置はxだけ、表示yは固定。ルール上の残留物はない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:105-159",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "押していなくても自機・ghostが進む。powerには時間制限。ゲームローカルに時間操作はない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:97-180",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "全dot回収を繰り返し、ゲームローカルに最終クリアはない。difficulty更新自体は外部。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:181-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "player.x>50ならrndi(1,6)、そうでなければrndi(10,15)でpower indexを選ぶ。端点包含と分布は未調査。",
+        "targets": [
+          "/progression/data/random_processes/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:185-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "ゲームローカルではghost接触でrun終了、life/round/stage終了の別単位を持たない。再開UIは外部。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:81-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "通常ghost接触でend()。",
+        "targets": [
+          "/termination/data/conditions/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:163-176",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "通常接触はrun終了。",
+        "targets": [
+          "/causal_relations/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:163-176",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "dotはmultiplier点、ghostは10*multiplier点、refillとghost回収で倍率が増える。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:123,166-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "すべてのdot回収は倍率点を加算。",
+        "targets": [
+          "/scoring/data/events/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:123",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "ghost回収は現在倍率の10倍。",
+        "targets": [
+          "/scoring/data/events/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:166",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "共通のmultiplierがdot・ghostの得点量に適用される。",
+        "targets": [
+          "/scoring/data/modifiers/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:123,166",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "ゲームローカルは抽象的なisJustPressedしか利用せず、固有ハード性をルールへ利用していない。",
+        "targets": [
+          "/hardware_affordances/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:81-189",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c44",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:3-5,81-110",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c45",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:1-189",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/index.html:script tags",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "LICENSE.txt:copyright",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c46",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:1-189",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/index.html:script tags",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-input",
+        "claim": "crisp-game-lib 1.1.1のinput.updateはkeyboardとpointerのisJustPressedを論理和で合成する。PAKU PAKUは合成済みのinput.isJustPressedだけを読み、押した瞬間にvxの符号を反転する。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/input.ts:update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:95-97",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-library",
+        "claim": "crisp-game-libのinitInGameはscore=0、ticks=-1とし、_updateで毎回difficulty=ticks/3600+1を計算してからゲームのupdateを呼ぶ。runの開始時scoreは0、difficultyは1。",
+        "targets": [
+          "/state_variables/items/6",
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update/initInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-difficulty",
+        "claim": "difficultyは経過ticksで増え（ticks/3600+1）、自機の移動量player.vx*0.5*difficulty、ghostの移動量evx*(0.25/0.75/0.55)*difficulty、powerTicks-=difficultyに掛かる。ゲームローカルに面や段階の進行はない。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:92-98,133-144,178",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-relations",
+        "claim": "ghostの向きは毎update、eyeVxが0ならplayer.xとの大小とpowerTicksから計算し、特定の物への参照を保持しない。付着・所有・包含の継続関係はない。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:133-147",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261020",
+        "claim": "PAKU PAKU主要15slot原資料第二読。main.js（update/addDots）の入力反転・自動移動とwarp、dot/power dotの回収と加点（multiplier）、powerTicks=120はeyeVx==0の時だけ、ghostの追跡/逃走/eyesの速さと端での復帰、power中の接触（10×multiplier、eyes化、powerTicks=0、multiplier+1）と通常接触のend()、全回収で16個再配置しmultiplier+1、power dotを自機から遠い半面へ置くrndi、crisp-game-lib 1.1.1のinput.update・difficulty=ticks/3600+1・initInGameのscore=0を照合。既存記録に誤りは見つからず、未調査だったlibrary側の入力合成・score初期化・difficulty式を埋めた。keyboard/pointerの個々の対応、乱数分布、実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:1-189（update/addDots）を採用主要15slot/Pointerで原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update/initInGame/addScore/end",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/input.ts:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作turnの目的はturn。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:PAKU PAKU",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:102-104",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon pressed:turnによる。入力（press）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはobstacle:chase。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:PAKU PAKU",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-item-purpose-20261106",
+        "claim": "取得collect-powerで起きる効果の目的はpower_up。",
+        "targets": [
+          "/interactions/data/items/1/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:PAKU PAKU",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/pakupaku/main.js:111-128",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon got item:power upによる。この取得がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-field-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた場（field）の空間・形のタグはfield:1D。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:PAKU PAKU",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

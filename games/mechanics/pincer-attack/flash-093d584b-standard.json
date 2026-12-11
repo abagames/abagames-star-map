@@ -1,0 +1,1827 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "pincer-attack",
+  "variant_id": "flash-093d584b-standard",
+  "catalog_work_ids": [
+    "728f6740286ac322"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "公式掲載ページhttps://abagames.sakura.ne.jp/flash/pa/がlinkするMain.hx（sha256 093d584b…）のルールを採用。配信SWF/title画面の背景動作と区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:093d584bc7fd3f7e7cf4d42aca79aca92161477fdb0a0614f1c7166bf74a0772"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-b53877840a8ff5a980ab",
+        "location": "Main.hx:Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed"
+      },
+      {
+        "source_id": "s-b53877840a8ff5a980ab",
+        "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "MGLのSound/DotPixelArt/Text/Particle内部、乱数分布、稀な同frame多重、配信SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "公式掲載Main.hxとMGL HEAD選択ファイルによる主要15slot原資料第二読済み。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-b53877840a8ff5a980ab",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/flash/pa/Main.hx",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:093d584bc7fd3f7e7cf4d42aca79aca92161477fdb0a0614f1c7166bf74a0772"
+    },
+    {
+      "id": "s-d47ddf406b35804dd1c7",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:027cbcb2fe0aa26c1709dfdfeae224cdbb6e7f0e4e8f5e581709b1f1c33f1fa7"
+    },
+    {
+      "id": "s-fcc8fbb34816c433e388",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:868122fa3e83dccd3972bbbc26775ab08f0fa00e87d2d73086206f7e77b69df8"
+    },
+    {
+      "id": "s-e5fd0d38877c4889716f",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:73c6a77bd381f2037c17423102b478c50050509aeb9fe9a0f57559b95e5a677d"
+    },
+    {
+      "id": "s-670ec011fcefc44879ee",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:6e491ab47a703f7b246d119ebbdb4ea8d2ae2de3f496209e990846ad3316f800"
+    },
+    {
+      "id": "s-26c1d21c4f38bd2c4770",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:77332f460aeb09adfa0ae3a45ae9d6aaa7b2bf768a2aa8b234bce6a59c774516"
+    },
+    {
+      "id": "s-71c665e4d5f1d7c54533",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:cd0bc976376207f5ad61ab9c5f5571bfc4301e098ea9313f5be8e6257ce41c91"
+    },
+    {
+      "id": "s-41b2655cea23dfd59201",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:147c0f3ef6b1acc7b831cac423c87e6b0020b473ddaf87a79d6fc28d6472ae5e"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PINCER ATTACK",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "Haxe",
+        "MGL"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-093d584b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "728f6740286ac322"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD、button（Z/X系、K.ipb）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "lr",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "左右。押下edgeで向き、保持で移動。"
+        },
+        {
+          "id": "up",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "上の押下edge（jump）。空中では保持で落下が緩む。"
+        },
+        {
+          "id": "down",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "下の保持。"
+        },
+        {
+          "id": "btn",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "walk-map",
+          "signal_ids": [
+            "signal:lr"
+          ],
+          "action_ids": [
+            "action:walk",
+            "action:face"
+          ],
+          "temporal_mode": [
+            "continuous",
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ig",
+              "description": "G.ig"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "jump-map",
+          "signal_ids": [
+            "signal:up"
+          ],
+          "action_ids": [
+            "action:jump"
+          ],
+          "temporal_mode": [
+            "instantaneous",
+            "duration_sensitive"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "接地中",
+              "description": "接地中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "crouch-map",
+          "signal_ids": [
+            "signal:down"
+          ],
+          "action_ids": [
+            "action:crouch"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "接地中。空中では落下加速",
+              "description": "接地中。空中では落下加速"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "shot-map",
+          "signal_ids": [
+            "signal:btn"
+          ],
+          "action_ids": [
+            "action:shoot"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "押下edge、弾数制限なし",
+              "description": "押下edge、弾数制限なし"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "walk",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player update",
+            "description": "Player update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "x+=K.st.x*速度（接地.01/空中.0075/しゃがみ.005）、0..1へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "face",
+        "category": "aim",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "左右の押下edge",
+            "description": "左右の押下edge"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:facing",
+            "value": null,
+            "expression": "押した側",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "turn"
+        ]
+      },
+      {
+        "id": "jump",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "接地中&&上edge",
+            "description": "接地中&&上edge"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vy",
+            "value": null,
+            "expression": "-.01",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:on-ground",
+            "value": null,
+            "expression": "false",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-3"
+        ],
+        "notes": "空中の重力は上保持.0005/下保持.0015/無入力.0009。y>=.6で着地。",
+        "purpose": [
+          "jump"
+        ]
+      },
+      {
+        "id": "crouch",
+        "category": "evade",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "接地中&&下保持",
+            "description": "接地中&&下保持"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:crouch-level",
+            "value": null,
+            "expression": "5まで+1、離すと-1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "yを1段.015下げ、判定高さを1段15%縮める",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-4"
+        ],
+        "purpose": [
+          "avoid"
+        ]
+      },
+      {
+        "id": "shoot",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "押下edge",
+            "description": "押下edge"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "向いている側へ.03/tick、高さは(5-crouch-level)*.008だけ上",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:player-vx",
+            "value": null,
+            "expression": "射撃と逆向きへ.1（毎tick半減）",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-5"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "Enemy",
+        "roles": [
+          "enemy",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "左右どちらかの画面外から横断する。縦に1〜3節が同じ組で、1節への命中で組全体が消える。高さは型で4種。"
+      },
+      {
+        "id": "enemy-shot",
+        "original_name": "EnemyShot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "10 tickの予告の後に親enemy位置へ現れる。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "enemy-shot-launch",
+        "entity": "entity:enemy-shot",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "生成後10 tickの予告終了"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "親enemyが残っている",
+            "description": "親enemyが残っている"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "予告中は画面外座標(-999)に置かれ、親が消えると一緒に消える。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-kills-enemy",
+          "actor": "entity:shot",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Enemy.isHit(\"Shot\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": "同じ組の全節",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "stage*hit-multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:hit-multiplier",
+              "value": null,
+              "expression": "<16なら+1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "shot-miss",
+          "actor": null,
+          "target": "entity:shot",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "shotが画面外へ"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:hit-multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "enemy-escape",
+          "actor": null,
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "enemyが画面外へ"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:hit-multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "enemy-hit",
+          "actor": "entity:enemy",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Enemy\")||isHit(\"EnemyShot\")"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "enemy-fire",
+          "actor": "entity:enemy",
+          "target": "entity:enemy-shot",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "先頭節のFiber shotItv tickごと"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "playerとの距離>=.2",
+              "description": "playerとの距離>=.2"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy-shot",
+              "value": null,
+              "expression": "型1は進行方向へ水平、型2はplayer方向（進行方向±45度内のみ）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "stage-start",
+          "actor": null,
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "開始時と以後150 tickごと"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:stage",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": "1〜2系統の出現Fiberを作り直す（各系統が間隔appItvで組を出す）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "系統数は dc>.2 なら2、そうでなければ1（原式の3系統分岐は先の条件に隠れて到達しない）。速度.003+dc*.005。"
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "enemy-group",
+          "subject": "entity:enemy",
+          "relation": "attached_to",
+          "object": "entity:enemy",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "同時生成の組",
+              "description": "同時生成の組"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "全節が同じcens配列を持ち、1節の被弾で全節をremove。"
+        },
+        {
+          "id": "shot-parent",
+          "subject": "entity:enemy-shot",
+          "relation": "owned_by",
+          "object": "entity:enemy",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "予告10 tickの間",
+              "description": "予告10 tickの間"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "pe参照。親がremove済みなら発射されず消える。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "hit-multiplier",
+        "original_name": "Player.mult",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "撃破ごと+1（上限16）。shotの空振りとenemyの通過で1。"
+      },
+      {
+        "id": "stage",
+        "original_name": "Main.stg",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "facing",
+        "original_name": "xsc",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "enum",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "1=左向き、-1=右向き。",
+        "domain": {
+          "allowed_values": [
+            1,
+            -1
+          ]
+        }
+      },
+      {
+        "id": "on-ground",
+        "original_name": "onGround",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": true,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "crouch-level",
+        "original_name": "ct",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "0..5。判定高さ.18*(1-level*.15)。"
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "初期(.5,.6)、地面y=.6。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "player-vy",
+        "original_name": "v.y",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "player-vx",
+        "original_name": "v.x",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "射撃反動のみ。毎tick*.5。"
+      },
+      {
+        "id": "shot-charge",
+        "original_name": "EnemyShot.ct",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:enemy-shot",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 10,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "横視点の固定画面。playerはx0..1へclamp、地面y=.6。enemyは左右の画面外から横断、enemy-shotは画面外またはy>.7で除去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "reaction_window",
+          "refs": [
+            "state:shot-charge"
+          ],
+          "window": {
+            "value": 10,
+            "unit": "tick",
+            "expression": "enemy-shotの予告10 tick"
+          },
+          "description": "予告表示の後に弾が現れる。stageは150 tickごと。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "stage-timer",
+          "category": "survival_time",
+          "refs": [
+            "state:stage"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "150 tick経過",
+              "description": "150 tick経過"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "撃破数に関係なく時間で進む。有限の最終stageはない。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "stage-difficulty",
+          "target": "state:stage",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "150 tickごと"
+          },
+          "expression": "dc=rand^(50/(stage+1))：enemy速度/出現間隔/射撃間隔/弾速、系統数",
+          "description": "stageが進むとenemyが速く多くなる。撃破点の基礎もstage値。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "player-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isHit(\"EnemyShot\")||isHit(\"Enemy\")",
+              "description": "isHit(\"EnemyShot\")||isHit(\"Enemy\")"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "G.eg：save→Main.end→beginTitle（actorは残り背景動作を続ける）。click/touch/key押下後の解放でbeginGame（Actor/Fiber clear、ticks0）。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:shot-miss",
+            "interaction:enemy-escape"
+          ],
+          "continues_scope": "run",
+          "description": "空振りやenemy通過で倍率が1へ戻るがrun継続。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "kill-points",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "shot-kills-enemy"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "stage*hit-multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:shot-kills-enemy"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "hit-streak",
+          "category": "chain",
+          "refs": [
+            "state:hit-multiplier"
+          ],
+          "conditions": [],
+          "expression": "連続撃破で倍率1→16。空振りまたはenemy通過で1へ",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "PINCER ATTACK主要型接続。左右移動/向き、jumpと空中の可変重力、しゃがみ、反動付きshot、左右から横断するenemy組と予告付きenemy-shot、stage×連続撃破倍率の加点、空振り/通過での倍率reset、150tickごとのstageを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b53877840a8ff5a980ab",
+            "location": "Main.hx:Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "PINCER ATTACK主要15slot原資料第二読。xscとshot向きの対応、接地/空中/しゃがみの速度と判定高さ、反動v.x、Shot画面外でmult=1、Enemy.addの型別節数/高さと共有cens、命中時の全節remove/加点/mult上限16、EnemyShotのpe/ct/角度条件、startStgのec式の到達順、EnemySpecの式を照合。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b53877840a8ff5a980ab",
+            "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作walkの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b53877840a8ff5a980ab",
+            "location": "Main.hx:Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作faceの目的はturn。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b53877840a8ff5a980ab",
+            "location": "Main.hx:Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：facing）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作jumpの目的はjump。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b53877840a8ff5a980ab",
+            "location": "Main.hx:Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：on-ground、player-vy）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-4",
+        "claim": "操作crouchの目的はavoid。",
+        "targets": [
+          "/actions/items/3/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b53877840a8ff5a980ab",
+            "location": "Main.hx:Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：crouch-level、player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-5",
+        "claim": "操作shootの目的はshoot。",
+        "targets": [
+          "/actions/items/4/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b53877840a8ff5a980ab",
+            "location": "Main.hx:Main.begin/startStg/update、Player.update/addShot、Shot.update、Enemy.add/setShot/update、EnemyShot.update、EnemySpec.new",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：player-vx、shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1620 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "g-tail",
+  "variant_id": "web-2eb89923-standard",
+  "catalog_work_ids": [
+    "421509391bba0f1f"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "固定commitのgame-local main.js。README ver1.0記述は依存runtime版を確定しない。input adapter/engine未確認を保持。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:2eb899234b8073ad923a81eaf4e4d377245fb34609890074b58f7a2f18abfcb3"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-f58108475df34c94ccfc",
+        "location": "docs/gtail/main.js:update全体"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "型付き主要ルール接続のみ。原資料第二読は未完了。input adapter/engine未確認、実行/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-f58108475df34c94ccfc",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:2eb899234b8073ad923a81eaf4e4d377245fb34609890074b58f7a2f18abfcb3"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "G TAIL",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib (runtime版未確認)"
+      ],
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-2eb89923-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "421509391bba0f1f"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": []
+      },
+      "mechanic_tags": [
+        {
+          "tag": "obstacle:chase",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        },
+        {
+          "tag": "rule:proximity bonus",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "input.pos.x/press/hold論理入力、adapter未確認",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-x",
+          "device_id": "device:pointer",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map-ship",
+          "signal_ids": [
+            "signal:pointer-x"
+          ],
+          "action_ids": [
+            "action:move-ship"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-ship",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:ship-x",
+            "value": null,
+            "expression": "clamp(input.pos.x,0,99)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship",
+        "original_name": "ship",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "meteor",
+        "original_name": "meteor",
+        "roles": [
+          "hazard",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "gold-collect",
+          "actor": "entity:ship",
+          "target": "entity:meteor",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "gold-collect"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "history.length>g&&gold text at history[g] vs ship char",
+              "description": "history.length>g&&gold text at history[g] vs ship char"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:gold-indices",
+              "value": null,
+              "expression": "g indexをremove",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "現在multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ],
+          "notes": "goldsは各meteorに所有される固定履歴index。history毎unshiftでgold位置が追従移動、独立gold runtime IDは仮定しない。"
+        },
+        {
+          "id": "meteor-complete",
+          "actor": "entity:ship",
+          "target": "entity:meteor",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "meteor-complete"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "golds.length==0",
+              "description": "golds.length==0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "現在multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:meteor",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "meteor-hit",
+          "actor": "entity:meteor",
+          "target": "entity:ship",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "meteor-hit"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "meteor char vs ship char、全gold回収判定後",
+              "description": "meteor char vs ship char、全gold回収判定後"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ship-y",
+              "value": null,
+              "expression": "10",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:meteor",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "meteor-move",
+          "actor": null,
+          "target": "entity:meteor",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "meteor-move"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:meteor-x",
+              "value": null,
+              "expression": "vel追尾加速/±2clamp",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:history-length",
+              "value": null,
+              "expression": "copy posをunshift/200超pop",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "ship-x",
+        "original_name": "ship-x",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "ship-y",
+        "original_name": "ship-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "meteor-x",
+        "original_name": "meteor-x",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "meteor-y",
+        "original_name": "meteor-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "meteor-vx",
+        "original_name": "meteor-vx",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "meteor-vy",
+        "original_name": "meteor-vy",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "meteor-accel",
+        "original_name": "meteor-accel",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "history-length",
+        "original_name": "history-length",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "gold-indices",
+        "original_name": "gold-indices",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "spawn-clock",
+        "original_name": "spawn-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要分類、framework score/difficulty初期と全内部変数未読。"
+    ],
+    "evidence_ids": [
+      "c3",
+      "c4",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "gold-to-score",
+        "inputs": [
+          {
+            "ref": "state:gold-indices",
+            "quantity": null,
+            "expression": "1 index消費",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "現在multiplier",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [],
+          "description": "gold collect"
+        },
+        "conditions": [],
+        "reversible": false,
+        "describes": [
+          "interaction:gold-collect"
+        ],
+        "evidence_ids": [
+          "c22"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c23"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "ship x0..99、meteor遠場外rect(-100,-100,300,300)退出消費、画面外indicator、history最大200/回収点history[g]、背景starsは演出。 posHistoryはcopy座標の移動履歴でgameplay回収点history[g]に使う。背景star軌跡とは別。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:meteor"
+          ],
+          "kind": "movement_trace",
+          "scope": "run",
+          "duration": {
+            "value": 200,
+            "unit": "update history samples",
+            "expression": "posHistory長200上限、実gold indexは10,15,..."
+          },
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "meteor全gold回収/ship接触/遠場外退出でmeteor消費",
+              "description": "meteor全gold回収/ship接触/遠場外退出でmeteor消費"
+            },
+            {
+              "refs": [],
+              "expression": "run init meteors=[]",
+              "description": "run init meteors=[]"
+            }
+          ],
+          "evidence_ids": [
+            "c-second-core-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:meteor-hit"
+          ],
+          "window": null,
+          "description": "冒頭ship y>99 end→ship y50復帰→spawn→meteor/gold回収→全空bonus→本体hit。被弾run失敗は次update冒頭。 冒頭end呼出し後ローカルupdateはreturnせず継続。engine終了処理/実行は未確認。",
+          "evidence_ids": [
+            "c25",
+            "c29"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c-second-core-20261012",
+      "c29"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "meteor-spawn",
+          "target": "state:spawn-clock",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "spawn"
+          },
+          "expression": "rnd99..120/sqrt(difficulty)*sqrt(meteors.length)",
+          "description": "追尾accel rnd1..sqrt(difficulty)、vel±2。meteors.length<0分岐は実配列に成立しない。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "framework difficulty更新式/全乱数分布は未読。"
+    ],
+    "evidence_ids": [
+      "c27",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "ship-low",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "冒頭ship.y>99",
+              "description": "冒頭ship.y>99"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:meteor-hit"
+          ],
+          "continues_scope": "run",
+          "description": "meteor hitはy+10/meteor消費、次冒頭y>99でrun終了。全gold回収/場外meteor消費は終了なし。",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "gold-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "gold回収"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:gold-collect"
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        {
+          "id": "complete-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "全gold空"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:meteor-complete"
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "meteor-chain",
+          "category": "chain",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "初期1/meteor全gold完了後+1、hitでresetなし",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略は後段。",
+        "evidence_ids": [
+          "c26"
+        ]
+      }
+    },
+    "gaps": [
+      "score初期/保存engineと全体戦略未読。"
+    ],
+    "evidence_ids": [
+      "c26",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要状態 score を score へ分類。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 difficulty を difficulty へ分類。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "同ship position、hitでy+10/自動50復帰。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "追尾object posHistory/golds indexを持つ、本体接触で消費。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 ship-x を position へ分類。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 ship-y を position へ分類。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 meteor-x を position へ分類。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 meteor-y を position へ分類。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 meteor-vx を speed へ分類。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 meteor-vy を speed へ分類。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 meteor-accel を configuration へ分類。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 history-length を inventory へ分類。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 gold-indices を inventory へ分類。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 spawn-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 multiplier を multiplier へ分類。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "横move。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "game-local機能入力、物理aliasはadapter未確認。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要接触/生成/消費/進行とindex参照。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要sameobject stateは型付き第二読で役分類。未確認を不存在としない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要入力/消費/出力。coin又はgold index消費とscore/回復、被弾とrun終了を分離。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要run終了条件はterminationへ記録。全因果要約は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "固定面と主要stack/wall lifecycle。trail/placed object分類は第二読。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "入力なしupdate進行。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "game-local加点trigger/modifier、engine score保存は未読。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要群進行/供給とdifficulty対象。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "game-local end条件。framework end後/入力adapterは未読。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "保存main.js全体と型付き全15slotを第二読。視野外判定/回収前range、meteor内部gold index→位置履歴trace/回収順/全空bonus/倍率・被弾次update失敗を照合。range点修飾の語彙保留は保留のまま、未確認engine/adapter/実行範囲を維持。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体/各callback/score/end条件",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "2026-11-05再分類：time.data.timing_dependenciesのduration行（0番目→sequence）は、記録済みの説明（第二読で原資料から書いたもの）のとおり1 update内の処理順の説明で、時間の長さを主張していない（windowは空）ので、2026-11-05に処理順と定めたsequenceへ移した（著者判断、2026-11-05：durationは時間の長さが規則に効くもの）。説明とwindowは変えていない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作move-shipの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:G TAIL",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-f58108475df34c94ccfc",
+            "location": "docs/gtail/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon sliding:moveによる。入力（absolute_position）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはobstacle:chase、rule:proximity bonus。",
+        "targets": [
+          "/game/data/mechanic_tags/0",
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:G TAIL",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

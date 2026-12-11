@@ -1,0 +1,1503 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "wind-power",
+  "variant_id": "web-4eea67eb-standard",
+  "catalog_work_ids": [
+    "4a1caad974d6dbd4"
+  ],
+  "surveyed_at": "2026-10-09",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:4eea67ebfc2c6ca87b7789b56bf164e4004a5a299d25834d01d785401fef911e",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4eea67ebfc2c6ca87b7789b56bf164e4004a5a299d25834d01d785401fef911e"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-219aebc2c67dc1336506",
+        "location": "docs/windpower/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-219aebc2c67dc1336506",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "version": "sha256:4eea67ebfc2c6ca87b7789b56bf164e4004a5a299d25834d01d785401fef911e",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4eea67ebfc2c6ca87b7789b56bf164e4004a5a299d25834d01d785401fef911e"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "WIND POWER",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:4eea67ebfc2c6ca87b7789b56bf164e4004a5a299d25834d01d785401fef911e",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-4eea67eb-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "4a1caad974d6dbd4"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:machine",
+              "entity:obstacle"
+            ],
+            "assignment": "1人がglobal風量を介し機械加速と全obstacle右偏移を間接制御",
+            "evidence_ids": [
+              "c24"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Hold Blow air",
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-blow",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:blow"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c15",
+      "c27"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "blow",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:wind-power",
+            "value": null,
+            "expression": "increase .02*difficulty then clamp0..difficulty",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c13",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "charge"
+        ]
+      },
+      {
+        "id": "wind-decay",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!input.isPressed",
+            "description": "非hold"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:wind-power",
+            "value": null,
+            "expression": "multiply .9",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "charge"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c13",
+      "c14",
+      "c27"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "machine",
+        "original_name": "machine",
+        "roles": [
+          "resource",
+          "target"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "obstacle",
+        "original_name": "obstacle",
+        "roles": [
+          "obstacle",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c27"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c16",
+      "c27"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "drive-machine",
+          "actor": null,
+          "target": "entity:machine",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame after input"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:machine-speed",
+              "value": null,
+              "expression": "add windPower*.02 cap10 then multiply .98",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:machine-angle",
+              "value": null,
+              "expression": "add machineSpeed*.2; if >2PI modulo2PI",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "角度wrapは音のみ、独立cycle得点なし。",
+          "evidence_ids": [
+            "c17",
+            "c29"
+          ]
+        },
+        {
+          "id": "machine-frame-score",
+          "actor": null,
+          "target": "entity:machine",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "after machine update/draw before obstacle processing"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "machine.speed",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "obstacle-motion",
+          "actor": null,
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame including new spawn"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:obstacle-position",
+              "value": null,
+              "expression": "y += difficulty*.5; after vx update x += vx",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:obstacle-vx",
+              "value": null,
+              "expression": "if20<y<100 add windPower/size; then multiply .9",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17",
+            "c29"
+          ]
+        },
+        {
+          "id": "machine-hit",
+          "actor": "entity:obstacle",
+          "target": "entity:machine",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "second obstacle box query rect.light_black"
+          },
+          "conditions": [],
+          "effects": [],
+          "notes": "machine3blade barがlight_black。cyan playerWindmill表示は失敗query対象外。",
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "obstacle-exit",
+          "actor": null,
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "after query y>100"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:obstacle",
+              "value": null,
+              "expression": "remove",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c27",
+      "c29"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "wind-power",
+        "original_name": "wind-power",
+        "category": "charge",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "machine-position",
+        "original_name": "machine-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:machine",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "machine-speed",
+        "original_name": "machine-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:machine",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "machine-angle",
+        "original_name": "machine-angle",
+        "category": "orientation",
+        "scope": "entity",
+        "owner": "entity:machine",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "obstacle-position",
+        "original_name": "obstacle-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "obstacle-size",
+        "original_name": "obstacle-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "obstacle-vx",
+        "original_name": "obstacle-vx",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:obstacle",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "spawn-clock",
+        "original_name": "spawn-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c27"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "wind-acceleration",
+        "inputs": [
+          {
+            "ref": "state:wind-power",
+            "quantity": null,
+            "expression": "current global power",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:machine-speed",
+            "quantity": null,
+            "expression": "windPower*.02 before cap/damp",
+            "consumed": false
+          },
+          {
+            "ref": "state:obstacle-vx",
+            "quantity": null,
+            "expression": "windPower/size only in y-band before damping",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "drive-machine and obstacle-motion"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c18"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c27"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "固定screen、machine位置85,60固定。obstacle下移動/右偏移、横退出除去なし、y>100下退出。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c27"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "入力風量→fan従属描画→machine加速/cap/減衰/回転blade描画/anglewrap→速度得点→obstacleclock/生成→下移動/右加速/減衰/横移動/二boxquery→下除去",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c27"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "engine tick"
+          },
+          "expression": "ticks/3600+1",
+          "description": "difficultyでwindPower増分/上限、obstacle生成clock/下移動。machine加速とobstacle右加速はwindPower経由の影響、直接factorと区別。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c27"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "machine-collision-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:machine-hit"
+              ],
+              "expression": "obstacle box query light_black",
+              "description": "machineblade接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c27"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "machine-speed-score",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "machine-frame-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "machine.speed",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c23",
+            "c28"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略後段",
+        "evidence_ids": [
+          "c23"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c27",
+      "c28"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "右windmillは風量で加速/得点生成、light_black blade接触が防護対象の失敗。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "下移動と風量右加速、machine接触失敗。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要状態 wind-power",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 machine-position",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 machine-speed",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 machine-angle",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 obstacle-position",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 obstacle-size",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 obstacle-vx",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 spawn-clock",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 difficulty",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "hold風量蓄積、同量でmachineとobstacleへ供給。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "非hold風減衰、専用releaseedge機能なし。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "hold全体風量、press/releaseは音だけ。独立avatar移動なし。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "machine回転/風量変化でも役維持、obstacleは下退出消費。同個体役変身なし。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "global風量値がmachineと全obstacleへ作用、持続owner/target/attachment参照なし。player=vec初期化後未使用。fanは風量従属描画でmain機能queryに使わない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "同風量を非消費で両者へ供給、取り合い資源ではない。下退出obstacle消費。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "機能的移動trace/置き物/破壊traceなし。machine回転は現在接触面。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "新obstacle同frame移動描画、machine得点は接触失敗より前。風量0でもmachine慣性残る。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "endless、規定回転数clear/次stageなし。engine第二読未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "blade接触のみ失敗、風量0/横退出/表示fan cyan接触は終了条件でない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "毎frame速度そのものを基礎加点、独立倍率/chain modifierなし。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "独立avatar移動なし、1人のhold風量が機械加速と障害物偏移へ作用する。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "タイトル・対象版・実装と1人のglobal風量操作。作者/公開年はこの調査で創作しない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "固定main全体を必要15項目で第二読。hold風量蓄積/非hold減衰、同量非消費で右windmill加速とyband内obstacle右加速へ作用。machine速度は加速/cap/減衰後毎frame得点、angle2PI超は音とmoduloだけでcycle得点なし。障害物下移動/風加速/減衰/横移動後secondbox light_blackqueryでmachine blade接触失敗、cyan表示fanは対象外。下100超のみ除去で横退出除去なし。player vecは初期化後未使用、独立avatar移動なしでglobal風量の間接制御。風量0でもmachine慣性残り即終了なし。継続参照/同個体役変更/trace/scoremodifier/有限stageなし。root entry固定1.4.0とlinked engine key/pointer OR、bar/box色集合query、remove、difficulty=ticks/3600+1、end後caller継続を照合",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`machine-speed-score`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（docs/windpower/main.js:75）。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:75",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "2026-11-05再分類：drive-machine（each frame after input）、obstacle-motion（each frame including new spawn）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作blowの目的はcharge。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：wind-power）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作wind-decayの目的はcharge。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-219aebc2c67dc1336506",
+            "location": "docs/windpower/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：自動、効果：wind-power）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

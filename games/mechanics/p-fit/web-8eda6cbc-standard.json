@@ -1,0 +1,1559 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "p-fit",
+  "variant_id": "web-8eda6cbc-standard",
+  "catalog_work_ids": [
+    "c82b3ef9c810ef5f"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "固定commitのgame-local main.js。README ver1.0記述は依存runtime版を確定しない。input adapter/engine未確認を保持。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:8eda6cbc83c06350bb0b4e4acf041f0e86643f7ac80ce35f12ca4025977745b5"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-323b40e7a4d39de3ae3c",
+        "location": "docs/pfit/main.js:update全体"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "型付き主要ルール接続のみ。原資料第二読は未完了。input adapter/engine未確認、実行/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-323b40e7a4d39de3ae3c",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:8eda6cbc83c06350bb0b4e4acf041f0e86643f7ac80ce35f12ca4025977745b5"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "P FIT",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib (runtime版未確認)"
+      ],
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-8eda6cbc-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "c82b3ef9c810ef5f"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": []
+      },
+      "mechanic_tags": [
+        {
+          "tag": "rule:match",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        },
+        {
+          "tag": "field:press",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-field-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "input.pos.x/press/hold論理入力、adapter未確認",
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-x",
+          "device_id": "device:pointer",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map-shift",
+          "signal_ids": [
+            "signal:pointer-x"
+          ],
+          "action_ids": [
+            "action:shift"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "shift",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "move&&matchTicks<=30",
+            "description": "move&&matchTicks<=30"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:wall-x-offset",
+            "value": null,
+            "expression": "wallX+input.pos.xをwrap",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c16",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c16",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "wall",
+        "original_name": "wall",
+        "roles": [
+          "obstacle",
+          "target",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "match-hazard-off",
+        "entity": "entity:wall",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:match-clock"
+          ],
+          "description": "matchTicks>=30"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "type==move",
+            "description": "type==move"
+          }
+        ],
+        "notes": "同move wall仍存在、接触end条件matchTicks<30不成立。30時点も解除、31成功より先。",
+        "evidence_ids": [
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "mismatch-hazard-on",
+        "entity": "entity:wall",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:match-clock"
+          ],
+          "description": "alignment外れmatchTicks0"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "type==move&&matchTicks<30",
+            "description": "type==move&&matchTicks<30"
+          }
+        ],
+        "notes": "同move wallを保持したままgate復帰。end wallは対象外。",
+        "evidence_ids": [
+          "c-second-core-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "contact-fail",
+          "actor": "entity:wall",
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "contact-fail"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "move rect vs green",
+              "description": "move rect vs green"
+            },
+            {
+              "refs": [],
+              "expression": "matchTicks<30",
+              "description": "matchTicks<30"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c18"
+          ],
+          "notes": "greenにはfixだけでなく描画済endも含み得る。==30時はmoveもgreen/横shiftあり、end gateは<30。"
+        },
+        {
+          "id": "align",
+          "actor": null,
+          "target": "entity:wall",
+          "trigger": {
+            "category": "alignment",
+            "refs": [],
+            "description": "align"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:match-clock",
+              "value": null,
+              "expression": "abs(wrap(wallX+input.pos.x))<3なら+1/外れ0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "match-success",
+          "actor": null,
+          "target": "entity:wall",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "match-success"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "matchTicks 30→31",
+              "description": "matchTicks 30→31"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "nextScore",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:wall-target-y",
+              "value": null,
+              "expression": "fix1/move99",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "next-wall",
+          "actor": null,
+          "target": "entity:wall",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "next-wall"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "matchTicks==60/clock0",
+              "description": "matchTicks==60/clock0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:wall-type",
+              "value": null,
+              "expression": "end",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:wall-target-y",
+              "value": null,
+              "expression": "旧fix-100/旧move0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:wall",
+              "value": null,
+              "expression": "next update新fix/move群、旧endは退場中残る",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "wall-exit",
+          "actor": null,
+          "target": "entity:wall",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "wall-exit"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "end&&pos.y+max(height,0)<1",
+              "description": "end&&pos.y+max(height,0)<1"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:wall",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "wall-y",
+        "original_name": "wall-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "wall-target-y",
+        "original_name": "wall-target-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "wall-x-offset",
+        "original_name": "wall-x-offset",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "wall-width",
+        "original_name": "wall-width",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "wall-height",
+        "original_name": "wall-height",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "wall-count",
+        "original_name": "wall-count",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "match-clock",
+        "original_name": "match-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "next-score",
+        "original_name": "next-score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "wall-type",
+        "original_name": "wall-type",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "add-wall",
+        "original_name": "add-wall",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要分類、framework score/difficulty初期と全内部変数未読。"
+    ],
+    "evidence_ids": [
+      "c3",
+      "c4",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c21"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "wrap"
+      ],
+      "boundary_scope": "横offset wrap、wall pos.y目標へ.1追従。旧end群と新群併存、end上退出消去。 成功31後は描画xを元pos.xへ戻す。wall pos.x自体をpointerで書換えない。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "interaction:align"
+          ],
+          "window": null,
+          "description": "一致31updateで加点/60で次群、targetY fix+/move- difficulty*.02、nextScore減算。",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "new-pair",
+          "category": "objective_completion",
+          "refs": [
+            "interaction:next-wall"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "matchTicks==60",
+              "description": "matchTicks==60"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "pair-difficulty",
+          "target": "state:wall-count",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "new pair"
+          },
+          "expression": "clamp(floor(6*difficulty*rnd(.5,1)),6,20)",
+          "description": "壁数/幅とtargetY接近速度difficulty*.02。",
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "framework difficulty更新式/全乱数分布は未読。"
+    ],
+    "evidence_ids": [
+      "c25",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "contact-end",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "interaction contact-fail",
+              "description": "interaction contact-fail"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:align"
+          ],
+          "continues_scope": "run",
+          "description": "ずれはmatch clock0/報酬時間減少だけ、衝突はrun終了。",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "alignment-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "match成功"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "nextScore",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:match-success"
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "declining-reward",
+          "category": "timing",
+          "refs": [
+            "state:next-score"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "matchTicks<=30&&nextScore>0",
+              "description": "matchTicks<=30&&nextScore>0"
+            }
+          ],
+          "expression": "新群300、未成立毎update-1、0下限",
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略は後段。",
+        "evidence_ids": [
+          "c24"
+        ]
+      }
+    },
+    "gaps": [
+      "score初期/保存engineと全体戦略未読。"
+    ],
+    "evidence_ids": [
+      "c24",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要状態 score を score へ分類。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 difficulty を difficulty へ分類。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "fix/move/end同wall object、move群由来入力操作。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 wall-y を position へ分類。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 wall-target-y を position へ分類。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 wall-x-offset を position へ分類。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 wall-width を body_size へ分類。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 wall-height を body_size へ分類。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 wall-count を configuration へ分類。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 match-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 next-score を score へ分類。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 wall-type を mode へ分類。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 add-wall を mode へ分類。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "absolute xでmove群横shift。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "game-local機能入力、物理aliasはadapter未確認。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要接触/生成/消費/進行とindex参照。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要sameobject stateは型付き第二読で役分類。未確認を不存在としない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要入力/消費/出力。P FIT wallは成立時に消費せず退場後消去。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要run終了条件はterminationへ記録。全因果要約は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "固定面と主要stack/wall lifecycle。trail/placed object分類は第二読。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "入力なしupdate進行。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "game-local加点trigger/modifier、engine score保存は未読。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要群進行/供給とdifficulty対象。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "game-local end条件。framework end後/入力adapterは未読。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "保存main.js全体と型付き全15slotを第二読。同move wallのglobal matchTicksによるhazard除外/再有効化。 操作/処理順/消費/得点/難度対象/終了と非終了を再照合。game-local主要ルール採用、入力adapter/engine内部/実行を確認済みへ含めない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体、入力/各callback/加点/終了branch",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作shiftの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:P FIT",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-323b40e7a4d39de3ae3c",
+            "location": "docs/pfit/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon sliding:moveによる。入力（absolute_position）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはrule:match。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:P FIT",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-field-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた場（field）の空間・形のタグはfield:press。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:P FIT",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

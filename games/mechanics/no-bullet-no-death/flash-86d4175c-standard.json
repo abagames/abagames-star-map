@@ -1,0 +1,1093 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "no-bullet-no-death",
+  "variant_id": "flash-86d4175c-standard",
+  "catalog_work_ids": [
+    "c3c173bd05f79cbf"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=5EuJに埋め込まれたAS3 listing（page sha256 86d4175c…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:86d4175cfd52a4fa3ce9c4d75dc8659a1751c057675a31905a4f48404d784b53"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-96bb6a9d6ab6747463d8",
+        "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/gotoNextStage/update/Player.update/Shot.update/Enemy.setType/add/Enemy/update/fire/hit/Bonus/Bonus.update/hit、Actor.checkHit、Key、beginGame/endGame/updateGame/Random"
+      },
+      {
+        "source_id": "s-96bb6a9d6ab6747463d8",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/gotoNextStage/update/Player.update/Shot.update/Enemy.setType/add/Enemy/update/fire/hit/Bonus/Bonus.update/hit、Actor.checkHit、Key、beginGame/endGame/updateGame/Random"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-96bb6a9d6ab6747463d8",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=5EuJ",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:86d4175cfd52a4fa3ce9c4d75dc8659a1751c057675a31905a4f48404d784b53"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "NO BULLET NO DEATH",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3",
+        "SiON"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-86d4175c-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "c3c173bd05f79cbf"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD、button（Z/./Space、X//）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "btn",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "押下edge。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "shot-map",
+          "signal_ids": [
+            "signal:btn"
+          ],
+          "action_ids": [
+            "action:shoot"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "前の発射から3 frame",
+              "description": "前の発射から3 frame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player.update",
+            "description": "Player.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "速度4、画面内へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "shoot",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "押下edge&&発射間隔3 frame",
+            "description": "押下edge&&発射間隔3 frame"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "自機位置から上へ13/frame",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "押すたび1発。保持では連射されない。",
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "壊れない。enemyに触れると相手が消える。"
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "Enemy",
+        "roles": [
+          "enemy",
+          "target",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "stageごとに1種類（全7種）の動きと発射型を持つ。撃つのは弾ではなくbonusで、\"SHOOT ME!\"と表示される。配置はstage 0で種0に固定した乱数列から決まる。このlistingのRandom.valueはNumber(w)/int.MAX_VALUE（wはint）で、乱数の値域は未検証。"
+      },
+      {
+        "id": "bonus",
+        "original_name": "Bonus",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "enemyが弾幕の形で撒く。直進して画面外で消える。\"GET ME!\"と表示される。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "enemy-emit",
+          "actor": "entity:enemy",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "種類ごとの発射間隔"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": "種類ごとの向き/速度の型（真下、左右、player狙いの扇、渦など）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "bonus-get",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "矩形の重なり"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "shot-enemy",
+          "actor": "entity:shot",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "矩形の重なり"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": "playerの方向へ20個を散らして放出",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "ram-enemy",
+          "actor": "entity:player",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "矩形の重なり"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "bonusは出ない。playerには何も起きない。"
+        },
+        {
+          "id": "stage-change",
+          "actor": null,
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "stage開始から660 frame"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage<6",
+              "description": "stage<6"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": "残っている全enemyをbonusなしで消す",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:stage",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "stage",
+        "original_name": "stage",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0〜6。enemyの種類を決める。"
+      },
+      {
+        "id": "stage-ticks",
+        "original_name": "stageTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0〜59は導入、60〜659がenemyの出る600 frame。残り時間を10'000から毎frame16ずつ減る形で表示する。"
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "開始(中央,画面高70%)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "fire-wait",
+        "original_name": "Player.fireTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "enemy-fire-count",
+        "original_name": "Enemy.fireCount",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "enemy-wait",
+        "original_name": "enemyAppTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "次の出現まで。種類ごとに50〜300 frame。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "enemy-to-bonus",
+        "inputs": [
+          {
+            "ref": "entity:enemy",
+            "quantity": null,
+            "expression": "1（以後そのenemyからの放出は止まる）",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": null,
+            "expression": "20個",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "shot-enemy"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:shot-enemy"
+        ]
+      },
+      {
+        "id": "bonus-to-score",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [],
+          "description": "bonus-get"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:bonus-get"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。playerは画面内にclamp。enemy/bonusは一度画面に入った後、外へ出ると消える。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:stage-ticks"
+          ],
+          "window": {
+            "value": 600,
+            "unit": "frame",
+            "expression": "各stageのenemy出現時間600 frame"
+          },
+          "description": "stageは時間だけで切り替わり、全7 stageの後に終了する。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "stage-timeout",
+          "category": "survival_time",
+          "refs": [
+            "state:stage-ticks"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage開始から660 frame",
+              "description": "stage開始から660 frame"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "全7 stage。進行に条件はなく時間だけで進む。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "stage-type",
+          "target": "state:stage",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "stage切替"
+          },
+          "expression": "stageごとにenemyの種類（動き/放出型/出現間隔）が替わる",
+          "description": "bonusの撒かれ方がstageごとに変わる。playerが失敗する要素はない。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "time-up",
+          "scope": "run",
+          "outcome": "neutral",
+          "category": "timeout",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage 6の開始から780 frame",
+              "description": "stage 6の開始から780 frame"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "GAME OVER表示の120 frame後にendGame：score記録formとranking表示。mouse press→releaseで再開。playerが壊れる/失敗する経路はlistingにない。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "bonus-points",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "bonus-get"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:bonus-get"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "NO BULLET NO DEATH主要型接続。4方向移動と押下ごとのshot、enemyが弾の代わりにbonusを撒くこと、bonus取得1点、shotでenemyを壊すと20個のbonusが出る変換、体当たりではbonusなしで消えること、時間だけで進む全7 stageと時間切れ終了（失敗なし）を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-96bb6a9d6ab6747463d8",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/gotoNextStage/update/Player.update/Shot.update/Enemy.setType/add/Enemy/update/fire/hit/Bonus/Bonus.update/hit、Actor.checkHit、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "NO BULLET NO DEATH主要15slot原資料第二読。updateのstageTicks区分（<60導入、<660出現と残り表示式、<780でstage<6ならgotoNextStage、それ以外でendGame）、gotoNextStageの残存enemy処理（isEndStageでbonusなし）、Player.updateの速度/clamp/判定/押下edgeとfireTicks 3、Shot、Enemy.fireがBonusを生成すること、Enemy.hitの3分岐（Player／stage終了／shotで20個）、Bonus.hitのscore++、種類別の出現間隔を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-96bb6a9d6ab6747463d8",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/gotoNextStage/update/Player.update/Shot.update/Enemy.setType/add/Enemy/update/fire/hit/Bonus/Bonus.update/hit、Actor.checkHit、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-96bb6a9d6ab6747463d8",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/gotoNextStage/update/Player.update/Shot.update/Enemy.setType/add/Enemy/update/fire/hit/Bonus/Bonus.update/hit、Actor.checkHit、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作shootの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-96bb6a9d6ab6747463d8",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/gotoNextStage/update/Player.update/Shot.update/Enemy.setType/add/Enemy/update/fire/hit/Bonus/Bonus.update/hit、Actor.checkHit、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

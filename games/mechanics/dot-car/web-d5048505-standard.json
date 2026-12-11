@@ -1,0 +1,1635 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "dot-car",
+  "variant_id": "web-d5048505-standard",
+  "catalog_work_ids": [
+    "ac1d622360d872b9"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "公式掲載先main.js/mgl.jsの保存hash束。commit不明、別公開版は併合しない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:d5048505da3c9379ff0aebb7ab3c999d0c06b9a92fbc8ed9e2de190f58f0fb0f",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:d5048505da3c9379ff0aebb7ab3c999d0c06b9a92fbc8ed9e2de190f58f0fb0f"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-9c9fae0b3633f38a3a40",
+        "location": "main.js:主要更新/生成/入力/終了"
+      },
+      {
+        "source_id": "s-aad5bb1cf18d8deb8834",
+        "location": "mgl.js:主要更新/生成/入力/終了"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "browser実行・全補助library・全生成分布・別版・戦略",
+        "reason": "not_yet_investigated",
+        "detail": "主要ソース読解と型付き接続。"
+      }
+    ],
+    "limitations": [
+      "原資料との全15 slot第二読は未完了。",
+      "main.js/mgl.js取得時差と配信版一致は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-9c9fae0b3633f38a3a40",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/dc/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:d5048505da3c9379ff0aebb7ab3c999d0c06b9a92fbc8ed9e2de190f58f0fb0f"
+    },
+    {
+      "id": "s-aad5bb1cf18d8deb8834",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/dc/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:a71ad26907af80480c2e83627f4773f68e1d2912b5ba15627eab0dadb39d18c0"
+    }
+  ],
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "main.jsのConfig.title、単独playerの生成、M.ip保持操作。年代は再確定しない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "主要機能型。Dotは引力対象で、回収される点として扱わない。",
+        "targets": [
+          "/entities/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要score/clock/位置/速度と操作能力を左右する変数。初期値/lifecycle詳細は未接続。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要保持入力行動と操作対象の自動移動。効果は型付きstateへ接続。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "Mouse/touch保持M.ipで速度目標を変更する。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要接触/引力/回収をtyped trigger/effectへ接続。継続関係は第二読待ち。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "同一instance役割変更の構造化は未完了。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "Car.uは減衰後のv.lengthによりG.scへ加点する。速度状態は消費せず、接触したDotを回収する変換ではない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "A.scによる物体座標のoffset。DOT CARは車の平滑化camera位置、SIDE TO SIDEは常時scrollとplayer上方移動による追加scroll。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "Game.updateFrameはMouse→window.update→Actor→fiber→t++。実秒換算とtiming分類は未確認。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "Game.df=sqrt(G.t*speed*.0001)*scale+1が生成/scroll/障害物速度へ作用。全乱数分布とdifficulty target分類は未接続。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "Car/Playerの失敗枝はplayer除去とG.e。共通Game.eはplay中endGameを呼びbeginTitleへ戻る。全slot第二読は未完了。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "Car.uは減衰後v.lengthからfloor((v.length-.01)*100).c(0,9999)をG.scへ加算する。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "今回未調査。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "今回未調査。",
+        "targets": [
+          "/hardware_affordances/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "今回未調査。",
+        "targets": [
+          "/derived_patterns/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "Car.uはvを.9倍した後の速度長からfloor((v.length-.01)*100).c(0,9999)を加点する。速度が加点量を修飾しDot接触回収ではない。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:全体/Car.u/Player.u/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/updateFrame/ActorGroup/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "new生成/除去はあるが主要機能型の同一instance役割変更はない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:全体/Car.u/Player.u/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/updateFrame/ActorGroup/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要処理にはattached_to/owned_by/contains/targetsとして維持する個体リンクがない。全Dotを参照する引力は固定target関係とは分ける。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:全体/Car.u/Player.u/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/updateFrame/ActorGroup/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "main.jsのrun失敗枝でG.e。共通getterはplay中endGame後beginTitle。主要ルールに別life/round/stage終了や終了しない資源損失は見つからない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:全体/Car.u/Player.u/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/updateFrame/ActorGroup/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要window.begin/update/actor.uと生成fiberはendlessの反復。score/collectionによる別stage advancementはない。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:全体/Car.u/Player.u/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/updateFrame/ActorGroup/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要状態 Car.w をNoneへ接続。初期値/lifecycle詳細は後段。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:主要更新/生成/begin",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.df/initializeGame/Actor.postUpdate/Vector.ii/aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要状態 Car.scp/tscp をpositionへ接続。初期値/lifecycle詳細は後段。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:主要更新/生成/begin",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.df/initializeGame/Actor.postUpdate/Vector.ii/aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 Game.df() をdifficultyへ接続。初期値/lifecycle詳細は後段。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:主要更新/生成/begin",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.df/initializeGame/Actor.postUpdate/Vector.ii/aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "Car.uは減衰後のv.lengthによりG.scへ加点する。速度状態は消費せず、接触したDotを回収する変換ではない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:主要更新/生成/begin",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.df/initializeGame/Actor.postUpdate/Vector.ii/aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "保持/非保持の継続更新でspが別の速度目標へ漸近する。 共通clock更新は入力と独立し、主要処理にgameplayのpause/slow/reverseはない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:主要更新/生成/begin",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.df/initializeGame/Actor.postUpdate/Vector.ii/aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要コードに移動軌跡/破壊跡/地形変更として後続判定へ使う残留物はない。既存道路/bonus/spike actorの生成と保持は移動の軌跡と数えない。",
+        "targets": [
+          "/space/data/persistence"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:主要更新/生成/begin",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.df/initializeGame/Actor.postUpdate/Vector.ii/aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "生成時のdfスカラー増加。curve/幅変動の抽選幅と減衰係数へ作用し、生成した座標自体の単調増加とは区別する。 式=sqrt(G.t*.0001)+1",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:主要更新/生成/begin",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.df/initializeGame/Actor.postUpdate/Vector.ii/aw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-heading-20261011",
+        "claim": "操作対象のthis.wは更新後の速度ベクトルthis.v.wから設定されるheadingで、orientationに分類する。速度の大きさや個体rolesの変更とは分ける。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car.prototype.u this.w = this.v.w",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-space-20261011",
+        "claim": "Carと進行する道の座標に画面端clamp/wrapなし。scrはCar/Dot/Wallを同じ量だけ移動する。Dot生成は表示域周囲のnp.ii(.3)内、Dotはii(.4)外、Wallはii(.9)外で除去。iiは正規化0..1の各軸にspacingを加えた表示域判定であり、世界の移動を閉領域へ制限する処理ではない。 Actor.scは範囲引数省略時には位置にoffsetを加えるだけでclampしない。固定の設置物/軌跡の残留処理はない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:scr/Car.u/Dot.u/Dot.add/Wall.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Actor.sc / Vector.prototype.ii",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作accelerateの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：speed-goal）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:spikeに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-9c9fae0b3633f38a3a40",
+            "location": "main.js:Car/Player.u/生成/score",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-aad5bb1cf18d8deb8834",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "壁（wall、hazard）に触れると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  },
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "DOT CAR",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "mgl.js"
+      ],
+      "version": "sha256:d5048505da3c9379ff0aebb7ab3c999d0c06b9a92fbc8ed9e2de190f58f0fb0f",
+      "mode": "standard",
+      "ruleset": "web-d5048505-standard",
+      "variants": [
+        "web-d5048505-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "ac1d622360d872b9"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "M.ip保持を操作対象へ渡す",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:spike",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Car",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "dot",
+        "original_name": "Dot",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "wall",
+        "original_name": "Wall",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "G.sc",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "position",
+        "original_name": "p",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "velocity",
+        "original_name": "v",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "speed-goal",
+        "original_name": "sp",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "scroll",
+        "original_name": "sc",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "heading",
+        "original_name": "Car.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        "evidence_ids": [
+          "c22",
+          "c-core-heading-20261011"
+        ]
+      },
+      {
+        "id": "camera-anchor",
+        "original_name": "Car.scp/tscp",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        "evidence_ids": [
+          "c23"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "generation-strength",
+        "original_name": "Game.df()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "evidence_ids": [
+          "c24"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要状態カテゴリは確認済み。詳細初期値/lifecycleの網羅接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c3",
+      "c22",
+      "c23",
+      "c24",
+      "c-core-heading-20261011"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "accelerate",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:speed-goal",
+            "value": null,
+            "expression": "M.ip: sp+=(.01-sp)*.01; else sp+=(.001-sp)*.2",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c4",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "drive",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:velocity",
+            "value": null,
+            "expression": "v.aw(w,sp); for each Dot add attraction; v*=.9",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "ActorGroup: p += v after u",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:scroll",
+            "value": null,
+            "expression": "sc=(smoothed camera target-p)*.3; A.sc([Car,Dot,Wall],sc.x,sc.y)",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:heading",
+            "value": null,
+            "expression": "w=v.w after v*=.9",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "mouse/touch",
+          "evidence_ids": [
+            "c5"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c5"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-control",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:accelerate"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c5"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c5"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "dot-attraction",
+          "actor": "entity:player",
+          "target": "entity:dot",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "all live Dot instances; no distance threshold"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": null,
+              "expression": "dv=(dot.p-p)/distance * (.000001/v.length); v+=dv",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        {
+          "id": "wall-hit",
+          "actor": "entity:player",
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "oc(Wall)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c6"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c6",
+      "c19"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c7",
+      "c18"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "speed-to-score",
+        "inputs": [
+          {
+            "ref": "state:velocity",
+            "quantity": null,
+            "expression": "v.length after damping",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "floor((v.length-.01)*100).c(0,9999)",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:velocity"
+          ],
+          "description": "G.ib in Car.u"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded",
+        "unbounded"
+      ],
+      "boundary_scope": "Carと進行する道の座標に画面端clamp/wrapなし。scrはCar/Dot/Wallを同じ量だけ移動する。Dot生成は表示域周囲のnp.ii(.3)内、Dotはii(.4)外、Wallはii(.9)外で除去。iiは正規化0..1の各軸にspacingを加えた表示域判定であり、世界の移動を閉領域へ制限する処理ではない。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c9",
+      "c27",
+      "c-core-space-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "action:accelerate"
+          ],
+          "window": {
+            "value": null,
+            "unit": "update-call",
+            "expression": null
+          },
+          "description": "保持/非保持の継続更新でspが別の速度目標へ漸近する。",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c10",
+      "c26"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-change",
+          "target": "state:generation-strength",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "Game.tの進行"
+          },
+          "expression": "sqrt(G.t*.0001)+1",
+          "description": "生成時のdfスカラー増加。curve/幅変動の抽選幅と減衰係数へ作用し、生成した座標自体の単調増加とは区別する。",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要型付き部分記録。必要slotの全体性と分類は第二読待ち。"
+    ],
+    "evidence_ids": [
+      "c11",
+      "c21",
+      "c28"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "oc(Wall)",
+              "description": "主要処理の成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c12"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [
+      "主要型付き部分記録。必要slotの全体性と分類は第二読待ち。"
+    ],
+    "evidence_ids": [
+      "c12",
+      "c20"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "speed-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "G.ib in Car.u"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib",
+              "description": "主要処理の成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor((v.length-.01)*100).c(0,9999)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c13"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "speed-reward",
+          "category": "speed",
+          "refs": [
+            "state:velocity"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib",
+              "description": "主要更新の条件"
+            }
+          ],
+          "expression": "floor((v.length-.01)*100).c(0,9999)",
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略的関係は未調査",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "主要型付き部分記録。必要slotの全体性と分類は第二読待ち。"
+    ],
+    "evidence_ids": [
+      "c13",
+      "c17"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要型付き部分記録。必要slotの全体性と分類は第二読待ち。"
+    ],
+    "evidence_ids": [
+      "c14"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要型付き部分記録。必要slotの全体性と分類は第二読待ち。"
+    ],
+    "evidence_ids": [
+      "c15"
+    ]
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要型付き部分記録。必要slotの全体性と分類は第二読待ち。"
+    ],
+    "evidence_ids": [
+      "c16"
+    ]
+  }
+}

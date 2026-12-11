@@ -1,0 +1,3704 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "parallaxia",
+  "variant_id": "web-de55229d-standard",
+  "catalog_work_ids": [
+    "cce48e4d55a563f6"
+  ],
+  "surveyed_at": "2026-11-05",
+  "variant_split_reason": "固定commit f30b52aのsrc/sim/sim.js bytes hash版、course 0。3つのモード（CLOSE/CHAIN/GRAZE）と開始SECTORは同じvariantの設定として扱う。PARSEC47の記録とは別作品。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:de55229d26352c46108aea8f5f38c22dfdca118adf67526b8ec03454ff89f2bf",
+      "mode": "standard",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:de55229d26352c46108aea8f5f38c22dfdca118adf67526b8ec03454ff89f2bf"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-79c80b691c27a7bc6963",
+        "location": "docs/parallaxia/src/sim/sim.js:whole file"
+      },
+      {
+        "source_id": "s-b078a42403817716dca0",
+        "location": "docs/parallaxia/src/sim/player.js:whole file"
+      },
+      {
+        "source_id": "s-417e9514858fab821879",
+        "location": "docs/parallaxia/src/sim/lock.js:whole file"
+      },
+      {
+        "source_id": "s-f90002aedff1c43a75c1",
+        "location": "docs/parallaxia/src/sim/enemies.js:whole file"
+      },
+      {
+        "source_id": "s-629ba530de840f3c9a8a",
+        "location": "docs/parallaxia/src/sim/bullets.js:whole file"
+      },
+      {
+        "source_id": "s-7043c05334619bac2f16",
+        "location": "docs/parallaxia/src/sim/boss.js:whole file"
+      },
+      {
+        "source_id": "s-636b4826fa7f52051ac8",
+        "location": "docs/parallaxia/src/sim/formation.js:whole file"
+      },
+      {
+        "source_id": "s-68368c26655b87580888",
+        "location": "docs/parallaxia/src/sim/ground.js:whole file"
+      },
+      {
+        "source_id": "s-41a48461e8edf03f2356",
+        "location": "docs/parallaxia/src/sim/score.js:whole file"
+      },
+      {
+        "source_id": "s-a74c0f4109db326c8bd7",
+        "location": "docs/parallaxia/src/sim/camera.js:whole file"
+      },
+      {
+        "source_id": "s-c528e11b1ce24e29da0f",
+        "location": "docs/parallaxia/src/sim/input.js:whole file"
+      },
+      {
+        "source_id": "s-b8f9af8b128471d0aaeb",
+        "location": "docs/parallaxia/src/sim/constants.js:whole file"
+      },
+      {
+        "source_id": "s-c7d5ff9b364db9317f73",
+        "location": "docs/parallaxia/src/sim/flight.js:PATTERNS/MIDDLE_FLIGHTS/LARGE_FLIGHTS headers; advanceFlight/flightMayFire"
+      },
+      {
+        "source_id": "s-eed48e2de412fe6141ec",
+        "location": "docs/parallaxia/src/sim/barrage.js:header; splitRank/generateTypes/fireMuzzles/splitBullet"
+      },
+      {
+        "source_id": "s-6e035db9d814725de441",
+        "location": "docs/parallaxia/src/main.js:KEY_BITS/pointerBits/gamepadBits/keydown/tick"
+      },
+      {
+        "source_id": "s-ebd489bfcac93aaeb2de",
+        "location": "docs/parallaxia/index.html:script"
+      },
+      {
+        "source_id": "s-83eba2ee73d2d587f6fc",
+        "location": "docs/parallaxia/README.md:冒頭/操作/分かっている制限"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コードと公式READMEを読む調査。プレイによる確認状態へ昇格しない。"
+      },
+      {
+        "area": "飛行パターン22種・中型8種・大型7種の各軌道、弾幕の基本形と分裂の全種",
+        "reason": "not_yet_investigated",
+        "detail": "第1段階では、飛び方が撃つ区間を決めることと、rankが弾数・弾速・分裂に分かれることまでを記録した。"
+      },
+      {
+        "area": "描画・音・title/HUD・replay/検査道具",
+        "reason": "not_yet_investigated",
+        "detail": "simの外。"
+      }
+    ],
+    "limitations": [
+      "数値は場の単位（x±14、y±16）とframe（60/秒）。機械検査はルールの真偽を保証しない。",
+      "simの主要ファイル全体とmainの入力/tick接続を主要15項目の範囲で第二読。各軌道・弾幕の全種・乱数分布・稀な同frameの重なり・実行・戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-79c80b691c27a7bc6963",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:de55229d26352c46108aea8f5f38c22dfdca118adf67526b8ec03454ff89f2bf"
+    },
+    {
+      "id": "s-b078a42403817716dca0",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:c34be2147cd20448922ce88171a3a620d259ad0ba01db17590aeb822df091635"
+    },
+    {
+      "id": "s-417e9514858fab821879",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:68f8e73764d7011dce7781c51253d1d5a097ff15e6daf02547e5bb634f6edf0a"
+    },
+    {
+      "id": "s-f90002aedff1c43a75c1",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:70ed2288d5493314c8feb1d72bbed3772b0905dc84c4d454c55c9eb92e562227"
+    },
+    {
+      "id": "s-629ba530de840f3c9a8a",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:ed9d2d3e81aa5556602dfdd91e67d84d3720b1ab2e31d78239a83fab766fd433"
+    },
+    {
+      "id": "s-7043c05334619bac2f16",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:cb111a8eea283f2069bc0b7e16cbd041a6723fc39ad0893b36c00a7655f75644"
+    },
+    {
+      "id": "s-636b4826fa7f52051ac8",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:94d198eb7da5abf5bc0724f0abe927be5da39af23e7cbe1fbc650ccf51c3c524"
+    },
+    {
+      "id": "s-68368c26655b87580888",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:174265a2135efdcc996bc48f4c2423ab103c9a2017b5726d43d7a0848eb6b244"
+    },
+    {
+      "id": "s-41a48461e8edf03f2356",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:23303cb35e560ba7c09505c526e812e5fc3848eca6fcd172f306e523b4b6427e"
+    },
+    {
+      "id": "s-a74c0f4109db326c8bd7",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:1b447f2f268348ba91870afba52d9d77e1a4301beeb75e5dd2911cb10da9a4f8"
+    },
+    {
+      "id": "s-c528e11b1ce24e29da0f",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:9b020a86fcc378b941b4fc6c33ecb5a994918c386fccf2981e054b9a3d5f8ada"
+    },
+    {
+      "id": "s-b8f9af8b128471d0aaeb",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:af2a5258754138ed932c20cfb3fce20ed84b11dea3a562ec988f8a62adf7deb0"
+    },
+    {
+      "id": "s-c7d5ff9b364db9317f73",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:e90d65c43f309fefa7364aeec23d9b69baef2a218c41d2ac73e3a0e1f6549998"
+    },
+    {
+      "id": "s-eed48e2de412fe6141ec",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:7dbae696499e7b10647b56a60b33f0dfca3d28412a129cc21b7b5ce6f5f6e3fc"
+    },
+    {
+      "id": "s-6e035db9d814725de441",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:8f947e8d6a493063043965a9068b69bd4c9ce7393f58c510bad2ed8de920b247"
+    },
+    {
+      "id": "s-ebd489bfcac93aaeb2de",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:58fd80ff6c8343b42106192b6b978fba54f4ff279fe35958c12d7ebfcdb16548"
+    },
+    {
+      "id": "s-83eba2ee73d2d587f6fc",
+      "type": "official_page",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-11-05",
+      "revision": "f30b52a1707282b1559f7bae1fc301925612f5a6",
+      "artifact_hash": "sha256:1c37b4ad8a5f043f465f3c33d9740e62471cb986d9b18b7a92be9384b10b1b15"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PARALLAXIA",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "Canvas 2D"
+      ],
+      "version": "sha256:de55229d26352c46108aea8f5f38c22dfdca118adf67526b8ec03454ff89f2bf",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-de55229d-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "cce48e4d55a563f6"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:ship"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c-game"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-game",
+      "c-second-read"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "arrows/WASD, Z/X/J/K/Space/Enter",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "gamepad-stick",
+          "category": "analog_stick",
+          "original_name": "gamepad axes 0/1",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "gamepad-dpad",
+          "category": "dpad",
+          "original_name": "gamepad buttons 12-15",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "gamepad-buttons",
+          "category": "button",
+          "original_name": "gamepad buttons 0-7",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "touch",
+          "category": "touchscreen",
+          "original_name": "pointer drag",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "pointer drag",
+          "evidence_ids": [
+            "c-input"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "direction-keys",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-input",
+            "c-precedent-align-20261105"
+          ]
+        },
+        {
+          "id": "shot-key",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "shot-key-release",
+          "device_id": "device:keyboard",
+          "category": "release",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "stick",
+          "device_id": "device:gamepad-stick",
+          "category": "analog_value",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "dpad",
+          "device_id": "device:gamepad-dpad",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-input",
+            "c-precedent-align-20261105"
+          ]
+        },
+        {
+          "id": "pad-shot",
+          "device_id": "device:gamepad-buttons",
+          "category": "hold",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "touch-drag",
+          "device_id": "device:touch",
+          "category": "relative_motion",
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "mouse-drag",
+          "device_id": "device:mouse",
+          "category": "relative_motion",
+          "evidence_ids": [
+            "c-input"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-input",
+          "signal_ids": [
+            "signal:direction-keys",
+            "signal:stick",
+            "signal:dpad",
+            "signal:touch-drag",
+            "signal:mouse-drag"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "stickは±0.5超、dragはdrag先と自機の差がモードの速さの半分を超える向き"
+            }
+          ],
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "shot-input",
+          "signal_ids": [
+            "signal:shot-key",
+            "signal:pad-shot",
+            "signal:touch-drag",
+            "signal:mouse-drag"
+          ],
+          "action_ids": [
+            "action:shoot",
+            "action:charge-lock"
+          ],
+          "temporal_mode": [
+            "continuous",
+            "duration_sensitive"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "触れている・押している間はSHOT bitが立つ"
+            }
+          ],
+          "evidence_ids": [
+            "c-input"
+          ]
+        },
+        {
+          "id": "release-input",
+          "signal_ids": [
+            "signal:shot-key-release"
+          ],
+          "action_ids": [
+            "action:release-lasers"
+          ],
+          "temporal_mode": [
+            "release_triggered"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "SHOTが立たないframeにロックが1つ以上ある（どの装置でも離せば同じ）"
+            }
+          ],
+          "evidence_ids": [
+            "c-input"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-input",
+      "c-second-read",
+      "c-precedent-align-20261105"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": null,
+            "description": "自機が不在でない（respawnの最初の72frameは動けない）"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:ship-position",
+            "value": null,
+            "expression": "方向bitごとにモードの速さ、斜めは0.707倍、|x|<=12.5・|y|<=14.5",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-actions",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "shoot",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [
+              "state:shot-cooldown"
+            ],
+            "expression": "shotCool<=0 && shots.length<4",
+            "description": "shotCool==0かつ画面上のショットが4未満"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "自機の位置から真上へ速さ1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:shot-cooldown",
+            "value": null,
+            "expression": "3",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-actions",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      },
+      {
+        "id": "charge-lock",
+        "category": "aim",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [
+              "state:lock-clock",
+              "state:locks"
+            ],
+            "expression": null,
+            "description": "SHOTを押し続け、lockClockが10の倍数で、ロックが4未満"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:locks",
+            "value": null,
+            "expression": "自機より上の列（標的の半幅+2.5）で最も近いlock可能な物に1つ",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-actions",
+          "c-purpose-20261106-3"
+        ],
+        "purpose": [
+          "select"
+        ]
+      },
+      {
+        "id": "release-lasers",
+        "category": "release",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": null,
+            "description": "SHOTを離したframeにロックがある"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:laser",
+            "value": null,
+            "expression": "ロックごとに1本、威力7×(1+0.5×(本数-1))、放った時の標的との距離を持つ",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:locks",
+            "value": null,
+            "expression": "0",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-actions",
+          "c-precedent-align-20261105",
+          "c-purpose-20261106-4"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-actions",
+      "c-second-read",
+      "c-precedent-align-20261105"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship",
+        "original_name": "ship",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "shot",
+        "roles": [
+          "projectile",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c-entities",
+          "c-precedent-align-20261105"
+        ]
+      },
+      {
+        "id": "laser",
+        "original_name": "laser",
+        "roles": [
+          "projectile",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c-entities",
+          "c-precedent-align-20261105"
+        ]
+      },
+      {
+        "id": "small-enemy",
+        "original_name": "KINDS.small",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "middle-enemy",
+        "original_name": "KINDS.middle",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "large-enemy",
+        "original_name": "KINDS.large",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "boss-body",
+        "original_name": "KINDS.midboss/bigboss",
+        "roles": [
+          "enemy"
+        ],
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "boss-wing",
+        "original_name": "KINDS.wing",
+        "roles": [
+          "enemy",
+          "target",
+          "shield"
+        ],
+        "notes": "翼が残る間、本体へのダメージは0.34倍。",
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "enemy-bullet",
+        "original_name": "bullet",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-entities",
+          "c-precedent-align-20261105"
+        ]
+      },
+      {
+        "id": "ground-panel",
+        "original_name": "GROUND.kinds.panel",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "bonus-target",
+        "original_name": "GROUND.kinds.bonus",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "ground-wall",
+        "original_name": "GROUND.kinds.wall",
+        "roles": [
+          "obstacle",
+          "target"
+        ],
+        "notes": "hp4。ショットを止める。",
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "hidden-target",
+        "original_name": "GROUND.kinds.hidden",
+        "roles": [],
+        "evidence_ids": [
+          "c-entities"
+        ]
+      },
+      {
+        "id": "ground-core",
+        "original_name": "GROUND.kinds.core",
+        "roles": [
+          "target"
+        ],
+        "notes": "lock可能。壊れると半径5以内の地上の物を全て壊す。",
+        "evidence_ids": [
+          "c-entities"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-entities",
+      "c-second-read",
+      "c-precedent-align-20261105"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bullet-arms",
+        "entity": "entity:enemy-bullet",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [
+            "state:bullet-age"
+          ],
+          "description": "age>=24（BULLET.armFrames）"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": null,
+            "description": "respawnの直後186frameの間に放たれる弾は放たれずに消える"
+          }
+        ],
+        "notes": "それまでは撃った敵に乗る無害な種。放たれたときにaimedなら自機へ向きを取る。",
+        "evidence_ids": [
+          "c-roles"
+        ]
+      },
+      {
+        "id": "hidden-target-rises",
+        "entity": "entity:hidden-target",
+        "remove_roles": [],
+        "add_roles": [
+          "target"
+        ],
+        "trigger": {
+          "category": "attack",
+          "refs": [
+            "state:hidden"
+          ],
+          "description": "最初に届いたショットで現れ、30frame後に上がりきる"
+        },
+        "conditions": [],
+        "notes": "現れるショットは消費され、上がりきるまでショットは上を通る。",
+        "evidence_ids": [
+          "c-roles"
+        ]
+      },
+      {
+        "id": "boss-arrives",
+        "entity": "entity:boss-body",
+        "remove_roles": [],
+        "add_roles": [
+          "target"
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "登場から90frame（BOSS.enterFrames）"
+        },
+        "conditions": [],
+        "notes": "登場中は撃たれず、lockされず、撃たないが、体当たりではミスになる。翼も本体に合わせる。",
+        "evidence_ids": [
+          "c-roles"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-roles",
+      "c-second-read"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-hits-enemy",
+          "actor": "entity:shot",
+          "target": "entity:small-enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "ショットのこのframeの移動区間が敵の箱（半幅+0.5+0.7）に届く。最も低い敵が先"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "敵が登場中でない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "damage",
+              "target": "state:enemy-hp",
+              "value": null,
+              "expression": "1",
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "shot-hits-ground",
+          "actor": "entity:shot",
+          "target": "entity:ground-panel",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "敵に当たらなかったショットが地上の物の箱に届く。最も低い物が先"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "上がりかけの隠れた的は通り抜ける"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "damage",
+              "target": "state:ground-hp",
+              "value": null,
+              "expression": "1（隠れた的は姿を現すだけ）",
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "laser-hits",
+          "actor": "entity:laser",
+          "target": "entity:small-enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "標的までの距離<=1+速さ"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "標的がまだある（なければlaserは消える）"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "damage",
+              "target": "state:enemy-hp",
+              "value": null,
+              "expression": "7×(1+0.5×(本数-1))",
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:laser",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "enemy-destroyed",
+          "actor": null,
+          "target": "entity:small-enemy",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:enemy-hp"
+            ],
+            "description": "hp<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:small-enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "kind.score×倍率",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "enemy-fires",
+          "actor": "entity:small-enemy",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "typeのintervalごとにperiodのburst"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:view-x"
+              ],
+              "expression": null,
+              "description": "y>-4、画面内（|x-viewX|<=11）、自機が不在でなく、飛び方が撃つ区間"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": "muzzleごとのbarrage。最初は敵に乗る種",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "bullet-splits",
+          "actor": null,
+          "target": "entity:enemy-bullet",
+          "trigger": {
+            "category": "timeout",
+            "refs": [
+              "state:bullet-age"
+            ],
+            "description": "運び手の導火線（距離をframeに直したもの）が尽きる"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "放たれた後。respawn直後186frameの間は分かれずに消える"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": "分裂の型ごとの部品。retargetなら自機へ向き直す",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": "型がkeepでなければ",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "bullet-hits-ship",
+          "actor": "entity:enemy-bullet",
+          "target": "entity:ship",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "自機から見た弾のこのframeの移動区間と自機の距離²<=0.2"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "弾が放たれていて、自機が無敵でない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:lives",
+              "value": null,
+              "expression": "1",
+              "value_mode": "subtract"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "graze",
+          "actor": "entity:enemy-bullet",
+          "target": "entity:ship",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "当たらずに自機から半径2以内"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:mode"
+              ],
+              "expression": null,
+              "description": "GRAZEモードで、その弾がまだかすっていない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:rate",
+              "value": null,
+              "expression": "1（上限16）",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rate-idle",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "ram",
+          "actor": "entity:ship",
+          "target": "entity:small-enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "自機と敵の本体の箱（bodyW/bodyH）が重なる"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "自機が無敵でない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:lives",
+              "value": null,
+              "expression": "1",
+              "value_mode": "subtract"
+            }
+          ],
+          "notes": "敵は無傷。",
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "wing-destroyed",
+          "actor": null,
+          "target": "entity:boss-wing",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "翼のhp<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:boss-wings",
+              "value": null,
+              "expression": "1",
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:boss-fire-delay",
+              "value": null,
+              "expression": "max(現在,70)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:enemy-position",
+              "value": null,
+              "expression": "本体を0.6上へ",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "boss-destroyed",
+          "actor": null,
+          "target": "entity:boss-body",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "本体のhp<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:boss-wing",
+              "value": null,
+              "expression": "点なし",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": "全て",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:chain",
+              "value": null,
+              "expression": "CHAINで翼が0なら+1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "boss-leaves",
+          "actor": "entity:boss-body",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [
+              "state:boss-time"
+            ],
+            "description": "登場後、中ボス900frame・大ボス1440frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:enemy-position",
+              "value": null,
+              "expression": "上へ0.12/frameで去り、場の上で消える（点なし）",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "core-blast",
+          "actor": "entity:ground-core",
+          "target": "entity:ground-panel",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "coreのhp<=0"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "半径5以内で、上がりかけでない地上の物"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ground-panel",
+              "value": null,
+              "expression": "wallも含め全て。それぞれ点になる",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "各物の点×倍率",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "bonus-set",
+          "actor": null,
+          "target": "entity:bonus-target",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "組の最後のbonusが壊れる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1500×倍率",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "formation-escape",
+          "actor": "entity:small-enemy",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "編隊の1機が場の外へ出る"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "play中"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:chain",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        },
+        {
+          "id": "formation-wiped",
+          "actor": null,
+          "target": "entity:small-enemy",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "編隊の全機が着き、全機が壊れ、1機も逃げていない"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:mode"
+              ],
+              "expression": null,
+              "description": "CHAINモード"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:chain",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-inter"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "wing-on-body",
+          "subject": "entity:boss-wing",
+          "relation": "attached_to",
+          "object": "entity:boss-body",
+          "conditions": [],
+          "notes": "本体の位置+offset。本体が消えると消える。",
+          "evidence_ids": [
+            "c-rel"
+          ]
+        },
+        {
+          "id": "seed-on-enemy",
+          "subject": "entity:enemy-bullet",
+          "relation": "attached_to",
+          "object": "entity:small-enemy",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "放たれるまで（age<24）"
+            }
+          ],
+          "notes": "撃った敵がいなくなると種も消える。",
+          "evidence_ids": [
+            "c-rel"
+          ]
+        },
+        {
+          "id": "laser-homes",
+          "subject": "entity:laser",
+          "relation": "targets",
+          "object": "entity:small-enemy",
+          "conditions": [],
+          "notes": "ロックした1つの標的（中型・大型・ボス各部・core）。",
+          "evidence_ids": [
+            "c-rel"
+          ]
+        },
+        {
+          "id": "chase-boss",
+          "subject": "entity:boss-body",
+          "relation": "targets",
+          "object": "entity:ship",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "ボスの動きがchase"
+            }
+          ],
+          "notes": "自機のxへ毎frame0.045まで寄る（±6まで）。",
+          "evidence_ids": [
+            "c-rel"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-inter",
+      "c-rel",
+      "c-second-read"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "lives",
+        "original_name": "lives",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 2,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "上限4。0未満でgame over。"
+      },
+      {
+        "id": "ship-position",
+        "original_name": "ship-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:ship",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "shot-cooldown",
+        "original_name": "shot-cooldown",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:ship",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "respawn",
+        "original_name": "respawn",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:ship",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "ミスで300。>228の間は不在、>0の間は無敵。"
+      },
+      {
+        "id": "locks",
+        "original_name": "locks",
+        "category": "charge",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "0〜4。"
+      },
+      {
+        "id": "lock-clock",
+        "original_name": "lock-clock",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:ship",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "chain",
+        "original_name": "chain",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "CHAINの倍率1+chain。"
+      },
+      {
+        "id": "rate",
+        "original_name": "rate",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "GRAZEの倍率。"
+      },
+      {
+        "id": "rate-idle",
+        "original_name": "rate-idle",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "enemy-hp",
+        "original_name": "enemy-hp",
+        "category": "health",
+        "scope": "entity",
+        "owner": "entity:small-enemy",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "enemy-position",
+        "original_name": "enemy-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:small-enemy",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bullet-age",
+        "original_name": "bullet-age",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:enemy-bullet",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "boss-wings",
+        "original_name": "boss-wings",
+        "category": "inventory",
+        "scope": "entity",
+        "owner": "entity:boss-body",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "boss-fire-delay",
+        "original_name": "boss-fire-delay",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:boss-body",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "boss-time",
+        "original_name": "boss-time",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:boss-body",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "age。滞在の残りはenterFrames+leaveAfter-age。"
+      },
+      {
+        "id": "ground-hp",
+        "original_name": "ground-hp",
+        "category": "health",
+        "scope": "entity",
+        "owner": "entity:ground-panel",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "hidden",
+        "original_name": "hidden",
+        "category": "visibility",
+        "scope": "entity",
+        "owner": "entity:hidden-target",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "view-x",
+        "original_name": "view-x",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "画面に映る場の中心。自機のx×比率へ0.2ずつ寄る。"
+      },
+      {
+        "id": "sector",
+        "original_name": "sector",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ]
+      },
+      {
+        "id": "rank",
+        "original_name": "rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "6+3×巡。"
+      },
+      {
+        "id": "mode",
+        "original_name": "mode",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "enum",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "notes": "表示名はCLOSE・CHAIN・GRAZE。",
+        "domain": {
+          "allowed_values": [
+            "normal",
+            "rapid",
+            "dense"
+          ]
+        }
+      },
+      {
+        "id": "phase",
+        "original_name": "phase",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "enum",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-states",
+            "c-second-read"
+          ]
+        },
+        "evidence_ids": [
+          "c-states",
+          "c-second-read"
+        ],
+        "domain": {
+          "allowed_values": [
+            "play",
+            "gameover"
+          ]
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-states",
+      "c-second-read"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "kill-to-score",
+        "inputs": [
+          {
+            "ref": "entity:small-enemy",
+            "quantity": 1,
+            "expression": "壊した敵・地上の物",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "基本点×倍率（1〜16）",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "destruction",
+          "refs": [
+            "interaction:enemy-destroyed"
+          ],
+          "description": "enemy-destroyed・shot-hits-ground"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-conv"
+        ]
+      },
+      {
+        "id": "locks-to-lasers",
+        "inputs": [
+          {
+            "ref": "state:locks",
+            "quantity": null,
+            "expression": "ためたロックの数n",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:laser",
+            "quantity": null,
+            "expression": "n本、各7×(1+0.5(n-1))",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [
+            "action:release-lasers"
+          ],
+          "description": "SHOTを離す"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-conv"
+        ]
+      },
+      {
+        "id": "graze-to-rate",
+        "inputs": [
+          {
+            "ref": "entity:enemy-bullet",
+            "quantity": 1,
+            "expression": "かすった弾（消費しない）",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:rate",
+            "quantity": 1,
+            "expression": null,
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "proximity",
+          "refs": [
+            "interaction:graze"
+          ],
+          "description": "graze"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": null,
+            "description": "GRAZEモード"
+          }
+        ],
+        "reversible": false,
+        "evidence_ids": [
+          "c-conv"
+        ]
+      },
+      {
+        "id": "score-to-extend",
+        "inputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "モードの間隔（500000/800000/300000）ごと",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:lives",
+            "quantity": 1,
+            "expression": "上限4",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:score"
+          ],
+          "description": "score>=nextExtend"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-conv"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-conv",
+      "c-second-read"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "close-pays",
+        "source": "state:ship-position",
+        "relation": "increases",
+        "target": "modifier:close-distance",
+        "conditions": [
+          {
+            "refs": [],
+            "expression": null,
+            "description": "CLOSEモードで、壊した物の箱の端まで近いほど"
+          }
+        ],
+        "evidence_ids": [
+          "c-causal"
+        ]
+      },
+      {
+        "id": "wipe-raises-chain",
+        "source": "interaction:formation-wiped",
+        "relation": "increases",
+        "target": "state:chain",
+        "conditions": [],
+        "evidence_ids": [
+          "c-causal"
+        ]
+      },
+      {
+        "id": "escape-breaks-chain",
+        "source": "interaction:formation-escape",
+        "relation": "decreases",
+        "target": "state:chain",
+        "conditions": [],
+        "evidence_ids": [
+          "c-causal"
+        ]
+      },
+      {
+        "id": "graze-raises-rate",
+        "source": "interaction:graze",
+        "relation": "increases",
+        "target": "state:rate",
+        "conditions": [
+          {
+            "refs": [],
+            "expression": null,
+            "description": "60frameかすらないと毎frame1/50ずつ下がる"
+          }
+        ],
+        "evidence_ids": [
+          "c-causal"
+        ]
+      },
+      {
+        "id": "wings-shield-body",
+        "source": "state:boss-wings",
+        "relation": "decreases",
+        "target": "state:enemy-hp",
+        "conditions": [
+          {
+            "refs": [],
+            "expression": null,
+            "description": "翼が残る間、本体へのダメージは0.34倍"
+          }
+        ],
+        "notes": "翼を全て壊すと本体に全ダメージが通り、CHAINではchainが続く。",
+        "evidence_ids": [
+          "c-causal"
+        ]
+      },
+      {
+        "id": "view-gates-fire",
+        "source": "state:view-x",
+        "relation": "enables",
+        "target": "interaction:enemy-fires",
+        "conditions": [
+          {
+            "refs": [],
+            "expression": null,
+            "description": "画面の外の敵は撃たず、撃つまでの時計も止まる"
+          }
+        ],
+        "evidence_ids": [
+          "c-causal"
+        ]
+      },
+      {
+        "id": "miss-ends-life",
+        "source": "interaction:bullet-hits-ship",
+        "relation": "triggers",
+        "target": "rule:miss",
+        "conditions": [],
+        "evidence_ids": [
+          "c-causal"
+        ]
+      },
+      {
+        "id": "ram-ends-life",
+        "source": "interaction:ram",
+        "relation": "triggers",
+        "target": "rule:miss",
+        "conditions": [],
+        "evidence_ids": [
+          "c-causal"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-causal",
+      "c-second-read"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "場x±14・y±16。自機は端から1.5まで。画面は幅±11を映し、自機のxに合わせて左右にずれる。敵・弾・ショットは場の外で消える。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:ground-panel"
+          ],
+          "kind": "destruction_trace",
+          "scope": "stage",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "地上の一片が場の下へ出る"
+            }
+          ],
+          "evidence_ids": [
+            "c-space"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-space",
+      "c-second-read"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [
+        {
+          "category": "pause",
+          "initiator": "player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "play中にP"
+            }
+          ],
+          "scope": "run全体と音",
+          "usage": "menu",
+          "evidence_ids": [
+            "c-time"
+          ]
+        }
+      ],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "action:move",
+            "action:shoot",
+            "interaction:shot-hits-enemy",
+            "interaction:shot-hits-ground",
+            "action:release-lasers",
+            "interaction:ram",
+            "interaction:bullet-hits-ship"
+          ],
+          "window": null,
+          "description": "stage→自機→view→ショット→敵→地上→ショット対敵→ショット対地上→ロック/laser→体当たり→敵弾→倍率。空の敵が先にショットを受ける。",
+          "evidence_ids": [
+            "c-time"
+          ]
+        },
+        {
+          "category": "duration",
+          "refs": [
+            "action:charge-lock"
+          ],
+          "window": {
+            "value": 10,
+            "unit": "frames",
+            "expression": "ロック1つあたり"
+          },
+          "description": "SHOTを押し続けた時間でロックがたまる。",
+          "evidence_ids": [
+            "c-time"
+          ]
+        },
+        {
+          "category": "release_timing",
+          "refs": [
+            "action:release-lasers"
+          ],
+          "window": null,
+          "description": "離した瞬間にためたロックがまとめてlaserになる。",
+          "evidence_ids": [
+            "c-time"
+          ]
+        },
+        {
+          "category": "reaction_window",
+          "refs": [
+            "role_transition:bullet-arms"
+          ],
+          "window": {
+            "value": 24,
+            "unit": "frames",
+            "expression": null
+          },
+          "description": "弾は24frameの間、敵に乗る種として見えてから放たれる。",
+          "evidence_ids": [
+            "c-time"
+          ]
+        },
+        {
+          "category": "reaction_window",
+          "refs": [
+            "interaction:boss-leaves"
+          ],
+          "window": {
+            "value": 180,
+            "unit": "frames",
+            "expression": null
+          },
+          "description": "ボスが去る180frame前に予告。",
+          "evidence_ids": [
+            "c-time"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-time",
+      "c-second-read"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless",
+        "stages",
+        "boss_cycles"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "sector-time",
+          "category": "survival_time",
+          "refs": [
+            "state:sector"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "ボスでないSECTORは600frameの出現と60frameの間の後"
+            }
+          ],
+          "scope": "sector",
+          "evidence_ids": [
+            "c-prog"
+          ]
+        },
+        {
+          "id": "boss-sector",
+          "category": "destruction",
+          "refs": [
+            "entity:boss-body"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "ボスが壊れるか去って（中ボス900・大ボス1440frame）から90frame後"
+            }
+          ],
+          "scope": "sector",
+          "evidence_ids": [
+            "c-prog"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "rank-per-loop",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:sector"
+            ],
+            "description": "10 SECTORの一巡ごと"
+          },
+          "expression": "6+3×loop",
+          "description": "rankは弾数・弾速（√rankで上がり最大2.1倍）・分裂の回数に分けられ、新しい巡で敵の型と弾幕を作り直す。",
+          "evidence_ids": [
+            "c-prog"
+          ]
+        },
+        {
+          "id": "unlocks",
+          "target": "state:sector",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:sector"
+            ],
+            "description": "巡とSECTOR"
+          },
+          "expression": "UNLOCK: patterns 9+3/巡 など",
+          "description": "飛行パターン・中型/大型の飛び方・弾幕の基本形・ボスの動きが巡ごとに増える。",
+          "evidence_ids": [
+            "c-prog"
+          ]
+        },
+        {
+          "id": "themes",
+          "target": "state:sector",
+          "direction": "cycle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:sector"
+            ],
+            "description": "2巡目から各巡3つのSECTOR"
+          },
+          "expression": "SWARM/HEAVY/ISLANDS/SLOW/FAST/LONG/WIDE",
+          "description": "敵の構成や編隊の飛び方（速さ・縦横の引き伸ばし）が変わる。",
+          "evidence_ids": [
+            "c-prog"
+          ]
+        },
+        {
+          "id": "growth",
+          "target": "state:sector",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:sector"
+            ],
+            "description": "6巡目から"
+          },
+          "expression": "編隊+1/巡（最大+4）、さらに2巡後から編隊の流れ+1",
+          "description": "一巡の新しい内容が尽きた後も大きくなる。",
+          "evidence_ids": [
+            "c-prog"
+          ]
+        },
+        {
+          "id": "mode-settings",
+          "target": "state:mode",
+          "direction": null,
+          "trigger": {
+            "category": "input",
+            "refs": [],
+            "description": "タイトルで選ぶ"
+          },
+          "expression": "CLOSE 弾速1・密度1・自機0.4／CHAIN 1.4・0.5・0.52／GRAZE 0.65・1.7・0.34",
+          "description": "モードは得点の稼ぎ方と、敵弾の速さ・密度、自機の速さを変える。",
+          "evidence_ids": [
+            "c-prog"
+          ]
+        }
+      ],
+      "random_processes": [
+        {
+          "id": "run-placement",
+          "target_refs": [
+            "entity:small-enemy"
+          ],
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "波ごと"
+          },
+          "mechanism": "random_parameter",
+          "outcomes": null,
+          "distribution": null,
+          "frequency": null,
+          "notes": "SECTORの中身（型・飛び方・ボス・地上の並べ方）はcourseとSECTOR番号の固定の乱数で決まり、runのseedは位置・左右・数と地上のpanelの散らし方を決める。",
+          "evidence_ids": [
+            "c-prog"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-prog",
+      "c-second-read"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "miss",
+          "scope": "life",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "敵弾の命中か敵の本体への接触（無敵でない）"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:lives",
+              "value": null,
+              "expression": "1",
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": "全て",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:locks",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:chain",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rate",
+              "value": null,
+              "expression": "1",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-term"
+          ]
+        },
+        {
+          "id": "game-over",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:lives"
+              ],
+              "expression": "sim.lives<0",
+              "description": "ミスでlives<0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:phase",
+              "value": null,
+              "expression": "gameover",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-term"
+          ]
+        }
+      ],
+      "no_termination_scopes": [
+        {
+          "scope": "run",
+          "description": "SECTORは無限に続き、成功で終わるrunはない。",
+          "evidence_ids": [
+            "c-term"
+          ]
+        }
+      ],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:chain"
+          ],
+          "continues_scope": "run",
+          "description": "CHAINで編隊の1機が場の外へ出るとchainが0に戻る。",
+          "evidence_ids": [
+            "c-term"
+          ]
+        },
+        {
+          "refs": [
+            "entity:boss-body"
+          ],
+          "continues_scope": "run",
+          "description": "ボスを時間内に壊せないと点なしで去る。",
+          "evidence_ids": [
+            "c-term"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-term",
+      "c-second-read"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "enemy-kill",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "interaction:enemy-destroyed"
+            ],
+            "description": "敵のhp<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "小型100・中型500・大型1000・中ボス3000・大ボス5000・翼500 ×倍率",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-score"
+          ]
+        },
+        {
+          "id": "ground-kill",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "interaction:shot-hits-ground",
+              "interaction:core-blast"
+            ],
+            "description": "地上の物のhp<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "panel 50・bonus 300・wall 20・hidden 300・core 300 ×倍率",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-score"
+          ]
+        },
+        {
+          "id": "bonus-group",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "interaction:bonus-set"
+            ],
+            "description": "組の最後のbonus"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1500×倍率",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-score"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "close-distance",
+          "category": "proximity",
+          "refs": [
+            "state:ship-position",
+            "state:mode"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "CLOSEモード"
+            }
+          ],
+          "expression": "round(1+15t²)、t=(16-距離)/13を0..1に。地上は最大6。laserは放った時の距離",
+          "evidence_ids": [
+            "c-score"
+          ]
+        },
+        {
+          "id": "chain-rate",
+          "category": "chain",
+          "refs": [
+            "state:chain",
+            "state:mode"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "CHAINモード"
+            }
+          ],
+          "expression": "min(1+chain,16)",
+          "evidence_ids": [
+            "c-score"
+          ]
+        },
+        {
+          "id": "graze-rate",
+          "category": "risk",
+          "refs": [
+            "state:rate",
+            "state:mode"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": null,
+              "description": "GRAZEモード"
+            }
+          ],
+          "expression": "floor(rate)、1..16",
+          "evidence_ids": [
+            "c-score"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "得点と生存の関係は第1段階の範囲外。",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "score_survival_relationは後段。"
+    ],
+    "evidence_ids": [
+      "c-score",
+      "c-second-read"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-game",
+        "claim": "タイトル・対象版・実装（JavaScript、素のCanvas、engine・frameworkなし）・単独の自機操作。READMEはPARSEC47（2003）の現代的リメイクと述べる。年代は既存台帳の照合キーだけを保持する。",
+        "targets": [
+          "/game/data",
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-79c80b691c27a7bc6963",
+            "location": "docs/parallaxia/src/sim/sim.js:createSim/stepSim",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-83eba2ee73d2d587f6fc",
+            "location": "docs/parallaxia/README.md:冒頭",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-ebd489bfcac93aaeb2de",
+            "location": "docs/parallaxia/index.html:script src",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-input",
+        "claim": "simへの入力はUP/DOWN/LEFT/RIGHT/SHOTの5bitだけ。keyboard（矢印/WASDで移動、Z/X/J/K/Space/Enterでショット）、gamepad（左stickの±0.5超かd-padで移動、face 4・shoulder・triggerでショット）、pointer（触れている間はSHOT、drag先と自機の差が速さの半分を超える向きの方向bit）をORして毎frame渡す。Pの一時停止、M消音、タイトルのモード/開始SECTOR選択はルール入力ではない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c528e11b1ce24e29da0f",
+            "location": "docs/parallaxia/src/sim/input.js:INPUT",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6e035db9d814725de441",
+            "location": "docs/parallaxia/src/main.js:KEY_BITS; pointerBits; gamepadBits; currentInput; keydown/keyup",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-actions",
+        "claim": "移動：方向bitで縦横にモードの速さ（CLOSE 0.4、CHAIN 0.52、GRAZE 0.34）、斜めは0.707倍、場の端から1.5で止まる。ショット：SHOTを押している間、3frameごとに真上へ幅のある1発（速さ1）。画面上に4発あると撃てない。ロック：SHOTを押し続けると10frameごとに、自機より上の列（幅+2.5）にいる最も近いlock可能な物（中型・大型・ボス各部・地上のcore）に1つずつ、最大4つ。離すとロックの数だけhoming laserが出て、1本の威力は7×(1+0.5×(本数-1))。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b078a42403817716dca0",
+            "location": "docs/parallaxia/src/sim/player.js:updateShip/fireShot",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:findTarget/updateLocks/release/laserDamage",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:MODES/SHIP/SHOT/LOCK",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-entities",
+        "claim": "自機、ショット、homing laser、小型（hp1、編隊で飛ぶ）・中型（hp16）・大型（hp48）の敵、ボスの本体（midboss hp240・bigboss hp350）と翼（hp60、本体に乗る）、敵弾（最初は敵に乗った種、分裂する運び手もある）、地上の物（panel・bonus・wall・hidden・core）。地上の物は攻撃せず、触れても何もなく、敵弾は上を通る。ショットとlaserだけが当たる。",
+        "targets": [
+          "/entities/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:KINDS/GROUND.kinds",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f90002aedff1c43a75c1",
+            "location": "docs/parallaxia/src/sim/enemies.js:spawnEnemy",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7043c05334619bac2f16",
+            "location": "docs/parallaxia/src/sim/boss.js:spawnBoss/part",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-629ba530de840f3c9a8a",
+            "location": "docs/parallaxia/src/sim/bullets.js:updateBullets",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-68368c26655b87580888",
+            "location": "docs/parallaxia/src/sim/ground.js:header; launchPiece",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-roles",
+        "claim": "同じ個体の役の変化：敵弾は撃たれてから24frameの間、撃った敵に乗る無害な種で、その後に放たれて自機に当たるようになる。隠れた地上の的は最初のショットで現れ（そのショットは消費）、30frame経つまで壊せない。ボスの本体と翼は登場の90frameの間は撃てず、lockも発砲もしない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-629ba530de840f3c9a8a",
+            "location": "docs/parallaxia/src/sim/bullets.js:bulletArmed/updateBullets",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-68368c26655b87580888",
+            "location": "docs/parallaxia/src/sim/ground.js:hitGroundWithShots; damageGroundTarget",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7043c05334619bac2f16",
+            "location": "docs/parallaxia/src/sim/boss.js:part entering; updateBossPart",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-inter",
+        "claim": "主要な相互作用：ショットはその移動区間で最初に届く（最も低い）敵に当たり1減らして消え、残ったショットが地上の物に当たる（wallはhp4でショットを止め、隠れた的は姿を現すだけ）。laserは標的へ加速して当たる。hpが0になった敵は点（kind.score×倍率）になる。敵は画面内でy>-4、自機がいて、飛び方が撃つ区間のときだけbarrageを撃つ。運び手の弾は導火線で分かれる。自機は敵弾に掃引判定（半径²0.2）で当たるか、敵の本体の箱に触れるとミス（敵は無傷）。GRAZEでは当たらずに半径2以内を通った弾ごとにrateが上がる。ボスの翼を壊すと本体は70frame撃たず0.6押し上げられ、翼が残る間は本体へのダメージが0.34倍。本体を壊すと翼は点なしで消え、全ての敵弾が消える。coreは壊れると半径5以内の地上の物を全て壊し、bonusの組の最後を壊すと組の点が付く。",
+        "targets": [
+          "/interactions/data",
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f90002aedff1c43a75c1",
+            "location": "docs/parallaxia/src/sim/enemies.js:updateEnemies/fire/hitEnemiesWithShots/damageEnemy/ramShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-629ba530de840f3c9a8a",
+            "location": "docs/parallaxia/src/sim/bullets.js:updateBullets/sweptHit",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-eed48e2de412fe6141ec",
+            "location": "docs/parallaxia/src/sim/barrage.js:splitBullet",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:updateLasers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7043c05334619bac2f16",
+            "location": "docs/parallaxia/src/sim/boss.js:bossPartDestroyed; updateBossPart",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-68368c26655b87580888",
+            "location": "docs/parallaxia/src/sim/ground.js:hitGroundWithShots/damageGroundTarget",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41a48461e8edf03f2356",
+            "location": "docs/parallaxia/src/sim/score.js:grazeBullet",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-rel",
+        "claim": "ボスの翼は本体の位置にoffsetで乗り（attached_to）、本体が消えると消える。敵弾の種は撃った敵に乗り、敵がいなくなると消える。ロックとlaserは選んだ1つの標的へ向かう（targets）。編隊の小型はformationの経路を共有し、経路の一部は区間の始めの自機のxを読む。ボスのchaseは自機のxへ寄る。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-7043c05334619bac2f16",
+            "location": "docs/parallaxia/src/sim/boss.js:updateBossPart parent; chase",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-629ba530de840f3c9a8a",
+            "location": "docs/parallaxia/src/sim/bullets.js:owner seed",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:release/updateLasers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c7d5ff9b364db9317f73",
+            "location": "docs/parallaxia/src/sim/flight.js:header; pick; PATTERNS",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-states",
+        "claim": "主要状態：score、lives（初期2、上限4、0未満でgame over）、自機の位置とshotCool・respawn（300frame、最初の72frameは不在）、ロック数とlockClock、chain（CHAIN）、rate・rateIdle（GRAZE）、敵のhp・位置、敵弾の位置・age、ボスの翼の数と滞在時間、地上の物のhp・隠れているか、viewX（画面に映る範囲）、section（SECTOR）とrank、mode、phase（play/gameover）。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-79c80b691c27a7bc6963",
+            "location": "docs/parallaxia/src/sim/sim.js:startRun/createSim",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b078a42403817716dca0",
+            "location": "docs/parallaxia/src/sim/player.js:createShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f90002aedff1c43a75c1",
+            "location": "docs/parallaxia/src/sim/enemies.js:createStage",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:SHIP/RANK",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-conv",
+        "claim": "変換：壊した物は基本点×倍率の点になる。bonusの組を全て壊すと1500×倍率。scoreがモードの間隔（CLOSE 500000、CHAIN 800000、GRAZE 300000）を越えるごとに残機+1（上限4）。ためたロックはまとめて放つほど1本が強いlaserになる。GRAZEでは敵弾にかすった数がrateになる。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-41a48461e8edf03f2356",
+            "location": "docs/parallaxia/src/sim/score.js:addScore/scoreKill/grazeBullet",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-68368c26655b87580888",
+            "location": "docs/parallaxia/src/sim/ground.js:damageGroundTarget group",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:laserDamage/release",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:MODES/RATE/GROUND.set",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-causal",
+        "claim": "因果：CLOSEでは壊した物との距離が近いほど倍率が上がる（近づく危険と引き換え）。CHAINでは編隊を1機も逃がさず全滅させるたび、翼を全て壊してからボスを倒したときに倍率+1、編隊の1機が場から出るかミスで0へ。GRAZEではかすりで上がり、60frameかすらないと毎frame1/50ずつ下がり、ミスで1へ。翼を壊すと本体が撃たなくなる。画面の外の敵は撃たないので、自機の横移動が撃つ敵を決める。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-41a48461e8edf03f2356",
+            "location": "docs/parallaxia/src/sim/score.js:killMultiplier/closeMultiplier/updateMultiplier/dropMultiplier",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-636b4826fa7f52051ac8",
+            "location": "docs/parallaxia/src/sim/formation.js:settle/formationEscape/breakChain",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7043c05334619bac2f16",
+            "location": "docs/parallaxia/src/sim/boss.js:bossPartDestroyed",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a74c0f4109db326c8bd7",
+            "location": "docs/parallaxia/src/sim/camera.js:onScreen",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f90002aedff1c43a75c1",
+            "location": "docs/parallaxia/src/sim/enemies.js:updateEnemies",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-space",
+        "claim": "場は幅28×高さ32（x±14、y±16）で、画面はその幅22を映し、自機の横の位置に合わせて左右にずれる（viewX）。自機は端から1.5までしか動けない。敵は上から入り、場の外へ出ると消える。地上は毎frame0.07ずつ下へ流れ、場の下へ出ると消える（壊さずに逃がしても失うものはない）。壊れた地上の物は残骸として残り何も止めない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:FIELD/VIEW/SHIP.margin/GROUND.speed",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a74c0f4109db326c8bd7",
+            "location": "docs/parallaxia/src/sim/camera.js:updateView/onScreen",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-68368c26655b87580888",
+            "location": "docs/parallaxia/src/sim/ground.js:updateGround",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f90002aedff1c43a75c1",
+            "location": "docs/parallaxia/src/sim/enemies.js:updateEnemies",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-time",
+        "claim": "60frame/秒の固定stepの実時間。入力が無くても敵・弾・地上は進む。stepSimの順：stage→自機→view→ショット→敵→地上→ショット対敵→ショット対地上→ロック/laser→体当たり→敵弾→倍率。Pで一時停止（menu）。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-79c80b691c27a7bc6963",
+            "location": "docs/parallaxia/src/sim/sim.js:stepSim",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6e035db9d814725de441",
+            "location": "docs/parallaxia/src/main.js:tick; keydown KeyP",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-prog",
+        "claim": "進行：SECTORが無限に続き、10で一巡、各巡の5番目と10番目がボス（中ボスは900frame、大ボスは1440frameで上へ去り、180frame前に予告）。ボスでないSECTORは600frame敵が来て60frameの間の後に次へ。ボスのSECTORはボスが壊れるか去ってから90frame後に次へ。巡ごとにrankが6から3ずつ上がり（弾数・弾速・分裂の回数に分けられる）、新しい飛行パターン・中型/大型の飛び方・ボスの動き・弾幕の型が解禁され、2巡目からは各巡3つのSECTORが性格（SWARM・HEAVY・ISLANDS・SLOW・FAST・LONG・WIDE）を持ち、6巡目から編隊が大きく、さらに後は編隊の流れが1つ増える。SECTORの中身（敵の型と弾幕、飛行パターンの順、ボス、地上の並べ方）はcourseとSECTOR番号で決まり、seedは位置と数だけを決める。開始は到達した1、11、21…から選べる。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f90002aedff1c43a75c1",
+            "location": "docs/parallaxia/src/sim/enemies.js:createStage/startSection/patternsKnown/themesOfLoop/planWave/pickPattern",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:BOSS/RANK/UNLOCK/GROWTH/THEMES/SECTION",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-eed48e2de412fe6141ec",
+            "location": "docs/parallaxia/src/sim/barrage.js:splitRank/generateTypes",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7043c05334619bac2f16",
+            "location": "docs/parallaxia/src/sim/boss.js:bossFramesLeft/bossWarning",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-68368c26655b87580888",
+            "location": "docs/parallaxia/src/sim/ground.js:launchPiece",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-term",
+        "claim": "終了：ミス（敵弾の命中か敵の本体への接触）で残機を1失い、敵弾・ロックが消え、chainは0、rateは1に戻り、自機は初期位置へ戻って300frame無敵（最初の72frameは不在）。残機が0未満になるとgame over（ショット・laserも消える）。成功で終わるrunはない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-b078a42403817716dca0",
+            "location": "docs/parallaxia/src/sim/player.js:missShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-79c80b691c27a7bc6963",
+            "location": "docs/parallaxia/src/sim/sim.js:stepSim gameover",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-629ba530de840f3c9a8a",
+            "location": "docs/parallaxia/src/sim/bullets.js:updateBullets miss",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f90002aedff1c43a75c1",
+            "location": "docs/parallaxia/src/sim/enemies.js:ramShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-score",
+        "claim": "得点：小型100・中型500・大型1000・中ボス3000・大ボス5000・翼500、地上はpanel 50・bonus 300・wall 20・hidden 300・core 300、bonusの組1500。全てに1〜16の倍率が掛かる。CLOSEは距離が3以内で16、16以上で1、その間は近づいた割合の2乗で上がる（地上は最大6、laserは放った時の距離）。CHAINは1+chain、GRAZEはrateの整数部。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-41a48461e8edf03f2356",
+            "location": "docs/parallaxia/src/sim/score.js:killMultiplier/closeMultiplier/scoreKill",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:KINDS/GROUND.kinds/RATE",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-read",
+        "claim": "2026-11-05、固定commit f30b52aのsrc/sim（sim/player/lock/enemies/bullets/boss/formation/ground/score/camera/input/constantsの全体、flightとbarrageは主要の区分）とsrc/main.jsの入力・tick接続を原資料に戻して読み直し、採用した15項目のPointerと主張を照合した。描画・音・title/HUD・replay道具は範囲外。実行・実プレイ・戦略の検証はしていない。",
+        "targets": [
+          "/game/data",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/causal_relations/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-79c80b691c27a7bc6963",
+            "location": "docs/parallaxia/src/sim/sim.js:whole file",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f90002aedff1c43a75c1",
+            "location": "docs/parallaxia/src/sim/enemies.js:whole file",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b078a42403817716dca0",
+            "location": "docs/parallaxia/src/sim/player.js:whole file",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6e035db9d814725de441",
+            "location": "docs/parallaxia/src/main.js:input/tick",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-precedent-align-20261105",
+        "claim": "2026-11-05、PARSEC47・Noiz2sa・Titanion・rRootageなど既存の記録の分類に合わせて直した。矢印/WASDとd-padは押している間の方向なのでdiscrete_direction（前例と同じ）。敵弾は放たれると自機をミスにするのでprojectileとhazard、自機のショットとlaserは敵・地上の物を壊すのでprojectileとweapon。SHOTを離してlaserを放つ行動は、PARSEC47のLOCK（release-special）と同じreleaseとした。ルールの読みは変えていない。",
+        "targets": [
+          "/input/data",
+          "/entities/items",
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6e035db9d814725de441",
+            "location": "docs/parallaxia/src/main.js:KEY_BITS/gamepadBits",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-629ba530de840f3c9a8a",
+            "location": "docs/parallaxia/src/sim/bullets.js:updateBullets",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:updateLocks/release",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b078a42403817716dca0",
+            "location": "docs/parallaxia/src/sim/player.js:updateShip/fireShot",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:findTarget/updateLocks/release/laserDamage",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:MODES/SHIP/SHOT/LOCK",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：analog_value・discrete_direction・relative_motion、効果：ship-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作shootの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b078a42403817716dca0",
+            "location": "docs/parallaxia/src/sim/player.js:updateShip/fireShot",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:findTarget/updateLocks/release/laserDamage",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:MODES/SHIP/SHOT/LOCK",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold・relative_motion、効果：shot、shot-cooldown）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作charge-lockの目的はselect。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b078a42403817716dca0",
+            "location": "docs/parallaxia/src/sim/player.js:updateShip/fireShot",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:findTarget/updateLocks/release/laserDamage",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:MODES/SHIP/SHOT/LOCK",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold・relative_motion、効果：locks）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-4",
+        "claim": "操作release-lasersの目的はshoot。",
+        "targets": [
+          "/actions/items/3/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-b078a42403817716dca0",
+            "location": "docs/parallaxia/src/sim/player.js:updateShip/fireShot",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:findTarget/updateLocks/release/laserDamage",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-b8f9af8b128471d0aaeb",
+            "location": "docs/parallaxia/src/sim/constants.js:MODES/SHIP/SHOT/LOCK",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6e035db9d814725de441",
+            "location": "docs/parallaxia/src/main.js:KEY_BITS/gamepadBits",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-629ba530de840f3c9a8a",
+            "location": "docs/parallaxia/src/sim/bullets.js:updateBullets",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-417e9514858fab821879",
+            "location": "docs/parallaxia/src/sim/lock.js:updateLocks/release",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：release、効果：laser、locks）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

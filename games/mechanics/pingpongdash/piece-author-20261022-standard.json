@@ -1,0 +1,941 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "pingpongdash",
+  "variant_id": "piece-author-20261022-standard",
+  "catalog_work_ids": [
+    "21f300a52d5f315a"
+  ],
+  "surveyed_at": "2026-10-22",
+  "variant_split_reason": "資料が残っていないため、著者の2026-10-22の言明（README引用）だけで記録した。版の区別はできない。",
+  "survey_scope": {
+    "target": {
+      "platform": "P/ECE",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": null
+    },
+    "methods": [
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "author-20261022",
+        "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実装・数値・実行",
+        "reason": "unavailable",
+        "detail": "著者によれば資料は残っていない。"
+      }
+    ],
+    "limitations": [
+      "著者の記憶による言明だけが根拠。距離・時間・速さの数値、判定の細部、実装は未確認。",
+      "methodsのdocument_readingは、README に引用した著者の言明を読んだことを指す（言明を聞き取る方法を表す値は語彙に無い）。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "author-20261022",
+      "type": "author_commentary",
+      "url": null,
+      "local_path": "games/mechanics/pingpongdash/README.md",
+      "retrieved_at": "2026-10-22",
+      "version": null,
+      "revision": null,
+      "notes": "著者による直接の言明（2026-10-22、3回のやり取り）をREADMEに引用して保存。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PingPongDash",
+      "author": null,
+      "platforms": [
+        "P/ECE"
+      ],
+      "implementation": null,
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "piece-author-20261022-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "21f300a52d5f315a"
+        }
+      ],
+      "year": 2002,
+      "date_basis": "provisional",
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人がボタンで操作",
+            "evidence_ids": [
+              "a-input"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "buttons",
+          "category": "button",
+          "original_name": "走るボタンとピンポンのボタン",
+          "evidence_ids": [
+            "a-input"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "run-mash",
+          "device_id": "device:buttons",
+          "category": "tap_frequency",
+          "evidence_ids": [
+            "a-input"
+          ]
+        },
+        {
+          "id": "ring-press",
+          "device_id": "device:buttons",
+          "category": "press",
+          "evidence_ids": [
+            "a-input"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "run-map",
+          "signal_ids": [
+            "signal:run-mash"
+          ],
+          "action_ids": [
+            "action:run"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "a-input"
+          ]
+        },
+        {
+          "id": "ring-map",
+          "signal_ids": [
+            "signal:ring-press"
+          ],
+          "action_ids": [
+            "action:ring"
+          ],
+          "temporal_mode": [
+            "timing_sensitive"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "玄関に合わせて押す",
+              "description": "押すタイミング"
+            }
+          ],
+          "evidence_ids": [
+            "a-input",
+            "a-ring"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-input",
+      "a-ring"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "run",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "連打で走る（逃げるときも同じ）",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "a-input",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "ring",
+        "category": "manipulate",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "玄関に合わせる",
+            "description": "合わなければ押し損ね"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:rang",
+            "value": true,
+            "expression": "ピンポンを押し、住人が出てくるまでの時間が始まる",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "a-input",
+          "a-ring",
+          "a-escape"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-input",
+      "a-ring"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "走る人",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "a-core"
+        ]
+      },
+      {
+        "id": "house",
+        "original_name": "人の家（玄関）",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "a-ring"
+        ],
+        "notes": "横からscrollしてくる。"
+      },
+      {
+        "id": "resident",
+        "original_name": "住人",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "a-escape"
+        ],
+        "notes": "押してから一定時間後に出てくる。追ってこない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "a-norel"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "ring-doorbell",
+          "actor": "entity:player",
+          "target": "entity:house",
+          "trigger": {
+            "category": "alignment",
+            "refs": [
+              "action:ring"
+            ],
+            "description": "玄関に合わせてピンポンを押す"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:rang",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "a-ring"
+          ],
+          "notes": "合わないと押し損ねで、その回は記録なし。"
+        },
+        {
+          "id": "resident-appears",
+          "actor": "entity:resident",
+          "target": "entity:player",
+          "trigger": {
+            "category": "timeout",
+            "refs": [
+              "state:resident-timer"
+            ],
+            "description": "押してから一定時間後に住人が出てくる"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:door-distance"
+              ],
+              "expression": "玄関から一定距離以内",
+              "description": "逃げ切れず"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:attempt-record",
+              "value": null,
+              "expression": "その回は記録なし",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "a-escape"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-ring",
+      "a-escape",
+      "a-norel"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "door-distance",
+        "original_name": "玄関からの距離",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-escape",
+            "a-score"
+          ]
+        },
+        "evidence_ids": [
+          "a-escape",
+          "a-score"
+        ],
+        "notes": "逃げ切りの判定と成績に使う。"
+      },
+      {
+        "id": "rang",
+        "original_name": "ピンポンを押したか",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-ring",
+            "a-escape"
+          ]
+        },
+        "evidence_ids": [
+          "a-ring",
+          "a-escape"
+        ],
+        "notes": "押すと住人が出てくるまでの時間が始まる。"
+      },
+      {
+        "id": "resident-timer",
+        "original_name": "住人が出てくるまでの一定時間",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-escape"
+          ]
+        },
+        "evidence_ids": [
+          "a-escape"
+        ],
+        "notes": "長さは未確認。"
+      },
+      {
+        "id": "attempt-record",
+        "original_name": "その回の記録（逃げた距離）",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-score"
+          ]
+        },
+        "evidence_ids": [
+          "a-score"
+        ],
+        "notes": "押し損ね・逃げ切れずなら記録なし。"
+      },
+      {
+        "id": "best-record",
+        "original_name": "3回のうちの最高",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-score"
+          ]
+        },
+        "evidence_ids": [
+          "a-score"
+        ],
+        "notes": "成績。"
+      },
+      {
+        "id": "attempt-number",
+        "original_name": "何回目の試技か",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-progress"
+          ]
+        },
+        "evidence_ids": [
+          "a-progress"
+        ],
+        "notes": "1〜3。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "a-norel"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": null,
+      "boundary_scope": "横scrollで家が横から来る。境界の扱いは未確認。",
+      "connectivity": [
+        "linear"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [
+      "境界の扱い、scrollが走りに追従するかの細部は未確認（走ると家が近づく横scrollとして読んだ）。"
+    ],
+    "evidence_ids": [
+      "a-space",
+      "a-norel"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "frequency",
+          "refs": [
+            "action:run"
+          ],
+          "window": null,
+          "description": "連打で走る。",
+          "evidence_ids": [
+            "a-input"
+          ]
+        },
+        {
+          "category": "reaction_window",
+          "refs": [
+            "action:ring"
+          ],
+          "window": null,
+          "description": "scrollしてくる玄関に合わせて押す。",
+          "evidence_ids": [
+            "a-ring"
+          ]
+        },
+        {
+          "category": "duration",
+          "refs": [
+            "state:resident-timer"
+          ],
+          "window": null,
+          "description": "押してから住人が出てくるまでの一定時間に、玄関から遠くへ逃げる。",
+          "evidence_ids": [
+            "a-escape"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "時間の長さ・距離の基準値は未確認。"
+    ],
+    "evidence_ids": [
+      "a-input",
+      "a-ring",
+      "a-escape"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "single_run"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [],
+      "random_processes": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-progress"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "three-attempts",
+          "scope": "run",
+          "outcome": "neutral",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:attempt-number"
+              ],
+              "expression": "3回の試技を終える",
+              "description": "3回でgame終了"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "a-progress"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:ring-doorbell",
+            "interaction:resident-appears"
+          ],
+          "continues_scope": "run",
+          "description": "押し損ね・逃げ切れずならその回は記録なしで、次の回へ。",
+          "evidence_ids": [
+            "a-ring",
+            "a-escape"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-progress",
+      "a-ring",
+      "a-escape"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "escape-distance",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:resident-appears"
+            ],
+            "description": "逃げ切った回"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:attempt-record",
+              "value": null,
+              "expression": "逃げた距離",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "a-score"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": [
+          "a-score"
+        ]
+      }
+    },
+    "gaps": [
+      "逃げた距離をいつの時点で測るか（住人が出てきた時点か）は未確認。"
+    ],
+    "evidence_ids": [
+      "a-score"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "a-core",
+        "claim": "著者によれば、ピンポンダッシュをオリンピック競技に見立てたハイパーオリンピック風のgameで、ボタンの連打で走り、横からscrollしてくる家の玄関に合わせて別のボタンでピンポンを押し、そのまま連打で走って逃げる。一定時間後に住人が出てきて、そのとき玄関から一定距離以内にいると逃げ切れず記録なし。押し損ねても記録なし。成績は逃げた距離で、3回のうちの最高。3回でgame終了。毎回同じでランダムは無い。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-input",
+        "claim": "著者によれば、走るのは1つのボタン（連打）で、ピンポンを押すボタンは別。逃げるのも同じボタンで走る。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/time/data",
+          "/game/data/control/controllers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-ring",
+        "claim": "著者によれば、ピンポンは横からscrollしてくる家の玄関に合わせて押す。合わせ損ねると押し損ねで、その回は記録なし。",
+        "targets": [
+          "/interactions/data",
+          "/actions/items",
+          "/time/data",
+          "/termination/data",
+          "/input",
+          "/entities/items",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-escape",
+        "claim": "著者によれば、押してから一定時間後に住人が出てきて、そのとき玄関から一定距離以内にいたら逃げ切れず、その回は記録なし。住人は追ってこず、判定は玄関からの距離だけ。",
+        "targets": [
+          "/interactions/data",
+          "/time/data",
+          "/termination/data",
+          "/entities/items",
+          "/state_variables/items",
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-norel",
+        "claim": "著者によれば住人は追ってこない（「追ってこない。玄関からの距離のみ。」）。追従・付着・狙いの継続関係は無く、同じ物の役が変わる変化、集める・使う資源（「なし」）、画面に残る物（「なし」）も無いとした。",
+        "targets": [
+          "/interactions/data/object_relationships",
+          "/role_transitions/items",
+          "/conversions/items",
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-score",
+        "claim": "著者によれば成績は逃げた距離で、3回のうち最高をとる。倍率やbonusについての言明は無く、記録は距離だけとした。",
+        "targets": [
+          "/scoring/data",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-progress",
+        "claim": "著者によれば試技は3回で、3回でgame終了。毎回同じでランダムは無い（「同じ。ランダム無し」）。結果によって次へ進めなくなる段階や、進むと難しくなる変化は無い。",
+        "targets": [
+          "/progression/data",
+          "/termination/data",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-space",
+        "claim": "著者によれば画面は横scroll（「横スクロール」）で、家が横からscrollしてくる。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作runの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/pingpongdash/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "操作の記録（入力：tap_frequency、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1030 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "connected-nodes",
+  "variant_id": "flash-a549cc30-standard",
+  "catalog_work_ids": [
+    "44a454335e226c45"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=bWoxに埋め込まれたAS3 listing（page sha256 a549cc30…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:a549cc30eda3abae2e0095f37a2b49f58037bbeba39fee261f4a98da5a8d126a"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-47dc46c308e3e64b06f3",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-47dc46c308e3e64b06f3",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-47dc46c308e3e64b06f3",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=bWox",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:a549cc30eda3abae2e0095f37a2b49f58037bbeba39fee261f4a98da5a8d126a"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "CONNECTED NODES",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-a549cc30-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "44a454335e226c45"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:line"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:connected",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-2"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置とclick",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "click",
+          "device_id": "device:mouse",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "cut-map",
+          "signal_ids": [
+            "signal:click",
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:cut"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            },
+            {
+              "refs": [],
+              "expression": "clickがlineの上",
+              "description": "clickがlineの上"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "cut",
+        "category": "detach",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "clickした点がlineの長さ内かつ左右24以内",
+            "description": "clickした点がlineの長さ内かつ左右24以内"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "destroy",
+            "target": "entity:line",
+            "value": null,
+            "expression": null,
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:node-connected",
+            "value": null,
+            "expression": "画面上端より上のnodeへ繋がらなくなったnodeの一群をfalse",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "同じclickで複数のlineが範囲に入れば全て切れる。",
+        "purpose": [
+          "detach"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "line",
+        "original_name": "LLine",
+        "roles": [
+          "attachment",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "2つのnodeを結ぶ。元の長さへ戻ろうとするばね（長さの差*.05）としてnodeを引く。"
+      },
+      {
+        "id": "node",
+        "original_name": "Node",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "重力.1*rankで下がる。画面上端より上にある間は動かず、網全体を吊る支点になる。新しいnodeは近くの上側のnode（最大2つ）へlineで繋がる。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "node-detached",
+        "entity": "entity:node",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [
+          "target"
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "lineを切った結果、上端より上のnodeへ繋がらなくなる"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "半透明になり、一群ごと落ちる。繋がったままのnodeが下端へ達すると終了、切り離されたnodeが下端へ達すると加点。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "detached-fall",
+          "actor": null,
+          "target": "entity:node",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "切り離されたnodeがy>画面下端"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1から始め、lineを辿って一群のnodeを順に消すたび+1ずつ増える点を加える（1+2+3+…）",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:node",
+              "value": null,
+              "expression": "繋がっている一群を全て",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:line",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "connected-bottom",
+          "actor": null,
+          "target": "entity:node",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "繋がったままのnodeがy>画面下端"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:node",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver。"
+        },
+        {
+          "id": "scroll",
+          "actor": null,
+          "target": "entity:node",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:node",
+              "value": null,
+              "expression": "全体を下へ.5*rank。繋がったnodeの最下点が画面中央より上なら差の5%を追加",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ],
+          "notes": "画面高ぶん進むごとに上方へnode 16個を追加。"
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "line-joins-nodes",
+          "subject": "entity:line",
+          "relation": "attached_to",
+          "object": "entity:node",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "lineがある間",
+              "description": "lineがある間"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "LLine.from/to、Node.fromLines/toLines参照。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "rank",
+        "original_name": "rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "1+sawtoothWave(score/1000)*2。scoreで決まる。"
+      },
+      {
+        "id": "node-connected",
+        "original_name": "isConnected",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:node",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": true,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "node-position",
+        "original_name": "node-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:node",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "node-velocity",
+        "original_name": "node-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:node",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "毎frame*.95。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-base-length",
+        "original_name": "baseLength",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:line",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "cut-to-score",
+        "inputs": [
+          {
+            "ref": "entity:line",
+            "quantity": null,
+            "expression": "切ったline",
+            "consumed": true
+          },
+          {
+            "ref": "entity:node",
+            "quantity": null,
+            "expression": "切り離された一群",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "一群のnode数nに対し1+2+…+n",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "detached-fall"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:detached-fall"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465画面。全体が下へ流れ、網は画面上端より上のnodeから吊られる。固定camera。",
+      "connectivity": [
+        "network",
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "forced_scroll",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:line"
+          ],
+          "kind": "destruction_trace",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "切ったlineは戻らない",
+              "description": "切ったlineは戻らない"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "rank-by-score",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "score"
+          },
+          "expression": "rank=1+sawtoothWave(score/1000)*2：重力.1*rank、scroll .5*rank",
+          "description": "scoreに応じて速くなる。1000点ごとに少し戻りながら上がっていく。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "connected-reached-bottom",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "繋がったままのnodeが画面下端を越える",
+              "description": "繋がったままのnodeが画面下端を越える"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frame（30 frame以降はmouse pressで）の後titleへ。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "detached-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "detached-fall"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "一群のnodeを順に1,2,3…",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:detached-fall"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "group-size",
+          "category": "chain",
+          "refs": [
+            "entity:node"
+          ],
+          "conditions": [],
+          "expression": "切り離した一群の中でnodeごとに1,2,3…と増える",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "大きな一群をまとめて切り離すほど高い。"
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "CONNECTED NODES主要型接続。clickでlineを切る操作、上端より上のnodeへの接続判定と切り離された一群の落下、切り離されたnodeが下端へ達した時の連番加点、繋がったnodeが下端へ達した時の終了、score依存のrankを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-47dc46c308e3e64b06f3",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "CONNECTED NODES主要15slot原資料第二読。updateのclick処理とscroll（最下点追従と.5*rank）、LLine.checkClickedの範囲（長さ±半分、左右24）と両端のcheckConnection/setNotConnected、Node.checkConnectionの再帰（y<0でtrue）、Node.updateの重力/減衰/y<0で停止/下端越え時の分岐（isConnectedでstartGameOver、それ以外removeConnected(1)）、removeConnectedのscore += s++と再帰、LLine.updateのばね、addNodes/connect/addConnectionの接続条件、rank式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-47dc46c308e3e64b06f3",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：scroll（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-47dc46c308e3e64b06f3",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作cutの目的はdetach。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-47dc46c308e3e64b06f3",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・press、効果：line、node-connected）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:connectedに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-47dc46c308e3e64b06f3",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-47dc46c308e3e64b06f3",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "nodeどうしを結ぶ網（line）を切ったり操作したりする。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-2",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-47dc46c308e3e64b06f3",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-47dc46c308e3e64b06f3",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Node/Node.update/connect/addConnection/checkConnection/setNotConnected/removeConnected/LLine/LLine.update/checkClicked/remove/scroll/addNodes、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "つながったままのnodeが画面下端を越えると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

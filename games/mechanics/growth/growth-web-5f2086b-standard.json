@@ -1,0 +1,1453 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "growth",
+  "variant_id": "growth-web-5f2086b-standard",
+  "catalog_work_ids": [
+    "fe833cf09a84ca20"
+  ],
+  "surveyed_at": "2026-10-07",
+  "variant_split_reason": "固定コミットの公開standard。メニュー、replayを別ルールvariantとして数えない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "mode": "standard",
+      "revision": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "artifact_hash": null
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "p-code",
+        "location": "docs/growth/main.js:全updateと補助関数"
+      },
+      {
+        "source_id": "p-code",
+        "location": "docs/index.html:crisp-game-lib@1.1.1"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/main.ts:_update,initInGame,addScore,end"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/input.ts:update"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/collision.ts:checkHitBoxes"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/rect.ts:addRect,arc,drawLine"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/letter.ts:drawLetter"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/util.ts:remove"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/vector.ts:Vector"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/loop.ts:update"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ、browser実行、戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "第1段階を固定コードで確認。描画依存の端点や同時接触の実行頻度は確認していない。"
+      },
+      {
+        "area": "別コミット、1x111収録版、全乱数分布、演出",
+        "reason": "out_of_scope",
+        "detail": "標準の主要ルールに限定。別版の制限時間等を混ぜない。"
+      }
+    ],
+    "limitations": [
+      "ライブラリのGit tag v1.1.1とpackage.jsonの版を照合。配信CDN bundleとのbyte同一性は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "p-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-11-games",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "revision": "5f2086b6d8bab3a544d5b4e244c29da451e0389c"
+    },
+    {
+      "id": "cgl-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "1.1.1",
+      "revision": "4042498623a174c30dc553acfcb11487eb888f51"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "主要機能型を以下へ分離。描画だけの背景とparticleを含めない。",
+        "targets": [
+          "/entities/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "横位置・速度・サイズを持つ操作対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:24-46",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "相対sizeで危険または破壊可能になる対象。固定の役割flagは変えない。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:47-78",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態を以下へ列挙。全内部変数の一覧ではない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "操作側の機能的行動を以下へ列挙。敵AI、音、表示を除外。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要相互作用。操作側に継続する所有・付着関係はない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "main.jsのtitle、単一論理入力と操作対象。indexはcrisp-game-lib@1.1.1を指定。著者名・年代は本調査で再確定しない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:title,description,options,update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/index.html:script",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "addScoreはscoreへ加算。initInGameで0へ戻る。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:addScore,initInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "各updateの前にdifficulty=ticks/3600+1。通常run開始時ticks=0で1。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update,initInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "x=9。毎tick vx-scrを加算。右側へ離れるとscr=(x-9)*0.5。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:24-43",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "sizeから速度増減を計算。負速度も禁止されていない。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:24-41",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "保持中50、非保持中5へ速度依存で補間。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:24-40",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "生成時sizeを設定。e.size>player.sizeなら接触終了、以下なら得点。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:47-78",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "保持と非保持でsize目標を切り替える。解除後は縮小する。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:36-39",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "sizeに依存して自動速度更新と横移動。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:30-41",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "input.isPressedが成長、非保持が縮小。justPressedのplayは演出なので行動に数えない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:33-39",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/input.ts:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "大きい敵への接触はend()。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:61-65",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "同じ大きさ以下の敵を除去し、速度×敵sizeを加点。",
+        "targets": [
+          "/interactions/data/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:61-78",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "scrはplayer.xから算出。敵の遠距離表示scは見せ方で、size判定はe.sizeを用いる。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:30-78",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "入力なしでも速度・敵・衝突・difficultyが更新。時間そのものの停止/加速操作はない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:24-78",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update,updateInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "enemy objectのsizeとidentityはそのままで、player.size比較により危険/回収可能の機能が変わる。明示的role flagの書換えに限定せず条件付き機能変更を記録する。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "以下の資源変換は既存interactionとdescribesで対応する。別の出来事として二重計上しない。可逆性は未調査。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "通常runはend()まで繰り返す。stage clearはない。経過tickでdifficultyが上がり、移動加速度の係数にsqrt(difficulty)。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "下記がゲームコードの通常run終了と、run継続中の損失。end()はライブラリでgameOverへ遷移する。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:end,initGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "下記がmain.js内のaddScore呼出しと、その主な修飾。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-25",
+        "claim": "同一の未接触enemy instanceはサイズ比較の閾値を跨ぐとe.size <= player.size側の接触結果へ変わる。生成し直さない。",
+        "targets": [
+          "/role_transitions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:36-40,56-76",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-26",
+        "claim": "同一の未接触enemy instanceはサイズ比較の閾値を跨ぐとe.size > player.size側の接触結果へ変わる。生成し直さない。",
+        "targets": [
+          "/role_transitions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:36-40,56-76",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-27",
+        "claim": "破壊できる敵を消費して得点へ。sizeとspeedは必要条件/量の決定値で、消費しない。",
+        "targets": [
+          "/conversions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:61-76",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作growの目的はextend。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:GROWTH",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/growth/main.js:36-39",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon holding:extend。ホールドで大きさが50へ近づき、離すと5へ戻るこの操作が、物が広がる操作に当たる。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-field-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた場（field）の空間・形のタグはfield:3D。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:GROWTH",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "enemies",
+        "roles": [
+          "enemy",
+          "target",
+          "hazard",
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c3"
+        ],
+        "notes": "hazard/collectibleはplayer.sizeとの大小で条件付き。全部が同時に有効ではない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "point",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "ticks/3600+1",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "player-x",
+        "original_name": "player.x",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": "game-coordinate",
+        "initial": 9,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "player-speed",
+        "original_name": "player.vx",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": "game-coordinate/update",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "player-size",
+        "original_name": "player.size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": "game-coordinate",
+        "initial": 5,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "enemy-size",
+        "original_name": "e.size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:enemy",
+        "value_type": "number",
+        "unit": "game-coordinate",
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      }
+    ],
+    "gaps": [
+      "内部カウンタと正確な全bounds/resetは範囲外。"
+    ],
+    "evidence_ids": [
+      "c4",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "grow",
+        "category": "transform",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-size",
+            "value": null,
+            "expression": "size += ((isPressed ? 50 : 5)-size)*clamp(vx,1,999)*0.01",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "extend"
+        ]
+      },
+      {
+        "id": "advance",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-speed",
+            "value": null,
+            "expression": "vx += (15/size-1)*0.02*sqrt(difficulty)",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:player-x",
+            "value": null,
+            "expression": "x += vx-scr",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c14",
+      "c15"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "large-hit",
+          "actor": "entity:enemy",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:enemy",
+              "entity:player"
+            ],
+            "description": "yellow描画接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:enemy-size",
+                "state:player-size"
+              ],
+              "expression": "e.size > player.size",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "small-destroy",
+          "actor": "entity:player",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:enemy",
+              "entity:player"
+            ],
+            "description": "yellow描画接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:enemy-size",
+                "state:player-size"
+              ],
+              "expression": "e.size <= player.size",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "ceil(clamp(player.vx,1,999)*e.size)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c6",
+      "c17",
+      "c18"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要因果はactions/interactionsへ接続。別途の因果関係集計は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "GROWTH",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.1.1"
+      ],
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "growth-web-5f2086b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "fe833cf09a84ca20"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c7"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:3D",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-field-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c7"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button-device",
+          "category": "button",
+          "original_name": "ゲームの共通button入力",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "button-signal",
+          "device_id": "device:button-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "button-mapping",
+          "signal_ids": [
+            "signal:button-signal"
+          ],
+          "action_ids": [
+            "action:grow"
+          ],
+          "temporal_mode": [
+            "continuous",
+            "duration_sensitive"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c16"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "1d",
+      "rendering": "2d",
+      "boundaries": [
+        "unbounded"
+      ],
+      "boundary_scope": "前進する横軸。左端を越えて自機全体が脱落すると終了。",
+      "connectivity": [
+        "linear",
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "action:grow"
+          ],
+          "window": null,
+          "description": "保持期間によってsizeと速度が連続的に変わる",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "become-edible",
+        "entity": "entity:enemy",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [
+          "collectible"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:player-size",
+            "state:enemy-size"
+          ],
+          "description": "対応interactionに同じ現象を詳述。特徴抽出では二重に数えない。"
+        },
+        "conditions": [
+          {
+            "refs": [
+              "state:player-size",
+              "state:enemy-size"
+            ],
+            "expression": "e.size <= player.size",
+            "description": "playerサイズ更新が閾値を跨ぎ、対象が未接触で残っている場合。"
+          }
+        ],
+        "evidence_ids": [
+          "review-25"
+        ]
+      },
+      {
+        "id": "become-dangerous",
+        "entity": "entity:enemy",
+        "remove_roles": [
+          "collectible"
+        ],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:player-size",
+            "state:enemy-size"
+          ],
+          "description": "対応interactionに同じ現象を詳述。特徴抽出では二重に数えない。"
+        },
+        "conditions": [
+          {
+            "refs": [
+              "state:player-size",
+              "state:enemy-size"
+            ],
+            "expression": "e.size > player.size",
+            "description": "playerサイズ更新が閾値を跨ぎ、対象が未接触で残っている場合。"
+          }
+        ],
+        "evidence_ids": [
+          "review-26"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "review-25",
+      "review-26"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "enemy-to-score",
+        "inputs": [
+          {
+            "ref": "entity:enemy",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "ceil(clamp(player.vx,1,999)*e.size)"
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "interaction:small-destroy"
+          ],
+          "description": "対応interactionに同じ現象を詳述。特徴抽出では二重に数えない。"
+        },
+        "conditions": [
+          {
+            "refs": [
+              "state:enemy-size",
+              "state:player-size"
+            ],
+            "expression": "e.size <= player.size",
+            "description": "接触時の大小条件"
+          }
+        ],
+        "reversible": null,
+        "describes": [
+          "interaction:small-destroy"
+        ],
+        "evidence_ids": [
+          "review-27"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "review-27"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "ticksの増加"
+          },
+          "expression": "ticks/3600+1",
+          "description": "移動加速度の係数にsqrt(difficulty)。",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数過程の分布・全生成条件は第1段階の範囲外。"
+    ],
+    "evidence_ids": [
+      "c23"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "too-large",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:large-hit"
+              ],
+              "expression": "e.size>player.size && contact",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "left-out",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [
+                "state:player-x",
+                "state:player-size"
+              ],
+              "expression": "player.x+player.size/2<1",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "enemy-points",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "interaction:small-destroy"
+            ],
+            "description": "回収/破壊時のaddScore"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "ceil(clamp(player.vx,1,999)*e.size)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "speed-points",
+          "category": "speed",
+          "refs": [
+            "state:player-speed",
+            "state:enemy-size"
+          ],
+          "conditions": [],
+          "expression": "ceil(clamp(vx,1,999)*e.size)",
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体の戦略・生存との関係は未調査。",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c25"
+    ],
+    "field_coverage": {
+      "/score_survival_relation": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "第1段階の主要ルール確認を優先。特徴的解釈は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "第1段階の主要ルール確認を優先。特徴的解釈は未調査。"
+    ],
+    "evidence_ids": []
+  }
+}

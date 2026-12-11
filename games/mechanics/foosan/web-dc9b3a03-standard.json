@@ -1,0 +1,1779 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "foosan",
+  "variant_id": "web-dc9b3a03-standard",
+  "catalog_work_ids": [
+    "f29458999c90d0c7"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "固定commit共通entryが指定する1.0.2を採用。replay/rewind無効時は別挙動として条件保存。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:dc9b3a035564801211b59fce2e9525200a64dd667ac250336933985ca4e2a068"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-45ccec3e172d9bc4b8bc",
+        "location": "docs/foosan/main.js:update全体"
+      },
+      {
+        "source_id": "s-5c5ed9ab18042a1e5265",
+        "location": "docs/index.html:script src/frameState/rewind/complete/initRewind/updateRewind"
+      },
+      {
+        "source_id": "s-d5987f0658e4293407c2",
+        "location": "crisp-game-lib@1.0.2/docs/bundle.js:script src/frameState/rewind/complete/initRewind/updateRewind"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "型付き主要ルール接続のみ。原資料第二読は未完了。input adapter/engine未確認、実行/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-45ccec3e172d9bc4b8bc",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:dc9b3a035564801211b59fce2e9525200a64dd667ac250336933985ca4e2a068"
+    },
+    {
+      "id": "s-5c5ed9ab18042a1e5265",
+      "type": "source_code",
+      "url": "https://raw.githubusercontent.com/abagames/crisp-game-lib-games/cfb39d2f988feb5918eb83697145b5a35adabf58/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:69ec12db75f1bf1e5d9e5ed78e8ec136fb6ed18e83628cf3591d8d2d3b324584"
+    },
+    {
+      "id": "s-d5987f0658e4293407c2",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.0.2/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": null,
+      "artifact_hash": "sha256:369a482a5341968f66c8f3df31a8fbdf4e39b92aa49b536faaa11d12d10ce6d2"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "FOOSAN",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.0.2"
+      ],
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-dc9b3a03-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "f29458999c90d0c7"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": []
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c-dependency-connection-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "button",
+          "original_name": "論理press/hold game button、物理adapter全体未確認",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "rewind-menu",
+          "category": "button",
+          "original_name": "engine Rewind/GiveUp button",
+          "evidence_ids": [
+            "c-dependency-connection-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:pointer",
+          "category": "press",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "hold",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "rewind-menu-hold",
+          "device_id": "device:rewind-menu",
+          "category": "hold",
+          "evidence_ids": [
+            "c-dependency-connection-20261012"
+          ]
+        },
+        {
+          "id": "give-up-press",
+          "device_id": "device:rewind-menu",
+          "category": "press",
+          "evidence_ids": [
+            "c-dependency-connection-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map-jump",
+          "signal_ids": [
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:jump"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "map-fly",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:fly"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "map-rewind-menu",
+          "signal_ids": [
+            "signal:rewind-menu-hold"
+          ],
+          "action_ids": [
+            "action:rewind-history"
+          ],
+          "temporal_mode": [
+            "continuous",
+            "release_triggered"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c-dependency-connection-20261012"
+          ]
+        },
+        {
+          "id": "map-give-up",
+          "signal_ids": [
+            "signal:give-up-press"
+          ],
+          "action_ids": [
+            "action:give-up"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c-dependency-connection-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c-dependency-connection-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "jump",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vy",
+            "value": null,
+            "expression": "-1.5",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "jump"
+        ]
+      },
+      {
+        "id": "fly",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vx",
+            "value": null,
+            "expression": ".1後*.95",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:player-vy",
+            "value": null,
+            "expression": "保持重力.01/非保持.1",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "rewind-history",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "rewind waiting/engine Rewind button保持",
+            "description": "rewind waiting/engine Rewind button保持"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:engine-mode",
+            "value": null,
+            "expression": "waiting→rewinding、履歴pop/離し又は空でinGame",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c20"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      },
+      {
+        "id": "give-up",
+        "category": "select",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "rewind menu GiveUp",
+            "description": "rewind menu GiveUp"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:engine-mode",
+            "value": null,
+            "expression": "end→gameOver",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c21"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c-dependency-connection-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "balloon",
+        "original_name": "balloon",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "balloon-repulse",
+          "actor": "entity:player",
+          "target": "entity:balloon",
+          "trigger": {
+            "category": "input",
+            "refs": [],
+            "description": "balloon-repulse"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:balloon",
+              "value": null,
+              "expression": "hold反発force=(balloon-player)/d²*(press99/hold9)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c23"
+          ],
+          "notes": "半径成長は各balloon tick処理でinputから独立。hold反発はplayer→balloon差/d²、press初回99/以後9。balloon同士反発も各filter内。"
+        },
+        {
+          "id": "hit-rewind",
+          "actor": "entity:balloon",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "hit-rewind"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "char player vs red balloon又はlight_red上下帯",
+              "description": "char player vs red balloon又はlight_red上下帯"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:engine-mode",
+              "value": null,
+              "expression": "!replay/enableならrewind waiting、既rewindingはignore、replayならend",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        {
+          "id": "goal-complete",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "goal-complete"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "leftDist<0",
+              "description": "leftDist<0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:left-distance",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:engine-mode",
+              "value": null,
+              "expression": "complete(GOAL)→gameOver、time保持",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c-dependency-connection-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "player-y",
+        "original_name": "player-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "player-vx",
+        "original_name": "player-vx",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "player-vy",
+        "original_name": "player-vy",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "balloon-radius",
+        "original_name": "balloon-radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "balloon-target-radius",
+        "original_name": "balloon-target-radius",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "balloon-clock",
+        "original_name": "balloon-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "balloon-distance",
+        "original_name": "balloon-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13",
+          "c33"
+        ]
+      },
+      {
+        "id": "left-distance",
+        "original_name": "left-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14",
+          "c33"
+        ]
+      },
+      {
+        "id": "engine-mode",
+        "original_name": "engine-mode",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "engine-ticks",
+        "original_name": "engine-ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "elapsed-time",
+        "original_name": "elapsed-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ],
+        "notes": "time初期0、通常/rewind待機・巻戻し++、復元対象外、complete保持/end無効、次run開始でfastestTimeへ比較。"
+      }
+    ],
+    "gaps": [
+      "主要分類、framework score/difficulty初期と全内部変数未読。"
+    ],
+    "evidence_ids": [
+      "c3",
+      "c4",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c-dependency-connection-20261012",
+      "c-second-core-20261012",
+      "c33"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c26"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "player x10/y移動、balloon左scroll/上下bounce/右150bounce/左退出。背景lineは演出。 snapshot gameStateはcloneDeep/履歴返値、player/balloon runtime identity継続は保証せず復元と同entity役変更を分離。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [
+        {
+          "category": "reverse",
+          "initiator": "player",
+          "conditions": [
+            {
+              "refs": [
+                "action:rewind-history"
+              ],
+              "expression": "rewind待機menuから保持開始",
+              "description": "離し/履歴空でstopRewind"
+            }
+          ],
+          "scope": "snapshot gameState/score/ticks/random/recorded input、elapsed timeは除外",
+          "usage": "mechanic",
+          "notes": "waitingは最後snapshot clone、rewindingは履歴pop。global timeは両期間++。",
+          "evidence_ids": [
+            "c-dependency-connection-20261012"
+          ]
+        }
+      ],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:hit-rewind"
+          ],
+          "window": null,
+          "description": "先頭frameState→xScroll=1+vx→balloon→player input/vel→hit rewind→leftDist-=xScroll*.4→complete。1.0.2履歴clone/pop、global timeはwaiting/rewinding中も++。 1.0.2 initInGameで以前の非null timeをfastestTimeと比較/score0/time0。completeはtime保持、endはundefinedへ。timeは巻戻しbaseStateに含まれずupdateRewindでも++。",
+          "evidence_ids": [
+            "c28",
+            "c32"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28",
+      "c-dependency-connection-20261012",
+      "c-second-core-20261012",
+      "c32"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "single_objective"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "goal-distance",
+          "category": "objective_completion",
+          "refs": [
+            "interaction:goal-complete"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "leftDist999→負",
+              "description": "leftDist999→負"
+            }
+          ],
+          "scope": "run",
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "balloon-density",
+          "target": "state:balloon-distance",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "spawn"
+          },
+          "expression": "30*(leftDist+999)/999",
+          "description": "距離減少でspawn間隔短縮、game-local framework difficulty不使用。",
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "framework difficulty更新式/全乱数分布は未読。"
+    ],
+    "evidence_ids": [
+      "c30",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "goal",
+          "scope": "run",
+          "outcome": "success",
+          "category": "objective_completion",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "leftDist<0 complete",
+              "description": "leftDist<0 complete"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c31"
+          ]
+        },
+        {
+          "id": "give-up-exit",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "engine GiveUp end",
+              "description": "engine GiveUp end"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:hit-rewind"
+          ],
+          "continues_scope": "run",
+          "description": "通常hitは巻戻し待機/再開可能、GiveUpはend。replay hitはend、goal completeは成功。 被弾rewindとcompleteはgame-local同updateで両callが生じ得る。replayではhit rewindがendとなる別gate、通常採用scopeと区別。",
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c31",
+      "c-dependency-connection-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略は後段。",
+        "evidence_ids": [
+          "c29"
+        ]
+      }
+    },
+    "gaps": [
+      "score初期/保存engineと全体戦略未読。",
+      "点数加算はgame-local/completeにない。timeは別の完了時間metricで、次run開始時fastestTime比較。全保存/戦略は後段。"
+    ],
+    "evidence_ids": [
+      "c29",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要状態 score を score へ分類。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 difficulty を difficulty へ分類。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "jump/hold飛行、frameState対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "同object半径成長/vel反発、接触rewind。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 player-y を position へ分類。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 player-vx を speed へ分類。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 player-vy を speed へ分類。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 balloon-radius を body_size へ分類。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 balloon-target-radius を configuration へ分類。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 balloon-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 balloon-distance を position へ分類。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 left-distance を configuration へ分類。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 engine-mode を mode へ分類。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 engine-ticks を time へ分類。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 elapsed-time を time へ分類。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "press jump、balloon反発強化も同input。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "hold進行速度/飛行、balloonへ距離反発。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "保存履歴の状態/乱数/入力/ticks/score復元。timeは復元しない。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "GiveUp終了。",
+        "targets": [
+          "/actions/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "game-local機能入力、物理aliasはadapter未確認。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要接触/生成/消費/進行とindex参照。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要sameobject stateは型付き第二読で役分類。未確認を不存在としない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "guess履歴/同stage更新、balloon消費・巻戻しを別object/状態消費として区別。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要run終了条件はterminationへ記録。全因果要約は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "固定面と主要stack/wall lifecycle。trail/placed object分類は第二読。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "入力なしupdate進行。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "game-local加点trigger/modifier、engine score保存は未読。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要群進行/供給とdifficulty対象。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "game-local end条件。framework end後/入力adapterは未読。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-dependency-connection-20261012",
+        "claim": "固定entry→1.0.2依存を接続。rewind待機/保持pop/離し又は空で復帰、GiveUp/replay end、complete gameOver、cloneDeepとscore/ticks/random/input復元/time非復元++。runtime個体同一性とengine効果をgame-local callだけから推定しない。",
+        "targets": [
+          "/game/data",
+          "/input/data",
+          "/actions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/time/data",
+          "/termination/data",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:FOOSAN update/entry依存指定/frameState/recordFrameState/rewind/updateRewind/complete対応関数",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-5c5ed9ab18042a1e5265",
+            "location": "docs/index.html:FOOSAN update/entry依存指定/frameState/recordFrameState/rewind/updateRewind/complete対応関数",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d5987f0658e4293407c2",
+            "location": "crisp-game-lib@1.0.2/docs/bundle.js:FOOSAN update/entry依存指定/frameState/recordFrameState/rewind/updateRewind/complete対応関数",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "保存main.js全体と型付き全15slotを第二読。balloon/playerのlocal mode・形状は役継続、snapshot復元はcloneを伴い同runtime個体移行と断定しない。 操作/処理順/消費/得点/難度対象/終了と非終了を再照合。game-local主要ルール採用、入力adapter/engine内部/実行を確認済みへ含めない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体、入力/各callback/加点/終了branch",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-5c5ed9ab18042a1e5265",
+            "location": "docs/index.html:entry script/frameState/rewind/recordFrameState/initInGame/updateRewind/complete/end",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d5987f0658e4293407c2",
+            "location": "crisp-game-lib@1.0.2/docs/bundle.js:entry script/frameState/rewind/recordFrameState/initInGame/updateRewind/complete/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "2026-11-05再分類：time.data.timing_dependenciesのduration行（0番目→sequence）は、記録済みの説明（第二読で原資料から書いたもの）のとおり1 update内の処理順の説明で、時間の長さを主張していない（windowは空）ので、2026-11-05に処理順と定めたsequenceへ移した（著者判断、2026-11-05：durationは時間の長さが規則に効くもの）。説明とwindowは変えていない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "2026-11-05再照合（語彙0.5）：balloon-distance（position→distance）、left-distance（position→distance）は、原資料でスクロール量・移動量によって減り、0を下回ると出現などが起きて値が戻る残り距離だった。著者判断（2026-11-05）で、stateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:87（balloonAddDist）; docs/foosan/main.js:169（leftDist）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作jumpの目的はjump。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：player-vy）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作flyの目的はthrust。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-45ccec3e172d9bc4b8bc",
+            "location": "docs/foosan/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：player-vx、player-vy）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

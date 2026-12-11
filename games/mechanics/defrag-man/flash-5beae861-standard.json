@@ -1,0 +1,1122 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "defrag-man",
+  "variant_id": "flash-5beae861-standard",
+  "catalog_work_ids": [
+    "0caeafcd2ad89877"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=sFNvに埋め込まれたAS3 listing（page sha256 5beae861…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:5beae861ea3667691b5e7cd126e8a451a0a92d3513be0cd168995a635d917281"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-ff39273ecf9ab329ab96",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Player/Player.update/Sector/Sector.update/scroll/scroll、isAPressed等/sawtoothWave、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-ff39273ecf9ab329ab96",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Player/Player.update/Sector/Sector.update/scroll/scroll、isAPressed等/sawtoothWave、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-ff39273ecf9ab329ab96",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=sFNv",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:5beae861ea3667691b5e7cd126e8a451a0a92d3513be0cd168995a635d917281"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "DEFRAG MAN",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-5beae861-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "0caeafcd2ad89877"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "左右/上/下（矢印またはA/D/W/S）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "lr",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "押し続けると最初の入力の5 frame後から毎frame繰り返す。"
+        },
+        {
+          "id": "up",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "同じ繰り返し規則。"
+        },
+        {
+          "id": "down",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "同じ繰り返し規則。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:lr"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "pick-map",
+          "signal_ids": [
+            "signal:up"
+          ],
+          "action_ids": [
+            "action:pick"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "足元のcellにdataがある",
+              "description": "足元のcellにdataがある"
+            },
+            {
+              "refs": [],
+              "expression": "持っているdataが9個未満",
+              "description": "持っているdataが9個未満"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "put-map",
+          "signal_ids": [
+            "signal:down"
+          ],
+          "action_ids": [
+            "action:put"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "dataを持っている",
+              "description": "dataを持っている"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "左右入力",
+            "description": "左右入力"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-cell",
+            "value": null,
+            "expression": "±1（0〜23）",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "pick",
+        "category": "capture",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "上&&足元の作業列cell>0&&所持<9",
+            "description": "上&&足元の作業列cell>0&&所持<9"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:held-data",
+            "value": null,
+            "expression": "末尾へ足元のdataを積む",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:work-row",
+            "value": null,
+            "expression": "足元のcellを0にする",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      },
+      {
+        "id": "put",
+        "category": "place",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "下&&所持>0",
+            "description": "下&&所持>0"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:work-row",
+            "value": null,
+            "expression": "足元のcellから右へ、持っているdataを積んだ順に1 cellずつ書く",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:held-data",
+            "value": null,
+            "expression": "書いた先にあったdata（>0）と入れ替わる",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "持っている全てを一度に並べて置く。置いた先に元からあったdataは手元へ移る。",
+        "purpose": [
+          "locate"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "作業列の上に立ち、持っているdataを頭上に積んで表示する。"
+      },
+      {
+        "id": "work-cell",
+        "original_name": "sectors[0].data",
+        "roles": [
+          "terrain",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "上の作業列。値0（棒）/1（塗りbox）/2（枠box）。新しく入ってくる区間は、下の目標列と同じ中身を並べ替えたもの。"
+      },
+      {
+        "id": "target-cell",
+        "original_name": "sectors[1].data",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "下の目標列。同じ値が2〜3 cellずつ続く。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "scroll",
+          "actor": null,
+          "target": "entity:work-cell",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "scroll-clockが0以下"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "左端のcellが目標列と一致している",
+              "description": "左端のcellが目標列と一致している"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:work-cell",
+              "value": null,
+              "expression": "両列を左へ1 cell送る（playerのcellも-1）",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "左端から目標列と一致し続けている範囲にある、値1/2のcellの数",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-periodic-20261105"
+          ],
+          "notes": "左端が一致していなければscrollせず終了。scroll-clockは毎frame 1+（左端から連続して一致しているcell数）*.5ずつ減り、0以下で200/rankを足す。"
+        },
+        {
+          "id": "mismatch-end",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "scrollの時点で左端の作業cell≠目標cell"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-periodic-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "rank",
+        "original_name": "rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "1+sawtoothWave(score/100)。scoreで決まる。"
+      },
+      {
+        "id": "player-cell",
+        "original_name": "Player.x",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 12,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "held-data",
+        "original_name": "Player.data/dataCount",
+        "category": "inventory",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "持っているdataの列（最大9、積んだ順に置かれる）。slot番号*4+値の整数集合として表現。開始時に作業列の先頭2個を持つ。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "work-row",
+        "original_name": "sectors[0].data",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "作業列（72 cell、うち24を表示）。cell番号*4+(値+1)の整数集合として表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "target-row",
+        "original_name": "sectors[1].data",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "目標列。同じ表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "scroll-clock",
+        "original_name": "scrollTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "matched-prefix",
+        "original_name": "matched-prefix",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "左端から連続して目標列と一致しているcell数（0〜24）。保存変数ではなく算出値。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "held-to-row",
+        "inputs": [
+          {
+            "ref": "state:held-data",
+            "quantity": null,
+            "expression": "全量",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:work-row",
+            "quantity": null,
+            "expression": "並べて書き込む",
+            "consumed": false
+          },
+          {
+            "ref": "state:held-data",
+            "quantity": null,
+            "expression": "置いた先にあったdata",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "put"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "横1列24 cellの作業列と、その下の目標列。両列が左へ1 cellずつ送られる。playerは0〜23のcellを動く。",
+      "connectivity": [
+        "linear",
+        "grid"
+      ],
+      "scrolling": "forced",
+      "camera": "forced_scroll",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:work-cell"
+          ],
+          "kind": "placed_object",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "並べ替えた結果は左端から流れ出るまで残る",
+              "description": "並べ替えた結果は左端から流れ出るまで残る"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:scroll-clock"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "次のscrollまで200/rankをcount（一致範囲が長いほど速く進む）"
+          },
+          "description": "揃えるほどscrollが早まり、加点の回数も増える。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "rank-by-score",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "score"
+          },
+          "expression": "rank=1+sawtoothWave(score/100)：scroll間隔200/rank",
+          "description": "scoreに応じてscrollが速くなる。100点ごとに少し戻りながら上がっていく。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "left-mismatch",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "scrollの時点で左端の作業cellが目標cellと違う",
+              "description": "scrollの時点で左端の作業cellが目標cellと違う"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frameの後titleへ。Escでも終了。開始はZ/./Space/X//。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "scroll-points",
+          "trigger": {
+            "category": "periodic",
+            "refs": [],
+            "description": "scroll"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "一致している先頭範囲の値1/2のcell数",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-periodic-20261105"
+          ],
+          "describes": [
+            "interaction:scroll"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "prefix-length",
+          "category": "accuracy",
+          "refs": [
+            "state:matched-prefix"
+          ],
+          "conditions": [],
+          "expression": "scrollのたび、左端から一致し続けている範囲のdata数ぶん加点。同じ範囲がscrollの速さも上げる",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-periodic-20261105"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "DEFRAG MAN主要型接続。左右移動と上でのpick（積む）/下でのput（積んだ順に並べて置き、置いた先のdataと入れ替え）、目標列との一致範囲に応じたscroll速度と加点、左端不一致での終了、score依存のrankを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ff39273ecf9ab329ab96",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Player/Player.update/Sector/Sector.update/scroll/scroll、isAPressed等/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "DEFRAG MAN主要15slot原資料第二読。Player.updateのkey繰り返し（keyPressTicks）/移動範囲/pick条件（dataCount<MAX-1、data>0）/putの入れ替え処理、updateの一致範囲iとscrollTicks-=1+i*.5/200/rank、scrollの左端不一致でstartGameOver/両列scroll/player.x--/一致範囲内のdata>0ごとにscore++、Sector.scrollの目標列生成（2〜3 cellの同値）と作業列への並べ替え配置、Player生成時の先頭2個取得、rank式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ff39273ecf9ab329ab96",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Player/Player.update/Sector/Sector.update/scroll/scroll、isAPressed等/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-periodic-20261105",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`scroll-points`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（page.html:埋め込みAS3 `score++;`（pre要素のAS3を連結した第178行））。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。参照する相互作用`scroll`も同じ現象なので揃えた。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events",
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ff39273ecf9ab329ab96",
+            "location": "page.html:埋め込みAS3 `score++;`（pre要素のAS3を連結した第178行）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ff39273ecf9ab329ab96",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Player/Player.update/Sector/Sector.update/scroll/scroll、isAPressed等/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player-cell）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作putの目的はlocate。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ff39273ecf9ab329ab96",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Player/Player.update/Sector/Sector.update/scroll/scroll、isAPressed等/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：held-data、work-row）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ff39273ecf9ab329ab96",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Player/Player.update/Sector/Sector.update/scroll/scroll、isAPressed等/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-ff39273ecf9ab329ab96",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Player/Player.update/Sector/Sector.update/scroll/scroll、isAPressed等/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "左端の作業cellが目標cellと違うまま送られると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

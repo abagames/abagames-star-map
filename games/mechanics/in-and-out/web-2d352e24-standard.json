@@ -1,0 +1,2142 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "in-and-out",
+  "variant_id": "web-2d352e24-standard",
+  "catalog_work_ids": [
+    "fe2c3ccc9851be99"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "公式保存main/mgl bytes hash束。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:2d352e24c02061b96ed50a77c8102765c46ead1f53466222588c13bb0b1a5a01",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:2d352e24c02061b96ed50a77c8102765c46ead1f53466222588c13bb0b1a5a01"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-75b1c150de5d0f8bf9b1",
+        "location": "main.js:主要更新/入力/終了"
+      },
+      {
+        "source_id": "s-e8819afff12e87cee3d8",
+        "location": "mgl.js:主要更新/入力/終了"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "全15 slot第二読実施済みだが必要項目の不足を維持。実行と同時接触の原環境順序検証は未実施。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-75b1c150de5d0f8bf9b1",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/iao/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:2d352e24c02061b96ed50a77c8102765c46ead1f53466222588c13bb0b1a5a01"
+    },
+    {
+      "id": "s-e8819afff12e87cee3d8",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/iao/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:2dfe15e543252d1518e705c41bc84f8af933a8200dde7367beaa84642c24d1f5"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "IN AND OUT",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "mgl.js"
+      ],
+      "version": "sha256:2d352e24c02061b96ed50a77c8102765c46ead1f53466222588c13bb0b1a5a01",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-2d352e24-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "fe2c3ccc9851be99"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "mouse/touch",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        {
+          "id": "held",
+          "device_id": "device:pointer-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        {
+          "id": "down",
+          "device_id": "device:pointer-device",
+          "category": "press",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-control",
+          "signal_ids": [
+            "signal:pointer",
+            "signal:held",
+            "signal:down"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:target-position",
+            "value": null,
+            "expression": "M.ipd: tp=p,pmp=M.p; held: tp += M.p-pmp; !held && M.im: tp=M.p; clamp tp 0..1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "p.aw(p.wt(tp),p.dt(tp).c(0,.03))",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:previous-pointer",
+            "value": null,
+            "expression": "pmp=M.p after movement",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "pulse-body",
+        "category": "transform",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-size",
+            "value": null,
+            "expression": "d.sc(sin(t*.2)*.1+1)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c30",
+          "c-action-category-20261106"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c30"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "ball",
+        "original_name": "ball",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "bonus",
+        "original_name": "bonus",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c29"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "large-ball-hit",
+          "actor": "entity:player",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Player.oc(Ball)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Ball.sc>.66",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "collect-bonus",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Bonus.oc(Player)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor(Bonus.sc)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-value",
+              "value": 10,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "ball-leaves",
+          "actor": "entity:ball",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "entity:ball"
+            ],
+            "description": "!Ball.p.ii(.3)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!Ball.p.ii(.3)",
+              "description": "画面周辺域から退出"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "bonus-follows-ball",
+          "subject": "entity:bonus",
+          "relation": "attached_to",
+          "object": "entity:ball",
+          "conditions": [],
+          "notes": "Ball.bn/Bonus.bl相互参照。Ball.uでBonus位置をBall位置へ設定、両方の除去を回収/画面外で実行。",
+          "evidence_ids": [
+            "c20",
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c26",
+      "c27",
+      "c30",
+      "c31",
+      "c34",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "target-position",
+        "original_name": "target-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "previous-pointer",
+        "original_name": "previous-pointer",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "player-size",
+        "original_name": "player-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "ball-position",
+        "original_name": "ball-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "ball-speed",
+        "original_name": "ball-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "ball-size",
+        "original_name": "ball-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "bonus-value",
+        "original_name": "bonus-value",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "generation-scale",
+        "original_name": "G.df(2,2)",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        "evidence_ids": [
+          "c37"
+        ]
+      },
+      {
+        "id": "ball-pulse-phase",
+        "original_name": "Ball.scd",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "r3-states"
+          ]
+        },
+        "notes": "大きさの脈動の位相。毎update scdvずつ進む。",
+        "evidence_ids": [
+          "r3-states"
+        ]
+      },
+      {
+        "id": "ball-pulse-amplitude",
+        "original_name": "Ball.scb",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": true,
+        "minimum": 1,
+        "maximum": 3,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "r3-states"
+          ]
+        },
+        "notes": "脈動の最大倍率（1..3）。大きさsc=clamp(sin(scd),0,1)*scb。",
+        "evidence_ids": [
+          "r3-states"
+        ]
+      },
+      {
+        "id": "ball-pulse-speed",
+        "original_name": "Ball.scdv",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "r3-states"
+          ]
+        },
+        "notes": "脈動の速さ。rr(.05,.05*G.df())。",
+        "evidence_ids": [
+          "r3-states"
+        ]
+      },
+      {
+        "id": "player-hit-scale",
+        "original_name": "Player.d.sc",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": true,
+        "minimum": 0.9,
+        "maximum": 1.1,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "r3-states"
+          ]
+        },
+        "notes": "sin(t*.2)*.1+1。描画図形が当たり判定。",
+        "evidence_ids": [
+          "r3-states"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要stateの分類は確定。初期値の一部は未記入。描画用の向きPlayer.wは移動にも判定にも使わないので主要stateに含めない。"
+    ],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c30",
+      "c37",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "collect-parented-bonus",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          },
+          {
+            "ref": "entity:ball",
+            "quantity": 1,
+            "expression": "the parent referred by Bonus.bl",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "floor(Bonus.sc) before increment",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "entity:player",
+            "entity:bonus"
+          ],
+          "description": "Bonus.oc(Player)"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c28"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c28"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "Mouse/targetは0..1へclamp。 Ballは画面外側から生成し、!p.ii(.3)で親とBonusを除去。Bonusは親位置に追従。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c35",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "synchronization",
+          "refs": [
+            "state:ball-pulse-phase",
+            "interaction:collect-bonus",
+            "interaction:large-ball-hit"
+          ],
+          "window": null,
+          "description": "ballの大きさがsin(scd)で脈動し、.66以下の間は触れても死なない。小さい間にballの中のbonusを取る。",
+          "evidence_ids": [
+            "r3-time"
+          ]
+        },
+        {
+          "category": "frequency",
+          "refs": [
+            "state:player-hit-scale"
+          ],
+          "window": {
+            "value": 31.4,
+            "unit": "update",
+            "expression": "2π/.2"
+          },
+          "description": "自機の当たり判定の大きさがsin(t*.2)で周期的に±10%変わる。",
+          "evidence_ids": [
+            "r3-time"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c36",
+      "r3-time"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-generation-change",
+          "target": "state:generation-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "sqrt(G.t*2*.0001)*2+1",
+          "description": "時間経過で生成係数/待ちが変化する。",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "elapsed-ball-speed",
+          "target": "state:ball-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "Ball生成時"
+          },
+          "expression": "速さrr(.005,.005*G.df())",
+          "description": "後から出るballほど速さの抽選上限が大きい。",
+          "evidence_ids": [
+            "r3-diff"
+          ]
+        },
+        {
+          "id": "elapsed-pulse-speed",
+          "target": "state:ball-pulse-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "Ball生成時"
+          },
+          "expression": "scdv=rr(.05,.05*G.df())",
+          "description": "後から出るballほど脈動が速く、安全な間が短い。",
+          "evidence_ids": [
+            "r3-diff"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布の細部は範囲外。"
+    ],
+    "evidence_ids": [
+      "c23",
+      "c32",
+      "c37",
+      "r3-diff"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Ball collision && Ball.sc>.66",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:bonus-value"
+          ],
+          "continues_scope": "run",
+          "description": "Bonus.sc -= (Bonus.sc-10)*.001。回収価値は減衰するがrunは継続。",
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "終了しない損失/全slot第二読は未完了。"
+    ],
+    "evidence_ids": [
+      "c24",
+      "c32",
+      "c33"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "collect-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "collect-bonus"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor(Bonus.sc)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "bonus-value-decay",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:bonus-value"
+            ],
+            "description": "window.update calls Bonus.u()"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-value",
+              "value": null,
+              "expression": "Bonus.sc -= (Bonus.sc-10)*.001",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "collection-value",
+          "category": "chain",
+          "refs": [
+            "state:bonus-value"
+          ],
+          "conditions": [],
+          "expression": "floor(Bonus.sc); collect +10; each update decay toward10",
+          "evidence_ids": [
+            "c26",
+            "r3-chain"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "得点と生存の全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c25",
+      "c26",
+      "r3-chain"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各class",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 ball",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各class",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 bonus",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各class",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 ticks",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 target-position",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 previous-pointer",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 player-size",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 ball-position",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 ball-speed",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 ball-size",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 bonus-value",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "非保持mouse移動はabsolute、保持中は前回pointerからの差分をtargetへ加算。押下で操作基準を再設定。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "操作対象の大きさが自動周期変化。rendererで接触サイズへの影響は第二読待ち。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "M.ipd/M.ip/M.im/M.pでtargetを変更。touchの同義入力は第二読待ち。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要接触/回収/破壊と継続する参照関係。生成/処理順と全typed効果は第二読待ち。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "Ballは大きさを周期変化。BonusはBallの中心位置を追従する。Star scrollは背景のみ。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:各actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要更新は入力なしでも継続。ActorGroupはu後にpostUpdate。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:update/actor.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "生成間隔(20..40)/Game.df(2,2)、Ball速度/大きさ位相の速度にGame.df。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:生成/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要接触失敗はG.e、対応共通getterがendGame/beginTitleを呼ぶ。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "回収価値の増加/減衰。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:加点枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "Bonus.u static毎更新は共有回収価値Bonus.scを10へ漸近させる。Bonus.prototype.uの回収ではfloor(Bonus.sc)を加点し、共有値を10増やす。",
+        "targets": [
+          "/scoring/data/events/1",
+          "/interactions/data/items/2",
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "Ball.bnとBonus.blは相互参照。Ball.uがbn.pを設定し、Bonus回収でblを除去、Ball退出でbnを除去する。追従するBonus→Ballの向きと当該親を維持する。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "回収により消える対象と総scoreの出力を消費付き変換へ接続。個体選択/処理順はmain.jsの参照と距離条件に限定する。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要playerは移動/大きさの周期更新、対象は生成/除去/サイズ・速度変化を行うが同じinstanceのroles変更はない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "player/shipのd.scはDrawingRect.currentSizeを変え、保存した矩形サイズが接触判定に使われる。単なる見た目として除外しない。",
+        "targets": [
+          "/actions/items/1",
+          "/state_variables/items",
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "ActorGroupはu→非除去ならpostUpdate。ocは描画済み矩形を検査する。sortGroupsはdisplayPriority昇順、同priority内の順序と生成/除去が重なる場合の挙動は全slot第二読で残す。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "生成fiberが反復するendless主要ルール。別stage advancementはない。player接触失敗はG.eでendGame/beginTitleへ戻る。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "共有回収価値はBonus.sc>10なら毎更新減少するがrun終了は呼ばない。減衰による非終了損失を記録する。",
+        "targets": [
+          "/termination/data/penalties_without_termination"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "ActorGroupはu後、isRemovingなら配列から除き、そうでなければpostUpdateで移動・描画する。ocは保存currentPos/currentSizeを使い、対象一覧をisRemovingで除外しない。rは除去フラグだけを設定する。sortGroupsはpriority差のみ比較し、同priorityの二次順序を指定しない。 play中Ball groupはpriority3、Player/Bonusは1。Player/BonusはBallより先だが、その相互順序と同時回収/失敗時の原実行環境の優先関係は未確認。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "Mouse/targetは0..1へclamp。 Ballは画面外側から生成し、!p.ii(.3)で親とBonusを除去。Bonusは親位置に追従。 主要actorは更新/回収で置換・除去され、新runのActor.clearで一覧を初期化する。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "入力なしでも生成fiber・移動・周期サイズ・時計が進む。速度係数や生成待ちは変化するが時計操作actionはない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "Game.df(2,2)は生成待ちの除数、速度/位相速度抽選上限に作用する増加スカラー。 抽選値や実軌道の単調変化を意味しない。",
+        "targets": [
+          "/state_variables/items/10",
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "Ball.bはdp(G.ib?3:1)でBallのgroupを後ろへ並べ、Bonusは各Ballの中に作られる。groupはStar（-1）、Player・Bonus（1、生成順）、Ball（3）の順に更新されるので、同じupdateではPlayer.uのoc(Ball)（sc>.66でG.e）が先、Bonus.uのoc(Player)（回収で加点しballを消す）が後。被弾したPlayerはその場でgroupから外れるので回収されない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Ball.b/Player.u/Bonus.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:ActorGroup.update/Actor.dp/Actor.sortGroups",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Ball.bはscd=rr(2π)、scdv=rr(.05,.05*G.df())、scb=rr(1,3)。Ball.uはscd+=scdv、sc=clamp(sin(scd),0,1)*scb。Player.uはd.sc(sin(t*.2)*.1+1)で、ocは描画図形で判定する。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Ball.b/Ball.u/Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Player.uはtpを0..1へclamp。Ballは画面外（-.1/1.1）から入り、!p.ii(.3)で自分とBonusを除去。縁のある固定画面としてboundedに分類した。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Player.u/Ball.b/Ball.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-time",
+        "claim": "Player.uはoc(Ball)でb.sc>.66のときだけG.e。ballの大きさは周期的に0..scbを行き来するので、小さい間に中のbonusを取る時間合わせになる。自機の判定もsin(t*.2)で脈動する。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Player.u/Ball.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-chain",
+        "claim": "Bonus.uは回収でG.sc+=floor(Bonus.sc)、Bonus.sc+=10。updateのBonus.uは毎update Bonus.sc-=(Bonus.sc-10)*.001で10へ戻す。続けて取るほど次の価値が上がり、間が空くと下がる連続回収の修飾なのでchainに分類した。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Bonus.u/Bonus.b/update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-diff",
+        "claim": "生成間隔は(20..rr(40))/G.df(2,2)、Ball.bの速さはrr(.005,.005*G.df())、脈動の速さはrr(.05,.05*G.df())。時間とともに多く、速く、脈動も速くなる。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:begin/Ball.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・hold・press、効果：position、previous-pointer、target-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-action-category-20261106",
+        "claim": "操作pulse-bodyの分類はtransform。",
+        "targets": [
+          "/actions/items/1/category"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-75b1c150de5d0f8bf9b1",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e8819afff12e87cee3d8",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "元の分類はmanipulate。著者判断（2026-11-06）で、操作の分類transformとmanipulateの境目を定めた。transformは自機や物体の体（付いた腕・舌・紐・線を含む）の大きさ・長さ・形・色・相を変える操作、manipulateはそれ以外の状態（道筋・重力・場のマス・速さ・時間・視点・倍率・進行、効果の届く範囲）を変える操作とする。自機の大きさが自動で脈動するので、transformとした。調査者の判断。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1412 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "dark-cave",
+  "variant_id": "web-6fde6e0d-standard",
+  "catalog_work_ids": [
+    "ff9fbd036961696c"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "固定commitのgame-local main.js。README ver1.0記述は依存runtime版を確定しない。input adapter/engine未確認を保持。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:6fde6e0d20fa6bbf080707119d64435ad7c25ae00a8ce2107134a410353b0fe1"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-40b5660c36d66925ef38",
+        "location": "docs/darkcave/main.js:update全体"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "型付き主要ルール接続のみ。原資料第二読は未完了。input adapter/engine未確認、実行/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-40b5660c36d66925ef38",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:6fde6e0d20fa6bbf080707119d64435ad7c25ae00a8ce2107134a410353b0fe1"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "DARK CAVE",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib (runtime版未確認)"
+      ],
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-6fde6e0d-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "ff9fbd036961696c"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": []
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:limited vision",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "input.pos.x/press/hold論理入力、adapter未確認",
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-x",
+          "device_id": "device:pointer",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map-light",
+          "signal_ids": [
+            "signal:pointer-x"
+          ],
+          "action_ids": [
+            "action:move-light"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c15",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-light",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-x",
+            "value": null,
+            "expression": "clamp(input.pos.x,3,97)",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:player-angle",
+            "value": null,
+            "expression": "clamp(angle+clamp(x-prevX,-.1,.1)*sqrt(difficulty),-PI/8,PI/8)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "coin",
+        "original_name": "coin",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "spike",
+        "original_name": "spike",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "coin-collect",
+          "actor": "entity:player",
+          "target": "entity:coin",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "coin-collect"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "transparent text vs white player rect",
+              "description": "transparent text vs white player rect"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor(回収前range)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:light-range",
+              "value": null,
+              "expression": "clamp(range+9,9,99)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:coin",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c16",
+            "c-item-purpose-20261106"
+          ],
+          "purpose": [
+            "power_up"
+          ]
+        },
+        {
+          "id": "spike-hit",
+          "actor": "entity:spike",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "spike-hit"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "transparent text vs white player rect",
+              "description": "transparent text vs white player rect"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:light-range",
+              "value": null,
+              "expression": "range/3",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:spike",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        {
+          "id": "range-decay",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "range-decay"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:light-range",
+              "value": null,
+              "expression": "range*(1-.001sqrt(difficulty))",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c16",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "player-x",
+        "original_name": "player-x",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "player-angle",
+        "original_name": "player-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "light-range",
+        "original_name": "light-range",
+        "category": "visibility",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "spike-distance",
+        "original_name": "spike-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11",
+          "c26"
+        ]
+      },
+      {
+        "id": "coin-distance",
+        "original_name": "coin-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12",
+          "c26"
+        ]
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scroll-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要分類、framework score/difficulty初期と全内部変数未読。"
+    ],
+    "evidence_ids": [
+      "c3",
+      "c4",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c-second-core-20261012",
+      "c26"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "coin-score-light",
+        "inputs": [
+          {
+            "ref": "entity:coin",
+            "quantity": null,
+            "expression": "1object",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "floor(range)",
+            "consumed": false
+          },
+          {
+            "ref": "state:light-range",
+            "quantity": null,
+            "expression": "clamp(range+9,9,99)",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "coin contact"
+        },
+        "conditions": [],
+        "reversible": false,
+        "describes": [
+          "interaction:coin-collect"
+        ],
+        "evidence_ids": [
+          "c18"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c19"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "固定100面/player x3..97、objs下scroll。場外obj自動消去なし、視野判定cone/rangeと接触判定別。 player y90固定、objs下scrollだがcamera固定。光cone/range外でも同obj hazard/collectible判定は継続、可視変更は役変更ではない。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:spike-hit"
+          ],
+          "window": null,
+          "description": "spawn距離更新→player移動/angle/range減衰→objs scroll/contact→末尾range<9 end。 scrはrange減衰前の値、coin点は各回収直前range（当update減衰後/前の接触結果を含む）。",
+          "evidence_ids": [
+            "c21",
+            "c25"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c-second-core-20261012",
+      "c25"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "dark-difficulty",
+          "target": "state:scroll-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "update"
+          },
+          "expression": "difficulty*(.1+range*.01)",
+          "description": "range減衰/angle変化sqrt(difficulty)、distance spawn20..30/30..40。",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "framework difficulty更新式/全乱数分布は未読。"
+    ],
+    "evidence_ids": [
+      "c23",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "light-depleted",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "末尾range<9",
+              "description": "末尾range<9"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:spike-hit"
+          ],
+          "continues_scope": "run",
+          "description": "spike被弾range/3でobj消費、被弾だけで即終了しない。coin回復も同updateあり得る。",
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "range-reward",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "coin collect"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor(range)",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:coin-collect"
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "visibility-reward",
+          "category": "visibility",
+          "refs": [
+            "state:light-range"
+          ],
+          "conditions": [],
+          "expression": "回収前rangeをfloorで点数。局所量依存、全体risk戦略は未検証。",
+          "evidence_ids": [
+            "c22",
+            "r4-vocab"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略は後段。",
+        "evidence_ids": [
+          "c22"
+        ]
+      }
+    },
+    "gaps": [
+      "score初期/保存engineと全体戦略未読。",
+      "range点修飾の語彙分類は第二読で確認。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c-second-core-20261012",
+      "r4-vocab"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要状態 score を score へ分類。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 difficulty を difficulty へ分類。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "同player pos/angle/range、rangeは可視と報酬/失敗資源。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "obj type coin、接触で消費。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "obj type spike、視野外も透明text判定。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 player-x を position へ分類。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 player-angle を orientation へ分類。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 light-range を visibility へ分類。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 spike-distance を position へ分類。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 coin-distance を position へ分類。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 scroll-speed を speed へ分類。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "横moveと視角方向変化。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "game-local機能入力、物理aliasはadapter未確認。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要接触/生成/消費/進行とindex参照。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要sameobject stateは型付き第二読で役分類。未確認を不存在としない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要入力/消費/出力。coin又はgold index消費とscore/回復、被弾とrun終了を分離。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要run終了条件はterminationへ記録。全因果要約は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "固定面と主要stack/wall lifecycle。trail/placed object分類は第二読。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "入力なしupdate進行。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "game-local加点trigger/modifier、engine score保存は未読。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要群進行/供給とdifficulty対象。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "game-local end条件。framework end後/入力adapterは未読。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "保存main.js全体と型付き全15slotを第二読。視野外判定/回収前range、meteor内部gold index→位置履歴trace/回収順/全空bonus/倍率・被弾次update失敗を照合。range点修飾の語彙保留は保留のまま、未確認engine/adapter/実行範囲を維持。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体/各callback/score/end条件",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r4-vocab",
+        "claim": "DARK CAVEは回収前の視野range（light-range）をfloorした値が点になる。2026-10-20の著者判断で追加した語彙0.3の修飾visibilityに分類した。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "2026-11-05再分類：time.data.timing_dependenciesのduration行（0番目→sequence）は、記録済みの説明（第二読で原資料から書いたもの）のとおり1 update内の処理順の説明で、時間の長さを主張していない（windowは空）ので、2026-11-05に処理順と定めたsequenceへ移した（著者判断、2026-11-05：durationは時間の長さが規則に効くもの）。説明とwindowは変えていない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "2026-11-05再照合（語彙0.5）：spike-distance（position→distance）、coin-distance（position→distance）は、原資料でスクロール量・移動量によって減り、0を下回ると出現などが起きて値が戻る残り距離だった。著者判断（2026-11-05）で、stateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:34（nextSpikeDist）; docs/darkcave/main.js:39（nextCoinDist）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作move-lightの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:DARK CAVE",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon sliding:moveによる。入力（absolute_position）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはplayer:limited vision。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:DARK CAVE",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-item-purpose-20261106",
+        "claim": "取得coin-collectで起きる効果の目的はpower_up。",
+        "targets": [
+          "/interactions/data/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:DARK CAVE",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-40b5660c36d66925ef38",
+            "location": "docs/darkcave/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon got item:power upによる。この取得がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

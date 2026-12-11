@@ -1,0 +1,1363 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "t-hanoi",
+  "variant_id": "web-1ca29982-standard",
+  "catalog_work_ids": [
+    "2cb2b183878e4b69"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "固定commitのgame-local main.js。README ver1.0記述は依存runtime版を確定しない。input adapter/engine未確認を保持。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:1ca299826becfcf6f53b1f14bdae17c907bff2cf0f641bf2ef86b19b2e13288b"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-08c1a6ca708f9136199c",
+        "location": "docs/thanoi/main.js:update全体"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "型付き主要ルール接続のみ。原資料第二読は未完了。input adapter/engine未確認、実行/戦略は後段。",
+      "input.pos.xからのindexはclamp上限3/棒配列3本。x端adapter保証は未確認。通常index0..2の主要ルールを採用、端入力の実行安全を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-08c1a6ca708f9136199c",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:1ca299826becfcf6f53b1f14bdae17c907bff2cf0f641bf2ef86b19b2e13288b"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "T HANOI",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib (runtime版未確認)"
+      ],
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-1ca29982-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "2cb2b183878e4b69"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": []
+      },
+      "mechanic_tags": [
+        {
+          "tag": "obstacle:stack",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "input.pos.x/press/hold論理入力、adapter未確認",
+          "evidence_ids": [
+            "c14"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-x",
+          "device_id": "device:pointer",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        {
+          "id": "press",
+          "device_id": "device:pointer",
+          "category": "press",
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        {
+          "id": "hold",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c14"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map-tap",
+          "signal_ids": [
+            "signal:pointer-x",
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:take-place"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        {
+          "id": "map-hold",
+          "signal_ids": [
+            "signal:pointer-x",
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:shorten"
+          ],
+          "temporal_mode": [
+            "continuous",
+            "duration_sensitive"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c14"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "take-place",
+        "category": "manipulate",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:selected-rod",
+            "value": null,
+            "expression": "未選択なら非空棒index選択、選択済なら移動試行後-1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:disk-stack",
+            "value": null,
+            "expression": "末尾pop→先push、同棒不可/先0又は空/小<=先上部可 同棒/大円盤違反時はpop/pushせず、選択解除。",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c12",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "locate"
+        ]
+      },
+      {
+        "id": "shorten",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "input.isPressed&&i>0",
+            "description": "input.isPressed&&i>0"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:rod-height",
+            "value": null,
+            "expression": "-holdTicks²/10000",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c13"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c12",
+      "c13",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "rod",
+        "original_name": "rod capacity/stack container",
+        "roles": [
+          "resource"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "disk-move",
+          "actor": null,
+          "target": "entity:rod",
+          "trigger": {
+            "category": "input",
+            "refs": [],
+            "description": "disk-move"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "先空又は先0又はsource上<=target上",
+              "description": "先空又は先0又はsource上<=target上"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:disk-stack",
+              "value": null,
+              "expression": "selected source末尾pop→target push、移動元/先はindex参照",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        {
+          "id": "feed",
+          "actor": null,
+          "target": "entity:rod",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "feed"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "nextDiskTicks<0、源空ならclock0から減算",
+              "description": "nextDiskTicks<0、源空ならclock0から減算"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:disk-stack",
+              "value": null,
+              "expression": "rod0.disks.unshift(rndi(1,5))",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        {
+          "id": "clear-rod",
+          "actor": null,
+          "target": "entity:rod",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "clear-rod"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "i>0&&height<n*6",
+              "description": "i>0&&height<n*6"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "n²*floor(multiplier)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "n²/100",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:disk-stack",
+              "value": null,
+              "expression": "disks=[]",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rod-height",
+              "value": null,
+              "expression": "消費棒90/源棒clamp(height+n²/4/sqrt(difficulty),0,90)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c15",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "rod-height",
+        "original_name": "rod-height",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "disk-stack",
+        "original_name": "disk-stack",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "selected-rod",
+        "original_name": "selected-rod",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "hold-clock",
+        "original_name": "hold-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "spawn-clock",
+        "original_name": "spawn-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要分類、framework score/difficulty初期と全内部変数未読。"
+    ],
+    "evidence_ids": [
+      "c3",
+      "c4",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "stack-score-repair",
+        "inputs": [
+          {
+            "ref": "state:disk-stack",
+            "quantity": null,
+            "expression": "対象棒のn個全消費",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "n²*floor(multiplier)",
+            "consumed": false
+          },
+          {
+            "ref": "state:rod-height",
+            "quantity": null,
+            "expression": "源棒height回復/対象棒90reset",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "clear-rod"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "i>0",
+            "description": "i>0"
+          }
+        ],
+        "reversible": false,
+        "describes": [
+          "interaction:clear-rod"
+        ],
+        "evidence_ids": [
+          "c17"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c18"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "3本固定棒、disksは順序配列。x index clamp上限3だが配列3本の境界adapter保証未確認。 rod間移動はpressのindex操作で、選択中も円盤は元stackに残る。",
+      "connectivity": [
+        "network"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "interaction:clear-rod"
+          ],
+          "window": null,
+          "description": "毎棒height-.01、holdclock²/10000短縮、feed countdown。",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "spawn-difficulty",
+          "target": "state:spawn-clock",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "feed"
+          },
+          "expression": "99sqrt(源stack数)/sqrt(difficulty)",
+          "description": "供給周期短縮/源棒回復n²/4/sqrt(difficulty)。",
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "framework difficulty更新式/全乱数分布は未読。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "source-overflow",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "rod0.height<rod0.disks.length*6",
+              "description": "rod0.height<rod0.disks.length*6"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:clear-rod"
+          ],
+          "continues_scope": "run",
+          "description": "先1/2 overflowは全disk消費/加点/回復で継続、無効移動はselection解除のみ。",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "stack-clear-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "clear-rod"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "n²*floor(multiplier)",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:clear-rod"
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "clear-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "初期1/clear後n²/100増、得点floor(multiplier)",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略は後段。",
+        "evidence_ids": [
+          "c21"
+        ]
+      }
+    },
+    "gaps": [
+      "score初期/保存engineと全体戦略未読。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要状態 score を score へ分類。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 difficulty を difficulty へ分類。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "同rod objectはdisks数値配列とheightを持つ。diskをruntime個体idで管理しない。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 rod-height を body_size へ分類。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 disk-stack を inventory へ分類。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 selected-rod を configuration へ分類。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 hold-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 spawn-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 multiplier を multiplier へ分類。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "pointer x棒選択＋press、実takeで別held actorは生成しない。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "hold clockは場所移動でresetせずreleaseで0。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "game-local機能入力、物理aliasはadapter未確認。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要接触/生成/消費/進行とindex参照。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要sameobject stateは型付き第二読で役分類。未確認を不存在としない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要入力/消費/出力。P FIT wallは成立時に消費せず退場後消去。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要run終了条件はterminationへ記録。全因果要約は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "固定面と主要stack/wall lifecycle。trail/placed object分類は第二読。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "入力なしupdate進行。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "game-local加点trigger/modifier、engine score保存は未読。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要群進行/供給とdifficulty対象。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "game-local end条件。framework end後/入力adapterは未読。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "保存main.js全体と型付き全15slotを第二読。同rodのheight/stack resetはresource内部状態、disk数値valueを別actor役変更へ解釈しない。持続entity間target関係は主要経路なし。 操作/処理順/消費/得点/難度対象/終了と非終了を再照合。game-local主要ルール採用、入力adapter/engine内部/実行を確認済みへ含めない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体、入力/各callback/加点/終了branch",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作take-placeの目的はlocate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:T HANOI",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-08c1a6ca708f9136199c",
+            "location": "docs/thanoi/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon tapped location:locateによる。入力（absolute_position・press）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはobstacle:stack。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:T HANOI",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

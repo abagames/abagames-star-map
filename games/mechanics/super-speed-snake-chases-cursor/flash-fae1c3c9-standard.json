@@ -1,0 +1,1162 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "super-speed-snake-chases-cursor",
+  "variant_id": "flash-fae1c3c9-standard",
+  "catalog_work_ids": [
+    "b4a9f89f4910c5e9"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=xUSxに埋め込まれたAS3 listing（page sha256 fae1c3c9…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:fae1c3c943aeaa441d5ad7d40847461ff0cf28bad2580b08648b3df892338023"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-456492d56002716810a3",
+        "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Grid/Grid.check/addBonus/Snake/Snake.update/Cursor.update、beginGame/endGame/updateGame/Random"
+      },
+      {
+        "source_id": "s-456492d56002716810a3",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Grid/Grid.check/addBonus/Snake/Snake.update/Cursor.update、beginGame/endGame/updateGame/Random"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-456492d56002716810a3",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=xUSx",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:fae1c3c943aeaa441d5ad7d40847461ff0cf28bad2580b08648b3df892338023"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "SUPER SPEED SNAKE CHASES CURSOR",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3",
+        "SiON"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-fae1c3c9-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "b4a9f89f4910c5e9"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:cursor"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:automatic",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置（press→releaseは開始のみ）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "turn-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:set-turn"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "set-turn",
+        "category": "place",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Cursor.update",
+            "description": "Cursor.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:cursor-cell",
+            "value": null,
+            "expression": "snakeの進行線上で、進行方向に沿ったmouse位置のcell（頭より1 cell以上先）",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:next-way",
+            "value": null,
+            "expression": "進行方向と直交する軸でmouseが頭のどちら側にあるか",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "曲がった先が塞がっているcellは避け、進行線上で曲がれる最寄りのcellへ寄せられる。その側で曲がれなければ反対側へ切り替わる。",
+        "purpose": [
+          "turn"
+        ]
+      },
+      {
+        "id": "advance",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "move間隔ごと",
+            "description": "move間隔ごと"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:snake",
+            "value": null,
+            "expression": "現在の向きへ1 cell",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "間隔int(5.5-sqrt(ticks*.002)) frame（下限1）。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "cursor",
+        "original_name": "Cursor",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "次に曲がるcellと曲がる向きを示す赤線と文字。"
+      },
+      {
+        "id": "snake",
+        "original_name": "Snake",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "頭と胴（開始時9 cell）。自動で進み続け、頭がcursorのcellへ来ると向きを変える。"
+      },
+      {
+        "id": "wall",
+        "original_name": "grid 2",
+        "roles": [
+          "obstacle",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "31×31 gridの外周。"
+      },
+      {
+        "id": "bonus",
+        "original_name": "grid 1",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "常に3個。このlistingのRandom.valueはNumber(w)/int.MAX_VALUE（wはint）で、乱数の値域は未検証。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "turn",
+          "actor": "entity:cursor",
+          "target": "entity:snake",
+          "trigger": {
+            "category": "alignment",
+            "refs": [],
+            "description": "頭がcursorのcellと一致"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:snake-way",
+              "value": null,
+              "expression": "next-way",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "crash",
+          "actor": "entity:wall",
+          "target": "entity:snake",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "進んだ先のcellがwallまたは自分の胴"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:snake",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "bonus-get",
+          "actor": "entity:snake",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "頭の周囲3×3 cellにbonus"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10×(胴の長さ+1)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": "空きcell（頭から縦横とも3 cell以上離れた所を優先）",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:body-length",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "timed-growth",
+          "actor": null,
+          "target": "entity:snake",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "300 frameごと"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:body-length",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "snake-way",
+        "original_name": "Snake.way",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:snake",
+        "value_type": "enum",
+        "unit": null,
+        "initial": 2,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0下/1右/2上/3左。",
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "id": "next-way",
+        "original_name": "Cursor.nextWay",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:cursor",
+        "value_type": "enum",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "id": "cursor-cell",
+        "original_name": "cursor-cell",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:cursor",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "head-cell",
+        "original_name": "head-cell",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:snake",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "開始(15,15)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "body-length",
+        "original_name": "poss.length",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:snake",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 9,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "body-order",
+        "original_name": "Snake.poss/ways",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:snake",
+        "value_type": "sequence",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013",
+          "r4-sequence"
+        ],
+        "notes": "頭側→尾側の胴のcell位置と向きの列。語彙0.3のsequenceで表す（2026-10-20著者判断で追加）。",
+        "domain": {
+          "element_type": "vector",
+          "components": [
+            {
+              "name": "x",
+              "value_type": "integer",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "integer",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "way",
+              "value_type": "integer",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "occupied-cells",
+        "original_name": "Grid.s",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "grid.s：0空/1 bonus/2 wall/3 snake。x*31+yにcell値を合わせた整数集合として表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "move-interval",
+        "original_name": "moveTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 5,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "int(5.5-sqrt(ticks*.002))、下限1。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "r4-sequence"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bonus-to-length",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:body-length",
+            "quantity": null,
+            "expression": "+1",
+            "consumed": false
+          },
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "10×(胴の長さ+1)",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [],
+          "description": "bonus-get"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:bonus-get"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "31×31 cellのgrid、外周はwall。四方向移動。固定画面。",
+      "connectivity": [
+        "grid"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:snake"
+          ],
+          "kind": "movement_trace",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "胴は通った経路に残り、尾から順に空く",
+              "description": "胴は通った経路に残り、尾から順に空く"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "speedup",
+          "target": "state:move-interval",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "int(5.5-sqrt(ticks*.002))、下限1",
+          "description": "時間でsnakeが速くなる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "growth",
+          "target": "state:body-length",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "300 frameごと、およびbonus取得"
+          },
+          "expression": "+1",
+          "description": "胴が伸び続ける。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "snake-crash",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "頭がwallまたは胴のcellへ進む",
+              "description": "頭がwallまたは胴のcellへ進む"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "bonus-points",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "bonus-get"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10×(胴の長さ+1)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:bonus-get"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "length-value",
+          "category": "multiplier",
+          "refs": [
+            "state:body-length"
+          ],
+          "conditions": [],
+          "expression": "10×(胴の長さ+1)",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "長いほど1個あたりの点が高く、同時に自分の胴へ当たりやすくなる。"
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "SUPER SPEED SNAKE CHASES CURSOR主要型接続。自動で進むsnakeと、mouseで進行線上に置く「曲がるcellと向き」、曲がれるcellへの自動補正、wall/胴への衝突終了、頭の周囲3×3でのbonus取得と長さ比例の加点、時間とbonusでの伸長、移動間隔の難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-456492d56002716810a3",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Grid/Grid.check/addBonus/Snake/Snake.update/Cursor.update、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "SUPER SPEED SNAKE CHASES CURSOR主要15slot原資料第二読。Snake.updateの順序（移動→grid.checkでendGame→cursor一致でway変更→addBodyTicks→3×3のbonus判定と10*(poss.length+1)→胴の送りと尾の解放/伸長→moveTicks式）、Cursor.updateの位置/nextWay決定と曲がれるcellへの補正（w=1→-1）、Grid.addBonusの配置条件、初期配置を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-456492d56002716810a3",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Grid/Grid.check/addBonus/Snake/Snake.update/Cursor.update、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r4-sequence",
+        "claim": "順序付き配列のstate（body-order）を、2026-10-20の著者判断で追加した語彙0.3のvalue_type sequenceで表した。要素の型はdomain.element_type（vectorならcomponents）。原実装が配列の順序を使うことは既存の第二読で確認済み。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-456492d56002716810a3",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Grid/Grid.check/addBonus/Snake/Snake.update/Cursor.update、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作set-turnの目的はturn。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-456492d56002716810a3",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Grid/Grid.check/addBonus/Snake/Snake.update/Cursor.update、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：cursor-cell、next-way）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグplayer:automaticに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-456492d56002716810a3",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Grid/Grid.check/addBonus/Snake/Snake.update/Cursor.update、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-456492d56002716810a3",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Grid/Grid.check/addBonus/Snake/Snake.update/Cursor.update、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "蛇は自動で進み、プレイヤーはカーソルで曲がる位置を決める。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

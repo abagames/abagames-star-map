@@ -1,0 +1,2069 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "gravity-bomb",
+  "variant_id": "web-3b61f1b0-standard",
+  "catalog_work_ids": [
+    "51320549ffe9dccf"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "公式保存main/mgl bytes hash束。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:3b61f1b03ef48737a2a9391c07417f33c797154a393cebed9ab456188eb50217",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:3b61f1b03ef48737a2a9391c07417f33c797154a393cebed9ab456188eb50217"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-ba906baa89e3edfe38ca",
+        "location": "main.js:主要更新/入力/終了"
+      },
+      {
+        "source_id": "s-6501abca8cb331313533",
+        "location": "mgl.js:主要更新/入力/終了"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "全15 slot第二読実施済みだが必要項目の不足を維持。実行と同時接触の原環境順序検証は未実施。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-ba906baa89e3edfe38ca",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/gv/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:3b61f1b03ef48737a2a9391c07417f33c797154a393cebed9ab456188eb50217"
+    },
+    {
+      "id": "s-6501abca8cb331313533",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/gv/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:2dfe15e543252d1518e705c41bc84f8af933a8200dde7367beaa84642c24d1f5"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "GRAVITY BOMB",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "mgl.js"
+      ],
+      "version": "sha256:3b61f1b03ef48737a2a9391c07417f33c797154a393cebed9ab456188eb50217",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-3b61f1b0-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "51320549ffe9dccf"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:gravity",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "mouse/touch",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        {
+          "id": "held",
+          "device_id": "device:pointer-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        {
+          "id": "down",
+          "device_id": "device:pointer-device",
+          "category": "press",
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-control",
+          "signal_ids": [
+            "signal:pointer",
+            "signal:held",
+            "signal:down"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:target-position",
+            "value": null,
+            "expression": "M.ipd: tp=p,pmp=M.p; held: tp += M.p-pmp; !held && M.im: tp=M.p; clamp tp 0..1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "p.aw(p.wt(tp),p.dt(tp).c(0,.02))",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:previous-pointer",
+            "value": null,
+            "expression": "pmp=M.p after movement",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "pulse-body",
+        "category": "transform",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-size",
+            "value": null,
+            "expression": "d.sc(sin(t*.2)*.1+1)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c30",
+          "c-action-category-20261106"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c30"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "ball",
+        "original_name": "ball",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "bomb",
+        "original_name": "bomb",
+        "roles": [
+          "collectible",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c29"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "ball-hit",
+          "actor": "entity:player",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Ship.oc(Ball)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "collect-bomb",
+          "actor": "entity:player",
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Bomb.oc(Ship)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bomb",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bomb",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "area-destruction",
+          "actor": "entity:bomb",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "on collect-bomb"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "b.p.dt(bomb.p)<.25",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "if(G.ib) add asc passed to Ball.dst; asc starts1 and increments for each matching Ball",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "balls-target-ship",
+          "subject": "entity:ball",
+          "relation": "targets",
+          "object": "entity:player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib",
+              "description": "主要ルール条件"
+            }
+          ],
+          "notes": "Ship.iは現Ship instanceを保持。各Ball.uでShip.i.pを読み加速度を更新。距離.2付近で力の符号が変わる。",
+          "evidence_ids": [
+            "c20",
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c27",
+      "c30",
+      "c31",
+      "c33",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "target-position",
+        "original_name": "target-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "previous-pointer",
+        "original_name": "previous-pointer",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "player-size",
+        "original_name": "player-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "ball-position",
+        "original_name": "ball-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "ball-speed",
+        "original_name": "ball-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "bomb-position",
+        "original_name": "bomb-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "ball-speed-scale",
+        "original_name": "ball-speed-scale",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "generation-delay",
+        "original_name": "generation fiber wait",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        "evidence_ids": [
+          "c36"
+        ]
+      },
+      {
+        "id": "ball-attraction-damping",
+        "original_name": "Ball.vdr",
+        "category": "difficulty",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": 10,
+        "maximum": 50,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "r3-states"
+          ]
+        },
+        "notes": "生成時に40/(1+sqrt(G.t*.001))+10。小さいほど自機への引き寄せ（距離.2より外）と押し返し（内）が強い。",
+        "evidence_ids": [
+          "r3-states"
+        ]
+      },
+      {
+        "id": "ship-hit-scale",
+        "original_name": "Ship.d.sc",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": true,
+        "minimum": 0.9,
+        "maximum": 1.1,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "r3-states"
+          ]
+        },
+        "notes": "sin(t*.2)*.1+1。描画図形が当たり判定なので、自機の判定の大きさが約31 update周期で±10%変わる。",
+        "evidence_ids": [
+          "r3-states"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要stateの分類は確定。初期値の一部は未記入。描画用の向きShip.wは移動にも判定にも使わないので主要stateに含めない。"
+    ],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c30",
+      "c36",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bomb-to-destruction-score",
+        "inputs": [
+          {
+            "ref": "entity:bomb",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          },
+          {
+            "ref": "entity:ball",
+            "quantity": null,
+            "expression": "Balls returned by Actor.s(Ball) within .25; removal-flagged instances are not explicitly filtered",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "during play: per matching Ball, add current asc then increment from1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "entity:player",
+            "entity:bomb"
+          ],
+          "description": "Bomb.oc(Ship)"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c28",
+          "c37"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c28",
+      "c37"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "Mouse/targetは0..1へclamp。 Ballは.02/.98を越え外向きの速度成分だけ反転。Bomb生成位置は.1..9へclamp。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c34",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "frequency",
+          "refs": [
+            "state:ship-hit-scale"
+          ],
+          "window": {
+            "value": 31.4,
+            "unit": "update",
+            "expression": "2π/.2"
+          },
+          "description": "自機の当たり判定の大きさがsin(t*.2)で周期的に±10%変わる。",
+          "evidence_ids": [
+            "r3-time"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c35",
+      "r3-time"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-generation-change",
+          "target": "state:generation-delay",
+          "direction": "decrease",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "60/Math.sqrt(1+G.t*.003)",
+          "description": "時間経過で生成係数/待ちが変化する。",
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        {
+          "id": "elapsed-ball-speed",
+          "target": "state:ball-speed-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "Ball生成時のG.t"
+          },
+          "expression": "bs=rr(1,1+sqrt(G.t*.0002))/2",
+          "description": "後から出るballほど速さ係数の抽選上限が大きい。個々のballは生成後変わらない。",
+          "evidence_ids": [
+            "r3-diff"
+          ]
+        },
+        {
+          "id": "elapsed-attraction",
+          "target": "state:ball-attraction-damping",
+          "direction": "decrease",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "Ball生成時のG.t"
+          },
+          "expression": "vdr=40/(1+sqrt(G.t*.001))+10",
+          "description": "後から出るballほど自機への引き寄せが強い。",
+          "evidence_ids": [
+            "r3-diff"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布の細部は範囲外。"
+    ],
+    "evidence_ids": [
+      "c23",
+      "c32",
+      "c36",
+      "r3-diff"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Ship.oc(Ball)",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [
+      "終了しない損失/全slot第二読は未完了。"
+    ],
+    "evidence_ids": [
+      "c24",
+      "c32"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "bomb-score",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "area-destruction"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "asc=1,2,... for destroyed Balls in current Bomb activation",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "blast-chain",
+          "category": "chain",
+          "refs": [
+            "interaction:area-destruction"
+          ],
+          "conditions": [],
+          "expression": "asc=1 at activation; b.dst(asc++) only for distance<.25",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "modifierカテゴリと全slot第二読は未完了。"
+    ],
+    "evidence_ids": [
+      "c25",
+      "c26"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各class",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 ball",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各class",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 bomb",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各class",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 ticks",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 target-position",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 previous-pointer",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 player-size",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 ball-position",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 ball-speed",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 bomb-position",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 ball-speed-scale",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "非保持mouse移動はabsolute、保持中は前回pointerからの差分をtargetへ加算。押下で操作基準を再設定。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "操作対象の大きさが自動周期変化。rendererで接触サイズへの影響は第二読待ち。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "M.ipd/M.ip/M.im/M.pでtargetを変更。touchの同義入力は第二読待ち。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要接触/回収/破壊と継続する参照関係。生成/処理順と全typed効果は第二読待ち。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "Ballは.02/.98域で速度の外向き成分を反転。Bombは接触で距離.25以内を除去、同じBombへ固定した対象一覧ではない。Star scrollは背景のみ。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:各actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要更新は入力なしでも継続。ActorGroupはu後にpostUpdate。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:update/actor.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "生成待ち60/sqrt(1+t*.003)。新Ball.bs抽選上限とvdrは時間依存、実軌道の単調性は未分類。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:生成/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要接触失敗はG.e、対応共通getterがendGame/beginTitleを呼ぶ。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "一回のBombで破壊した各Ballの加点量が1,2,...と増える。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:加点枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "Bomb.oc(Ship)の一回でasc=1を初期化し、距離.25未満の各Ball.dst(asc++)へ加点量を渡す。次Bombでは再び1から開始する。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "Ship.iに現Ship instanceを保存し、各Ball.uがShip.i.pを読む。相対位置/距離から加速度を変更するtargetsの方向を維持する。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "回収により消える対象と総scoreの出力を消費付き変換へ接続。個体選択/処理順はmain.jsの参照と距離条件に限定する。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要playerは移動/大きさの周期更新、対象は生成/除去/サイズ・速度変化を行うが同じinstanceのroles変更はない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "player/shipのd.scはDrawingRect.currentSizeを変え、保存した矩形サイズが接触判定に使われる。単なる見た目として除外しない。",
+        "targets": [
+          "/actions/items/1",
+          "/state_variables/items",
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "ActorGroupはu→非除去ならpostUpdate。ocは描画済み矩形を検査する。sortGroupsはdisplayPriority昇順、同priority内の順序と生成/除去が重なる場合の挙動は全slot第二読で残す。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "生成fiberが反復するendless主要ルール。別stage advancementはない。player接触失敗はG.eでendGame/beginTitleへ戻る。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:全体/Player/Ship/Ball/Bonus/Bomb",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:ActorGroup/sortGroups/oc/DrawingRect/Mouse/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "ActorGroupはu後、isRemovingなら配列から除き、そうでなければpostUpdateで移動・描画する。ocは保存currentPos/currentSizeを使い、対象一覧をisRemovingで除外しない。rは除去フラグだけを設定する。sortGroupsはpriority差のみ比較し、同priorityの二次順序を指定しない。 Ship/Bomb/Ballはdefault priority1。同時回収/失敗時の原実行環境の優先関係は未確認。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "Mouse/targetは0..1へclamp。 Ballは.02/.98を越え外向きの速度成分だけ反転。Bomb生成位置は.1..9へclamp。 主要actorは更新/回収で置換・除去され、新runのActor.clearで一覧を初期化する。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "入力なしでも生成fiber・移動・周期サイズ・時計が進む。速度係数や生成待ちは変化するが時計操作actionはない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "生成fiberの待ち60/sqrt(1+t*.003)はtの増加で減少する。新Ball.bs抽選上限とvdrもtに依存する。 抽選値や実軌道の単調変化を意味しない。",
+        "targets": [
+          "/state_variables/items/10",
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "Bombの範囲破壊はActor.s(Ball)を走査する。isRemovingによる明示的除外はなく、liveだけと限定しない。",
+        "targets": [
+          "/conversions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:主要生成/actor更新",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.df/ActorGroup/Actor.oc/sortGroups/DrawingRect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "groupはdisplayPriority順（全て1、生成順）で、begin時にShip→Bomb→Star、fiberでBallの順に作られる。同じupdateではShip.uのoc(Ball)によるG.eが先で、被弾したShipはその場でgroupから外れるので、後のBomb.uのoc(Ship)は成立せず回収されない。Bomb回収では半径.25内のballを配列順にdst(asc++)するので1,2,3…点と増える。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:begin/Ship.u/Bomb.u/Ball.dst",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:ActorGroup.update/Actor.oc",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Ball.bはvdr=40/(1+sqrt(G.t*.001))+10とし、Ball.uはbv+=(sp-p)*.01*(d-.2)/(d*vdr+1)で自機へ寄せる（.2以内では押し返す）。Ship.uはd.sc(sin(t*.2)*.1+1)とし、ocは描画図形で判定する。vdrをdifficulty、判定の大きさをbody_sizeとして追加した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Ball.b/Ball.u/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Actor.oc",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Ship.uはtpを0..1へclamp、Ball.uは.02/.98を越える外向き速度成分を反転、Ball.b/Bomb.bは生成位置を.1..9へclamp。縁のある固定画面としてboundedに分類した。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Ship.u/Ball.u/Ball.b/Bomb.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-time",
+        "claim": "Ship.uはd.sc((sin(t*.2))*.1+1)を毎update設定し、oc(Ball)はこの描画図形で判定するので、判定の大きさが周期2π/.2≈31.4 updateで変わる。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-diff",
+        "claim": "Ball.bはbs=rr(1,1+sqrt(G.t*.0002))/2、vdr=40/(1+sqrt(G.t*.001))+10、生成間隔は60/sqrt(1+G.t*.003)。時間とともに速く、強く引き寄せ、多く出る。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:begin/Ball.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・hold・press、効果：position、previous-pointer、target-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:gravityに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "爆弾の重力が球を引き寄せる（GRAVITY BOMB）。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-action-category-20261106",
+        "claim": "操作pulse-bodyの分類はtransform。",
+        "targets": [
+          "/actions/items/1/category"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ba906baa89e3edfe38ca",
+            "location": "main.js:Player/Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6501abca8cb331313533",
+            "location": "mgl.js:Game.e/ActorGroup/Vector/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "元の分類はmanipulate。著者判断（2026-11-06）で、操作の分類transformとmanipulateの境目を定めた。transformは自機や物体の体（付いた腕・舌・紐・線を含む）の大きさ・長さ・形・色・相を変える操作、manipulateはそれ以外の状態（道筋・重力・場のマス・速さ・時間・視点・倍率・進行、効果の届く範囲）を変える操作とする。自機の大きさが自動で脈動するので、transformとした。調査者の判断。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

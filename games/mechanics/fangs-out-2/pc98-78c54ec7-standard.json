@@ -1,0 +1,1634 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "fangs-out-2",
+  "variant_id": "pc98-78c54ec7-standard",
+  "catalog_work_ids": [
+    "9a2bf73203680838"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "公式page配布sourceのFO2MM.C（sha256 78c54ec7…）のルールを採用。配信物/title画面の背景動作と区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "PC-98",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:78c54ec7e2803b9e44b88856944c34885d3f1d5315391f9b27b59e502adb232d"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-f3d640a516b0a59a9b6d",
+        "location": "FO2MM.C:missionend/putdebrief/checkmissionend"
+      },
+      {
+        "source_id": "s-784960ee7777a63a2975",
+        "location": "FO2MAIN.C:main（mission loop、mtime、早送り、missionendの戻り値）"
+      },
+      {
+        "source_id": "s-a080ade111ecf0a9b3cc",
+        "location": "FO2WE.C:movemissile/movehomlas/moveafhomlas/movelaser（命中とshield減算）"
+      },
+      {
+        "source_id": "s-3c16240f9ee7f4f1efaa",
+        "location": "FO2CR.C:getmouse、movecr内の撃墜/対艦命中の記録"
+      },
+      {
+        "source_id": "s-9b173a8df8c348d4de08",
+        "location": "FO2HD.C:HUD（参照）"
+      },
+      {
+        "source_id": "s-66a6b50bf4ae072d6fed",
+        "location": "FO2.H:struct定義"
+      },
+      {
+        "source_id": "s-286e76ee9617f7256362",
+        "location": "readme.txt:遊び方/操作/画面の説明"
+      },
+      {
+        "source_id": "s-1f0f7b80add35a0e5489",
+        "location": "page.html:紹介"
+      },
+      {
+        "source_id": "s-f3d640a516b0a59a9b6d",
+        "location": "FO2MM.C:採用主要15slot/Pointerを原資料第二読：missionend/putdebrief/checkmissionend"
+      },
+      {
+        "source_id": "s-784960ee7777a63a2975",
+        "location": "FO2MAIN.C:採用主要15slot/Pointerを原資料第二読：main（mission loop、mtime、早送り、missionendの戻り値）"
+      },
+      {
+        "source_id": "s-a080ade111ecf0a9b3cc",
+        "location": "FO2WE.C:採用主要15slot/Pointerを原資料第二読：movemissile/movehomlas/moveafhomlas/movelaser（命中とshield減算）"
+      },
+      {
+        "source_id": "s-3c16240f9ee7f4f1efaa",
+        "location": "FO2CR.C:採用主要15slot/Pointerを原資料第二読：getmouse、movecr内の撃墜/対艦命中の記録"
+      },
+      {
+        "source_id": "s-9b173a8df8c348d4de08",
+        "location": "FO2HD.C:採用主要15slot/Pointerを原資料第二読：HUD（参照）"
+      },
+      {
+        "source_id": "s-66a6b50bf4ae072d6fed",
+        "location": "FO2.H:採用主要15slot/Pointerを原資料第二読：struct定義"
+      },
+      {
+        "source_id": "s-286e76ee9617f7256362",
+        "location": "readme.txt:採用主要15slot/Pointerを原資料第二読：遊び方/操作/画面の説明"
+      },
+      {
+        "source_id": "s-1f0f7b80add35a0e5489",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：紹介"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "engine内部/稀な同frame/配信物同一性/実行/戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存sourceによる主要15slot原資料第二読済み。公式page配布のsource（fo2src.lzh由来の保存file）のCと配布readmeを読解した。再読したのはFO2MAIN.Cのmain、FO2MM.Cのmissionend/putdebrief/checkmissionend、FO2WE.Cの命中処理、FO2CR.Cの撃墜/対艦命中の記録とgetmouseで、操縦の式（movecr）、lock-onと収束、味方と敵のAI（commouse）、missionごとの編成と出現表（makemission/appenemy）、HUD、描画/音、PC-98実機での実行・戦略は未確認。操作と画面の説明は配布readmeによる。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-f3d640a516b0a59a9b6d",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2src.lzh",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:78c54ec7e2803b9e44b88856944c34885d3f1d5315391f9b27b59e502adb232d"
+    },
+    {
+      "id": "s-784960ee7777a63a2975",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2src.lzh",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:5162a07ae2712b3ec3ba6f6e25bc8ad0bac070cbaa535bdaa94558ecf8f5e761"
+    },
+    {
+      "id": "s-a080ade111ecf0a9b3cc",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2src.lzh",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:58f74e084aed9ea645261a444fe0dad138ccd876fb8fe2774ce19e3aa7aaefe4"
+    },
+    {
+      "id": "s-3c16240f9ee7f4f1efaa",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2src.lzh",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:0680d3318f1c8905e31710b5178941f8ac4aab0376adf42a6e7f8a9d63b6bbe9"
+    },
+    {
+      "id": "s-9b173a8df8c348d4de08",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2src.lzh",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:f82710781d3fd1d89e8c96ca1251d17014034f8e15cd4acc0b2754aef72ea541"
+    },
+    {
+      "id": "s-66a6b50bf4ae072d6fed",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2src.lzh",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:3b17b0b9a765138ae5c8f3fea0b033b643a972ecfdeba073451317b3d0a2d8a5"
+    },
+    {
+      "id": "s-286e76ee9617f7256362",
+      "type": "official_manual",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2.lzh",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:c73222fe4c7fca2c40a4ae41db9f763c91746b1faadb683ae1719fc81fbb5645"
+    },
+    {
+      "id": "s-1f0f7b80add35a0e5489",
+      "type": "official_manual",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/free/fo2.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:ed64d62ba8bbda80324ab0d530a722bfdd6e5fc942642626514972d1559bffbc"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "Fangs Out 2",
+      "author": "Kenta Cho",
+      "platforms": [
+        "PC-98"
+      ],
+      "implementation": [
+        "C",
+        "x86 assembly"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "pc98-78c54ec7-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "9a2bf73203680838"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:my-craft"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "weapon:chase",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:3D",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouseの移動量と左右button（cursor/ten keyとX/Zで代用可）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "mouse-move",
+          "device_id": "device:mouse",
+          "category": "relative_motion",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "left-hold",
+          "device_id": "device:mouse",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "right-hold",
+          "device_id": "device:mouse",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "fly-map",
+          "signal_ids": [
+            "signal:mouse-move"
+          ],
+          "action_ids": [
+            "action:fly"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "自機が健在",
+              "description": "自機が健在"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "laser-map",
+          "signal_ids": [
+            "signal:left-hold"
+          ],
+          "action_ids": [
+            "action:fire-laser"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "自機が健在",
+              "description": "自機が健在"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "homing-map",
+          "signal_ids": [
+            "signal:right-hold"
+          ],
+          "action_ids": [
+            "action:fire-homing"
+          ],
+          "temporal_mode": [
+            "duration_sensitive"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "敵をlockしている",
+              "description": "敵をlockしている"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "fly",
+        "category": "rotate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "mouseを左右/上下へ動かす",
+            "description": "mouseを左右/上下へ動かす"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:craft-attitude",
+            "value": null,
+            "expression": "左右で機体が傾いてその向きへ旋回し、上下で機首が下がる/上がる",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "配布readmeの説明。前進は自動。",
+        "purpose": [
+          "rotate"
+        ]
+      },
+      {
+        "id": "fire-laser",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "左buttonを保持",
+            "description": "左buttonを保持"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:laser",
+            "value": null,
+            "expression": "誘導しない短射程のlaserを連射",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "配布readmeの説明。弾数は無制限。",
+        "purpose": [
+          "shoot"
+        ]
+      },
+      {
+        "id": "fire-homing",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "射程内の敵を画面中央にとらえてlockし、右buttonを押して収束が終わるまで中央に保つ",
+            "description": "射程内の敵を画面中央にとらえてlockし、右buttonを押して収束が終わるまで中央に保つ"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:homing",
+            "value": null,
+            "expression": "誘導するmissile/laser。対艦兵器を持つ機体は、敵艦をlockした時に対艦兵器",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-3"
+        ],
+        "notes": "配布readmeの説明。収束の途中で中央から外すと発射されない。対艦兵器は撃つと一定時間使えない。",
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "my-craft",
+        "original_name": "crf[]（side -2）",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "編隊の1番機。shieldを持つ。"
+      },
+      {
+        "id": "ally",
+        "original_name": "crf[]（味方）",
+        "roles": [
+          "resource",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "同じ作戦に参加する味方機。自動で戦い、missionの成否にも数えられる。"
+      },
+      {
+        "id": "enemy-craft",
+        "original_name": "crf[]（敵）",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "fleet",
+        "original_name": "fl",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "missionによって敵または味方の艦。shieldを持ち、対空/対艦の砲を持つ。"
+      },
+      {
+        "id": "laser",
+        "original_name": "las[]",
+        "roles": [
+          "projectile",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "homing",
+        "original_name": "mis[] / hls[] / afl[]",
+        "roles": [
+          "projectile",
+          "weapon",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "誘導missile、誘導laser、対艦laser。敵も撃ってくる。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "laser-hit",
+          "actor": "entity:laser",
+          "target": "entity:enemy-craft",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "laserが機体に当たる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:laser",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:craft-shield",
+              "value": null,
+              "expression": "-1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "最後に当てた機が記録され、撃墜の手柄になる。"
+        },
+        {
+          "id": "homing-hit",
+          "actor": "entity:homing",
+          "target": "entity:enemy-craft",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "誘導兵器が機体に当たる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:homing",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:craft-shield",
+              "value": null,
+              "expression": "missile −5（種類により−2）、誘導laser −4",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "anti-ship-hit",
+          "actor": "entity:homing",
+          "target": "entity:fleet",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "対艦兵器が艦に当たる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:homing",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:fleet-shield",
+              "value": null,
+              "expression": "-1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:contribution",
+              "value": null,
+              "expression": "命中数+1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "shot-down",
+          "actor": "entity:laser",
+          "target": "entity:enemy-craft",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "機体のshieldが0以下"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-craft",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:contribution",
+              "value": null,
+              "expression": "最後に当てた機の撃墜数+1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "味方機・自機にも同じ規則。自機が落ちてもmissionは続き、終了まで外から眺める。"
+        },
+        {
+          "id": "mission-settle",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "作戦時間が0、または出現が終わって一方の機と艦がいなくなる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "mission point × 自機の貢献度の割合",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "mission pointはmissionごとの条件で決まる（生き残った機数×1000、敵艦を沈めて5000〜20000、守る艦の残りshield×1000/2000、撃墜数×500〜700 など）。0ならmission失敗。"
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "lock-on",
+          "subject": "entity:my-craft",
+          "relation": "targets",
+          "object": "entity:enemy-craft",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "射程内で画面中央に最も近い敵",
+              "description": "射程内で画面中央に最も近い敵"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "配布readmeの説明。craftごとにlocknumを持つ。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "total point。"
+      },
+      {
+        "id": "craft-shield",
+        "original_name": "Craft.shield",
+        "category": "health",
+        "scope": "session",
+        "owner": "entity:my-craft",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "機種ごとの初期値。0以下で破壊。全ての機体が持つ。"
+      },
+      {
+        "id": "fleet-shield",
+        "original_name": "fl.shield",
+        "category": "health",
+        "scope": "session",
+        "owner": "entity:fleet",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "mission-time",
+        "original_name": "mtime",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "作戦時間（ms）。毎update −33。"
+      },
+      {
+        "id": "mission",
+        "original_name": "misnum",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "mission番号。成功すると次へ（2つから選べる所がある）。"
+      },
+      {
+        "id": "contribution",
+        "original_name": "form[].po[]",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": "entity:my-craft",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "機ごとの貢献度：撃墜数×16、missionにより対艦命中×128、生還+64または生存時間/30。"
+      },
+      {
+        "id": "craft-attitude",
+        "original_name": "Craft.d1, d2, d3",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:my-craft",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "d1",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "d2",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "d3",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "share-of-points",
+        "inputs": [
+          {
+            "ref": "state:contribution",
+            "quantity": null,
+            "expression": "全参加機の合計に対する自機の割合",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "mission point×割合",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "mission-settle"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:mission-settle"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "3d",
+      "rendering": "3d",
+      "boundaries": [
+        "unbounded"
+      ],
+      "boundary_scope": "3Dの宙域。HUDが敵の相対方向と距離を示す。cockpit視点（自機が落ちた後は外部視点）。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [
+        {
+          "category": "accelerate",
+          "initiator": "player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "自機が破壊済み",
+              "description": "自機が破壊済み"
+            },
+            {
+              "refs": [],
+              "expression": "両buttonを保持",
+              "description": "両buttonを保持"
+            }
+          ],
+          "scope": "mission全体",
+          "usage": "mechanic",
+          "notes": "自機が落ちた後の観戦中、両buttonを押し続けるとmissionを早送りできる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:mission-time"
+          ],
+          "window": {
+            "value": null,
+            "unit": "ms",
+            "expression": "作戦時間が0になるとmissionは強制的に終わる"
+          },
+          "description": "時間内に指令を満たす。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "category": "reaction_window",
+          "refs": [
+            "entity:homing"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "lockした敵を、収束が終わるまで画面中央に保つ"
+          },
+          "description": "対艦兵器はこの時間が長い。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "mission-success",
+          "category": "objective_completion",
+          "refs": [
+            "state:mission"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "mission pointが0でない（指令を満たした）",
+              "description": "mission pointが0でない（指令を満たした）"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "次の任務を2つから選べる所がある。最終missionの敵母艦を沈めるとending。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "mission-set",
+          "target": "state:mission",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "missionが進む"
+          },
+          "expression": "missionごとに参加機種と数、出現表、指令、作戦時間が変わる",
+          "description": "個々のmissionの編成は未展開。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "mission-failed",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "mission pointが0（指令を満たせずに作戦終了）",
+              "description": "mission pointが0（指令を満たせずに作戦終了）"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "game over。上位10位に入れば名前入力。"
+        },
+        {
+          "id": "final-mission",
+          "scope": "run",
+          "outcome": "success",
+          "category": "objective_completion",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "最終mission（敵母艦の破壊）に成功",
+              "description": "最終mission（敵母艦の破壊）に成功"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endingの後、順位表。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:shot-down"
+          ],
+          "continues_scope": "stage",
+          "description": "自機が落ちても即game overではない。そのmissionでの以後の貢献が止まり、生還の加算を失う。missionの成否は味方の結果で決まる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "mission-points",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "mission-settle"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "mission point × 自機の貢献度/全機の貢献度",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:mission-settle"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "contribution-share",
+          "category": "multiplier",
+          "refs": [
+            "state:contribution"
+          ],
+          "conditions": [],
+          "expression": "mission pointは参加機で分け合う。自機の取り分は、撃墜数・対艦命中・生還（または生存時間）から決まる貢献度の割合",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "Fangs Out 2主要型接続。mouseでの操縦と2種の兵器（配布readme）、命中でのshield減算と撃墜、対艦兵器、作戦時間と終了条件、missionごとのmission pointと貢献度の割合による得点、mission失敗でのgame over、自機が落ちても続くこと、mission進行を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f3d640a516b0a59a9b6d",
+            "location": "FO2MM.C:missionend/putdebrief/checkmissionend",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-784960ee7777a63a2975",
+            "location": "FO2MAIN.C:main（mission loop、mtime、早送り、missionendの戻り値）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a080ade111ecf0a9b3cc",
+            "location": "FO2WE.C:movemissile/movehomlas/moveafhomlas/movelaser（命中とshield減算）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-3c16240f9ee7f4f1efaa",
+            "location": "FO2CR.C:getmouse、movecr内の撃墜/対艦命中の記録",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9b173a8df8c348d4de08",
+            "location": "FO2HD.C:HUD（参照）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-66a6b50bf4ae072d6fed",
+            "location": "FO2.H:struct定義",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-286e76ee9617f7256362",
+            "location": "readme.txt:遊び方/操作/画面の説明",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-1f0f7b80add35a0e5489",
+            "location": "page.html:紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "Fangs Out 2主要15slot原資料第二読。main（makemission、毎updateの処理順、mtime−33、両buttonでの早送り、missionendでの終了）、checkmissionend（時間切れ/一方の全滅）、missionend（mnumごとのmpointの式、貢献度poの式、mpoint 0でgame over、最終missionでending）、putdebrief（score+=po/tpoint×mpoint、次missionの選択）、FO2WE.Cの命中処理（laser −1、missile −5/−2、誘導laser −4、対艦laserで艦のshield −1、lasthitnum）、FO2CR.Cの撃墜記録（snum、daf/dtime、sflnum）とgetmouse（key代用）、配布readmeの操作/流れの記述を照合。公式page配布のsource（fo2src.lzh由来の保存file）のCと配布readmeを読解した。再読したのはFO2MAIN.Cのmain、FO2MM.Cのmissionend/putdebrief/checkmissionend、FO2WE.Cの命中処理、FO2CR.Cの撃墜/対艦命中の記録とgetmouseで、操縦の式（movecr）、lock-onと収束、味方と敵のAI（commouse）、missionごとの編成と出現表（makemission/appenemy）、HUD、描画/音、PC-98実機での実行・戦略は未確認。操作と画面の説明は配布readmeによる。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f3d640a516b0a59a9b6d",
+            "location": "FO2MM.C:採用主要15slot/Pointerを原資料第二読：missionend/putdebrief/checkmissionend",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-784960ee7777a63a2975",
+            "location": "FO2MAIN.C:採用主要15slot/Pointerを原資料第二読：main（mission loop、mtime、早送り、missionendの戻り値）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a080ade111ecf0a9b3cc",
+            "location": "FO2WE.C:採用主要15slot/Pointerを原資料第二読：movemissile/movehomlas/moveafhomlas/movelaser（命中とshield減算）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-3c16240f9ee7f4f1efaa",
+            "location": "FO2CR.C:採用主要15slot/Pointerを原資料第二読：getmouse、movecr内の撃墜/対艦命中の記録",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9b173a8df8c348d4de08",
+            "location": "FO2HD.C:採用主要15slot/Pointerを原資料第二読：HUD（参照）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-66a6b50bf4ae072d6fed",
+            "location": "FO2.H:採用主要15slot/Pointerを原資料第二読：struct定義",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-286e76ee9617f7256362",
+            "location": "readme.txt:採用主要15slot/Pointerを原資料第二読：遊び方/操作/画面の説明",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-1f0f7b80add35a0e5489",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作flyの目的はrotate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3d640a516b0a59a9b6d",
+            "location": "FO2MM.C:missionend/putdebrief/checkmissionend",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-784960ee7777a63a2975",
+            "location": "FO2MAIN.C:main（mission loop、mtime、早送り、missionendの戻り値）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a080ade111ecf0a9b3cc",
+            "location": "FO2WE.C:movemissile/movehomlas/moveafhomlas/movelaser（命中とshield減算）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-3c16240f9ee7f4f1efaa",
+            "location": "FO2CR.C:getmouse、movecr内の撃墜/対艦命中の記録",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9b173a8df8c348d4de08",
+            "location": "FO2HD.C:HUD（参照）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-66a6b50bf4ae072d6fed",
+            "location": "FO2.H:struct定義",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-286e76ee9617f7256362",
+            "location": "readme.txt:遊び方/操作/画面の説明",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-1f0f7b80add35a0e5489",
+            "location": "page.html:紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：relative_motion、効果：craft-attitude）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fire-laserの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3d640a516b0a59a9b6d",
+            "location": "FO2MM.C:missionend/putdebrief/checkmissionend",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-784960ee7777a63a2975",
+            "location": "FO2MAIN.C:main（mission loop、mtime、早送り、missionendの戻り値）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a080ade111ecf0a9b3cc",
+            "location": "FO2WE.C:movemissile/movehomlas/moveafhomlas/movelaser（命中とshield減算）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-3c16240f9ee7f4f1efaa",
+            "location": "FO2CR.C:getmouse、movecr内の撃墜/対艦命中の記録",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9b173a8df8c348d4de08",
+            "location": "FO2HD.C:HUD（参照）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-66a6b50bf4ae072d6fed",
+            "location": "FO2.H:struct定義",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-286e76ee9617f7256362",
+            "location": "readme.txt:遊び方/操作/画面の説明",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-1f0f7b80add35a0e5489",
+            "location": "page.html:紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：laser）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作fire-homingの目的はshoot。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3d640a516b0a59a9b6d",
+            "location": "FO2MM.C:missionend/putdebrief/checkmissionend",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-784960ee7777a63a2975",
+            "location": "FO2MAIN.C:main（mission loop、mtime、早送り、missionendの戻り値）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a080ade111ecf0a9b3cc",
+            "location": "FO2WE.C:movemissile/movehomlas/moveafhomlas/movelaser（命中とshield減算）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-3c16240f9ee7f4f1efaa",
+            "location": "FO2CR.C:getmouse、movecr内の撃墜/対艦命中の記録",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9b173a8df8c348d4de08",
+            "location": "FO2HD.C:HUD（参照）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-66a6b50bf4ae072d6fed",
+            "location": "FO2.H:struct定義",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-286e76ee9617f7256362",
+            "location": "readme.txt:遊び方/操作/画面の説明",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-1f0f7b80add35a0e5489",
+            "location": "page.html:紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：homing）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグweapon:chaseに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3d640a516b0a59a9b6d",
+            "location": "FO2MM.C:missionend/putdebrief/checkmissionend",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-784960ee7777a63a2975",
+            "location": "FO2MAIN.C:main（mission loop、mtime、早送り、missionendの戻り値）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "ロックした敵へ誘導弾が向かう（homing）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:3Dに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f3d640a516b0a59a9b6d",
+            "location": "FO2MM.C:missionend/putdebrief/checkmissionend",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-784960ee7777a63a2975",
+            "location": "FO2MAIN.C:main（mission loop、mtime、早送り、missionendの戻り値）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "gameplay_dimensionsは3dの宙域で、cockpit視点で戦う。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1332 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "foot-step",
+  "variant_id": "flash-45b270f7-standard",
+  "catalog_work_ids": [
+    "50910819fca89b81"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=m5kMに埋め込まれたAS3 listing（page sha256 45b270f7…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:45b270f78c767d2b2fc35ce86eae5d35b4a8438d51dc12fd6fb3cf21c6d96d91"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-ddc6c4972f8d0586e4fb",
+        "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-ddc6c4972f8d0586e4fb",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-ddc6c4972f8d0586e4fb",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=m5kM",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:45b270f78c767d2b2fc35ce86eae5d35b4a8438d51dc12fd6fb3cf21c6d96d91"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "FOOT STEP",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-45b270f7-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "50910819fca89b81"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:human"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:spike",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:press",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-2"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "左右/上/下（矢印またはW/A/S/D）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "lr",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "up",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "down",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "walk-map",
+          "signal_ids": [
+            "signal:lr"
+          ],
+          "action_ids": [
+            "action:walk"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "jump-map",
+          "signal_ids": [
+            "signal:up"
+          ],
+          "action_ids": [
+            "action:jump"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "足元にblockがある",
+              "description": "足元にblockがある"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "fast-map",
+          "signal_ids": [
+            "signal:down"
+          ],
+          "action_ids": [
+            "action:fast-scroll"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "walk",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Human.update",
+            "description": "Human.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:human-velocity",
+            "value": null,
+            "expression": "vx+=±2（毎frame全体*.8）",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "進む先のblockと画面左右端で止まる。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "jump",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "上を保持&&足元にblock",
+            "description": "上を保持&&足元にblock"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:human-velocity",
+            "value": null,
+            "expression": "vy-=20",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "空中では毎frame vy+=2。",
+        "purpose": [
+          "jump"
+        ]
+      },
+      {
+        "id": "fast-scroll",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "下を保持",
+            "description": "下を保持"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:block",
+            "value": null,
+            "expression": "全体をさらに上へ2",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "human",
+        "original_name": "Human",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "foot",
+        "original_name": "Foot",
+        "roles": [
+          "hazard",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "画面上部の大きな足（幅5 cell）。上がりながらhumanのxを追い、上端の外まで上がりきると真下へ踏み下ろす。その後元の高さへ戻る。"
+      },
+      {
+        "id": "block",
+        "original_name": "Field block (1)",
+        "roles": [
+          "terrain",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "16列のgrid（1 cell 29）。全体が上へ流れ、下端に新しい行（全cell block、うち1つがstopper）が足される。"
+      },
+      {
+        "id": "stopper",
+        "original_name": "Field block (2)",
+        "roles": [
+          "terrain",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "各行に1個の丸いblock。footの踏み下ろしを止める。"
+      },
+      {
+        "id": "pike",
+        "original_name": "pike row",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "画面最下段の刺。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "stopper-used",
+        "entity": "entity:stopper",
+        "remove_roles": [
+          "obstacle"
+        ],
+        "add_roles": [
+          "target"
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "footの5 cell幅に入って踏まれる"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "普通のblockに変わる（値2→1）。その踏み下ろしはそこで止まる。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "stomp",
+          "actor": "entity:foot",
+          "target": "entity:block",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "踏み下ろし中のfootの下の行（1 frameに最大3段）"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:block",
+              "value": null,
+              "expression": "幅5 cellのblockを消す",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1回の踏み下ろしの中で消したblockごとに1,2,3…",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "その行にstopperがあれば、消さずに止まる。最下行まで達しても止まる。"
+        },
+        {
+          "id": "stomp-human",
+          "actor": "entity:foot",
+          "target": "entity:human",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "踏まれた行のcell中心からhumanが29未満"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:human",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "carried-up",
+          "actor": "entity:block",
+          "target": "entity:human",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:human",
+              "value": null,
+              "expression": "fieldと一緒に上へ.2*rank（下保持で+2）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ],
+          "notes": "blockの上にいる限り上端へ運ばれる。"
+        },
+        {
+          "id": "top-out",
+          "actor": null,
+          "target": "entity:human",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "human.y<29"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:human",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "pike-hit",
+          "actor": "entity:pike",
+          "target": "entity:human",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "human.y>画面下端-34.8"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:human",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "foot-track",
+          "actor": "entity:foot",
+          "target": "entity:human",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "待機中の毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:foot",
+              "value": null,
+              "expression": "humanのxへばねで追従しながら毎frame rankずつ上がる（上端付近からは2+rank）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "rank",
+        "original_name": "rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "1+sawtoothWave(ticks/900)（増分.2）。"
+      },
+      {
+        "id": "human-position",
+        "original_name": "human-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:human",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "human-velocity",
+        "original_name": "human-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:human",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "foot-position",
+        "original_name": "foot-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:foot",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "待機時の高さ80。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "foot-phase",
+        "original_name": "isStampingDown/isStampingUp",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:foot",
+        "value_type": "enum",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0待機（上昇しながら追従）/1踏み下ろし/2戻り。",
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "id": "stomp-chain",
+        "original_name": "Foot.addedScore",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": "entity:foot",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "field-cells",
+        "original_name": "Field.blocks",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "16×16のint配列（0空/1 block/2 stopper）。x+y*16にcell値を合わせた整数集合として表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "blocks-to-score",
+        "inputs": [
+          {
+            "ref": "entity:block",
+            "quantity": null,
+            "expression": "踏み抜かれたblock",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "1,2,3…",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "stomp"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:stomp"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "16列のgridが上へ流れる465×465画面。humanは左右端で止まり、上端（y<29）と最下段の刺で死ぬ。",
+      "connectivity": [
+        "grid",
+        "continuous"
+      ],
+      "scrolling": "mixed",
+      "camera": "forced_scroll",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:block"
+          ],
+          "kind": "terrain_change",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "踏み抜かれた穴は上端へ流れ出るまで残る",
+              "description": "踏み抜かれた穴は上端へ流れ出るまで残る"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "rank-saw",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "rank=1+sawtoothWave(ticks/900)：scroll .2*rank、footの上昇速度",
+          "description": "時間でscrollと足が速くなる。900 frameごとに少し戻りながら上がっていく。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "stomped",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "humanがfootに踏まれる",
+              "description": "humanがfootに踏まれる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frameの後titleへ。Escでも終了。開始はZ/./Space/X//。"
+        },
+        {
+          "id": "top-out-end",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "human.y<29（上端へ運ばれる）",
+              "description": "human.y<29（上端へ運ばれる）"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frameの後titleへ。Escでも終了。開始はZ/./Space/X//。"
+        },
+        {
+          "id": "pike-end",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "humanが最下段の刺へ落ちる",
+              "description": "humanが最下段の刺へ落ちる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frameの後titleへ。Escでも終了。開始はZ/./Space/X//。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "stomp-points",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "stomp"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1回の踏み下ろしの中でblockごとに1,2,3…",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:stomp"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "stomp-depth",
+          "category": "chain",
+          "refs": [
+            "state:stomp-chain"
+          ],
+          "conditions": [],
+          "expression": "1回の踏み下ろしで消したblockの順に+1ずつ",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "stopperに当たらず深く踏み抜かせるほど高い。"
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "FOOT STEP主要型接続。上へ流れるblockの上の左右移動とjump、humanを追って踏み下ろす大きな足、踏み抜きでのblock消去と連番加点、stopperでの停止とstopperのblock化、踏まれる/上端/最下段の刺の3終了、下保持の高速scroll、rankの難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "FOOT STEP主要15slot原資料第二読。Human.updateの加速/重力/足元判定/jump条件（k.y<0かつ足元あり）/前方blockと左右端での停止/上端・下端の死亡条件/下保持でscroll(2)、Foot.updateの待機時追従式と上昇量/上端外で踏み下ろし開始（targetXのgrid合わせ、addedScore=1）/1 frame 3段/戻り、Field.checkHitの行計算/by>=SIZE停止/stopperの2→1と停止/human距離判定/block消去とaddedScore++加点、Field.scrollの行送りと新しい行（stopper 1個）、rank式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：carried-up（毎frame）、foot-track（待機中の毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作walkの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：human-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作jumpの目的はjump。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：human-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:spikeに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "最下段の刺（pike）へ落ちると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-2",
+        "claim": "この作品は著者のタグfield:pressに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-ddc6c4972f8d0586e4fb",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/updateGame/Human.update/dead/Foot/Foot.update/Field/Field.checkHit/checkFront/checkUnderfoot/scroll/scroll、getWasdWay/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "足（foot）に踏まれると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

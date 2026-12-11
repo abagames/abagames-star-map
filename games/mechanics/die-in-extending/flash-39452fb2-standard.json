@@ -1,0 +1,1121 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "die-in-extending",
+  "variant_id": "flash-39452fb2-standard",
+  "catalog_work_ids": [
+    "69355428dd122c9f"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=i2Csに埋め込まれたAS3 listing（page sha256 39452fb2…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:39452fb27886342b55634d57524b7ad46bccaee8448a3326c4c1e0f7f4ee95fa"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-31690f0910b77d755037",
+        "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Player.initialize/update/hit/Bullet/Bullet.update/Bonus/Bonus.update、Key、beginGame/endGame/updateGame/Random"
+      },
+      {
+        "source_id": "s-31690f0910b77d755037",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Player.initialize/update/hit/Bullet/Bullet.update/Bonus/Bonus.update、Key、beginGame/endGame/updateGame/Random"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-31690f0910b77d755037",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=i2Cs",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:39452fb27886342b55634d57524b7ad46bccaee8448a3326c4c1e0f7f4ee95fa"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "DIE IN EXTENDING",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3",
+        "SiON"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-39452fb2-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "69355428dd122c9f"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            },
+            {
+              "refs": [],
+              "expression": "破壊演出の後半（60 frame以降）は動けない",
+              "description": "破壊演出の後半（60 frame以降）は動けない"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player.update",
+            "description": "Player.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "速度3（被弾後の60 frameは1.5で位置が揺れる）、画面内へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "被弾から60 frame後に壊れ、さらに60 frame後に残機を1つ使って復帰する（復帰後60 frame無敵）。"
+      },
+      {
+        "id": "bullet",
+        "original_name": "Bullet",
+        "roles": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "画面上半分の乱数位置に現れ、1/2でplayer、1/2で中央寄りの乱数地点へ向かう。出現後30 frameは加速中で当たり判定がない。このlistingのRandom.valueはNumber(w)/int.MAX_VALUE（wはint）で、乱数の値域は未検証。"
+      },
+      {
+        "id": "bonus",
+        "original_name": "Bonus",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "100 frameあまりごとに20個が縦に連なって降る。playerから距離100以内で吸い寄せられ、20以内で取得。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bullet-armed",
+        "entity": "entity:bullet",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "出現後30 frame"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "それまでは加速しながら縮む出現演出で、playerに当たらない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "bullet-hit",
+          "actor": "entity:bullet",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<10"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "無敵中でない",
+              "description": "無敵中でない"
+            },
+            {
+              "refs": [],
+              "expression": "破壊演出中でない",
+              "description": "破壊演出中でない"
+            },
+            {
+              "refs": [],
+              "expression": "playerが存在",
+              "description": "playerが存在"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:dying-clock",
+              "value": null,
+              "expression": "1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:difficulty",
+              "value": null,
+              "expression": "残機0なら*.3、1なら*.7、2なら*.8",
+              "value_mode": "multiply"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "player-destroyed",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "被弾後60 frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "この時残機が0ならendGame。そうでなければさらに60 frame後に残機-1で復帰。"
+        },
+        {
+          "id": "bonus-inhale",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "距離<100"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "playerが存在",
+              "description": "playerが存在"
+            },
+            {
+              "refs": [],
+              "expression": "無敵中でない",
+              "description": "無敵中でない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": "playerへ向けて加速しながら引き寄せる",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "playerが壊れると吸い寄せは解除される。"
+        },
+        {
+          "id": "bonus-get",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "吸い寄せ中に距離<20"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "extend",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "score>=next-extend-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ships-left",
+              "value": null,
+              "expression": "+1（2未満の時だけ）",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:next-extend-score",
+              "value": null,
+              "expression": "100",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "残機が既に2でも次の閾値は100進む。被弾後の破壊演出中（60 frame）もbonusは取れる。"
+        },
+        {
+          "id": "bullet-arrive",
+          "actor": null,
+          "target": "entity:bullet",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "間隔60/(1+difficulty*30) frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": "速度random.n(1+difficulty*5, 1)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "ships-left",
+        "original_name": "left",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "残機。上限2。"
+      },
+      {
+        "id": "next-extend-score",
+        "original_name": "nextExtendScore",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 100,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "画面にbarで表示される。破壊演出中は増えない。"
+      },
+      {
+        "id": "dying-clock",
+        "original_name": "dstTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "invincible-clock",
+        "original_name": "invTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 60,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bullet-wait",
+        "original_name": "bulletAddTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bonus-to-ship",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": null,
+            "expression": "100個（score 100ごと）",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:ships-left",
+            "quantity": null,
+            "expression": "+1（上限2）",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "extend"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:extend"
+        ]
+      },
+      {
+        "id": "ship-to-ease",
+        "inputs": [
+          {
+            "ref": "state:ships-left",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:difficulty",
+            "quantity": null,
+            "expression": "*.7または*.8",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "bullet-hit"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "被弾すると残機を失う代わりにdifficultyが下がる。",
+        "describes": [
+          "interaction:bullet-hit"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。playerは画面内にclamp。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:invincible-clock"
+          ],
+          "window": {
+            "value": 60,
+            "unit": "frame",
+            "expression": "復帰後60 frame無敵"
+          },
+          "description": "無敵中はbonusを吸い寄せられない。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "difficulty-rise",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "破壊演出中でない毎frame"
+          },
+          "expression": "+.0003*(1+sqrt(ticks*.001))：bullet間隔60/(1+difficulty*30)、bullet速度の基礎1+difficulty*5",
+          "description": "時間で上がり続ける。",
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ]
+        },
+        {
+          "id": "difficulty-drop",
+          "target": "state:difficulty",
+          "direction": "decrease",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "被弾"
+          },
+          "expression": "残機1なら*.7、2なら*.8（0なら*.3だがそのまま終了）",
+          "description": "被弾で下がる。残機はscore 100ごとに取り戻せる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "no-ships",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "残機0で被弾し60 frame後に破壊",
+              "description": "残機0で被弾し60 frame後に破壊"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:bullet-hit"
+          ],
+          "continues_scope": "run",
+          "description": "残機があれば120 frame後に初期位置から復帰。score/bonusは保持。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "bonus-points",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "bonus-get"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:bonus-get"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "DIE IN EXTENDING主要型接続。4方向移動、出現30 frame後に当たるbullet、吸い寄せて取るbonus（1個1点）、score 100ごとの残機回復（上限2）、被弾でdifficultyが下がる規則、残機0での終了、時間で上がるdifficultyを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-31690f0910b77d755037",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Player.initialize/update/hit/Bullet/Bullet.update/Bonus/Bonus.update、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "DIE IN EXTENDING主要15slot原資料第二読。Player.updateのdstTicks進行（60でexists=falseとleft<=0時endGame、120でleft--と再初期化）/移動速度/difficulty加算条件、hitの条件と係数、Bullet生成と30 frame未満の無判定/距離10、Bonus.updateの吸い寄せ条件（exists&&invTicks<=0）と距離20取得/++score>=nextExtendScoreでleft<2時のみ加算と閾値+100、生成間隔式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-31690f0910b77d755037",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Player.initialize/update/hit/Bullet/Bullet.update/Bonus/Bonus.update、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：difficulty-rise（破壊演出中でない毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/progression"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-31690f0910b77d755037",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Player.initialize/update/hit/Bullet/Bullet.update/Bonus/Bonus.update、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-31690f0910b77d755037",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Player.initialize/update/hit/Bullet/Bullet.update/Bonus/Bonus.update、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

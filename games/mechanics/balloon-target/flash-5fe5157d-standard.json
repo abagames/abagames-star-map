@@ -1,0 +1,1295 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "balloon-target",
+  "variant_id": "flash-5fe5157d-standard",
+  "catalog_work_ids": [
+    "063029e14269c558"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=ock7に埋め込まれたAS3 listing（page sha256 5fe5157d…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:5fe5157dd2d0b0bfe9ab66feca7d6854e414a285f14c7e1f77760bfba894ec98"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-6c71e9e9456d79a9b1f4",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-6c71e9e9456d79a9b1f4",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-6c71e9e9456d79a9b1f4",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=ock7",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:5fe5157dd2d0b0bfe9ab66feca7d6854e414a285f14c7e1f77760bfba894ec98"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "BALLOON TARGET",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-5fe5157d-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "063029e14269c558"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:balloon"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置とbutton",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:mouse",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "hold",
+          "device_id": "device:mouse",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "motion",
+          "device_id": "device:mouse",
+          "category": "relative_motion",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "release",
+          "device_id": "device:mouse",
+          "category": "release",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "start-map",
+          "signal_ids": [
+            "signal:press",
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:start-balloon"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "mouseが下の区域（画面高70%より下）",
+              "description": "mouseが下の区域（画面高70%より下）"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "blow-map",
+          "signal_ids": [
+            "signal:hold",
+            "signal:pos",
+            "signal:motion"
+          ],
+          "action_ids": [
+            "action:blow-up"
+          ],
+          "temporal_mode": [
+            "continuous",
+            "duration_sensitive"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "膨らませ中のballoonがある",
+              "description": "膨らませ中のballoonがある"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "release-map",
+          "signal_ids": [
+            "signal:release"
+          ],
+          "action_ids": [
+            "action:let-go"
+          ],
+          "temporal_mode": [
+            "release_triggered"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "膨らませ中のballoonがある",
+              "description": "膨らませ中のballoonがある"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "start-balloon",
+        "category": "place",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "下の区域でclick",
+            "description": "下の区域でclick"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:balloon",
+            "value": null,
+            "expression": "mouse位置、大きさ0",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "locate"
+        ]
+      },
+      {
+        "id": "blow-up",
+        "category": "transform",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "button保持中",
+            "description": "button保持中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:balloon-size",
+            "value": null,
+            "expression": "+5/frame",
+            "value_mode": "add"
+          },
+          {
+            "operation": "move",
+            "target": "entity:balloon",
+            "value": null,
+            "expression": "mouse位置へ",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:balloon-velocity",
+            "value": null,
+            "expression": "mouseの移動量を加えて毎frame半分にする",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "膨らませている間にpin/放したballoon/左右端へ触れると割れる。mouseが区域の上へ出ても手を放した扱いになる。",
+        "purpose": [
+          "extend"
+        ]
+      },
+      {
+        "id": "let-go",
+        "category": "release",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "buttonを離す、または区域の上へ出る",
+            "description": "buttonを離す、または区域の上へ出る"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:balloon-blowing",
+            "value": null,
+            "expression": "false",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-3"
+        ],
+        "notes": "以後は毎frame上向きに1加速（全体*.95、速さ上限20）し、mouseの動きで付いた速度のまま浮かぶ。",
+        "purpose": [
+          "throw"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "balloon",
+        "original_name": "Balloon",
+        "roles": [
+          "player",
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "全てのballoonは毎frame.1ずつ縮み、大きさ4以下か上端の外で消える。"
+      },
+      {
+        "id": "pin",
+        "original_name": "Pin",
+        "roles": [
+          "obstacle",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "上方に次々現れ下へ流れる小さな点。放したballoonを跳ね返す。"
+      },
+      {
+        "id": "target",
+        "original_name": "Bonus",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "菱形。常に1個。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "balloon-released",
+        "entity": "entity:balloon",
+        "remove_roles": [
+          "player"
+        ],
+        "add_roles": [
+          "projectile"
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "buttonを離す、または区域の上へ出る"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "膨らませ中は半透明でmouseに付き、pinに触れると割れる。放した後は割れず、pin/他のballoon/左右端で跳ね返る。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "pop",
+          "actor": "entity:pin",
+          "target": "entity:balloon",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "膨らませ中のballoonがpin/放したballoon/左右端に触れる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:balloon",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "bounce",
+          "actor": "entity:pin",
+          "target": "entity:balloon",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "放したballoonがpin（距離<半径の和）/他の放したballoon/左右端に触れる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:balloon",
+              "value": null,
+              "expression": "vel.addAngle(pos.angle(相手), 速さ*1.2)、位置を前frameへ戻す。左右端はvx*-.2",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "hit-target",
+          "actor": "entity:balloon",
+          "target": "entity:target",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<balloon半径+8"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "int((balloonの大きさ/16)の2乗)+1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:pin",
+              "value": null,
+              "expression": "targetと同じ高さかそれより下にあるpinを全て",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:target",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:target",
+              "value": null,
+              "expression": "上端、乱数x（周囲48以内のpinは消える）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "膨らませ中のballoonでも当たる。balloonは消えない。"
+        },
+        {
+          "id": "pin-reaches-line",
+          "actor": "entity:pin",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "pin.y>=画面高70%の線"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:pin",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver。"
+        },
+        {
+          "id": "scroll",
+          "actor": null,
+          "target": "entity:pin",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:pin",
+              "value": null,
+              "expression": "pin/balloon/targetを下へrank*.2。最も下のpinが画面高1/3より上なら差の10%を追加",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ],
+          "notes": "進んだ距離rands(0.025, 0.025)ごとに上方へpinを1個追加。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "rank",
+        "original_name": "rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "1+sawtoothWave(score/1000, .2)*2。scoreで決まる。"
+      },
+      {
+        "id": "balloon-size",
+        "original_name": "balloon-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:balloon",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "balloon-blowing",
+        "original_name": "isBlowingUp",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:balloon",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": true,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "balloon-velocity",
+        "original_name": "balloon-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:balloon",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "balloon-position",
+        "original_name": "balloon-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:balloon",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "pin-position",
+        "original_name": "pin-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:pin",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "target-position",
+        "original_name": "target-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:target",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "size-to-score",
+        "inputs": [
+          {
+            "ref": "state:balloon-size",
+            "quantity": null,
+            "expression": "当たった時の大きさ",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "int((大きさ/16)の2乗)+1",
+            "consumed": false
+          },
+          {
+            "ref": "entity:pin",
+            "quantity": null,
+            "expression": "target以下のpinが全て消える",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "hit-target"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:hit-target"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465画面。下30%が膨らませる区域で、その上端の線へpinが達すると終了。pinとtargetは下へ流れる。balloonは左右端で跳ね返り上端の外で消える。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "forced_scroll",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:balloon-size"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "保持したframe数×5が大きさになり、以後毎frame.1縮む"
+          },
+          "description": "長く膨らませるほど高得点だが、pinの間を通りにくくなる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "rank-by-score",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "score"
+          },
+          "expression": "rank=1+sawtoothWave(score/1000, .2)*2：scroll rank*.2",
+          "description": "scoreに応じてpinの降下が速くなる。1000点ごとに少し戻りながら上がっていく。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "pin-at-line",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "pinが画面高70%の線へ達する",
+              "description": "pinが画面高70%の線へ達する"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frame（30 frame以降はmouse press/buttonで）の後titleへ。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "target-points",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "hit-target"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "int((balloonの大きさ/16)の2乗)+1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:hit-target"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "balloon-size-bonus",
+          "category": "risk",
+          "refs": [
+            "state:balloon-size"
+          ],
+          "conditions": [],
+          "expression": "int((当たった時の大きさ/16)の2乗)+1",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "BALLOON TARGET主要型接続。下の区域でのclick保持によるballoonの膨張とmouseの動きでの投げ、放した後の浮上と跳ね返り、膨らませ中の破裂、targetへ当てた時の大きさの2乗に基づく加点とtarget以下のpin一掃、pinが線へ達する終了、score依存のrankを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6c71e9e9456d79a9b1f4",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "BALLOON TARGET主要15slot原資料第二読。updateのclick条件（mouse.y>LIMIT_Y）とscroll式、Balloon.updateの膨張（size+=5、mouse追従、vel+=mouseVelと*.5、離す/LIMIT_Yより上で放す）/放した後のvy-=1と*.95/速さ上限20/pin・balloon・左右端の判定（膨張中はdestroy、それ以外は反射）/size-=.1と消滅条件、Pin.updateのLIMIT_Y到達でstartGameOverとpinMaxY、Bonus.updateの距離判定/下のpin除去/加点式/新しいBonus、scrollのpin追加間隔、rank式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6c71e9e9456d79a9b1f4",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：scroll（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6c71e9e9456d79a9b1f4",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作start-balloonの目的はlocate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6c71e9e9456d79a9b1f4",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・press、効果：balloon）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作blow-upの目的はextend。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6c71e9e9456d79a9b1f4",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・hold・relative_motion、効果：balloon、balloon-size、balloon-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作let-goの目的はthrow。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6c71e9e9456d79a9b1f4",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：release、効果：balloon-blowing）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6c71e9e9456d79a9b1f4",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6c71e9e9456d79a9b1f4",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Balloon/Balloon.update/destroy/Pin/Pin.update/Bonus/Bonus.update/scroll、sawtoothWave/rands、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "pinが画面高70%の線へ達すると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

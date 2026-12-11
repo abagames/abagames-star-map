@@ -1,0 +1,3949 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "overturn",
+  "variant_id": "web-c0a36c5f-standard",
+  "catalog_work_ids": [
+    "21c5e8a336e084ce"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "保存core.js bytes hashと固定commitのmain.js入力adapterを対象版へ採用。別revisionの比較branch/無効機能は混ぜない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:c0a36c5f01e69994ecc02a1c62cce24d5fac41daa918b57638f7c717b1361f02",
+      "mode": "standard",
+      "revision": "fd55b362000eb4d48b65f58b341c654d81da3fe1",
+      "artifact_hash": "sha256:c0a36c5f01e69994ecc02a1c62cce24d5fac41daa918b57638f7c717b1361f02"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-6afb53cff005f9a68a12",
+        "location": "docs/overturn/core.js:whole update/helpers"
+      },
+      {
+        "source_id": "s-26c7c758d52484d77662",
+        "location": "docs/overturn/main.js:whole source; adopted helpers"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "保存core全体とmain入力/OT.step接続を主要15項目範囲で第二読。描画/音声/ランキング全体、全数値/稀な同時接触/実プレイ/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-6afb53cff005f9a68a12",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "fd55b362000eb4d48b65f58b341c654d81da3fe1",
+      "artifact_hash": "sha256:c0a36c5f01e69994ecc02a1c62cce24d5fac41daa918b57638f7c717b1361f02"
+    },
+    {
+      "id": "s-26c7c758d52484d77662",
+      "type": "source_code",
+      "url": "https://github.com/abagames/agentic-gamedev-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "fd55b362000eb4d48b65f58b341c654d81da3fe1",
+      "artifact_hash": "sha256:1a094c47838f8cfd3c45d96862e309b9ce640a0e780e6561dd5753ee9978479a"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "OVERTURN",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "local OT rules core / canvas main"
+      ],
+      "version": "sha256:c0a36c5f01e69994ecc02a1c62cce24d5fac41daa918b57638f7c717b1361f02",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-c0a36c5f-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "21c5e8a336e084ce"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が回転tableを左右操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:rotate",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2",
+      "c57"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keys",
+          "category": "keyboard",
+          "original_name": "Left/A, Right/D",
+          "evidence_ids": [
+            "c47"
+          ]
+        },
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "pointerdown left/right half; touch pointer shares same adapter",
+          "evidence_ids": [
+            "c47"
+          ]
+        },
+        {
+          "id": "touch",
+          "category": "touchscreen",
+          "original_name": "left/right half hold; newest finger wins",
+          "evidence_ids": [
+            "c47"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "key-turn",
+          "device_id": "device:keys",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c47"
+          ]
+        },
+        {
+          "id": "pointer-turn",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c47"
+          ]
+        },
+        {
+          "id": "touch-turn",
+          "device_id": "device:touch",
+          "category": "hold",
+          "evidence_ids": [
+            "c47"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-rotation",
+          "signal_ids": [
+            "signal:key-turn",
+            "signal:pointer-turn",
+            "signal:touch-turn"
+          ],
+          "action_ids": [
+            "action:turn-table"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "非zero keyboard差優先、同時左右/無keyは最新touchDir。blurで全解除。",
+              "description": "非zero keyboard差優先、同時左右/無keyは最新touchDir。blurで全解除。"
+            }
+          ],
+          "evidence_ids": [
+            "c47"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c47",
+      "c57",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "turn-table",
+        "category": "rotate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:table-omega",
+            "value": null,
+            "expression": "want=dir*2.4; om+=clamp(want-om,-.5,.5)",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:table-angle",
+            "value": null,
+            "expression": "th+=om/60/4 each substep",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c45",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "rotate"
+        ]
+      },
+      {
+        "id": "auto-ball",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "phase play && ball.held<=0",
+            "description": "phase play && ball.held<=0"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:ball-velocity",
+            "value": null,
+            "expression": "vy+=700*dt",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:ball-position",
+            "value": null,
+            "expression": "x+=vx*dt;y+=vy*dt",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c46"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c45",
+      "c46",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "ball",
+        "original_name": "ball",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "rim",
+        "original_name": "rim",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "target",
+        "original_name": "target",
+        "roles": [
+          "target",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "bank",
+        "original_name": "bank",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "hub",
+        "original_name": "hub",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c12"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "target-falls",
+        "entity": "entity:target",
+        "remove_roles": [
+          "target",
+          "obstacle"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:drop-target"
+          ],
+          "description": "drop-target"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c49"
+        ]
+      },
+      {
+        "id": "target-stands",
+        "entity": "entity:target",
+        "remove_roles": [],
+        "add_roles": [
+          "target",
+          "obstacle"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:stand-bank"
+          ],
+          "description": "stand-bank"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c49"
+        ]
+      },
+      {
+        "id": "rim-breaks",
+        "entity": "entity:rim",
+        "remove_roles": [
+          "terrain"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:rim-bounce"
+          ],
+          "description": "rim-bounce"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "反射後hp==0",
+            "description": "反射後hp==0"
+          }
+        ],
+        "evidence_ids": [
+          "c49"
+        ]
+      },
+      {
+        "id": "rim-restored",
+        "entity": "entity:rim",
+        "remove_roles": [],
+        "add_roles": [
+          "terrain"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:complete-bank"
+          ],
+          "description": "complete-bank"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "修復前hp==0、修復後hp>0",
+            "description": "修復前hp==0、修復後hp>0"
+          }
+        ],
+        "evidence_ids": [
+          "c49"
+        ]
+      },
+      {
+        "id": "rim-new-life",
+        "entity": "entity:rim",
+        "remove_roles": [],
+        "add_roles": [
+          "terrain"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:resume-or-over"
+          ],
+          "description": "resume-or-over"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "非voidのhp==0、stock>0",
+            "description": "非voidのhp==0、stock>0"
+          }
+        ],
+        "evidence_ids": [
+          "c49"
+        ]
+      },
+      {
+        "id": "rim-void-removal",
+        "entity": "entity:rim",
+        "remove_roles": [
+          "terrain"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:permanent-void"
+          ],
+          "description": "修復後の最弱区分を-1へ"
+        },
+        "conditions": [
+          {
+            "refs": [
+              "state:rim-hp"
+            ],
+            "expression": "永久void前hp>0",
+            "description": "既にholeならterrain機能は失っている"
+          }
+        ],
+        "evidence_ids": [
+          "c49"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c49",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "rim-bounce",
+          "actor": "entity:ball",
+          "target": "entity:rim",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "r>R-BR && vn>0 && segAt>=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "内向きKICKとtable横速度を付与",
+              "value_mode": "set"
+            },
+            {
+              "operation": "damage",
+              "target": "state:rim-hp",
+              "value": 1,
+              "expression": null,
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rim-lamps",
+              "value": null,
+              "expression": "当区分を1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "neighbor EDGE範囲もstanding rimへ当たる。先にreflectしHPが0となった後で次の球はhole。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "target-back",
+          "actor": "entity:ball",
+          "target": "entity:target",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "standing target矩形へのball接触 && ey>-.5"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "動くtargetの相対法線反射/侵入補正、back ey>.5ではbank横へdeflect",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "裏/端はtargetを倒さずscoreなし。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "drop-target",
+          "actor": "entity:ball",
+          "target": "entity:target",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "standing target接触 && ey<=-.5"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "相対法線反射",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:target-up",
+              "value": false,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-targets",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "100*mult + solo当targetなら3000*(++round.n)*mult",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:spell",
+              "value": null,
+              "expression": "solo成功でなければspellOne",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "TARGET_REPAIR=0なので単targetによるrim修復は無効。solo3hitでsave1とround終了、他は次targetを選ぶ。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "complete-bank",
+          "actor": "entity:ball",
+          "target": "entity:bank",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "drop-target後bank三target upが全0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "(未獲得multiball jackpot?5000:1000)*旧mult + rushValue if rush",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rim-hp",
+              "value": null,
+              "expression": "lit数回だけ最弱非voidのHP+1、上限3",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rim-lamps",
+              "value": null,
+              "expression": "全0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bank-reset",
+              "value": 240,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:level",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "min(9,old+1)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:hub-lit",
+              "value": null,
+              "expression": "!multiなら1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bank-jackpots",
+              "value": null,
+              "expression": "当jackpotを獲得、全三bankならsuperLit1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "LAMP_STEP=0のlampFactorは常に1。bank加点/修復を済ませて倍率を増やす。rushはbank完成一回で終了。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "permanent-void",
+          "actor": null,
+          "target": "entity:rim",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "bank complete後level%4===0 && 非void区分数>1"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:rim-hp",
+              "value": null,
+              "expression": "最弱非void区分を-1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rim-lamps",
+              "value": null,
+              "expression": "その区分0",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "修復済みHPから最弱を選ぶ。次球の修復も-1を除く。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "stand-bank",
+          "actor": null,
+          "target": "entity:target",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "bankTを減らして0 && 同bank target周囲16以内にballなし"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:target-up",
+              "value": null,
+              "expression": "bank三個を1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "ballが近ければbankT=6、held/outもbsに残っていれば検査する。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "catch-hub",
+          "actor": "entity:ball",
+          "target": "entity:hub",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "中心から一度HUB_R+6を離れてarm済 && r<HUB_R && extraLit/superLit/(hubLit&&!multi)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:ball-position",
+              "value": null,
+              "expression": "中心0,0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-velocity",
+              "value": null,
+              "expression": "0,0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-held",
+              "value": 100,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "superLitなら15000*mult、hubLit&&!multiなら500*mult",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:stock",
+              "value": null,
+              "expression": "extraLitならmin(5,stock+1)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:extra-lit",
+              "value": false,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:super-lit",
+              "value": null,
+              "expression": "super回収なら0、jp全0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:locks",
+              "value": null,
+              "expression": "hubLit&&!multiなら+1/hubLit0、2lockで0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiball",
+              "value": null,
+              "expression": "2lockで1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "2lockで別newBall held140、side+1。元ball side-1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "super→extra→lockを同捕獲で評価可能。firstlockでも元ballを再発射し消費しない。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "release-hub",
+          "actor": null,
+          "target": "entity:ball",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "step先頭held>0を--して0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ball-held",
+              "value": 0,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-out",
+              "value": false,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-armed",
+              "value": false,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-velocity",
+              "value": null,
+              "expression": "vx=side/rnd符号*(20+rnd*40),vy=-160",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "新たなballで置換せず同じballをfire。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "skill-and-round",
+          "actor": "entity:ball",
+          "target": "entity:rim",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "rim-bounceで指定skill/chase/ready区分"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "skill成功2000*mult、chase成功2000*(++n)*mult",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:save",
+              "value": null,
+              "expression": "skill成功かつsaveなしなら1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:spell",
+              "value": null,
+              "expression": "skill成功かつsaveありなら2文字進める",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:skill-segment",
+              "value": null,
+              "expression": "最初のrim着地後-1、成功/不成功とも",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:round-kind",
+              "value": null,
+              "expression": "ready成功ならsolo/chase/rush次種",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:round-index",
+              "value": null,
+              "expression": "ready成功なら+1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "ready生成は通常倒伏から6文字。chase75tick毎にstanding区分へ進み、CHASE_HITS=0なので回数終了なし。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "end-round",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "round.t<=0 OR solo3hit OR rush bank完成 OR stock消費"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:round-kind",
+              "value": null,
+              "expression": "null",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:extra-lit",
+              "value": null,
+              "expression": "roundIdx%3==0 && !extraLit && extraGiven<2なら1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:extras-given",
+              "value": null,
+              "expression": "新extraLitを立てた時+1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "run終了ではない。最後の球の喪失によるround終了でもcycle条件を判定する。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "leave-rim",
+          "actor": "entity:ball",
+          "target": "entity:rim",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "r>R-BR && vn>0 && segAt<0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ball-out",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "notes": "outは直ちにstock消費ではなく、R+OUT越えでdrainする。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "drain-ball",
+          "actor": "entity:ball",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "out && radius>106"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiball",
+              "value": null,
+              "expression": "別ball残るなら0、jp0/superLit0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "consume_resource",
+              "target": "state:save",
+              "value": null,
+              "expression": "最後の球&&saveなら1を消費",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "最後の球&&saveならheld45の別newBall",
+              "value_mode": "set"
+            },
+            {
+              "operation": "consume_resource",
+              "target": "state:stock",
+              "value": null,
+              "expression": "最後の球&&!saveなら1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "最後の球&&!saveならballTargets*100*旧mult",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "stock消費時1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-targets",
+              "value": null,
+              "expression": "stock消費時0",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:phase",
+              "value": null,
+              "expression": "stock消費時lost、phaseT150",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:locks",
+              "value": null,
+              "expression": "stock消費時0、hubLit/jp/superLit/multi解除",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "save時はstock/倍率/ballTargetsをresetしない。spliced ballは破棄し、saved/newlifeは新instance。各effectは分岐条件付きで同時全発生ではない。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "resume-or-over",
+          "actor": null,
+          "target": "entity:ball",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "lost phaseT--<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:phase",
+              "value": null,
+              "expression": "stock<=0ならover、他play",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rim-hp",
+              "value": null,
+              "expression": "stock>0なら非voidのHPを最低2へ",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "stock>0ならheld70のnewBall",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:save",
+              "value": null,
+              "expression": "stock>0なら1",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "spell/lamps/levelの全resetはない。phase lost中もtableは回転できbankTは減る、ball/round updateはしない。",
+          "evidence_ids": [
+            "c48",
+            "c58"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "rim-fixed-table",
+          "subject": "entity:rim",
+          "relation": "attached_to",
+          "object": "entity:player",
+          "conditions": [],
+          "notes": "固定table座標区分をthで回転。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "target-fixed-table",
+          "subject": "entity:target",
+          "relation": "attached_to",
+          "object": "entity:player",
+          "conditions": [],
+          "notes": "TARGETSをtable座標→screen座標変換。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "bank-targets",
+          "subject": "entity:bank",
+          "relation": "contains",
+          "object": "entity:target",
+          "conditions": [],
+          "notes": "bank kはtarget k*3から三個。",
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "held-in-hub",
+          "subject": "entity:ball",
+          "relation": "attached_to",
+          "object": "entity:hub",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ball held>0",
+              "description": "ball held>0"
+            }
+          ],
+          "notes": "x/y/vx/vy=0、held countdown後同ballをfire。",
+          "evidence_ids": [
+            "c48"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c48",
+      "c-second-read-core-20261011",
+      "c58"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "game-ticks",
+        "original_name": "game-ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "table-angle",
+        "original_name": "table-angle",
+        "category": "orientation",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "table-omega",
+        "original_name": "table-omega",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "ball-position",
+        "original_name": "ball-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "ball-velocity",
+        "original_name": "ball-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "ball-held",
+        "original_name": "ball-held",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "ball-out",
+        "original_name": "ball-out",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "ball-armed",
+        "original_name": "ball-armed",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        "evidence_ids": [
+          "c19"
+        ]
+      },
+      {
+        "id": "rim-hp",
+        "original_name": "rim-hp",
+        "category": "health",
+        "scope": "entity",
+        "owner": "entity:rim",
+        "value_type": null,
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        "evidence_ids": [
+          "c20"
+        ]
+      },
+      {
+        "id": "rim-lamps",
+        "original_name": "rim-lamps",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:rim",
+        "value_type": null,
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        "evidence_ids": [
+          "c21"
+        ]
+      },
+      {
+        "id": "target-up",
+        "original_name": "target-up",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:target",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        "evidence_ids": [
+          "c22"
+        ]
+      },
+      {
+        "id": "bank-reset",
+        "original_name": "bank-reset",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:bank",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        "evidence_ids": [
+          "c23"
+        ]
+      },
+      {
+        "id": "stock",
+        "original_name": "stock",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "evidence_ids": [
+          "c24"
+        ]
+      },
+      {
+        "id": "save",
+        "original_name": "save",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        "evidence_ids": [
+          "c25"
+        ]
+      },
+      {
+        "id": "locks",
+        "original_name": "locks",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        "evidence_ids": [
+          "c26"
+        ]
+      },
+      {
+        "id": "hub-lit",
+        "original_name": "hub-lit",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:hub",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c27"
+          ]
+        },
+        "evidence_ids": [
+          "c27"
+        ]
+      },
+      {
+        "id": "multiball",
+        "original_name": "multiball",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "bank-jackpots",
+        "original_name": "bank-jackpots",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": null,
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29"
+        ]
+      },
+      {
+        "id": "super-lit",
+        "original_name": "super-lit",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:hub",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        "evidence_ids": [
+          "c30"
+        ]
+      },
+      {
+        "id": "extra-lit",
+        "original_name": "extra-lit",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:hub",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c31"
+          ]
+        },
+        "evidence_ids": [
+          "c31"
+        ]
+      },
+      {
+        "id": "extras-given",
+        "original_name": "extras-given",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        "evidence_ids": [
+          "c32"
+        ],
+        "notes": "round成功数/extra点灯回数の記録、stockそのものではない。"
+      },
+      {
+        "id": "ball-targets",
+        "original_name": "ball-targets",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33"
+        ],
+        "notes": "球中target数からlost bonusを計算する蓄積値。stock消費時bonus後0。"
+      },
+      {
+        "id": "spell",
+        "original_name": "spell",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        "evidence_ids": [
+          "c34"
+        ]
+      },
+      {
+        "id": "ready-segment",
+        "original_name": "ready-segment",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        "evidence_ids": [
+          "c35"
+        ]
+      },
+      {
+        "id": "skill-segment",
+        "original_name": "skill-segment",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        "evidence_ids": [
+          "c36"
+        ]
+      },
+      {
+        "id": "round-kind",
+        "original_name": "round-kind",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": null,
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        "evidence_ids": [
+          "c37"
+        ]
+      },
+      {
+        "id": "round-time",
+        "original_name": "round-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        "evidence_ids": [
+          "c38"
+        ]
+      },
+      {
+        "id": "round-successes",
+        "original_name": "round-successes",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c39"
+          ]
+        },
+        "evidence_ids": [
+          "c39"
+        ],
+        "notes": "round成功数/extra点灯回数の記録、stockそのものではない。"
+      },
+      {
+        "id": "round-target",
+        "original_name": "round-target",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c40"
+          ]
+        },
+        "evidence_ids": [
+          "c40"
+        ]
+      },
+      {
+        "id": "round-index",
+        "original_name": "round-index",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c41"
+          ]
+        },
+        "evidence_ids": [
+          "c41"
+        ]
+      },
+      {
+        "id": "level",
+        "original_name": "level",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c42"
+          ]
+        },
+        "evidence_ids": [
+          "c42"
+        ]
+      },
+      {
+        "id": "phase",
+        "original_name": "phase",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "enum",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c43"
+          ]
+        },
+        "domain": {
+          "allowed_values": [
+            "play",
+            "lost",
+            "over"
+          ]
+        },
+        "evidence_ids": [
+          "c43"
+        ]
+      },
+      {
+        "id": "lost-time",
+        "original_name": "lost-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c44"
+          ]
+        },
+        "evidence_ids": [
+          "c44"
+        ]
+      }
+    ],
+    "gaps": [
+      "共通15項目の主要状態は分類済み。詳細初期値/全内部変数/全lifecycleは後段。"
+    ],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c28",
+      "c29",
+      "c30",
+      "c31",
+      "c32",
+      "c33",
+      "c34",
+      "c35",
+      "c36",
+      "c37",
+      "c38",
+      "c39",
+      "c40",
+      "c41",
+      "c42",
+      "c43",
+      "c44",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "rim-life",
+        "inputs": [
+          {
+            "ref": "state:rim-hp",
+            "quantity": null,
+            "expression": "1 landing",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:ball-velocity",
+            "quantity": null,
+            "expression": "反射速度",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:rim-bounce"
+          ],
+          "description": "rim-bounce"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:rim-bounce"
+        ],
+        "evidence_ids": [
+          "c50"
+        ]
+      },
+      {
+        "id": "lamp-repair",
+        "inputs": [
+          {
+            "ref": "state:rim-lamps",
+            "quantity": null,
+            "expression": "lit数を消去",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:rim-hp",
+            "quantity": null,
+            "expression": "weakest nonvoidへlit数の修復",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:complete-bank"
+          ],
+          "description": "complete-bank"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:complete-bank"
+        ],
+        "evidence_ids": [
+          "c50"
+        ]
+      },
+      {
+        "id": "two-locks",
+        "inputs": [
+          {
+            "ref": "state:locks",
+            "quantity": null,
+            "expression": "2 lock",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:ball",
+            "quantity": null,
+            "expression": "元ballを保持し別ball1追加",
+            "consumed": false
+          },
+          {
+            "ref": "state:multiball",
+            "quantity": null,
+            "expression": "1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:catch-hub"
+          ],
+          "description": "catch-hub"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:catch-hub"
+        ],
+        "evidence_ids": [
+          "c50"
+        ]
+      },
+      {
+        "id": "extra-stock",
+        "inputs": [
+          {
+            "ref": "state:extra-lit",
+            "quantity": null,
+            "expression": "点灯1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:stock",
+            "quantity": null,
+            "expression": "上限5まで+1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:catch-hub"
+          ],
+          "description": "catch-hub"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:catch-hub"
+        ],
+        "evidence_ids": [
+          "c50"
+        ]
+      },
+      {
+        "id": "save-ball",
+        "inputs": [
+          {
+            "ref": "state:save",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:ball",
+            "quantity": null,
+            "expression": "新held45 ball",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:drain-ball"
+          ],
+          "description": "drain-ball"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:drain-ball"
+        ],
+        "evidence_ids": [
+          "c50"
+        ]
+      },
+      {
+        "id": "lost-stock",
+        "inputs": [
+          {
+            "ref": "state:stock",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          },
+          {
+            "ref": "state:ball-targets",
+            "quantity": null,
+            "expression": "全蓄積をreset",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "count*100*旧mult",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:drain-ball"
+          ],
+          "description": "drain-ball"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:drain-ball"
+        ],
+        "evidence_ids": [
+          "c50"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c50",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "drain-sets-lost",
+        "source": "interaction:drain-ball",
+        "relation": "triggers",
+        "target": "rule:stock-exhausted",
+        "conditions": [
+          {
+            "refs": [
+              "state:save",
+              "state:stock"
+            ],
+            "expression": "最後のball && save==0 && decrement後stock<=0",
+            "description": "drainすべてがrun失敗するとはしない。lost150後にover判定。"
+          }
+        ],
+        "describes": [
+          "interaction:drain-ball",
+          "rule:stock-exhausted"
+        ],
+        "notes": "最後の球/saveなしのみstockを減らしlost待機、150tick後に枯渇終了。",
+        "evidence_ids": [
+          "c51"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要run失敗経路のみ。全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c51",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "table半径96の回転円形内面。rim穴からscreen外方へ出たout ballは半径106超で除去、通常ballが境界clamp/wrapする規則ではない。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:rim"
+          ],
+          "kind": "terrain_change",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "new run create",
+              "description": "new run create"
+            }
+          ],
+          "evidence_ids": [
+            "c52"
+          ]
+        },
+        {
+          "entity_refs": [
+            "entity:target"
+          ],
+          "kind": "destruction_trace",
+          "scope": "run",
+          "duration": {
+            "value": null,
+            "unit": "core tick",
+            "expression": "bank complete後240、近傍ballなら6延長"
+          },
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "stand-bank",
+              "description": "stand-bank"
+            }
+          ],
+          "evidence_ids": [
+            "c52"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c52",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [
+        {
+          "category": "pause",
+          "initiator": "player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "main paused toggled P/top touch",
+              "description": "main paused toggled P/top touch"
+            }
+          ],
+          "evidence_ids": [
+            "c57"
+          ],
+          "scope": "main game simulation / OT.step clock",
+          "usage": "menu",
+          "notes": "P/top touch toggle/visibility pause。演出freezeもtick内でOT.stepを止めるが戦略用時間操作と断定しない。"
+        }
+      ],
+      "timing_dependencies": [
+        {
+          "category": "frequency",
+          "refs": [
+            "action:auto-ball"
+          ],
+          "window": null,
+          "description": "60Hz core、4substeps。",
+          "evidence_ids": [
+            "c53"
+          ]
+        },
+        {
+          "category": "duration",
+          "refs": [
+            "state:ball-held",
+            "state:bank-reset",
+            "state:round-time",
+            "state:lost-time"
+          ],
+          "window": null,
+          "description": "ready70/hub100/2nd140/save45、bank240+ball近傍時6延期、round1200/chase600、lost150 core ticks。",
+          "evidence_ids": [
+            "c53"
+          ]
+        },
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:complete-bank",
+            "interaction:permanent-void",
+            "interaction:drain-ball"
+          ],
+          "window": null,
+          "description": "omega更新→bank reset→lost処理又はheld解除/round時計→4substepsのth→ball gravity/move→hub→targets→rim→drain。bank加点/修復/lamps消去→mult増加→void。",
+          "evidence_ids": [
+            "c53"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c53",
+      "c57",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "bank-level",
+          "category": "objective_completion",
+          "refs": [
+            "interaction:complete-bank"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "bank三target倒伏",
+              "description": "bank三target倒伏"
+            }
+          ],
+          "scope": "run",
+          "evidence_ids": [
+            "c55"
+          ]
+        },
+        {
+          "id": "ready-round-cycle",
+          "category": "objective_completion",
+          "refs": [
+            "interaction:skill-and-round",
+            "state:spell"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "6文字→ready区分へlanding→次solo/chase/rush",
+              "description": "6文字→ready区分へlanding→次solo/chase/rush"
+            }
+          ],
+          "scope": "round",
+          "evidence_ids": [
+            "c55"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "bank-progress-void",
+          "target": "state:rim-hp",
+          "direction": "decrease",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:level"
+            ],
+            "description": "level%4===0"
+          },
+          "expression": "最弱非voidを-1へ、非void最低1",
+          "description": "bank完了進行による永久欠損で反射可能範囲が減る。",
+          "evidence_ids": [
+            "c55"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要進行/難易度対象を接続。全生成表/乱数分布は後段。"
+    ],
+    "evidence_ids": [
+      "c55",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "stock-exhausted",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:phase",
+                "state:lost-time",
+                "state:stock"
+              ],
+              "expression": "phase lost && phaseT<=0 && balls<=0",
+              "description": "phase lost && phaseT<=0 && balls<=0"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c56"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:drain-ball"
+          ],
+          "continues_scope": "run",
+          "description": "一球drain: multi解除；最後の球save:save消費；stock残ならbonus/reset/lost150後に非void修復と新球。",
+          "evidence_ids": [
+            "c56"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c56",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "target-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:drop-target"
+            ],
+            "description": "drop-target"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "100*mult + solo成功3000*n*mult",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:drop-target"
+          ],
+          "evidence_ids": [
+            "c54"
+          ]
+        },
+        {
+          "id": "bank-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:complete-bank"
+            ],
+            "description": "complete-bank"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "(jackpot?5000:1000)*旧mult + rushValue",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:complete-bank"
+          ],
+          "evidence_ids": [
+            "c54"
+          ]
+        },
+        {
+          "id": "hub-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:catch-hub"
+            ],
+            "description": "catch-hub"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "super回収15000*mult + lock成立500*mult",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:catch-hub"
+          ],
+          "evidence_ids": [
+            "c54"
+          ]
+        },
+        {
+          "id": "rim-objective-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:skill-and-round"
+            ],
+            "description": "skill-and-round"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "skill成功2000*mult + chase成功2000*n*mult",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:skill-and-round"
+          ],
+          "evidence_ids": [
+            "c54"
+          ]
+        },
+        {
+          "id": "stock-bonus",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:drain-ball"
+            ],
+            "description": "drain-ball"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "最後のball&&!saveのballTargets*100*旧mult",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:drain-ball"
+          ],
+          "evidence_ids": [
+            "c54"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "score-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "bank完成加点後min(9,mult+1)、stock消費bonusを旧multで加点後1",
+          "evidence_ids": [
+            "c54"
+          ]
+        },
+        {
+          "id": "round-chain",
+          "category": "chain",
+          "refs": [
+            "state:round-successes"
+          ],
+          "conditions": [],
+          "expression": "solo/chase successful hit nを増やして追加点 n*base*mult",
+          "evidence_ids": [
+            "c54"
+          ]
+        },
+        {
+          "id": "rush-time-value",
+          "category": "timing",
+          "refs": [
+            "state:round-time"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "round rush",
+              "description": "round rush"
+            }
+          ],
+          "expression": "残り時間で8000→1000の丸めbase、最初のbank完成で加点/round終了",
+          "evidence_ids": [
+            "c54"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略/生存関係は後段。",
+        "evidence_ids": [
+          "c54"
+        ]
+      }
+    },
+    "gaps": [
+      "score_survival_relation/全体戦略は後段。"
+    ],
+    "evidence_ids": [
+      "c54",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は回転table。ballの直接操作・複数人操作は保存core/main入力にない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:create/step/sub/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:create/step/sub/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 score を score に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 game-ticks を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 multiplier を multiplier に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "操作対象は回転table。ballは直接操作しない。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "screen重力下のball、held/outは同じinstanceのmode。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "12固定区分、HP>0で反射面、0は穴、-1は永久void。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "各bankの3drop targets、倒伏で衝突/報酬対象から外れresetで復帰。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "固定target三個の完了判定集合。",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "中心、点灯条件とarmを満たすballを保持して再launch。",
+        "targets": [
+          "/entities/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 table-angle を orientation に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 table-omega を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 ball-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 ball-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 ball-held を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 ball-out を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要状態 ball-armed を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要状態 rim-hp を health に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要状態 rim-lamps を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要状態 target-up を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要状態 bank-reset を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 stock を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/14"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要状態 save を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/15"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要状態 locks を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/16"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要状態 hub-lit を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/17"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 multiball を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/18"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 bank-jackpots を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/19"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要状態 super-lit を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/20"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要状態 extra-lit を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/21"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要状態 extras-given を configuration に分類。round成功数/extra点灯回数の記録、stockそのものではない。",
+        "targets": [
+          "/state_variables/items/22"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要状態 ball-targets を score に分類。球中target数からlost bonusを計算する蓄積値。stock消費時bonus後0。",
+        "targets": [
+          "/state_variables/items/23"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "主要状態 spell を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/24"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "主要状態 ready-segment を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/25"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "主要状態 skill-segment を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/26"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "主要状態 round-kind を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/27"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "主要状態 round-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/28"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "主要状態 round-successes を configuration に分類。round成功数/extra点灯回数の記録、stockそのものではない。",
+        "targets": [
+          "/state_variables/items/29"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "主要状態 round-target を configuration に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/30"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "主要状態 round-index を level に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/31"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "主要状態 level を level に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/32"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "主要状態 phase を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/33"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c44",
+        "claim": "主要状態 lost-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/34"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c45",
+        "claim": "左右hold→table回転。無入力は目標omega0へ減速、重力方向は回転しない。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c46",
+        "claim": "held以外のballを4substepsで物理更新。outでも重力移動を続け、家具queryだけreturnする。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c47",
+        "claim": "ゲーム進行中の機能入力一覧。releaseの音だけはmapping/actionに含めない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c48",
+        "claim": "主要入力/接触/生成/回収/損失経路と関係を接続。table固定rim/target、bank三target、held hub保持を接続。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c49",
+        "claim": "同じ固定target/rim区分の衝突機能消失/復帰を記録。ball held/outや多球はmode/生成であって敵味方役変更ではない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c50",
+        "claim": "主要資源/対象の消費・非消費と出力。数量式は説明を保持し、初期比較へ式の同値性を要求しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c51",
+        "claim": "主要run失敗への明示的接続。その他因果の全列挙は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c52",
+        "claim": "table半径96の回転円形内面。rim穴からscreen外方へ出たout ballは半径106超で除去、通常ballが境界clamp/wrapする規則ではない。主要残留物の有無は演出と区別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c53",
+        "claim": "入力なしにもupdateが進む。主要時間窓/処理順を記録、pauseと演出freezeはmain側core update gateとして記録。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c54",
+        "claim": "主要score triggerを同一現象のinteractionへdescribesで対応付ける。主要修飾因子を分類。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c55",
+        "claim": "主要構造/段階進行と難易度対象。全生成/乱数分布は後段。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c56",
+        "claim": "主要run失敗と終了しない損失。endは自機/対象のdestroyを意味しない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c57",
+        "claim": "main左右keyboard差が非zeroなら優先、他はtouchDir。pointer最新finger優先、blurで解除。P/上部touch/visibilityでpause、freeze中もOT.stepを進めない。Space/Enterは開始。",
+        "targets": [
+          "/input/data",
+          "/time/data",
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-26c7c758d52484d77662",
+            "location": "docs/overturn/main.js:125-158,234-261,422",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-read-core-20261011",
+        "claim": "主要15項目の記録と原資料を第二読。採用commit fd55b362000eb4d48b65f58b341c654d81da3fe1のcore bytes SHA256 c0a36c5f...とmain bytes SHA256 1a094c47...を再照合。core create/step/subとmain入力125-158/tick234-261/loop422を第二読。 tableのみ操作、gravityはscreen下、keyboard片側はpointerに優先/同時両側はtouchDir fallback。pointer最新finger優先、releaseで残るfingerへ。pause/freeze/非play modeは本runのstをstepしない（title demoは別demo instanceをstepする）。 targetはstandingだけquery、inner faceでdown/score、back/ends反射のみ。倒伏/復帰は同じ固定target。rim反射後hp--、0 hole、-1 voidは修復対象外、table固定家具とheld hubを継続関係へ接続。 bank完成は旧mult加点→lamps数回の弱非void修復→lamps消去→level++/mult最大9→4bank毎void。LAMP_STEP=0は倍率1、TARGET_REPAIR/BUMPERS/CHASE_HITS=0の無効branchを稼働ルールへ数えない。 hub armは中心から13超へ出てtrue、中心7未満再接近で捕獲。super→extra→lockの順、2lockで元球を保持したまま別newBallを追加、同じ球を2個へ変換したとしない。 outにしてから106超でdrain、別球残る場合stock不消費/multi解除、最後の球saveはsave消費のみ、新held45球。最後の球saveなしはstock--/旧mult bonus→mult1/count0、lost150後stock枯渇over又は非voidHP最低2/newheld70/save1。spell/lamps/level全消去を追加しない。 ROTATE6文字→ready rim landing→solo/chase/rush循環、solo3hit/rushbank/roundtimeout/stocklossでround終了、cycleでextraLit。round timeoutをrun終了としない。solo/chase成功数とrush残り時間の加点修飾を接続。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data",
+          "/conversions/items",
+          "/role_transitions/items",
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:1-290 create/step/sub/helpers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c7c758d52484d77662",
+            "location": "docs/overturn/main.js:125-158,234-261,422",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c58",
+        "claim": "2026-11-05：actor・targetがともにnullだった相互作用を見直した。resume-or-overのtargetを効果の唯一の対象entity:ballに。著者判断（2026-11-05）：時計・進行で起きる世界側の処理（timeout・periodic・state_threshold）はactorがnullでよく、効果がentity 1つだけに作用するならtargetをそのentityにする。対象は記録済みの効果から読み、入力の行は原資料で確かめた。ルールの読みは変えていない。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作turn-tableの目的はrotate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction・hold、効果：table-angle、table-omega）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:rotateに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:whole update/helpers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6afb53cff005f9a68a12",
+            "location": "docs/overturn/core.js:create/step/sub/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "台（table）の円形の内面が回転し、その回転を操作する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1665 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "vh-walls",
+  "variant_id": "web-bd9a8232-standard",
+  "catalog_work_ids": [
+    "41bbd20357460392"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "固定commitのgame-local main.js。README ver1.0記述は依存runtime版を確定しない。input adapter/engine未確認を保持。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:bd9a82324ff14277e9afb6ab9756eef2b015115b18099d7bfcd8073f9940bdd8"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-97ade69d5d7619f9c0b1",
+        "location": "docs/vhwalls/main.js:update全体"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "型付き主要ルール接続のみ。原資料第二読は未完了。input adapter/engine未確認、実行/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-97ade69d5d7619f9c0b1",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:bd9a82324ff14277e9afb6ab9756eef2b015115b18099d7bfcd8073f9940bdd8"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "VH WALLS",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib (runtime版未確認)"
+      ],
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-bd9a8232-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "41bbd20357460392"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": []
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:reflect",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        },
+        {
+          "tag": "field:outpost",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-field-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "pointer absolute xy/press、adapter未確認",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-x",
+          "device_id": "device:pointer",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "press",
+          "device_id": "device:pointer",
+          "category": "press",
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map-place-wall",
+          "signal_ids": [
+            "signal:pointer-x",
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:place-wall"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "place-wall",
+        "category": "place",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "press&&pointer内部rect1,1,98,98",
+            "description": "press&&pointer内部rect1,1,98,98"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:wall",
+            "value": null,
+            "expression": "new nonfixed/angle次向き、unshift先頭",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:next-wall-angle",
+            "value": null,
+            "expression": "0/1交互",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "locate"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ball",
+        "original_name": "ball",
+        "roles": [
+          "resource"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "wall",
+        "original_name": "wall",
+        "roles": [
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "target",
+        "original_name": "target",
+        "roles": [
+          "collectible",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "target-collectible-on",
+        "entity": "entity:target",
+        "remove_roles": [],
+        "add_roles": [
+          "collectible"
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "initTicks終了"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "initTicks==0/red target",
+            "description": "initTicks==0/red target"
+          }
+        ],
+        "notes": "同objectの機能gate変更、別actor消費/再生成と分離。",
+        "evidence_ids": [
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "target-collectible-off",
+        "entity": "entity:target",
+        "remove_roles": [
+          "collectible"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "collection",
+          "refs": [],
+          "description": "setTarget同object reset"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "initTicks=1/purple期間",
+            "description": "initTicks=1/purple期間"
+          }
+        ],
+        "notes": "同objectの機能gate変更、別actor消費/再生成と分離。",
+        "evidence_ids": [
+          "c-second-core-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "target-collect",
+          "actor": "entity:ball",
+          "target": "entity:target",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "target-collect"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "initTicks==0&&target arc vs green ball",
+              "description": "initTicks==0&&target arc vs green ball"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "walls.length-4",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:target-size",
+              "value": null,
+              "expression": "20",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:target-init",
+              "value": null,
+              "expression": "1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:target-x",
+              "value": null,
+              "expression": "setTarget再抽選最大9試行",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:target-y",
+              "value": null,
+              "expression": "同再配置",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ],
+          "notes": "回収後同target.size20/init1/pos再抽選、同callback内size+.02difficultyは続く。描画済red旧位置は当update wall判定に残り得る。"
+        },
+        {
+          "id": "wall-remove",
+          "actor": null,
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "wall-remove"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!isFixed&&(purple init target||先描画blue/cyan wall)",
+              "description": "!isFixed&&(purple init target||先描画blue/cyan wall)"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:wall",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "wall-reflect",
+          "actor": "entity:ball",
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "wall-reflect"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "wall vs green",
+              "description": "wall vs green"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "Vならvx/Hならvy反転/そのaxis位置wall+vel*4",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "target-wall",
+          "actor": "entity:target",
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "target-wall"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "wall vs red/end、fixed含む",
+              "description": "wall vs red/end、fixed含む"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "ball-x",
+        "original_name": "ball-x",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "ball-y",
+        "original_name": "ball-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "ball-vx",
+        "original_name": "ball-vx",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "ball-vy",
+        "original_name": "ball-vy",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "wall-angle",
+        "original_name": "wall-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "wall-count",
+        "original_name": "wall-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "next-wall-angle",
+        "original_name": "next-wall-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "target-x",
+        "original_name": "target-x",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "target-y",
+        "original_name": "target-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "target-size",
+        "original_name": "target-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "target-init",
+        "original_name": "target-init",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要分類、framework score/difficulty初期と全内部変数未読。"
+    ],
+    "evidence_ids": [
+      "c3",
+      "c4",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c24"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "固定4辺/ball1..99 clamp、userwall残留/新先描画、同target20..80再配置。 新userwall unshiftが先描画、後の古wallが重複で消費され得る。固定壁はこの消費gate対象外。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:wall"
+          ],
+          "kind": "placed_object",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "非fixed wallがpurple target又は先描画blue/cyan wallと重複して消費",
+              "description": "非fixed wallがpurple target又は先描画blue/cyan wallと重複して消費"
+            },
+            {
+              "refs": [],
+              "expression": "run init walls=fixed4",
+              "description": "run init walls=fixed4"
+            }
+          ],
+          "evidence_ids": [
+            "c-second-core-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:wall-remove"
+          ],
+          "window": null,
+          "description": "ball移動→tapwall追加→target初期化/回収→全walls順に接触。initTicks>16で0、active size成長。 初期化はtick1から++/>16で0、最後の初期tickはpurple描画、回収可能redは次update。setTarget距離>40の9試行は保証でない。",
+          "evidence_ids": [
+            "c26",
+            "c30"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c-second-core-20261012",
+      "c30"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "target-grow",
+          "target": "state:target-size",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "active update"
+          },
+          "expression": ".02*difficulty",
+          "description": "ball速度sqrt、target初期猶予のsize→5補間。",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "framework difficulty更新式/全乱数分布は未読。"
+    ],
+    "evidence_ids": [
+      "c28",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "red-wall-hit",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "wall rect red target接触",
+              "description": "wall rect red target接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:wall-remove"
+          ],
+          "continues_scope": "run",
+          "description": "userwall重複/紫target初期化接触消費だけではrun終了なし。",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "target-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "target-collect"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "walls.length-4",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:target-collect"
+          ],
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "placed-wall-factor",
+          "category": "multiplier",
+          "refs": [
+            "state:wall-count"
+          ],
+          "conditions": [],
+          "expression": "基礎点1*現在user wall数(walls.length-4)、独立倍率stateなし",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略は後段。",
+        "evidence_ids": [
+          "c27"
+        ]
+      }
+    },
+    "gaps": [
+      "score初期/保存engineと全体戦略未読。"
+    ],
+    "evidence_ids": [
+      "c27",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要状態 score を score へ分類。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 difficulty を difficulty へ分類。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "自動move/反射球。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "fixed4辺とuser20長wall。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "同target purple初期化→red回収/壁接触危険、setTarget同object reset。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 ball-x を position へ分類。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 ball-y を position へ分類。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 ball-vx を speed へ分類。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 ball-vy を speed へ分類。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 wall-angle を orientation へ分類。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 wall-count を inventory へ分類。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 next-wall-angle を orientation へ分類。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 target-x を position へ分類。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 target-y を position へ分類。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 target-size を body_size へ分類。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 target-init を time へ分類。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "V/Hを交互に置く。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "game-local機能入力、物理aliasはadapter未確認。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要接触/生成/消費/進行とindex参照。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要sameobject stateは型付き第二読で役分類。未確認を不存在としない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "mole予約score後消費、target同object再配置とwall消費/非消費を区別。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要run終了条件はterminationへ記録。全因果要約は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "固定面と主要stack/wall lifecycle。trail/placed object分類は第二読。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "入力なしupdate進行。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "game-local加点trigger/modifier、engine score保存は未読。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要群進行/供給とdifficulty対象。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "game-local end条件。framework end後/入力adapterは未読。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "保存main.js全体と型付き全15slotを第二読。同target purple期間collectible無効→redで有効。purpleもuserwall消費の損失機能があり、hazard自体の不存在へはしない。 操作/処理順/消費/得点/難度対象/終了と非終了を再照合。game-local主要ルール採用、入力adapter/engine内部/実行を確認済みへ含めない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体、入力/各callback/加点/終了branch",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "2026-11-05再分類：time.data.timing_dependenciesのduration行（0番目→sequence）は、記録済みの説明（第二読で原資料から書いたもの）のとおり1 update内の処理順の説明で、時間の長さを主張していない（windowは空）ので、2026-11-05に処理順と定めたsequenceへ移した（著者判断、2026-11-05：durationは時間の長さが規則に効くもの）。説明とwindowは変えていない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作place-wallの目的はlocate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:VH WALLS",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-97ade69d5d7619f9c0b1",
+            "location": "docs/vhwalls/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon tapped location:locateによる。入力（absolute_position・press）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはplayer:reflect。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:VH WALLS",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-field-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた場（field）の空間・形のタグはfield:outpost。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:VH WALLS",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,2194 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "hyper-laser",
+  "variant_id": "web-0faf1a18-standard",
+  "catalog_work_ids": [
+    "46b8dd6c1a32ff78"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "固定commitのgame-local main.js。README ver1.0記述は依存runtime版を確定しない。input adapter/engine未確認を保持。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:0faf1a18460a16146b2975af7e99bfd481ca6acb59741f1f359577b5536efc92"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-92d240e4c07c9a1d0516",
+        "location": "docs/hyperlaser/main.js:update全体"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "型付き主要ルール接続のみ。原資料第二読は未完了。input adapter/engine未確認、実行/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-92d240e4c07c9a1d0516",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-games",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "artifact_hash": "sha256:0faf1a18460a16146b2975af7e99bfd481ca6acb59741f1f359577b5536efc92"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "HYPER LASER",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib (runtime版未確認)"
+      ],
+      "version": "cfb39d2f988feb5918eb83697145b5a35adabf58",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-0faf1a18-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "46b8dd6c1a32ff78"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": []
+      },
+      "mechanic_tags": [
+        {
+          "tag": "weapon:reflect",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        },
+        {
+          "tag": "field:outpost",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-field-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "input.pos.xy absolute位置/input.isPressed hold、adapter未確認",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-x",
+          "device_id": "device:pointer",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        {
+          "id": "hold",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c28",
+            "c-second-core-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "map-laser",
+          "signal_ids": [
+            "signal:pointer-x",
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:aim-laser",
+            "action:move-shield"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c28"
+          ],
+          "notes": "absolute signalはxy照準/非hold x移動、action条件で排他。既発射laserは非hold中も継続。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "aim-laser",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "hold",
+            "description": "hold"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:laser",
+            "value": null,
+            "expression": "clock<0ならpointer angle vel3sqrt(difficulty)、clock9/sqrt",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:player-shield",
+            "value": null,
+            "expression": "false",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c26",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "shoot",
+          "defenseless"
+        ]
+      },
+      {
+        "id": "move-shield",
+        "category": "defend",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "非hold",
+            "description": "非hold"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-x",
+            "value": null,
+            "expression": "pointer x7..93へsqrt(difficulty)*.3",
+            "value_mode": "add"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:player-shield",
+            "value": null,
+            "expression": "true",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c27",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "move",
+          "defend"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c27",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player",
+          "weapon",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "laser",
+        "original_name": "laser",
+        "roles": [
+          "projectile",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "enemy",
+        "roles": [
+          "enemy",
+          "target",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "shot",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "block",
+        "original_name": "block",
+        "roles": [
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c9"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player-fire",
+        "entity": "entity:player",
+        "remove_roles": [
+          "obstacle"
+        ],
+        "add_roles": [
+          "weapon"
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "hold"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "hasShield=false",
+            "description": "hasShield=false"
+          }
+        ],
+        "notes": "同objectの接触防護/発射機能変更。独立laser/shotは別actor。",
+        "evidence_ids": [
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "player-shield-mode",
+        "entity": "entity:player",
+        "remove_roles": [
+          "weapon"
+        ],
+        "add_roles": [
+          "obstacle"
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "非hold"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "hasShield=true/盾arc吸収",
+            "description": "hasShield=true/盾arc吸収"
+          }
+        ],
+        "notes": "同objectの接触防護/発射機能変更。独立laser/shotは別actor。",
+        "evidence_ids": [
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "enemy-shield-on",
+        "entity": "entity:enemy",
+        "remove_roles": [],
+        "add_roles": [
+          "obstacle"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "shield local true"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "shotTicks>0&&y<70",
+            "description": "shotTicks>0&&y<70"
+          }
+        ],
+        "notes": "同objectの接触防護/発射機能変更。独立laser/shotは別actor。",
+        "evidence_ids": [
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "enemy-shield-off",
+        "entity": "entity:enemy",
+        "remove_roles": [
+          "obstacle"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "shield local false"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!(shotTicks>0&&y<70)",
+            "description": "!(shotTicks>0&&y<70)"
+          }
+        ],
+        "notes": "同objectの接触防護/発射機能変更。独立laser/shotは別actor。",
+        "evidence_ids": [
+          "c-second-core-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "reflect-laser",
+          "actor": "entity:laser",
+          "target": "entity:block",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "reflect-laser"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:laser",
+              "value": null,
+              "expression": "x/y/fallback双方vel反転、pp復帰後進める",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ],
+          "notes": "block char反射と左右壁座標反射を含む、bounce後なおblock接触なら消費。laserが敵に命中しただけでは消費しない。"
+        },
+        {
+          "id": "enemy-destroy",
+          "actor": "entity:laser",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "enemy-destroy"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!enemyShield&&body rect collides laser色",
+              "description": "!enemyShield&&body rect collides laser色"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10*multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "enemy-block",
+          "actor": "entity:laser",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "enemy-block"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "laser bar vs light_yellow shield arc",
+              "description": "laser bar vs light_yellow shield arc"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:laser",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "shield-absorb",
+          "actor": "entity:shot",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "shield-absorb"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "player.hasShield&&shot vs light_blue",
+              "description": "player.hasShield&&shot vs light_blue"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "player-hit",
+          "actor": "entity:shot",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "player-hit"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!hasShield&&shot vs black body/end",
+              "description": "!hasShield&&shot vs black body/end"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "enemy-invasion",
+          "actor": "entity:enemy",
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "enemy-invasion"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "enemy.y>99/end",
+              "description": "enemy.y>99/end"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c3"
+          ]
+        },
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "player-x",
+        "original_name": "player-x",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "player-angle",
+        "original_name": "player-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "player-shield",
+        "original_name": "player-shield",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "laser-clock",
+        "original_name": "laser-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "laser-age",
+        "original_name": "laser-age",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "laser-speed",
+        "original_name": "laser-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "enemy-shield",
+        "original_name": "enemy-shield",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "enemy-y",
+        "original_name": "enemy-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "enemy-angle",
+        "original_name": "enemy-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "enemy-turn",
+        "original_name": "enemy-turn",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        "evidence_ids": [
+          "c19"
+        ]
+      },
+      {
+        "id": "shot-clock",
+        "original_name": "shot-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        "evidence_ids": [
+          "c20"
+        ]
+      },
+      {
+        "id": "burst-clock",
+        "original_name": "burst-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        "evidence_ids": [
+          "c21"
+        ]
+      },
+      {
+        "id": "burst-count",
+        "original_name": "burst-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        "evidence_ids": [
+          "c22"
+        ]
+      },
+      {
+        "id": "enemy-spawn-clock",
+        "original_name": "enemy-spawn-clock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        "evidence_ids": [
+          "c23"
+        ]
+      },
+      {
+        "id": "block-distance",
+        "original_name": "block-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "evidence_ids": [
+          "c24",
+          "c39"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要分類、framework score/difficulty初期と全内部変数未読。"
+    ],
+    "evidence_ids": [
+      "c3",
+      "c4",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c-second-core-20261012",
+      "c39"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "shot-absorb-score",
+        "inputs": [
+          {
+            "ref": "entity:shot",
+            "quantity": null,
+            "expression": "1object",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "現在multiplier",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "盾吸収"
+        },
+        "conditions": [],
+        "reversible": false,
+        "describes": [
+          "interaction:shield-absorb"
+        ],
+        "evidence_ids": [
+          "c31"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c31",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c32"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "固定100面/block下scroll、laser左右5/95反射・上下退出、enemy横turn/player底辺横移動。 blockは環境生成/scrollでありplayer設置物やmovement traceではない。laser反射で同actor継続、上-5/下105/age120sqrt逆数で消去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c33",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:shield-absorb"
+          ],
+          "window": null,
+          "description": "blocks→laser→enemy→透明laser-shield→shots、非hold移動盾/hold発射排他、enemyShield shotTicks>0&&y<70。 laserTicksはhold中だけ減り非holdで保持。enemy hasShieldはshotTicks減算後・burst処理前に求めるlocal値、最終burst shotTicks resetしたtickはその値で判定。nextEnemyDistはtick--、enemies空はnextBlockDist0を設定。",
+          "evidence_ids": [
+            "c34",
+            "c38"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c34",
+      "c-second-flow-20261012",
+      "c-second-core-20261012",
+      "c38"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "laser-difficulty",
+          "target": "state:laser-clock",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "update"
+          },
+          "expression": "9/sqrt(difficulty)",
+          "description": "laser速度3sqrt/寿命120/sqrt、enemy spawn150..200/sqrt/shot・turn・burst間隔sqrt依存、scr=difficulty*.1。",
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "framework difficulty更新式/全乱数分布は未読。"
+    ],
+    "evidence_ids": [
+      "c36",
+      "c-second-flow-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "unshielded-hit",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!player.hasShield&&shot black body hit",
+              "description": "!player.hasShield&&shot black body hit"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "enemy-bottom",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "enemy.y>99",
+              "description": "enemy.y>99"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:shield-absorb"
+          ],
+          "continues_scope": "run",
+          "description": "laser消費/block消去/盾shot吸収はrun終了なし。 enemy非shield撃破return trueは侵入y>99判定より前。end呼出しでlocal update全体returnする処理はなくengine終了挙動は未確認。",
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c37",
+      "c-second-flow-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "kill-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "enemy-destroy"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10*multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:enemy-destroy"
+          ],
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        {
+          "id": "absorb-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "shield-absorb"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:shield-absorb"
+          ],
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "shield-chain",
+          "category": "chain",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "初期1/盾shot吸収加点後+1、enemy撃破では増えない",
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略は後段。",
+        "evidence_ids": [
+          "c35"
+        ]
+      }
+    },
+    "gaps": [
+      "score初期/保存engineと全体戦略未読。"
+    ],
+    "evidence_ids": [
+      "c35",
+      "c-second-flow-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "主要状態 score を score へ分類。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 difficulty を difficulty へ分類。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "hold weapon/非hold shield",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "反射し寿命/接触で消費",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "shotTicks/yでshield gate",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "enemy burst弾",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "scroll反射障害物",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 player-x を position へ分類。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 player-angle を orientation へ分類。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 player-shield を mode へ分類。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 laser-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 laser-age を time へ分類。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 laser-speed を speed へ分類。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 enemy-shield を mode へ分類。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 enemy-y を position へ分類。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 enemy-angle を orientation へ分類。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要状態 enemy-turn を time へ分類。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要状態 shot-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要状態 burst-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要状態 burst-count を inventory へ分類。",
+        "targets": [
+          "/state_variables/items/14"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要状態 enemy-spawn-clock を time へ分類。",
+        "targets": [
+          "/state_variables/items/15"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 block-distance を position へ分類。",
+        "targets": [
+          "/state_variables/items/16"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要状態 multiplier を multiplier へ分類。",
+        "targets": [
+          "/state_variables/items/17"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "hold laser/移動branchなし。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "非hold移動と防護arc、aimはxy。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "game-local機能入力、物理aliasはadapter未確認。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要接触/生成/消費/進行とindex参照。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要sameobject stateは型付き第二読で役分類。未確認を不存在としない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要消費/出力は盾shot吸収、enemy撃破、gold回収と損失を接続。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要run終了条件はterminationへ記録。全因果要約は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "固定面と主要stack/wall lifecycle。trail/placed object分類は第二読。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "入力なしupdate進行。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "game-local加点trigger/modifier、engine score保存は未読。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "主要群進行/供給とdifficulty対象。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "game-local end条件。framework end後/入力adapterは未読。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-flow-20261012",
+        "claim": "時間・score trigger/modifier・構造・進行・難度・終了7slotを原資料第二読。盾shot回収は現在倍率加点後+1、敵撃破10倍率だが増分なし。shield local計算順/laser holdclock保持/敵侵入gateを再照合。",
+        "targets": [
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体/score・時計・end/helper対応branch",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "保存main.js全体と型付き全15slotを第二読。hold発射/非hold防護、laser反射/敵盾、wall編集terrain残留/同enemy怒り壁破壊を照合。怒り時役分類保留は保留のまま、未確認engine/adapter/実行範囲を維持。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体/各callback/score/end条件",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "2026-11-05再分類：time.data.timing_dependenciesのduration行（0番目→sequence）は、記録済みの説明（第二読で原資料から書いたもの）のとおり1 update内の処理順の説明で、時間の長さを主張していない（windowは空）ので、2026-11-05に処理順と定めたsequenceへ移した（著者判断、2026-11-05：durationは時間の長さが規則に効くもの）。説明とwindowは変えていない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "2026-11-05再照合（語彙0.5）：block-distance（position→distance）は、原資料でスクロール量・移動量によって減り、0を下回ると出現などが起きて値が戻る残り距離だった。著者判断（2026-11-05）で、stateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:78（nextBlockDist）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作aim-laserの目的はshoot・defenseless。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:HYPER LASER",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon holding:defenseless、on holding:shootによる。入力（absolute_position・hold）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作move-shieldの目的はmove・defend。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-92d240e4c07c9a1d0516",
+            "location": "docs/hyperlaser/main.js:update全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・hold、効果：player-shield、player-x）から調査者が判断した。著者のタグはこの目的を含まない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはweapon:reflect。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:HYPER LASER",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-field-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた場（field）の空間・形のタグはfield:outpost。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:HYPER LASER",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,780 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "springing-tree",
+  "variant_id": "petitcom3-author-20261022-standard",
+  "catalog_work_ids": [
+    "ee0eb48294dcd5d6"
+  ],
+  "surveyed_at": "2026-10-22",
+  "variant_split_reason": "資料が残っていないため、著者の2026-10-22の言明（README引用）だけで記録した。版の区別はできない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Petitcom 3 (Nintendo 3DS)",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": null
+    },
+    "methods": [
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "author-20261022",
+        "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実装・数値・実行",
+        "reason": "unavailable",
+        "detail": "著者によれば資料は残っていない。"
+      }
+    ],
+    "limitations": [
+      "著者の記憶による言明だけが根拠。数値・判定の細部・実装は未確認。",
+      "methodsのdocument_readingは、READMEに引用した著者の言明を読んだことを指す（言明を聞き取る方法を表す値は語彙に無い）。",
+      "機種名は2026-11-05に英語表記（Petitcom 3 (Nintendo 3DS)、日本版のプチコン3号）へ統一した。著者の判断（「a」）。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "author-20261022",
+      "type": "author_commentary",
+      "url": null,
+      "local_path": "games/mechanics/springing-tree/README.md",
+      "retrieved_at": "2026-10-22",
+      "version": null,
+      "revision": null,
+      "notes": "著者による直接の言明（2026-10-22）をREADMEに引用して保存。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "SPRINGING TREE",
+      "author": null,
+      "platforms": [
+        "Petitcom 3 (Nintendo 3DS)"
+      ],
+      "implementation": [
+        "SmileBASIC"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "petitcom3-author-20261022-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "ee0eb48294dcd5d6"
+        }
+      ],
+      "year": 2014,
+      "date_basis": "provisional",
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が十字キーで操作",
+            "evidence_ids": [
+              "a-core"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:bounce",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:floors",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        },
+        {
+          "tag": "field:bottomless",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-2"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "dpad",
+          "category": "dpad",
+          "original_name": "十字キー",
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dpad-direction",
+          "device_id": "device:dpad",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dpad-direction"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "十字キーのどの方向で何をするか（左右の移動と読むのが自然）は未確認。"
+    ],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "十字キーで動く",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "a-core",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "auto-bounce",
+        "category": "move",
+        "continuous": false,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "枝に乗る",
+            "description": "自動で跳ねる"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "上へ跳ね上がる",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "a-core"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "プレイヤー",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "a-core"
+        ]
+      },
+      {
+        "id": "branch",
+        "original_name": "枝",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "a-core",
+          "a-branch"
+        ],
+        "notes": "立体視で手前へ伸びるが、乗れるかに関係しない。変化しない（解釈）。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "a-branch",
+      "a-none"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "land-branch",
+          "actor": "entity:player",
+          "target": "entity:branch",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "枝に乗る"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:player",
+              "value": null,
+              "expression": "自動で跳ね上がる",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core",
+      "a-none"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "climbed-distance",
+        "original_name": "登れた距離",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-core"
+          ]
+        },
+        "evidence_ids": [
+          "a-core"
+        ],
+        "notes": "scoreになる。"
+      },
+      {
+        "id": "player-position",
+        "original_name": "プレイヤーの位置",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-core"
+          ]
+        },
+        "evidence_ids": [
+          "a-core"
+        ],
+        "notes": "上への位置で自動scrollが決まる。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "game-speed",
+        "original_name": "スピード",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-diff"
+          ]
+        },
+        "evidence_ids": [
+          "a-diff"
+        ],
+        "notes": "進むと上がる（何の速さかは未確認）。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "a-none"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "pseudo3d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "上へ自動scroll。画面の下端より下へ落ちるとgame over。枝は立体視で手前へ伸びて見えるが遊びには関係しない。左右の端の扱いは未確認。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core",
+      "a-branch",
+      "a-none"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [
+      "時間による規則の言明は無い。"
+    ],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "speed-up",
+          "target": "state:game-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:climbed-distance"
+            ],
+            "description": "進む"
+          },
+          "expression": null,
+          "description": "スピードアップ（何の速さかは未確認）。",
+          "evidence_ids": [
+            "a-diff"
+          ]
+        }
+      ],
+      "random_processes": [
+        {
+          "id": "branch-layout",
+          "target_refs": [
+            "entity:branch"
+          ],
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "枝が出る"
+          },
+          "mechanism": "random_parameter",
+          "outcomes": null,
+          "distribution": null,
+          "frequency": null,
+          "evidence_ids": [
+            "a-diff"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core",
+      "a-diff"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "fell",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [
+                "state:player-position"
+              ],
+              "expression": "画面の下端より下へ落ちる",
+              "description": "下に落ちる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "climb",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:player-position"
+            ],
+            "description": "上へ登る"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:climbed-distance",
+              "value": null,
+              "expression": "登れた距離",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": [
+          "a-core"
+        ]
+      }
+    },
+    "gaps": [
+      "得点と生存の関係は未調査。"
+    ],
+    "evidence_ids": [
+      "a-core",
+      "a-none"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "a-core",
+        "claim": "著者によれば、3DSの立体視で手前へ飛び出してくる枝に次々に乗って上へ行くgame。十字キーで操作し、枝に乗ると自動で跳ねる。画面はplayerの位置に応じて自動で上へscrollし、画面の下端より下へ落ちるとgame over。登れた距離がscore。",
+        "targets": [
+          "/game/data",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-branch",
+        "claim": "著者によれば、枝は立体視で手前に伸びるが、乗れるかどうかには関係しない。枝は変化しない（「変化したい」を打ち間違いと読んだ解釈）。",
+        "targets": [
+          "/entities/items",
+          "/role_transitions/items",
+          "/space/data",
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-none",
+        "claim": "著者によれば、敵・障害・拾うもの・減るものは無く（「なし」）、scoreのbonus・倍率も無い（「なし」）。継続関係、同じ物の役の変化、資源の変換、残る物は無いとした。",
+        "targets": [
+          "/interactions/data/object_relationships",
+          "/role_transitions/items",
+          "/conversions/items",
+          "/scoring/data/modifiers",
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-diff",
+        "claim": "著者によれば、進むとスピードアップし、枝の出方はランダム。何の速さが上がるかは確定していない。",
+        "targets": [
+          "/progression/data",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグplayer:bounceに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "枝に乗ると自動で上へ跳ね上がる（auto-bounce）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:floorsに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "枝（branch）を足場にして跳ね上る。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-2",
+        "claim": "この作品は著者のタグfield:bottomlessに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/2"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/springing-tree/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "画面の下端より下へ落ちると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

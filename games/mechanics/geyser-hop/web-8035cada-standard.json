@@ -1,0 +1,2084 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "geyser-hop",
+  "variant_id": "web-8035cada-standard",
+  "catalog_work_ids": [
+    "74b6700968ad58f2"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "保存main.js bytes hash版。固定commit/指定entry/engineを照合。別移植版は混ぜない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:8035cada543bc2eeed8f455bf78ee70e3dede2a4dc100c57cbede21a440e04d1",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:8035cada543bc2eeed8f455bf78ee70e3dede2a4dc100c57cbede21a440e04d1"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-3490ae97ae2982a85e3b",
+        "location": "docs/-revised/geyser-hop/main.js:whole update/helpers"
+      },
+      {
+        "source_id": "s-10efb6f5641e42ba1437",
+        "location": "docs/-revised/index.html:script src"
+      },
+      {
+        "source_id": "s-570caa0864f828275de1",
+        "location": "crisp-game-lib@1.5.0/docs/bundle.js:input/rect/box/line/char/remove/end/addScore/_update"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "固定main/helpersとrevised entry/@latestの2026-10-09保存解決先1.5.0を共通15項目の範囲で第二読。詳細量/全生成/稀な例外/実プレイ/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-3490ae97ae2982a85e3b",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:8035cada543bc2eeed8f455bf78ee70e3dede2a4dc100c57cbede21a440e04d1"
+    },
+    {
+      "id": "s-10efb6f5641e42ba1437",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/-revised/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:26d22b7ccef038650ae23ea272eeb5e12598d25bb6744d917a621d1b36ea6a59"
+    },
+    {
+      "id": "s-570caa0864f828275de1",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.5.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": null,
+      "artifact_hash": "sha256:dcd691df35c1b1ad7fdef449aa8f9b6bd8fc189ba39db782138df034d4ebcb63"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "GEYSER HOP",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.5.0"
+      ],
+      "version": "sha256:8035cada543bc2eeed8f455bf78ee70e3dede2a4dc100c57cbede21a440e04d1",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-8035cada-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "74b6700968ad58f2"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "keyboard/pointer OR logical button",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "hold-rise",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:rise"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c31"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "rise",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vy",
+            "value": null,
+            "expression": "clamp(vy-.16,-2.2,3)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "fall",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!input.isPressed",
+            "description": "!input.isPressed"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-vy",
+            "value": null,
+            "expression": "clamp(vy+.13,-2.2,3)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c20",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c20",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "geyser",
+        "original_name": "geyser",
+        "roles": [
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c6",
+      "c7"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "stomp-safe",
+        "entity": "entity:geyser",
+        "remove_roles": [
+          "hazard",
+          "target"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "stomped false→true"
+        },
+        "conditions": [],
+        "notes": "同個体無害残骸、支持/再得点機能なし。",
+        "evidence_ids": [
+          "c23"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "geyser-spawn",
+          "actor": null,
+          "target": "entity:geyser",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "--spawnTicks<0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:geyser",
+              "value": null,
+              "expression": "x110、高さ30+floor(rnd10..30)、vx=-sqrt(difficulty)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:spawn-timer",
+              "value": null,
+              "expression": "90/sqrt(difficulty)",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "初期1個x95/height40/vx-1、spawnTicks60。",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "stomp-clock",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "生成後、ceiling判定前、毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:stomp-timer",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-second-read-core-20261011",
+            "c34"
+          ]
+        },
+        {
+          "id": "ceiling-pressure",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "++stompTimer>200"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ceiling-y",
+              "value": null,
+              "expression": ".1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "player-physics",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "input加速/clamp後"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:player-position",
+              "value": null,
+              "expression": "y+=vy*sqrt(difficulty)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-size",
+              "value": null,
+              "expression": "stretch=clamp(-vy*.4,-1.5,1.5)、幅6-stretch/高さ6+stretch",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "geyser-motion",
+          "actor": null,
+          "target": "entity:geyser",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "逆順走査"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:geyser-x",
+              "value": null,
+              "expression": "保存vx",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "stomp",
+          "actor": "entity:player",
+          "target": "entity:geyser",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "!stomped &&top rect.cyan &&vy>0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "旧multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "min(old+1,16)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-vy",
+              "value": -2.8,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:geyser-stomped",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:geyser-height",
+              "value": 8,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:stomp-timer",
+              "value": 0,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ceiling-y",
+              "value": null,
+              "expression": "max(3,old-8)",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "同個体非消費。top/body queryは旧描画、成功flagでbody死亡を抑止。反発は後続top下降判定へ即反映。",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "top-hit",
+          "actor": "entity:geyser",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "!stomped &&top rect.cyan &&vy<=0"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "body-hit",
+          "actor": "entity:geyser",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "!stomped &&body rect.cyan"
+          },
+          "conditions": [],
+          "effects": [],
+          "notes": "成功stomp後はstompedがtrueなので同frameも失敗なし。",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "boundary-exit",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "player.y<ceiling OR y>92"
+          },
+          "conditions": [],
+          "effects": [],
+          "notes": "中心座標、stomp前。後続ceiling後退は先行endを取り消さない。",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "geyser-exit",
+          "actor": null,
+          "target": "entity:geyser",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "x<-15"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:geyser",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "!stompedならmax(old-1,1)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "horizontal-center",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "全geyser後"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:player-position",
+              "value": null,
+              "expression": "x+=(45-x)*.01",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c31",
+      "c-second-read-core-20261011",
+      "c34"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "player-vy",
+        "original_name": "player-vy",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "player-size",
+        "original_name": "player-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "ceiling-y",
+        "original_name": "ceiling-y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 3,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "stomp-timer",
+        "original_name": "stomp-timer",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "geyser-x",
+        "original_name": "geyser-x",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:geyser",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "geyser-height",
+        "original_name": "geyser-height",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:geyser",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "geyser-vx",
+        "original_name": "geyser-vx",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:geyser",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "geyser-stomped",
+        "original_name": "geyser-stomped",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:geyser",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "spawn-timer",
+        "original_name": "spawn-timer",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "player-move-rate",
+        "original_name": null,
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [
+          {
+            "refs": [
+              "state:player-position"
+            ],
+            "description": "1 updateあたりの位置の変化量（難度を掛けた算出値で、変数としては保持されない）"
+          }
+        ],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33"
+        ]
+      }
+    ],
+    "gaps": [
+      "共通15項目の主要状態は分類済み。詳細初期値/全内部変数/全lifecycleは後段。"
+    ],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c-second-read-core-20261011",
+      "c33"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "stomp-reward",
+        "inputs": [
+          {
+            "ref": "entity:geyser",
+            "quantity": null,
+            "expression": "未stomp個体、非消費",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "旧multiplier",
+            "consumed": false
+          },
+          {
+            "ref": "state:multiplier",
+            "quantity": null,
+            "expression": "+1上限16",
+            "consumed": false
+          },
+          {
+            "ref": "state:ceiling-y",
+            "quantity": null,
+            "expression": "-8下限3",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "interaction:stomp"
+          ],
+          "description": "stomp"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:stomp"
+        ],
+        "evidence_ids": [
+          "c24"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "boundary-ends-run",
+        "source": "interaction:boundary-exit",
+        "relation": "triggers",
+        "target": "rule:boundary-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:boundary-exit",
+          "rule:boundary-failure"
+        ],
+        "notes": "主要end経路。",
+        "evidence_ids": [
+          "c25"
+        ]
+      },
+      {
+        "id": "top-ends-run",
+        "source": "interaction:top-hit",
+        "relation": "triggers",
+        "target": "rule:top-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:top-hit",
+          "rule:top-failure"
+        ],
+        "notes": "主要end経路。",
+        "evidence_ids": [
+          "c25"
+        ]
+      },
+      {
+        "id": "body-ends-run",
+        "source": "interaction:body-hit",
+        "relation": "triggers",
+        "target": "rule:body-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:body-hit",
+          "rule:body-failure"
+        ],
+        "notes": "主要end経路。",
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要run失敗経路のみ。全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "100x100固定、ground92/ceiling可変、中心y判定、geyser左移動-15退出。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:stomp-clock",
+            "interaction:ceiling-pressure",
+            "interaction:player-physics",
+            "interaction:boundary-exit",
+            "interaction:stomp",
+            "interaction:body-hit",
+            "interaction:horizontal-center"
+          ],
+          "window": null,
+          "description": "生成→ceiling圧迫→加速/clamp/y移動→数値境界end→player描画→geyser逆順移動/退出/旧body/top描画/top/body判定→x補間。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c31",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "geyser-frequency",
+          "target": "state:spawn-timer",
+          "direction": "decrease",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "framework difficulty rises with ticks"
+          },
+          "expression": "90/sqrt(difficulty)周期短縮",
+          "description": "90/sqrt(difficulty)周期短縮",
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "geyser-rate",
+          "target": "state:geyser-vx",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "framework difficulty rises with ticks"
+          },
+          "expression": "新生成-sqrt(difficulty)、初期-1固定",
+          "description": "新生成-sqrt(difficulty)、初期-1固定",
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "player-rate",
+          "target": "state:player-move-rate",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "framework difficulty rises with ticks"
+          },
+          "expression": "y+=vy*sqrt(difficulty)",
+          "description": "y+=vy*sqrt(difficulty)",
+          "evidence_ids": [
+            "c29",
+            "c33"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要進行/難易度対象を接続。全生成表/乱数分布は後段。"
+    ],
+    "evidence_ids": [
+      "c29",
+      "c31",
+      "c-second-read-core-20261011",
+      "c33"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "boundary-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [
+                "state:player-position",
+                "state:ceiling-y"
+              ],
+              "expression": "player.y<ceiling OR y>92",
+              "description": "player.y<ceiling OR y>92"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "id": "top-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "entity:geyser"
+              ],
+              "expression": "未stomp top接触非下降",
+              "description": "未stomp top接触非下降"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "id": "body-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "entity:geyser"
+              ],
+              "expression": "未stomp body接触",
+              "description": "未stomp body接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:multiplier"
+          ],
+          "continues_scope": "run",
+          "description": "未stomp退出で倍率-1、継続。",
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30",
+      "c31",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "stomp-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "interaction:stomp"
+            ],
+            "description": "stomp"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "旧multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:stomp"
+          ],
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "stomp-chain",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "成功+1上限16、未stomp左退出-1下限1",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略/生存関係は後段。",
+        "evidence_ids": [
+          "c28"
+        ]
+      }
+    },
+    "gaps": [
+      "score_survival_relation/全体戦略は後段。"
+    ],
+    "evidence_ids": [
+      "c28",
+      "c31",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:title/options/update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:title/options/update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 score を score に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 difficulty を difficulty に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "位置/寸法を接触と境界判定へ使う。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "下降top接触でstomp成功、同個体が無害残骸として移動継続。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 player-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 player-vy を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 player-size を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 ceiling-y を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 stomp-timer を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 multiplier を multiplier に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 geyser-x を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 geyser-height を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 geyser-vx を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 geyser-stomped を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 spawn-timer を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "Hold、非保持はvy+.13。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "非保持の自動下向き加速。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "ゲーム進行中の機能入力一覧。releaseの音だけはmapping/actionに含めない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要入力/接触/生成/回収/損失経路と関係を接続。敵速度は生成時コピー、継続追尾/保存attachmentなし。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "同個体のmark/stomp flagで操作対象又は危険機能が変わる。型の役集合は可能機能で全状態同時成立ではない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要資源/対象の消費・非消費と出力。数量式は説明を保持し、初期比較へ式の同値性を要求しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要run失敗への明示的接続。その他因果の全列挙は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "100x100固定、ground92/ceiling可変、中心y判定、geyser左移動-15退出。主要残留物の有無は演出と区別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "入力なしにもupdateが進む。主要時間窓/処理順を記録、時間操作はゲーム主要ルールにはない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要score triggerを同一現象のinteractionへdescribesで対応付ける。主要修飾因子を分類。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要構造/段階進行と難易度対象。全生成/乱数分布は後段。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要run失敗と終了しない損失。endは自機/対象のdestroyを意味しない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "固定revised entryは@latest指定。2026-10-09保存解決先を採用し公開当時latestと同一とは主張しない。採用bundleはcrisp-game-lib@1.5.0を指定。保存bundleはkeyboard/pointer OR論理ボタン、frame clear→ゲームupdate→ticks++、difficulty=ticks/3600+1。addScoreはreplay以外でscoreへ加算、endは呼出元callbackを中断しない。draw collisionは既描画hitboxを読むため、配列削除は描画済みhitbox消去ではない。",
+        "targets": [
+          "/input/data",
+          "/time/data",
+          "/interactions/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-570caa0864f828275de1",
+            "location": "crisp-game-lib@1.5.0/docs/bundle.js:input/rect/box/line/char/remove/end/addScore/_update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "同revisionの共有entryのscript srcを照合。対象mainをqueryでloadする。",
+        "targets": [
+          "/game/data/implementation",
+          "/survey_scope"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-10efb6f5641e42ba1437",
+            "location": "docs/-revised/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-read-core-20261011",
+        "claim": "保存main/helpersと記録の主要15項目を第二読。入力加速後clamp[-2.2,3]、y移動後の中心座標境界endがstomp前。stomp後ceiling後退は先行endを取消さない。 stomp成功は旧multiplier点/倍率+1、同個体flagtrue/height8、vy=-2.8、timer0/ceiling-8を更新。旧body queryはstomped gateで死亡抑止、後続top接触は新vyにより非下降終了となり得る。 stompTimerの毎frame増加を独立効果へ接続。201以上でceiling+.1、stompは後段reset。初期geyser vx-1は生成難易度速度と区別。 player stretchと接触boxはstomp前描画、反発速度設定時に描画済body寸法は変えない。stomp済同個体は移動継続/再得点なし/無害残骸、支持機能なし。 stomp後無害残骸/有限寿命trailは永続攻略痕跡でない。miss左退出はmultiplier-1下限1、ゲーム継続。",
+        "targets": [
+          "/actions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data",
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "2026-11-05再照合：難度変化player-rate（player-position→player-move-rate）を原資料で読んだ。位置の値ではなく、難度を掛けた1 updateあたりの移動量が変わる行は、著者判断（2026-11-05）でtargetを位置からその移動量を表すspeedの算出状態へ付け替えた（前例：COMMANDMISSILEの算出した発射間隔、2026-10-24）。既存の速度状態は難度で値が変わらないので使っていない。ルールの読みは変えていない。",
+        "targets": [
+          "/progression/data/difficulty_changes",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:76",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "2026-11-05再分類：stomp-clock（生成後、ceiling判定前、毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作riseの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：player-vy）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fallの目的はthrust。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-3490ae97ae2982a85e3b",
+            "location": "docs/-revised/geyser-hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：自動、効果：player-vy）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

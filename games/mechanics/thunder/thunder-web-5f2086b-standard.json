@@ -1,0 +1,1809 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "thunder",
+  "variant_id": "thunder-web-5f2086b-standard",
+  "catalog_work_ids": [
+    "ca8982096d09d29a"
+  ],
+  "surveyed_at": "2026-10-07",
+  "variant_split_reason": "固定コミットの公開standard。メニュー、replayを別ルールvariantとして数えない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "mode": "standard",
+      "revision": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "artifact_hash": null
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "p-code",
+        "location": "docs/thunder/main.js:全updateと補助関数"
+      },
+      {
+        "source_id": "p-code",
+        "location": "docs/index.html:crisp-game-lib@1.1.1"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/main.ts:_update,initInGame,addScore,end"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/input.ts:update"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/collision.ts:checkHitBoxes"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/rect.ts:addRect,arc,drawLine"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/letter.ts:drawLetter"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/util.ts:remove"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/vector.ts:Vector"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/loop.ts:update"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ、browser実行、戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "第1段階を固定コードで確認。描画依存の端点や同時接触の実行頻度は確認していない。"
+      },
+      {
+        "area": "別コミット、1x111収録版、全乱数分布、演出",
+        "reason": "out_of_scope",
+        "detail": "標準の主要ルールに限定。別版の制限時間等を混ぜない。"
+      }
+    ],
+    "limitations": [
+      "ライブラリのGit tag v1.1.1とpackage.jsonの版を照合。配信CDN bundleとのbyte同一性は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "p-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-11-games",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "revision": "5f2086b6d8bab3a544d5b4e244c29da451e0389c"
+    },
+    {
+      "id": "cgl-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "1.1.1",
+      "revision": "4042498623a174c30dc553acfcb11487eb888f51"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "主要機能型を以下へ分離。描画だけの背景とparticleを含めない。",
+        "targets": [
+          "/entities/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "横方向へ自動移動するplayer。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:52-58,124-141",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "line instanceは発達中と放電中で機能が変わる。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:60-123",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "非active枝から発生し、接触で加点。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:80-84,143-160",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態を以下へ列挙。全内部変数の一覧ではない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "操作側の機能的行動を以下へ列挙。敵AI、音、表示を除外。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要相互作用とprevLineの継続関係を列挙。後者の関係語彙は保留。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "main.jsのtitle、単一論理入力と操作対象。indexはcrisp-game-lib@1.1.1を指定。著者名・年代は本調査で再確定しない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:title,description,options,update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/index.html:script",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "addScoreはscoreへ加算。initInGameで0へ戻る。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:addScore,initInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "各updateの前にdifficulty=ticks/3600+1。通常run開始時ticks=0で1。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update,initInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "x=40から移動、端で反転する。clampではなく向き条件による反転。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:52-58,124-132",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "player.vxは±1、pressまたは外側へ進む画面端で符号反転。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:124-132",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "各tick減算。接地またはlines.length>160で20/sqrt(difficulty)へ設定。active枝は<0で除去。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:54,72-102",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "開始/放電時1。star回収で加点後1増える。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:57,100-101,155-156",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "押した瞬間にplayerの向きを反転する（vx*=-1）。同じ処理は端条件でも入力なしに起きるが、それは別action turn-at-edge（automatic=true）として記録する。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:124-131",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "常時の横移動。敵側line生成はこの自動行動数に含めない。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:132",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "tapが方向反転。保持は参照しない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:124-132",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/input.ts:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "player charはyellow線接触でend()。薄いlineはこの条件に該当しない。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:73-77,133-141",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "接触で回収、加点後multiplierを増やす。",
+        "targets": [
+          "/interactions/data/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:152-158",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "条件成立時、当該lineとprevLineを最大99個辿ってisActive=true。別lineの非active枝はactiveTicks>0でstarを作り除去する。",
+        "targets": [
+          "/interactions/data/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:78-102",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "放電中、非active lineを除去し、残り成長時間が正ならstarを生成。",
+        "targets": [
+          "/interactions/data/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:78-84",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "line instanceをprevLineで辿ってisActive=trueにするため、同一線へhazard機能を追加する。star生成は別instance。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:86-102",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "放電対象と祖先の同一line instanceへhazardを追加する。activeTicks終了では元に戻さずremoveで消える。",
+        "targets": [
+          "/role_transitions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:73-102",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "lineの発達軌跡が残り、放電時その同じ軌跡に当たり判定を持つ。装飾particleとは別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:60-123",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "入力なしでも線発達、star落下、player移動が進む。時間操作はない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:60-160",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update,updateInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "以下の資源変換は既存interactionとdescribesで対応する。別の出来事として二重計上しない。可逆性は未調査。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "通常runはend()まで繰り返す。stage clearはない。経過tickでdifficultyが上がり、自機速度、線の成長速度、分岐時間、放電時間がdifficultyを参照。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "下記がゲームコードの通常run終了と、run継続中の損失。end()はライブラリでgameOverへ遷移する。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:end,initGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "下記がmain.js内のaddScore呼出しと、その主な修飾。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-29",
+        "claim": "放電中、成長時間を使い切った非active枝はstarを出さず消える。",
+        "targets": [
+          "/interactions/data/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:78-84",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-30",
+        "claim": "starを消費して現在倍率のscoreへ変換。",
+        "targets": [
+          "/conversions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:152-158",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-31",
+        "claim": "放電中の非active成長枝の除去で別starを一個生成。",
+        "targets": [
+          "/conversions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:78-84",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-lineage",
+        "claim": "分岐でprevLine=lを保存し、放電で同じ参照を最大99segment辿る継続する有向関係。語彙の分類は保留。",
+        "targets": [
+          "/interactions/data/object_relationships/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:90-98,107-118",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-branch-time",
+        "claim": "rootはceil(30/difficulty)、子branchはceil(rnd(20,40)/difficulty)でl.ticksを生成し、非active branchの更新で1減らす。0で分岐、放電中のstar生成は正値が条件。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:59-84,103-118",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r4-vocab",
+        "claim": "THUNDERの子segmentはprevLineで発生元segmentを参照し、放電伝播に使う。2026-10-20の著者判断で追加した語彙0.3の関係linked_toに分類した。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:90-98,107-118",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-split-20261023",
+        "claim": "playerが画面外へ進む端条件（x<0かつvx<0、またはx>99かつvx>0）で、入力なしに同じ反転処理（vx*=-1）が起きる。入力の反転と同じif文に入るが、発動方式が異なるので別actionとした（2026-10-23著者指示によるAtlas試行2の補修）。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:124-131",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作turnの目的はturn。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:THUNDER",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/thunder/main.js:124-131",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon pressed:turnによる。入力（press）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはrule:proximity bonus。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:THUNDER",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "lightning",
+        "original_name": "lines",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c3"
+        ],
+        "notes": "成長中は予兆の線で、isActiveの期間だけhazard。"
+      },
+      {
+        "id": "star",
+        "original_name": "stars",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "point",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "ticks/3600+1",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "player-x",
+        "original_name": "player.x",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": "game-coordinate",
+        "initial": 40,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "player-direction",
+        "original_name": "player.vx",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "enum",
+        "unit": "direction-sign",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "domain": {
+          "allowed_values": [
+            -1,
+            1
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "active-time",
+        "original_name": "activeTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "update-call",
+        "initial": -1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "factor",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "branch-time",
+        "original_name": "l.ticks",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:lightning",
+        "value_type": "number",
+        "unit": "update-call",
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [
+          {
+            "refs": [
+              "interaction:discharge",
+              "interaction:star-release",
+              "interaction:branch-discard"
+            ],
+            "description": "成長・分岐時点・star生成の条件。rootと子branchで生成時の時間式が違う。"
+          }
+        ],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "review-branch-time"
+          ]
+        },
+        "evidence_ids": [
+          "review-branch-time"
+        ]
+      }
+    ],
+    "gaps": [
+      "内部カウンタと正確な全bounds/resetは範囲外。"
+    ],
+    "evidence_ids": [
+      "c5",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "review-branch-time"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "turn",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "input.isJustPressed",
+            "description": "押した瞬間に一回反転。"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-direction",
+            "value": null,
+            "expression": "vx *= -1",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "turn"
+        ]
+      },
+      {
+        "id": "turn-at-edge",
+        "category": "move",
+        "continuous": false,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [
+              "state:player-x",
+              "state:player-direction"
+            ],
+            "expression": "(player.x<0 && player.vx<0) || (player.x>99 && player.vx>0)",
+            "description": "画面外へ進む端条件で、入力なしに一回反転。"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-direction",
+            "value": null,
+            "expression": "vx *= -1",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-split-20261023"
+        ]
+      },
+      {
+        "id": "walk",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-x",
+            "value": null,
+            "expression": "x += vx*sqrt(difficulty)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c16"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c6",
+      "c15",
+      "c16",
+      "c-split-20261023"
+    ]
+  },
+  "interactions": {
+    "coverage": "partial",
+    "data": {
+      "items": [
+        {
+          "id": "lightning-hit",
+          "actor": "entity:lightning",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:lightning",
+              "entity:player"
+            ],
+            "description": "放電中yellow line"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "star-collect",
+          "actor": "entity:player",
+          "target": "entity:star",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:player",
+              "entity:star"
+            ],
+            "description": "char.b/c"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:star",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        {
+          "id": "discharge",
+          "actor": "entity:lightning",
+          "target": "entity:lightning",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "entity:lightning"
+            ],
+            "description": "l.to.y>90 || lines.length>160"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:active-time",
+                "state:branch-time"
+              ],
+              "expression": "!l.isActive && l.ticks>0 && activeTicks<0",
+              "description": "成長中の枝だけが新しい放電を開始。"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:active-time",
+              "value": null,
+              "expression": "ceil(20/sqrt(difficulty))",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "star-release",
+          "actor": "entity:lightning",
+          "target": "entity:star",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:active-time"
+            ],
+            "description": "activeTicks>0 && !l.isActive"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:active-time",
+                "state:branch-time"
+              ],
+              "expression": "activeTicks>0 && !l.isActive && l.ticks>0",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:star",
+              "value": null,
+              "expression": null,
+              "notes": "l.ticks>0だけstar生成"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:lightning",
+              "value": null,
+              "expression": null
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ],
+          "notes": "l.ticks<=0の非active枝も除去するがstarを生成しない。その除去経路は下記branch-discard。"
+        },
+        {
+          "id": "branch-discard",
+          "actor": null,
+          "target": "entity:lightning",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:active-time"
+            ],
+            "description": "対応interactionに同じ現象を詳述。特徴抽出では二重に数えない。"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:active-time",
+                "state:branch-time"
+              ],
+              "expression": "activeTicks>0 && !l.isActive && l.ticks<=0",
+              "description": "starを生成しない除去分岐。"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:lightning",
+              "value": null,
+              "expression": null
+            }
+          ],
+          "evidence_ids": [
+            "review-29"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "segment-predecessor",
+          "subject": "entity:lightning",
+          "relation": "linked_to",
+          "object": "entity:lightning",
+          "conditions": [],
+          "binding": {
+            "subject_selection": "triggering_instance",
+            "object_selection": "matching_instances",
+            "cardinality": "one_to_one",
+            "description": "各子segmentはprevLineで自分の発生元へつながる。rootは参照なし。"
+          },
+          "evidence_ids": [
+            "review-lineage",
+            "r4-vocab"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "prevLineによる有向関係の正規化分類がpending。"
+    ],
+    "evidence_ids": [
+      "c7",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "review-29",
+      "review-lineage",
+      "r4-vocab"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要因果はactions/interactionsへ接続。別途の因果関係集計は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "THUNDER",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.1.1"
+      ],
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "thunder-web-5f2086b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "ca8982096d09d29a"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c8"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "rule:proximity bonus",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c8"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button-device",
+          "category": "button",
+          "original_name": "ゲームの共通button入力",
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "button-signal",
+          "device_id": "device:button-device",
+          "category": "press",
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "button-mapping",
+          "signal_ids": [
+            "signal:button-signal"
+          ],
+          "action_ids": [
+            "action:turn"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "line-activation",
+        "entity": "entity:lightning",
+        "remove_roles": [],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:discharge"
+          ],
+          "description": ""
+        },
+        "conditions": [
+          {
+            "refs": [
+              "entity:lightning"
+            ],
+            "expression": "selected l or ancestor of l; was not active",
+            "description": "コードの成立条件"
+          }
+        ],
+        "evidence_ids": [
+          "c23"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c23"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "playerは横移動のみで0/99外向きなら反転。線とstarは2Dに発達/落下。",
+      "connectivity": [
+        "linear",
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:lightning"
+          ],
+          "kind": "movement_trace",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [
+                "state:active-time"
+              ],
+              "expression": "active line && activeTicks<0",
+              "description": "コードの成立条件"
+            },
+            {
+              "refs": [
+                "interaction:star-release",
+                "interaction:branch-discard"
+              ],
+              "expression": "!l.isActive && activeTicks>0",
+              "description": "非active枝は放電中の更新で除去。"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:active-time"
+          ],
+          "window": null,
+          "description": "放電はceil(20/sqrt(difficulty)) update",
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "category": "reaction_window",
+          "refs": [
+            "interaction:lightning-hit"
+          ],
+          "window": null,
+          "description": "成長中の線から放電するまでに位置を変える",
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "star-to-score",
+        "inputs": [
+          {
+            "ref": "entity:star",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "multiplier"
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [
+            "interaction:star-collect"
+          ],
+          "description": "対応interactionに同じ現象を詳述。特徴抽出では二重に数えない。"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:star-collect"
+        ],
+        "evidence_ids": [
+          "review-30"
+        ]
+      },
+      {
+        "id": "branch-to-star",
+        "inputs": [
+          {
+            "ref": "entity:lightning",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:star",
+            "quantity": 1,
+            "expression": null
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:star-release"
+          ],
+          "description": "対応interactionに同じ現象を詳述。特徴抽出では二重に数えない。"
+        },
+        "conditions": [
+          {
+            "refs": [
+              "state:active-time"
+            ],
+            "expression": "activeTicks>0 && !l.isActive && l.ticks>0",
+            "description": "成長余地が正の枝だけ"
+          }
+        ],
+        "reversible": null,
+        "describes": [
+          "interaction:star-release"
+        ],
+        "evidence_ids": [
+          "review-31"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "review-30",
+      "review-31"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "ticksの増加"
+          },
+          "expression": "ticks/3600+1",
+          "description": "自機速度、線の成長速度、分岐時間、放電時間がdifficultyを参照。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数過程の分布・全生成条件は第1段階の範囲外。"
+    ],
+    "evidence_ids": [
+      "c27"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "lightning-end",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:lightning-hit"
+              ],
+              "expression": "player char collides rect.yellow",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "star-points",
+          "trigger": {
+            "category": "collection",
+            "refs": [
+              "interaction:star-collect"
+            ],
+            "description": "回収/破壊時のaddScore"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "multiplier",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "chain-points",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "multiplier increments per collected star; resets on discharge",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体の戦略・生存との関係は未調査。",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c29"
+    ],
+    "field_coverage": {
+      "/score_survival_relation": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "第1段階の主要ルール確認を優先。特徴的解釈は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "第1段階の主要ルール確認を優先。特徴的解釈は未調査。"
+    ],
+    "evidence_ids": []
+  }
+}

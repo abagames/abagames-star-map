@@ -1,0 +1,1305 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "commandmissile",
+  "variant_id": "flash-10610f76-standard",
+  "catalog_work_ids": [
+    "a42506465b197760"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=kqI2に埋め込まれたAS3 listing（page sha256 10610f76…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:10610f76626e933cbd6bc789e9346c4f6f49a0cb31eb3da5d16eb8ba109e608d"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-6e5cb187335910ba1599",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse"
+      },
+      {
+        "source_id": "s-6e5cb187335910ba1599",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-6e5cb187335910ba1599",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=kqI2",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:10610f76626e933cbd6bc789e9346c4f6f49a0cb31eb3da5d16eb8ba109e608d"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "commandmissile",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-10610f76-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "a42506465b197760"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:you-missile"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "weapon:explosion",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "rule:chain",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-2"
+          ]
+        },
+        {
+          "tag": "rule:proximity bonus",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-3"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置（press→releaseは開始のみ）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "steer-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:steer"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "YOU missile存在",
+              "description": "YOU missile存在"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "steer",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Missile.update (isYou)",
+            "description": "Missile.update (isYou)"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:you-velocity",
+            "value": null,
+            "expression": "x+=(mouseX-x)*.005、y+=(mouseY-y)*.002、全体*.8",
+            "value_mode": "add"
+          },
+          {
+            "operation": "move",
+            "target": "entity:you-missile",
+            "value": null,
+            "expression": "pos+=速度",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "you-missile",
+        "original_name": "Missile (isYou)",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "上端から現れ、地上へ着弾させるのが目的。"
+      },
+      {
+        "id": "enemy-missile",
+        "original_name": "Missile (既定)",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "上端から地上へ直進する他のmissile。迎撃の標的になり、爆発に巻き込まれると連鎖爆発する。"
+      },
+      {
+        "id": "defense-missile",
+        "original_name": "Missile (isPlayers)",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "地上3か所から、狙ったmissileの予測位置へ飛び、到達点で爆発する迎撃弾。"
+      },
+      {
+        "id": "explosion",
+        "original_name": "Explosion",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "30 frameで半径30まで膨らみ30 frameで縮む。"
+      },
+      {
+        "id": "ground",
+        "original_name": "地上 (画面高の95%)",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "intercept-launch",
+          "actor": null,
+          "target": "entity:defense-missile",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "迎撃間隔（5/(1+ticks*.001)の1〜4倍）"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "標的がある",
+              "description": "標的がある"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:defense-missile",
+              "value": null,
+              "expression": "標的の位置+速度*10〜39 frame先へ向け、速度20/frame",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "標的は高さ20%より下の非迎撃・非YOU missileから確率で選び直す。YOU自身は標的にならない。"
+        },
+        {
+          "id": "defense-burst",
+          "actor": "entity:defense-missile",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "目標点へ到達"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:defense-missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "目標点",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "caught-in-blast",
+          "actor": "entity:explosion",
+          "target": "entity:enemy-missile",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "爆発の半径内"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "その位置（連鎖）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "YOUが巻き込まれた場合はendGame。"
+        },
+        {
+          "id": "graze",
+          "actor": "entity:explosion",
+          "target": "entity:you-missile",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "爆発の縁からの距離dが30未満"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:pending-graze",
+              "value": null,
+              "expression": "30-d",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:graze-clock",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "graze-bank",
+          "actor": null,
+          "target": "entity:you-missile",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "graze-clockが30に達する"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "pending-graze",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:pending-graze",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "clockは存在する爆発1個につき毎frame1進み、新しいgrazeで0へ戻る。爆発が1つもない間は進まない。"
+        },
+        {
+          "id": "you-land",
+          "actor": "entity:you-missile",
+          "target": "entity:ground",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "y>=画面高の95%"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1000+未精算のpending-graze",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:you-missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "着弾点",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:respawn-clock",
+              "value": null,
+              "expression": "30",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "you-respawn",
+          "actor": null,
+          "target": "entity:you-missile",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "着弾後30 frame"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:you-missile",
+              "value": null,
+              "expression": "上端の乱数x",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "enemy-launch",
+          "actor": null,
+          "target": "entity:enemy-missile",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "間隔30/(1+ticks*.001)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy-missile",
+              "value": null,
+              "expression": "上端乱数xから地上の乱数xへ200〜299 frameで",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "defense-targets-missile",
+          "subject": "entity:defense-missile",
+          "relation": "targets",
+          "object": "entity:enemy-missile",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "標的保持中",
+              "description": "標的保持中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "共有のtargetMissile参照。発射ごとに1/3で選び直し、破壊済みなら解除。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "pending-graze",
+        "original_name": "nearScore",
+        "category": "score",
+        "scope": "session",
+        "owner": "entity:you-missile",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "graze-clock",
+        "original_name": "nearScoreTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:you-missile",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "you-position",
+        "original_name": "you-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:you-missile",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "you-velocity",
+        "original_name": "pVel",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:you-missile",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "respawn-clock",
+        "original_name": "youMissileAppTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "explosion-radius",
+        "original_name": "explosion-radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:explosion",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "enemy-launch-interval",
+        "original_name": "enemyMissileAppTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "notes": "敵missileの発射間隔。30/(1+ticks*.001)で、時間とともに縮む。迎撃の間隔5/(1+ticks*.001)も同じ形で縮む。保存変数ではなく算出値。",
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "graze-to-score",
+        "inputs": [
+          {
+            "ref": "state:pending-graze",
+            "quantity": null,
+            "expression": "全量",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "同量",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "graze-bank"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "describes": [
+          "interaction:graze-bank"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。上端から地上（高さ95%）へ向かう。YOUはmouseへ引かれて動き、clampはない。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:graze-clock"
+          ],
+          "window": {
+            "value": 30,
+            "unit": "count",
+            "expression": "最後のgrazeからclockが30進むと加点確定（爆発1個×1 frameで1）"
+          },
+          "description": "爆発は60 frameで消える。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "landing",
+          "category": "objective_completion",
+          "refs": [
+            "entity:ground"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "YOUが地上へ達する",
+              "description": "YOUが地上へ達する"
+            }
+          ],
+          "scope": "round",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "30 frame後に次のYOU missileが出る。有限の最終回はない。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "launch-rate",
+          "target": "state:enemy-launch-interval",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "敵missile間隔30/(1+ticks*.001)、迎撃間隔5/(1+ticks*.001)基準",
+          "description": "時間でmissileと迎撃の爆発が増える。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "you-destroyed",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "YOUが爆発の半径内",
+              "description": "YOUが爆発の半径内"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "graze-points",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "graze-bank"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "pending-graze",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:graze-bank"
+          ]
+        },
+        {
+          "id": "landing-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "you-land"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1000+pending-graze",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:you-land"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "blast-closeness",
+          "category": "proximity",
+          "refs": [
+            "state:pending-graze"
+          ],
+          "conditions": [],
+          "expression": "爆発の縁に近いほど毎frame多く蓄積（30-距離）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "commandmissile主要型接続。mouseへ引かれるYOU missile、敵missileと迎撃弾の発射、迎撃の爆発と連鎖、爆発の縁でのgraze蓄積と30frame後の加点、着弾1000点と再出現、爆発に巻き込まれる終了を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "commandmissile主要15slot原資料第二読。isYou分岐がpVelだけで動くこと（setYouのvelは使われない）、迎撃標的の選択条件（isPlayers/isYou/高さ20%未満を除外）、爆発内判定と連鎖・YOUのendGame、nearScoreの加算式と確定countが爆発loopの中で進むこと、着弾時の1000+nearScoreとyouMissileAppTicks、発射間隔式、Explosionの半径推移を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作steerの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：you-missile、you-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグweapon:explosionに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "迎撃ミサイルが爆発を生む（explosion）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-2",
+        "claim": "この作品は著者のタグrule:chainに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "爆発が爆発を呼ぶ（explosion spawn explosion）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-3",
+        "claim": "この作品は著者のタグrule:proximity bonusに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/2"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6e5cb187335910ba1599",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/setYou/update/Explosion.update/beginGame/endGame/updateGame/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "爆発に近づくとかすり点が溜まる（pending-graze proximity）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

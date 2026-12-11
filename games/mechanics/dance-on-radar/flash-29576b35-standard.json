@@ -1,0 +1,1322 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "dance-on-radar",
+  "variant_id": "flash-29576b35-standard",
+  "catalog_work_ids": [
+    "6d2fbe3ba852dbde"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=wi2Eに埋め込まれたAS3 listing（page sha256 29576b35…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:29576b355c4ce8eef609719a247caa1d7ee16a2abdc1c58cff8571e31f51cb37"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-af2dc3ca446255aaf8ed",
+        "location": "page.html:page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-af2dc3ca446255aaf8ed",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-af2dc3ca446255aaf8ed",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=wi2E",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:29576b355c4ce8eef609719a247caa1d7ee16a2abdc1c58cff8571e31f51cb37"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "DANCE ON RADAR",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-29576b35-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "6d2fbe3ba852dbde"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "weapon:chase",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置とbutton",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "drag",
+          "device_id": "device:mouse",
+          "category": "relative_motion",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "button保持中のmouse移動量。"
+        },
+        {
+          "id": "hold",
+          "device_id": "device:mouse",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "release",
+          "device_id": "device:mouse",
+          "category": "release",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "steer-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:steer"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            },
+            {
+              "refs": [],
+              "expression": "buttonを押していない",
+              "description": "buttonを押していない"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "slide-map",
+          "signal_ids": [
+            "signal:hold",
+            "signal:drag"
+          ],
+          "action_ids": [
+            "action:slide",
+            "action:lock"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "fire-map",
+          "signal_ids": [
+            "signal:release"
+          ],
+          "action_ids": [
+            "action:fire"
+          ],
+          "temporal_mode": [
+            "release_triggered"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "lock済みで未発射のmissileがある",
+              "description": "lock済みで未発射のmissileがある"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "steer",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "buttonを押していない毎frame",
+            "description": "buttonを押していない毎frame"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-angle",
+            "value": null,
+            "expression": "自機から見たmouseの方向へ差の20%*game-speedずつ",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:player-speed",
+            "value": null,
+            "expression": "mouseが自機から遠いほど速い目標（最大32）へ差の5%ずつ",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "進行方向は向きへ遅れて追従し、速いほど曲がりにくい。速いほど画面が縮小表示される。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "slide",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "button保持中",
+            "description": "button保持中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:slide-velocity",
+            "value": null,
+            "expression": "mouse移動量*6.4へ差の10%ずつ（毎frame*.95）",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "保持中は向きと速度が変わらず、mouseを動かした方向へ横滑りする。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "lock",
+        "category": "aim",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "button保持中",
+            "description": "button保持中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:missile-locked",
+            "value": null,
+            "expression": "自機の向きから±.1 rad以内かつ距離2560未満のmissileをtrue",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-3"
+        ],
+        "purpose": [
+          "select"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "buttonを離した時",
+            "description": "buttonを離した時"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:lock-missile",
+            "value": null,
+            "expression": "lock済み未発射の各missileへ1発ずつ",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:volley-value",
+            "value": null,
+            "expression": "100",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-4"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "missile",
+        "original_name": "Missile",
+        "roles": [
+          "enemy",
+          "projectile",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "自機の周囲3255の距離に現れ、旋回量に上限のある誘導で向かってくる。速度(24+randn(10)+randn(10))×game-speed。旋回量の式は.01+randn(0.015)+randn(0.015)だが、listingのrandnは引数がint型（randn(n:int)）のため加算分は0になり、.01 rad/frameで一定。出現方向randn(PI*2)も同じ理由で0〜6 radの範囲。"
+      },
+      {
+        "id": "lock-missile",
+        "original_name": "LockMissile",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "標的へ誘導され、旋回量が毎frame増える。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "missile-hit",
+          "actor": "entity:missile",
+          "target": "entity:player",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "距離<64"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:shield",
+              "value": null,
+              "expression": "-6",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "shieldが0以下になると終了。"
+        },
+        {
+          "id": "intercept",
+          "actor": "entity:lock-missile",
+          "target": "entity:missile",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "標的との距離<64"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "加点はisInGame時",
+              "description": "加点はisInGame時"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:lock-missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "volley-value",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:volley-value",
+              "value": null,
+              "expression": "2倍（6400未満の時）",
+              "value_mode": "multiply"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "shield-regen",
+          "actor": null,
+          "target": "entity:player",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:shield",
+              "value": null,
+              "expression": ".02*game-speed（上限10）",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ]
+        },
+        {
+          "id": "missile-arrive",
+          "actor": null,
+          "target": "entity:missile",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "出現間隔ごと"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:missile",
+              "value": null,
+              "expression": "自機から距離3255の乱数方向",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "lock-target",
+          "subject": "entity:lock-missile",
+          "relation": "targets",
+          "object": "entity:missile",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "飛行中",
+              "description": "飛行中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "LockMissile.target参照。標的が先に消えるとlock-missileも除かれる。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "shield",
+        "original_name": "shield",
+        "category": "health",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 10,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0〜10。画面下に表示。"
+      },
+      {
+        "id": "player-angle",
+        "original_name": "player-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "player-speed",
+        "original_name": "player-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "slide-velocity",
+        "original_name": "Player.vel",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "missile-locked",
+        "original_name": "isLocked",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:missile",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": false,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "volley-value",
+        "original_name": "enemyScores[scoreIndex]",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 100,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "斉射ごとの次の撃墜点。最大8斉射ぶんを別々に保持する。"
+      },
+      {
+        "id": "game-speed",
+        "original_name": "gameSpeed",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "毎frame+.0003。missile/自機/誘導の速さに掛かる。"
+      },
+      {
+        "id": "missile-interval",
+        "original_name": "missileAppearsDuration",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 50,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "毎frame-.01、10未満で50へ戻る。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "shield-absorb",
+        "inputs": [
+          {
+            "ref": "state:shield",
+            "quantity": null,
+            "expression": "6",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:missile",
+            "quantity": null,
+            "expression": "命中したmissileが消える",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "proximity",
+          "refs": [],
+          "description": "missile-hit"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:missile-hit"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "unbounded"
+      ],
+      "boundary_scope": "無限に広がる平面。自機は画面中央付近に固定され、fieldが動く。速度に応じて表示倍率が変わる。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "release_timing",
+          "refs": [
+            "state:missile-locked"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "button保持中にlockを溜め、離した時にまとめて発射"
+          },
+          "description": "保持中は旋回できないため、lockを溜めるほど回避が横滑りだけになる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "speed-up",
+          "target": "state:game-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "expression": "+.0003",
+          "description": "全体が速くなり続ける。",
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ]
+        },
+        {
+          "id": "interval-saw",
+          "target": "state:missile-interval",
+          "direction": "cycle",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "expression": "50から-.01ずつ、10未満で50へ戻る",
+          "description": "出現間隔は約4000 frame周期で詰まっては戻る。",
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "shield-out",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "被弾でshieldが0以下",
+              "description": "被弾でshieldが0以下"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：GAME OVER表示180 frameの後titleへ。30 frame以降はmouse pressで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "intercept-points",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "intercept"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "volley-value",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:intercept"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "volley-chain",
+          "category": "chain",
+          "refs": [
+            "state:volley-value"
+          ],
+          "conditions": [],
+          "expression": "1回の斉射の中で撃墜するたび100→200→400…（最大6400）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "DANCE ON RADAR主要型接続。mouse方向への旋回と距離比例の速度、button保持中の横滑りとlock、離した時の斉射、斉射内で倍になる撃墜点、被弾で減り時間で戻るshield、game-speedと出現間隔の難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "DANCE ON RADAR主要15slot原資料第二読。Player.updateの保持中/非保持の分岐（vel式、fireLockMissiles呼び出し、angle/speed/velAngle式、field.scale）、shield回復式とhitの-6/終了条件、Missileの生成距離/速度/誘導（randn(n:int)の引数型による切り捨てを含む）/距離64と範囲外除去/lock条件（±.1、2560）、LockMissileの誘導と命中時の加点・倍化（<6400）、fireLockMissilesの100初期化とindex循環、updateの出現間隔とgameSpeed式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：shield-regen（毎frame）、speed-up（毎frame）、interval-saw（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data",
+          "/progression"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作steerの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：player-angle、player-speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作slideの目的はmove。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold・relative_motion、効果：slide-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作lockの目的はselect。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold・relative_motion、効果：missile-locked）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-4",
+        "claim": "操作fireの目的はshoot。",
+        "targets": [
+          "/actions/items/3/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：release、効果：lock-missile、volley-value）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグweapon:chaseに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-af2dc3ca446255aaf8ed",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initializeGame/update/Player.update/hit/Missile/Missile.update/LockMissile/LockMissile.update/fireLockMissiles/removeLockMissile/Explosion/Line/Field、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "ロックしたミサイルへ迎撃弾が向かう（lock-missile targets missile）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

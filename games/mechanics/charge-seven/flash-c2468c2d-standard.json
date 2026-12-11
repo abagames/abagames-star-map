@@ -1,0 +1,1149 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "charge-seven",
+  "variant_id": "flash-c2468c2d-standard",
+  "catalog_work_ids": [
+    "b62da4c5004f704d"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=faFsEに埋め込まれたAS3 listing（page sha256 c2468c2d…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:c2468c2d8f39c59d559e7d0a8ccf7f3ef1d16026a538273d436c3fd50cdc16df"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-4c4ec46bfc6f2a2e3db8",
+        "location": "page.html:page.html埋め込みAS3：initialize/startStage/retryStage/initializeStage/update/updateCheckBoss/checkBoss/Bullet/Barrage/Turret/Boss/Boss.update/isHit/Bot/Ship/Ship.update/destroy/Shot/Shot.update、stick/keepInScreen/sawtoothWave、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-4c4ec46bfc6f2a2e3db8",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/startStage/retryStage/initializeStage/update/updateCheckBoss/checkBoss/Bullet/Barrage/Turret/Boss/Boss.update/isHit/Bot/Ship/Ship.update/destroy/Shot/Shot.update、stick/keepInScreen/sawtoothWave、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-4c4ec46bfc6f2a2e3db8",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=faFsE",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:c2468c2d8f39c59d559e7d0a8ccf7f3ef1d16026a538273d436c3fd50cdc16df"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "CHARGE SEVEN",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3",
+        "SiON"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-c2468c2d-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "b62da4c5004f704d"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:ship"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/W/A/S/D",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "drag",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "drag",
+          "device_id": "device:mouse",
+          "category": "relative_motion",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "button保持中のmouse移動量。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "key-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage中",
+              "description": "stage中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "drag-map",
+          "signal_ids": [
+            "signal:drag"
+          ],
+          "action_ids": [
+            "action:move-to"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "stage中",
+              "description": "stage中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "方向入力中",
+            "description": "方向入力中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:ship",
+            "value": null,
+            "expression": "速度7（斜めは各軸.7倍）、画面内へ収める",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "move-to",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "drag中、方向入力がない時",
+            "description": "drag中、方向入力がない時"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:move-target",
+            "value": null,
+            "expression": "click時にshipの位置へ置き、dragの移動量だけ動かす",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "entity:ship",
+            "value": null,
+            "expression": "move-targetへ速度7で向かう",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "charge",
+        "category": "attack",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "stage開始から毎frame",
+            "description": "stage開始から毎frame"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:charge-clock",
+            "value": null,
+            "expression": "-1",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "発射の操作はない。210 frame（残り秒数7〜1を表示）経つと自動で撃つ。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship",
+        "original_name": "Ship",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "attachment"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "ため中はshipの上に付いて大きくなる。"
+      },
+      {
+        "id": "boss",
+        "original_name": "Boss",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "stage番号を種とする乱数で形・動き・弾幕が決まる。上部を周期的に動く。"
+      },
+      {
+        "id": "bullet",
+        "original_name": "Bullet",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "turretが撃つ弾幕。弾が次の弾幕を撃つ入れ子（最大3段程度）を持つ。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "shot-fired",
+        "entity": "entity:shot",
+        "remove_roles": [
+          "attachment"
+        ],
+        "add_roles": [
+          "projectile"
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "charge-clockが0"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "その瞬間のshipの位置から真上へ20/frameで飛ぶ。同時にshipは消える（被弾判定もなくなる）。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-boss",
+          "actor": "entity:shot",
+          "target": "entity:boss",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "shotの中心がbossの当たり矩形（shot半径ぶん拡大）内"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:boss",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:stage",
+              "value": null,
+              "expression": "40 frame後（click/buttonで即時）に+1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "shot-miss",
+          "actor": "entity:shot",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "shotが上端の外へ出る（未clear）"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver。"
+        },
+        {
+          "id": "bullet-ship",
+          "actor": "entity:bullet",
+          "target": "entity:ship",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<bulletの大きさ/2"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ship",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver。"
+        },
+        {
+          "id": "boss-fire",
+          "actor": "entity:boss",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "turretごとの発射間隔2〜33 frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": "狙い/回転/往復の型と入れ子の弾幕",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "shot-on-ship",
+          "subject": "entity:shot",
+          "relation": "attached_to",
+          "object": "entity:ship",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ため中",
+              "description": "ため中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "ため中は毎frame shipの位置へ置かれる。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "stage",
+        "original_name": "stage",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "SharedObjectへ保存され、次回起動時もそのstageから始まる。"
+      },
+      {
+        "id": "rank",
+        "original_name": "rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "sawtoothWave(stage/10, .25)*.15。"
+      },
+      {
+        "id": "charge-clock",
+        "original_name": "Shot.ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:shot",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 210,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "shot-size",
+        "original_name": "shot-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:shot",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "(210-残り)*.12に揺れを加えた値。発射時は約25。"
+      },
+      {
+        "id": "ship-position",
+        "original_name": "ship-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:ship",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "開始(中央,画面高80%)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "move-target",
+        "original_name": "Ship.target",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:ship",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "boss-position",
+        "original_name": "boss-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:boss",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship-to-shot",
+        "inputs": [
+          {
+            "ref": "entity:ship",
+            "quantity": null,
+            "expression": "1（発射と同時に消える）",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:shot",
+            "quantity": null,
+            "expression": "発射されたshot 1発",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "shot-fired"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。shipは画面内に収まる。bulletは画面外で消える。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:charge-clock"
+          ],
+          "window": {
+            "value": 210,
+            "unit": "frame",
+            "expression": "各stageは発射までの210 frame（7秒）"
+          },
+          "description": "撃つ時刻は固定で、その瞬間にbossの真下にいる必要がある。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "boss-destroyed",
+          "category": "destruction",
+          "refs": [
+            "entity:boss"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "shotがbossに当たる",
+              "description": "shotがbossに当たる"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "最終stageの定義はlistingにない。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "stage-rank",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "stage clear"
+          },
+          "expression": "rank=sawtoothWave(stage/10, .25)*.15：turretの弾幕量の目標",
+          "description": "stageごとに弾幕が濃くなる（10 stageごとに少し戻りながら上がる）。各stageの開始前に、3つの候補bossを100体の自動操作bot（動く70/止まった30）に対して早送りで試し、生き残りbot数が中間の候補を採る。中間の候補で生き残りが1体以下なら最も易しい候補を採り、それも1体以下ならrankを半分にする。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "hit",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "bulletがshipに当たる",
+              "description": "bulletがshipに当たる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：GAME OVER表示の後titleへ（click/buttonで即時）。次の開始は同じstageの同じbossからやり直す。"
+        },
+        {
+          "id": "missed",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "shotがbossに当たらず上端の外へ出る",
+              "description": "shotがbossに当たらず上端の外へ出る"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "同上。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "CHARGE SEVEN主要型接続。方向入力/dragでの移動、210 frameのためと自動発射（shipは消えshotだけが残る）、bossへの命中でstage進行、外すと終了、被弾終了、stage番号からのboss生成とbotによる事前の難度確認、stageの保存とやり直しを接続。scoreはない。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c4ec46bfc6f2a2e3db8",
+            "location": "page.html:page.html埋め込みAS3：initialize/startStage/retryStage/initializeStage/update/updateCheckBoss/checkBoss/Bullet/Barrage/Turret/Boss/Boss.update/isHit/Bot/Ship/Ship.update/destroy/Shot/Shot.update、stick/keepInScreen/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "CHARGE SEVEN主要15slot原資料第二読。Shot.updateのFIRE_TICKS/大きさ式/残り秒表示/ticks==0でisFiring/上へ20/boss.isHitでclear/上端外かつ未clearでstartGameOver、Ship.updateのshot.isFiringでdestroy(true)/click・drag・stickの移動/bullet距離判定、Boss.isHitの矩形とupdateのisDestroyed後stage++、startStageのrank式と種、updateCheckBossの3候補試行/並べ替え/選択とrank半減、Botの動きと除去、initializeのboss有無でretryStage、sharedData.stage、listingにscore加算がないことを照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-4c4ec46bfc6f2a2e3db8",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/startStage/retryStage/initializeStage/update/updateCheckBoss/checkBoss/Bullet/Barrage/Turret/Boss/Boss.update/isHit/Bot/Ship/Ship.update/destroy/Shot/Shot.update、stick/keepInScreen/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-4c4ec46bfc6f2a2e3db8",
+            "location": "page.html:page.html埋め込みAS3：initialize/startStage/retryStage/initializeStage/update/updateCheckBoss/checkBoss/Bullet/Barrage/Turret/Boss/Boss.update/isHit/Bot/Ship/Ship.update/destroy/Shot/Shot.update、stick/keepInScreen/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：ship）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作move-toの目的はmove。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-4c4ec46bfc6f2a2e3db8",
+            "location": "page.html:page.html埋め込みAS3：initialize/startStage/retryStage/initializeStage/update/updateCheckBoss/checkBoss/Bullet/Barrage/Turret/Boss/Boss.update/isHit/Bot/Ship/Ship.update/destroy/Shot/Shot.update、stick/keepInScreen/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：relative_motion、効果：move-target、ship）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-4c4ec46bfc6f2a2e3db8",
+            "location": "page.html:page.html埋め込みAS3：initialize/startStage/retryStage/initializeStage/update/updateCheckBoss/checkBoss/Bullet/Barrage/Turret/Boss/Boss.update/isHit/Bot/Ship/Ship.update/destroy/Shot/Shot.update、stick/keepInScreen/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-4c4ec46bfc6f2a2e3db8",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/startStage/retryStage/initializeStage/update/updateCheckBoss/checkBoss/Bullet/Barrage/Turret/Boss/Boss.update/isHit/Bot/Ship/Ship.update/destroy/Shot/Shot.update、stick/keepInScreen/sawtoothWave、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "shotがbossに当たらずに上端の外へ出ると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

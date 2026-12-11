@@ -1,0 +1,1054 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "planet-moon",
+  "variant_id": "flash-0c08d7b9-standard",
+  "catalog_work_ids": [
+    "cab68c25160def3e"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=jntTに埋め込まれたAS3 listing（page sha256 0c08d7b9…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:0c08d7b91ea9399a41aa22299be3e6f714b970f640c731f62566adff782c4199"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-badb300e7b45c7f1a90b",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Planet/Moon/Moon.update/changeRadius/Asteroid、isWPressed/isSPressed、updateFrame/startTitle/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-badb300e7b45c7f1a90b",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Planet/Moon/Moon.update/changeRadius/Asteroid、isWPressed/isSPressed、updateFrame/startTitle/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-badb300e7b45c7f1a90b",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=jntT",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:0c08d7b91ea9399a41aa22299be3e6f714b970f640c731f62566adff782c4199"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PLANET MOON",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-0c08d7b9-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "cab68c25160def3e"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:moon"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "上（矢印/W）、下（矢印/S）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "up",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "down",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "accel-map",
+          "signal_ids": [
+            "signal:up"
+          ],
+          "action_ids": [
+            "action:accelerate"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "brake-map",
+          "signal_ids": [
+            "signal:down"
+          ],
+          "action_ids": [
+            "action:brake"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "accelerate",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "上を保持",
+            "description": "上を保持"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:moon-velocity",
+            "value": null,
+            "expression": "現在の進行方向へ.3",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "下も同時に押すと下が優先される。向きを直接変える操作はない。",
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "brake",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "下を保持",
+            "description": "下を保持"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:moon-velocity",
+            "value": null,
+            "expression": "進行方向の逆へ.3",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "stop"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "moon",
+        "original_name": "Moon",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "開始時は半径5。planetから画面幅1/4の距離を、接線方向の速さ5で回り始める。画面端は反対側へloopする。"
+      },
+      {
+        "id": "planet",
+        "original_name": "Planet",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "画面中央に固定。開始時は半径30。moonを引く。"
+      },
+      {
+        "id": "asteroid",
+        "original_name": "Asteroid",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "常に1個。半径5〜10。planetの周り（半径の2倍〜画面端近く）に置かれ、動かない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "gravity",
+          "actor": "entity:planet",
+          "target": "entity:moon",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:moon-velocity",
+              "value": null,
+              "expression": "planetの向きへ(moon半径+planet半径)/(距離+1)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ]
+        },
+        {
+          "id": "absorb",
+          "actor": "entity:moon",
+          "target": "entity:asteroid",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<=半径の和"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "(asteroid半径+moon半径)*10",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:moon-radius",
+              "value": null,
+              "expression": "asteroid半径",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:asteroid",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:asteroid",
+              "value": null,
+              "expression": "moonから100より離れた位置",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "planet-hit",
+          "actor": "entity:planet",
+          "target": "entity:moon",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<=半径の和"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:moon",
+              "value": null,
+              "expression": "planetから離れる向きへ速さ5を加える",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:moon-radius",
+              "value": null,
+              "expression": "25%減る",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:planet-radius",
+              "value": null,
+              "expression": "moonが失った分の半分",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "減った後のmoon半径が5未満なら終了。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "moon-radius",
+        "original_name": "moon-radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:moon",
+        "value_type": "number",
+        "unit": null,
+        "initial": 5,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "体力の役も兼ねる。"
+      },
+      {
+        "id": "planet-radius",
+        "original_name": "planet-radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:planet",
+        "value_type": "number",
+        "unit": null,
+        "initial": 30,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "moon-velocity",
+        "original_name": "moon-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:moon",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "moon-position",
+        "original_name": "moon-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:moon",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "asteroid-radius",
+        "original_name": "asteroid-radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:asteroid",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "asteroid-to-size",
+        "inputs": [
+          {
+            "ref": "entity:asteroid",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:moon-radius",
+            "quantity": null,
+            "expression": "+asteroid半径",
+            "consumed": false
+          },
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "(asteroid半径+moon半径)*10",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "absorb"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:absorb"
+        ]
+      },
+      {
+        "id": "size-to-planet",
+        "inputs": [
+          {
+            "ref": "state:moon-radius",
+            "quantity": null,
+            "expression": "25%",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:planet-radius",
+            "quantity": null,
+            "expression": "その半分",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "planet-hit"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:planet-hit"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "wrap"
+      ],
+      "boundary_scope": "465×465固定画面。moonは上下左右の端で反対側へloopする。planetは中央。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "gravity-growth",
+          "target": "state:moon-radius",
+          "direction": "increase",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "asteroidを取る"
+          },
+          "expression": "引力(moon半径+planet半径)/(距離+1)、当たり判定も半径の和",
+          "description": "取るほどmoonが大きくなり、強く引かれ当たりやすくなる。時間で変わる式はない。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "planet-growth",
+          "target": "state:planet-radius",
+          "direction": "increase",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "planetに当たる"
+          },
+          "expression": "moonが失った半径の半分だけplanetが大きくなる",
+          "description": "当たるたびplanetが育ち、引力と当たり判定が増す。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "moon-too-small",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "planetに当たった後のmoon半径が5未満",
+              "description": "planetに当たった後のmoon半径が5未満"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "startGameOver：score履歴へ追加、GAME OVER表示180 frameの後titleへ。Escでも終了。開始はZ/./Space/X//。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:planet-hit"
+          ],
+          "continues_scope": "run",
+          "description": "moon半径が5以上残れば、25%小さくなって弾かれ継続。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "absorb-points",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "absorb"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "(asteroid半径+moon半径)*10",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:absorb"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "moon-size",
+          "category": "multiplier",
+          "refs": [
+            "state:moon-radius"
+          ],
+          "conditions": [],
+          "expression": "(asteroid半径+その時のmoon半径)*10",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "大きく育ったmoonほど1個あたりの点が高い。"
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "PLANET MOON主要型接続。進行方向への加速/減速だけの操作、planetの引力、asteroid吸収での成長と大きさ比例の加点、planet衝突での縮小とplanetの成長、半径5未満での終了、成長に伴う引力の増加を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-badb300e7b45c7f1a90b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Planet/Moon/Moon.update/changeRadius/Asteroid、isWPressed/isSPressed、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "PLANET MOON主要15slot原資料第二読。Moon生成（位置、接線速度5）、Moon.updateの加速（isWPressed/isSPressed、.3）/移動/引力式/asteroid判定と加点式・半径加算・再生成/画面端loop/planet判定（反発5、radius*.25減、planet.radius+=半分、radius<FIRST_RADIUSでstartGameOver）、Asteroidの半径と配置条件、updateがMoonだけを動かすことを照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-badb300e7b45c7f1a90b",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Planet/Moon/Moon.update/changeRadius/Asteroid、isWPressed/isSPressed、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：gravity（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-badb300e7b45c7f1a90b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Planet/Moon/Moon.update/changeRadius/Asteroid、isWPressed/isSPressed、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作accelerateの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-badb300e7b45c7f1a90b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Planet/Moon/Moon.update/changeRadius/Asteroid、isWPressed/isSPressed、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：moon-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作brakeの目的はstop。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-badb300e7b45c7f1a90b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Planet/Moon/Moon.update/changeRadius/Asteroid、isWPressed/isSPressed、updateFrame/startTitle/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：moon-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

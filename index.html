@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABA GAMES — Work Star Map</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="brand" href="./">ABA GAMES <span>STAR MAP</span></a><nav aria-label="View controls"><button id="search-open" title="Find or browse works (/ or F)" aria-keyshortcuts="/ F" aria-controls="search-panel" aria-expanded="false">Search</button><span class="views" role="group" aria-label="View"><button id="categories" title="Categories: works by catalog category (C)" aria-keyshortcuts="C" aria-pressed="true">Categories</button><button id="projection" title="Timeline: works by year (T)" aria-keyshortcuts="T" aria-pressed="false">Timeline</button><button id="mechanics" title="Mechanics: similarity of main rules (M)" aria-keyshortcuts="M" aria-pressed="false">Mechanics</button></span><button id="about-open" aria-label="About and keyboard shortcuts" title="About and keyboard shortcuts (?)">?</button></nav></header>
+<section id="search-panel" hidden><label for="query">Find a title</label><input id="query" type="search" placeholder="e.g. PAKU PAKU" autocomplete="off"><label class="check"><input id="play-only" type="checkbox">With a play link</label><label class="color-pick" id="sort-pick" hidden>Sort <select id="list-sort" aria-label="Sort the works (highest first)"><option value="default">Default</option></select></label><p id="results-count" aria-live="polite"></p><div id="results" aria-label="Works"></div></section>
+<main><canvas id="map" aria-label="Work Star Map. Use category buttons to zoom in, or Search to list and select works with a keyboard."></canvas><div id="regions" aria-label="Catalog categories"></div><div id="group-labels" aria-label="Mechanics groups"></div>
+<div id="pick" hidden role="dialog" aria-label="Overlapping points"></div>
+<p id="legend" hidden aria-label="Color legend"></p>
+<p id="time-key" hidden>Horizontal: year · Vertical: catalog category<br>Estimates and revised editions included</p>
+<p id="mech-key" hidden>Mechanics: similarity map of main rules (UMAP)<br>Screen distance is approximate · gaps are not unexplored<br>Shaded areas: stable groups by the original distances · not genres<br>Lines from a selected game: its similar games (thicker = closer)</p>
+<p id="hint">Choose a category to explore.<span>Drag to pan · Scroll to zoom · ? Shortcuts</span></p></main>
+<aside id="detail" hidden aria-label="Work details"><button id="close" aria-label="Close work details">×</button><p class="eyebrow" id="detail-group"></p><h1 id="detail-title"></h1><p id="detail-date"></p><p id="detail-color"></p><img id="detail-image" alt=""><p id="image-note" hidden>Could not load the image.</p><p id="catalog-note" hidden>Not in the catalog — surveyed from its source. No image or play link is recorded.</p><p id="link-note" hidden>No link is recorded for this work.</p><a id="out" target="_blank" rel="noopener noreferrer"></a><section id="mech" hidden aria-label="Mechanics"></section></aside>
+<dialog id="about" aria-labelledby="help-title">
+<form method="dialog"><button aria-label="Close help">×</button></form>
+<h2 id="help-title">Help</h2>
+<dl class="shortcuts">
+<dt>+ / = · −</dt><dd>Zoom</dd><dt>← ↑ ↓ →</dt><dd>Pan · Shift: faster</dd>
+<dt>0 / Home</dt><dd>Show all</dd><dt>/ / F</dt><dd>Search and list works</dd>
+<dt>C · T · M</dt><dd>Categories · Timeline · Mechanics</dd><dt>Esc</dt><dd>Close</dd>
+</dl>
+<div class="help-notes">
+<p><strong>Explore</strong> Choose a category, then a star. Drag to pan; scroll or pinch to zoom.</p>
+<p><strong>Colors</strong> Image palette; other modes in the color menu.</p>
+<p><strong>Mechanics</strong> Games placed by shared main rules; groups and similar games use the original distances.</p>
+<p><strong>Catalog</strong> <span id="catalog-summary"></span> Timeline: years × categories. Estimates included. Play links may no longer work.</p>
+</div>
+<p class="help-links"><a href="sources/abagames_games.csv" target="_blank" rel="noopener">Catalog</a> · <a href="DESIGN.md">Design &amp; sources</a> · <a href="atlas-extension-plan.md">Mechanics plan</a></p>
+</dialog>
+<footer><span id="count" role="status" aria-live="polite">Loading…</span><div><label class="color-pick">Color <select id="color-mode" aria-label="Color"><option value="image">Image</option><option value="year">Year</option><option value="platform">Platform</option><option value="input">Input</option><option value="automation">Automation</option><option value="isolation">Isolation</option></select></label><button id="minus" title="Zoom out (−)" aria-keyshortcuts="-" aria-label="Zoom out">−</button><button id="plus" title="Zoom in (+ or =)" aria-keyshortcuts="=" aria-label="Zoom in">＋</button><button id="home" title="Show all (0 or Home)" aria-keyshortcuts="0 Home">All</button></div></footer><script type="module" src="app.js"></script>
+</body></html>

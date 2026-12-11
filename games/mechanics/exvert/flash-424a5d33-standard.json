@@ -1,0 +1,1035 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "exvert",
+  "variant_id": "flash-424a5d33-standard",
+  "catalog_work_ids": [
+    "105415db7d9d60f2"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=ouWkに埋め込まれたAS3 listing（page sha256 424a5d33…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:424a5d33666f72fab46db93d7f37d767e093c5ed857f71cc03c42a3cda9492f9"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-f88e203a1eb0b2f0691d",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame"
+      },
+      {
+        "source_id": "s-f88e203a1eb0b2f0691d",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-f88e203a1eb0b2f0691d",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=ouWk",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:424a5d33666f72fab46db93d7f37d767e093c5ed857f71cc03c42a3cda9492f9"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "exvert",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-424a5d33-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "105415db7d9d60f2"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:cursor"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置とbutton",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "click",
+          "device_id": "device:mouse",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "押下edge（離すまで再入力不可）。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "cursor-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:aim-square"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "invert-map",
+          "signal_ids": [
+            "signal:click"
+          ],
+          "action_ids": [
+            "action:invert"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "cursorの正方形が1以上",
+              "description": "cursorの正方形が1以上"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "aim-square",
+        "category": "select",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "mouseがdotの上",
+            "description": "mouseがdotの上"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:cursor-square",
+            "value": null,
+            "expression": "そのcellを中心に、全cellがdotである限り広げた最大の奇数辺の正方形",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "select"
+        ]
+      },
+      {
+        "id": "invert",
+        "category": "manipulate",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "click&&正方形あり",
+            "description": "click&&正方形あり"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:field-dots",
+            "value": null,
+            "expression": "正方形内の全dotの色を反転",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2",
+          "c-action-category-20261106"
+        ],
+        "purpose": [
+          "reverse_state"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "cursor",
+        "original_name": "緑枠の正方形",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "dot",
+        "original_name": "Field.dot (±1)",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "24×24 cellの白dot/黒dot。空cellで区切られた縦または横の連なりが全て同色になると消える。"
+      },
+      {
+        "id": "block",
+        "original_name": "Block",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "次に置かれる矩形のdot群（縦横7〜16 cell）。赤い予告枠で示され、置かれる先に既存dotがあると終了。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "line-clear",
+          "actor": null,
+          "target": "entity:dot",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "空cellで区切られた縦/横の連なりが単色"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:dot",
+              "value": null,
+              "expression": "連なり全体を消去演出へ（約19 frame後に空cell）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "毎frame判定。消去演出中のcellを含む連なりは対象外。"
+        },
+        {
+          "id": "clear-score",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "消去演出が終わったframe"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "chain倍率>0",
+              "description": "chain倍率>0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "そのframeに消えたcell数の2乗×chain倍率",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:chain-multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "消去中のcellがなくなると倍率は1へ戻る。"
+        },
+        {
+          "id": "block-land",
+          "actor": "entity:block",
+          "target": "entity:dot",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "countdownが0"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "消去演出中は進まない",
+              "description": "消去演出中は進まない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:dot",
+              "value": null,
+              "expression": "blockの白黒模様をそのまま置く",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:chain-multiplier",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "置かれる範囲に既存dotが1つでもあるとendGame。置いた直後に揃っている連なりは倍率0で加点されず、3倍速で消える。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "field-dots",
+        "original_name": "Field.dot",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:dot",
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "原実装はint[24][24]（1白/-1黒/2以上は消去演出の進行）。(x*24+y)*32+(値+1)の整数集合として表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "cursor-square",
+        "original_name": "mx/my/ms",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:cursor",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "size",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "chain-multiplier",
+        "original_name": "Field.multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "block-countdown",
+        "original_name": "Block.appTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "number",
+        "unit": null,
+        "initial": 3000,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "fieldにdotがある間は毎frame sqrt(1+ticks*.002)、dotがなければ毎frame300減る。"
+      },
+      {
+        "id": "block-pattern",
+        "original_name": "Block.dot/dx/dy",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "置かれる位置と白黒模様（単色の矩形に中心対称の正方形反転を重ね、最初から単色の行/列が残らないよう作る）。fieldと同じ整数表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "line-to-score",
+        "inputs": [
+          {
+            "ref": "entity:dot",
+            "quantity": null,
+            "expression": "単色の連なり",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "cell数^2×倍率",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "clear-score"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:clear-score"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "24×24 cellのgrid。連なりは四近傍の縦横で判定。固定画面。",
+      "connectivity": [
+        "grid"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:block-countdown"
+          ],
+          "window": {
+            "value": 3000,
+            "unit": "count",
+            "expression": "次のblockまでのcountdown 3000"
+          },
+          "description": "fieldを空にするとcountdownが一気に進み、次のblockがすぐ来る。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "countdown-rate",
+          "target": "state:block-countdown",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "countdownの減りsqrt(1+ticks*.002)/frame",
+          "description": "時間で次のblockが早く来る。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "block-overlap",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "blockが置かれるcellに既存dotがある",
+              "description": "blockが置かれるcellに既存dotがある"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "clear-points",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "clear-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "同時に消えたcell数^2×chain倍率",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:clear-score"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "simultaneous-cells",
+          "category": "multiplier",
+          "refs": [
+            "entity:dot"
+          ],
+          "conditions": [],
+          "expression": "同じframeに消えたcell数の2乗",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "clear-chain",
+          "category": "chain",
+          "refs": [
+            "state:chain-multiplier"
+          ],
+          "conditions": [],
+          "expression": "消去が途切れず続く間、加点のたび倍率+1。途切れると1",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "exvert主要型接続。mouse位置の最大正方形cursorとclickの色反転、空cellで区切られた単色の縦横連なりの消去、同時消去数の2乗×chain倍率の加点、countdownで置かれるblockと既存dotへの重なり終了、countdown速度の難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f88e203a1eb0b2f0691d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "exvert主要15slot原資料第二読。setCursorの拡張条件、xorの対象（値<=1）、check*Lineの連なり範囲と単色条件、Field.updateの消去演出（倍率0時は+3）と加点式sc*sc*multiplier/倍率++/非消去時1、Block.updateのcountdown（hasDot有無と消去中停止）、setの重なり判定とmultiplier=0、Blockの生成式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f88e203a1eb0b2f0691d",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作aim-squareの目的はselect。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f88e203a1eb0b2f0691d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：cursor-square）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作invertの目的はreverse_state。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f88e203a1eb0b2f0691d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：field-dots）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f88e203a1eb0b2f0691d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f88e203a1eb0b2f0691d",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "blockが置かれるcellにdotがあると失敗する（自機がやられる以外の終了条件）。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-action-category-20261106",
+        "claim": "操作invertの分類はmanipulate。",
+        "targets": [
+          "/actions/items/1/category"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f88e203a1eb0b2f0691d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Field.update/setCursor/xor/clearLines/checkVertLine/checkHorzLine/Block/Block.xor/hasLine/update/set/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "元の分類はtransform。著者判断（2026-11-06）で、操作の分類transformとmanipulateの境目を定めた。transformは自機や物体の体（付いた腕・舌・紐・線を含む）の大きさ・長さ・形・色・相を変える操作、manipulateはそれ以外の状態（道筋・重力・場のマス・速さ・時間・視点・倍率・進行、効果の届く範囲）を変える操作とする。場のdotの色を反転する操作で、場のマスを変えるMAZTICのタイル切り替えと同じくmanipulateとした。調査者の判断。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

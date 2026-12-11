@@ -1,0 +1,1224 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "typingcommand",
+  "variant_id": "flash-6a30d17b-standard",
+  "catalog_work_ids": [
+    "9d2ee0d01de96e33"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=j2ktに埋め込まれたAS3 listing（page sha256 6a30d17b…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:6a30d17bac22b6a83eeb2e690bfa3043b7fa4fb03db1f1f40d51db7709aacf6c"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-9e0a65ca5cc12608e72b",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame"
+      },
+      {
+        "source_id": "s-9e0a65ca5cc12608e72b",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-9e0a65ca5cc12608e72b",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=j2kt",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:6a30d17bac22b6a83eeb2e690bfa3043b7fa4fb03db1f1f40d51db7709aacf6c"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "typingcommand",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-6a30d17b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "9d2ee0d01de96e33"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:city"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "weapon:explosion",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "rule:chain",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-2"
+          ]
+        },
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "文字key（keyDownの文字を小文字化して比較）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "letter",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "key_range": "whole_keyboard",
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-key-range-20261106"
+          ],
+          "notes": "押した文字。 key_range：文字：敵のミサイルに付いた文字のキーを押す。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "type-map",
+          "signal_ids": [
+            "signal:letter"
+          ],
+          "action_ids": [
+            "action:type"
+          ],
+          "temporal_mode": [
+            "instantaneous",
+            "sequence_sensitive"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "type",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "keyDown",
+            "description": "keyDown"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:typed-count",
+            "value": null,
+            "expression": "次の文字が一致する全ての敵missileで+1",
+            "value_mode": "add"
+          },
+          {
+            "operation": "spawn",
+            "target": "entity:defense-missile",
+            "value": null,
+            "expression": "単語を打ち終えた敵missileごとに1発",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "一致しない文字に罰はない。複数の単語が同じ文字で同時に進む。",
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "city",
+        "original_name": "City",
+        "roles": [
+          "target",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "地上に6つ。迎撃弾の発射元（乱数で選ばれる）。全滅で終了。"
+      },
+      {
+        "id": "enemy-missile",
+        "original_name": "Missile (既定)",
+        "roles": [
+          "enemy",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "単語を1つ持って上端から地上へ直進する。"
+      },
+      {
+        "id": "defense-missile",
+        "original_name": "Missile (isPlayers)",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "打ち終えた敵missileの予測位置へ飛び、到達点で爆発する。"
+      },
+      {
+        "id": "explosion",
+        "original_name": "Explosion",
+        "roles": [
+          "weapon",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "30 frameで半径36まで膨らみ30 frameで縮む。連鎖の倍率を持つ。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "defense-burst",
+          "actor": "entity:defense-missile",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "目標点へ到達"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:defense-missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "目標点、倍率1",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "blast-missile",
+          "actor": "entity:explosion",
+          "target": "entity:enemy-missile",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "爆発の半径内"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "加点はisInGame時",
+              "description": "加点はisInGame時"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "単語の文字数×その爆発の倍率",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:explosion-multiplier",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "missile位置、増えた後の倍率を引き継ぐ",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "ground-impact",
+          "actor": "entity:enemy-missile",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "y>=画面高の95%"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-missile",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "着弾点、倍率1",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "city-destroyed",
+          "actor": "entity:explosion",
+          "target": "entity:city",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "爆発中心が地表付近（y>94%）でxの差が半径未満"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:city",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "city位置",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "迎撃の爆発でも地表付近なら成立する。"
+        },
+        {
+          "id": "enemy-launch",
+          "actor": null,
+          "target": "entity:enemy-missile",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "間隔60/(1+ticks*.001)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy-missile",
+              "value": null,
+              "expression": "上端から地上の乱数xへsp〜3sp frameで（sp=300/(1+ticks*.0005)）、単語listから1語",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "city-count",
+        "original_name": "city-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 6,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "cities.length。"
+      },
+      {
+        "id": "word-index",
+        "original_name": "Missile.text/addScore",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:enemy-missile",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "単語list内の番号。文字数が撃破の基礎点。原実装は残り文字列を直接持つ。"
+      },
+      {
+        "id": "typed-count",
+        "original_name": "typed-count",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:enemy-missile",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "打ち終えた先頭からの文字数。単語の長さに達すると迎撃弾が出る。"
+      },
+      {
+        "id": "explosion-radius",
+        "original_name": "explosion-radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:explosion",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "explosion-multiplier",
+        "original_name": "Explosion.multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": "entity:explosion",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "missile-position",
+        "original_name": "missile-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "launch-wait",
+        "original_name": "enemyMissileAppTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "word-to-missile",
+        "inputs": [
+          {
+            "ref": "state:typed-count",
+            "quantity": null,
+            "expression": "単語1語ぶんの打鍵",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:defense-missile",
+            "quantity": null,
+            "expression": "1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "input",
+          "refs": [],
+          "description": "type"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "missile-to-explosion",
+        "inputs": [
+          {
+            "ref": "entity:enemy-missile",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:explosion",
+            "quantity": null,
+            "expression": "倍率+1",
+            "consumed": false
+          },
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "文字数×倍率",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "blast-missile"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:blast-missile"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。操作対象に位置はなく、missileは上端から地上（高さ95%）へ、迎撃弾はcityから目標点へ飛ぶ。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "reaction_window",
+          "refs": [
+            "state:typed-count"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "敵missileが出現してから画面高さの0.95に達するまで（落下は経過ticksで速まる）"
+          },
+          "description": "着弾までに単語を打ち終える。文字を先頭から順に打つ規則はmappingのsequence_sensitiveにある。",
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "launch-rate",
+          "target": "state:launch-wait",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "間隔60/(1+ticks*.001)、落下時間の基準300/(1+ticks*.0005)",
+          "description": "時間でmissileが増え速くなる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "cities-empty",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "cityが0",
+              "description": "cityが0"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:city-destroyed"
+          ],
+          "continues_scope": "run",
+          "description": "cityを失うが残りがあればrun継続。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "missile-points",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "blast-missile"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "単語の文字数×爆発の倍率",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:blast-missile"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "blast-chain",
+          "category": "chain",
+          "refs": [
+            "state:explosion-multiplier"
+          ],
+          "conditions": [],
+          "expression": "1つの爆発が巻き込むたび倍率+1、連鎖で生じた爆発もその倍率から始まる",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "typingcommand主要型接続。文字keyによる単語の打鍵と打ち終えた時の迎撃弾発射、爆発による敵missile撃破（文字数×倍率）と連鎖、着弾の爆発、地表付近の爆発によるcity破壊、city全滅終了を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "typingcommand主要15slot原資料第二読。Key.onDownが全missileへcheckKeyを呼ぶこと、checkKeyの先頭文字一致とsetPlayer、setPlayerの予測位置、Missile.updateの爆発内判定と加点式/e.multiplier++/連鎖爆発、着弾爆発、City.updateの条件（e.pos.y>94%かつx差<半径）、cities0でendGame、発射間隔と速度式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再照合：敵missileは単語を持って落下し（setEnemy）、checkKeyは先頭の1文字と一致したときだけ単語を縮め、打ち終えると迎撃missileを出す。迎撃前に画面高さの0.95へ達すると爆発する（Missile.update）。この締め切りはプレイヤーに課す時間の窓なので、2026-11-05に処理順と定めたsequenceからreaction_windowへ移した（前例：AMIDADAMIDAの「robotが通る前に仮barを置く」）。順番の規則はmappingのsequence_sensitiveのまま。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:埋め込みAS3 Missile.setEnemy/update・checkKey",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作typeの目的はshoot。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：defense-missile、typed-count）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグweapon:explosionに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "迎撃ミサイルが爆発を生む（explosion）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-2",
+        "claim": "この作品は著者のタグrule:chainに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "爆発が爆発を呼ぶ（explosion spawn explosion）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/2"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "都市（city）が全て失われると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-key-range-20261106",
+        "claim": "信号letterは、押すキーの選び方そのものが操作の内容になる（キーボード全体を使う）。文字：敵のミサイルに付いた文字のキーを押す。",
+        "targets": [
+          "/input/data/signals/0/key_range"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9e0a65ca5cc12608e72b",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Missile.setEnemy/setPlayer/update/checkKey/Explosion/City.update/Key.onDown/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

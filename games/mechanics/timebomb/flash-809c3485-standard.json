@@ -1,0 +1,1250 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "timebomb",
+  "variant_id": "flash-809c3485-standard",
+  "catalog_work_ids": [
+    "b5247ce57b9b7916"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=tuh0Cに埋め込まれたAS3 listing（page sha256 809c3485…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:809c34859d39ea6165c5725e2136df4b818520d3616f4f127608fb2a6aeaa935"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-9dbe03017341348dbb7d",
+        "location": "page.html:page.html埋め込みAS3：initialize/update/Bomb.update/bomb/Explosion.initialize/update/Circle.update/addScore/dead/beginGame/endGame/updateGame"
+      },
+      {
+        "source_id": "s-9dbe03017341348dbb7d",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Bomb.update/bomb/Explosion.initialize/update/Circle.update/addScore/dead/beginGame/endGame/updateGame"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-9dbe03017341348dbb7d",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=tuh0C",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:809c34859d39ea6165c5725e2136df4b818520d3616f4f127608fb2a6aeaa935"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "timebomb",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3",
+        "SiON"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-809c3485-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "b5247ce57b9b7916"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "rule:chain",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置（press→releaseは開始のみ）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Circle.update",
+            "description": "Circle.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "mouse位置へ直接",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Circle（人と時間の円）",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "人の周りに半径最大20の円を持つ。円は毎frame+.5で戻り、bomb/爆発と重なるたび-.1縮む（下限1）。"
+      },
+      {
+        "id": "bomb",
+        "original_name": "Bomb",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "画面端から中央寄りの乱数地点へ.5〜1.5/frameで進む。残り秒数（3〜8秒）を表示し、1秒を切るか人に触れると爆発する。"
+      },
+      {
+        "id": "explosion",
+        "original_name": "Explosion",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "半径1→10→1の19段階。重なったbombを誘爆させ、人が半径内に入ると終了。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "slow-bomb",
+          "actor": "entity:player",
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "bombとの距離<3+円の半径の毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:bomb-time-step",
+              "value": null,
+              "expression": "-.1（下限なし、負で逆行）",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:circle-radius",
+              "value": null,
+              "expression": "-.1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "円の外では毎frame+.1（上限1）。time-stepはbombの移動量と残り時間の減りの両方に掛かるため、負になるとbombは後退し残り時間が増える。"
+        },
+        {
+          "id": "bomb-explode",
+          "actor": null,
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "残り時間<30 frame、またはbombが人から距離3未満"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bomb",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "bombの位置/速度/time-stepを引き継ぐ",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "chain-explode",
+          "actor": "entity:explosion",
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<爆発半径+3"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bomb",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "誘爆",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "slow-explosion",
+          "actor": "entity:player",
+          "target": "entity:explosion",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "爆発中心との距離<爆発半径+円の半径の毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:explosion-time-step",
+              "value": null,
+              "expression": "-.1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:circle-radius",
+              "value": null,
+              "expression": "-.1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "爆発の進行もtime-stepで進む。負になると爆発は縮み戻る。"
+        },
+        {
+          "id": "explosion-undo",
+          "actor": "entity:explosion",
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "逆行した爆発が開始段階より前へ戻る"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bomb",
+              "value": null,
+              "expression": "元のbombを残り30 frame、爆発のtime-stepのまま復活",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "explosion-end",
+          "actor": "entity:explosion",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "爆発が最後まで進む"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:combo",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "その時点で他に爆発がなければcomboを清算して0へ。"
+        },
+        {
+          "id": "combo-score",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "最後の爆発が終わる"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame&&combo>1",
+              "description": "isInGame&&combo>1"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor((combo/2)^2)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:combo",
+              "value": null,
+              "expression": "0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "blast-death",
+          "actor": "entity:explosion",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "人と爆発中心の距離<爆発半径"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "bomb-arrive",
+          "actor": null,
+          "target": "entity:bomb",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "間隔t〜2t frame、t=10/(sqrt(ticks*.001)+1)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bomb",
+              "value": null,
+              "expression": "画面端",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "explosion-of-bomb",
+          "subject": "entity:explosion",
+          "relation": "owned_by",
+          "object": "entity:bomb",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "爆発中",
+              "description": "爆発中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "Explosion.bomb参照。巻き戻ると同じbombが復活する。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "combo",
+        "original_name": "combo",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "途切れず続いた爆発の完了数。"
+      },
+      {
+        "id": "circle-radius",
+        "original_name": "Circle.radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 20,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "1〜20。"
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bomb-timer",
+        "original_name": "Bomb.ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:bomb",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "90〜240 frame＋生成時の位相。"
+      },
+      {
+        "id": "bomb-time-step",
+        "original_name": "Bomb.timeStep",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:bomb",
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "bomb-position",
+        "original_name": "bomb-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:bomb",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "explosion-phase",
+        "original_name": "Explosion.ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:explosion",
+        "value_type": "number",
+        "unit": null,
+        "initial": 18,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "explosion-time-step",
+        "original_name": "Explosion.timeStep",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:explosion",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "bomb-wait",
+        "original_name": "bombAppTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "radius-to-slow",
+        "inputs": [
+          {
+            "ref": "state:circle-radius",
+            "quantity": null,
+            "expression": "-.1/frame/対象",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:bomb-time-step",
+            "quantity": null,
+            "expression": "-.1/frame",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "proximity",
+          "refs": [],
+          "description": "slow-bomb"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:slow-bomb",
+          "interaction:slow-explosion"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "低解像度のdot画面。bombは画面外へ出ると消える。固定画面。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [
+        {
+          "category": "slow",
+          "initiator": "player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "円と重なる",
+              "description": "円と重なる"
+            }
+          ],
+          "scope": "重なったbomb/爆発ごと",
+          "usage": "mechanic",
+          "notes": "円に重なったbomb/爆発だけ、重なっているframeごとに時間の進みが.1ずつ落ちる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "category": "reverse",
+          "initiator": "player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "time-step<0",
+              "description": "time-step<0"
+            }
+          ],
+          "scope": "重なったbomb/爆発ごと",
+          "usage": "mechanic",
+          "notes": "重ね続けて進みが負になると、bombは後退して残り時間が増え、爆発は縮んで元のbombへ戻る。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:bomb-timer"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "bombごとの残り時間3〜8秒"
+          },
+          "description": "円の中へ入れると残り時間の進みが遅くなり、やがて逆行する。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "bomb-rate",
+          "target": "state:bomb-wait",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks"
+          },
+          "expression": "t=10/(sqrt(ticks*.001)+1)",
+          "description": "時間でbombの出現が増える。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "blast-end",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "人が爆発の半径内",
+              "description": "人が爆発の半径内"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "combo-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "combo-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor((combo/2)^2)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:combo-score"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "explosion-combo",
+          "category": "chain",
+          "refs": [
+            "state:combo"
+          ],
+          "conditions": [],
+          "expression": "爆発が途切れず続いた数comboに対しfloor(combo^2/4)。1以下は0",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "timebomb主要型接続。mouse位置の人と円、円に重なったbomb/爆発の時間減速と逆行（円は縮む）、残り時間または接触での爆発、誘爆、逆行した爆発がbombへ戻ること、途切れない爆発数の2乗に基づく加点、爆発接触終了、出現間隔の難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9dbe03017341348dbb7d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Bomb.update/bomb/Explosion.initialize/update/Circle.update/addScore/dead/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "timebomb主要15slot原資料第二読。Bomb.updateのtimeStep増減と上限/移動量と残り時間への適用/爆発条件（ticks<30または距離<RADIUS）、Explosion.updateの誘爆距離/circle.dead条件/timeStep増減/ticks>startTicksでのbomb復活（ticks=30）/ticks<0でcombo++と最後の爆発でaddScore、Circle.updateの半径回復とclamp、addScoreのcombo<=1除外と式、bomb生成式を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-9dbe03017341348dbb7d",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Bomb.update/bomb/Explosion.initialize/update/Circle.update/addScore/dead/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-9dbe03017341348dbb7d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Bomb.update/bomb/Explosion.initialize/update/Circle.update/addScore/dead/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグrule:chainに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-9dbe03017341348dbb7d",
+            "location": "page.html:page.html埋め込みAS3：initialize/update/Bomb.update/bomb/Explosion.initialize/update/Circle.update/addScore/dead/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9dbe03017341348dbb7d",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：initialize/update/Bomb.update/bomb/Explosion.initialize/update/Circle.update/addScore/dead/beginGame/endGame/updateGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "爆弾の爆発が他の爆弾を誘爆させる（explosion destroy bomb、spawn explosion）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

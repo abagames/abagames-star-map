@@ -1,0 +1,1309 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "tank-fires-block",
+  "variant_id": "flash-b9ac5fd0-standard",
+  "catalog_work_ids": [
+    "57a3dbdfb71a0b9d"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=dxL8に埋め込まれたAS3 listing（page sha256 b9ac5fd0…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:b9ac5fd0ced0e0b096329cc07047473bd25faf58aaccf9388f58e3ca06b15c4c"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-ac12b6dee0451b13903f",
+        "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Tank.update/hit/Shot.update/Block.update/hit/Enemy/Enemy.update/hit/Bullet/Bullet.update/hit、Actor.checkHit/checkHitVel、Key、beginGame/endGame/updateGame/Random"
+      },
+      {
+        "source_id": "s-ac12b6dee0451b13903f",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Tank.update/hit/Shot.update/Block.update/hit/Enemy/Enemy.update/hit/Bullet/Bullet.update/hit、Actor.checkHit/checkHitVel、Key、beginGame/endGame/updateGame/Random"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-ac12b6dee0451b13903f",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=dxL8",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:b9ac5fd0ced0e0b096329cc07047473bd25faf58aaccf9388f58e3ca06b15c4c"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "TANK FIRES BLOCK",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3",
+        "SiON"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-b9ac5fd0-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "57a3dbdfb71a0b9d"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:tank"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD、button1（Z/./Space）、button2（X//）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "btn1",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "btn2",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "drive-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:drive"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "cannon-map",
+          "signal_ids": [
+            "signal:btn1"
+          ],
+          "action_ids": [
+            "action:fire-cannon"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "前の発射から30 frame",
+              "description": "前の発射から30 frame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "block-map",
+          "signal_ids": [
+            "signal:btn2"
+          ],
+          "action_ids": [
+            "action:fire-block"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "前の発射から30 frame",
+              "description": "前の発射から30 frame"
+            },
+            {
+              "refs": [],
+              "expression": "button1が押されていない",
+              "description": "button1が押されていない"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "drive",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "方向入力中",
+            "description": "方向入力中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:tank-angle",
+            "value": null,
+            "expression": "入力方向へ.1 rad/frameで旋回",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "entity:tank",
+            "value": null,
+            "expression": "現在の向きへ速度stick.length*2。blockには軸ごとに止められ、画面内へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "旋回中も車体の向きへ進む。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "fire-cannon",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "button1保持&&発射間隔30 frame",
+            "description": "button1保持&&発射間隔30 frame"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "車体前方25から向きへ速度9",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      },
+      {
+        "id": "fire-block",
+        "category": "place",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "button2保持&&発射間隔30 frame",
+            "description": "button2保持&&発射間隔30 frame"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:block",
+            "value": null,
+            "expression": "車体前方25から向きへ速度5（毎frame*.9で減速して止まる）",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-3"
+        ],
+        "notes": "cannonと発射間隔を共有する。",
+        "purpose": [
+          "locate"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "tank",
+        "original_name": "Tank",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "直進する。block/enemy/bulletを壊しても消えず、画面外まで貫通する。"
+      },
+      {
+        "id": "block",
+        "original_name": "Block",
+        "roles": [
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "辺33の正方形。飛んでいる間はblock/enemy/tankに当たって跳ね返り、止まった後は置かれたまま障害物になる。"
+      },
+      {
+        "id": "enemy",
+        "original_name": "Enemy",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "小型（辺27、速度1）と大型（辺45、速度.5）。60 frameごとに「tankへ向き直る」と「向いている方向へ進む」を交互に繰り返し、77 frameごとに向いている方向へbulletを撃つ。このlistingのRandom.valueはNumber(w)/int.MAX_VALUE（wはint）で、乱数の値域は未検証。"
+      },
+      {
+        "id": "bullet",
+        "original_name": "Bullet (small)",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "速度3。blockに当たると消える（blockは壊れない）。発射10 frame以降は他のenemyに当たっても消える。"
+      },
+      {
+        "id": "large-bullet",
+        "original_name": "Bullet (isLarge)",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "速度3。blockを壊して貫通する。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-enemy",
+          "actor": "entity:shot",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "矩形の重なり"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "小型10/大型100×そのshotの撃破順",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:shot-chain",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "shot-block",
+          "actor": "entity:shot",
+          "target": "entity:block",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "shotの中心がblock内"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:block",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "shot-bullet",
+          "actor": "entity:shot",
+          "target": "entity:bullet",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "矩形の重なり"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "大型bulletも同じく消える。"
+        },
+        {
+          "id": "block-bounce",
+          "actor": "entity:block",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "移動中のblockがblock/enemy/tank（発射5 frame以降）と重なる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:block",
+              "value": null,
+              "expression": "当たった軸の速度を反転",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:block-damage",
+              "value": null,
+              "expression": ".2（毎frame*.9で減衰、1以上でblock破壊）",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "block-stops",
+          "actor": "entity:block",
+          "target": "entity:bullet",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "小型bulletがblockと重なる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "block-walls",
+          "actor": "entity:block",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "enemy/tankの移動先がblockと重なる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": "当たった軸の移動を止める",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "enemy同士も同じく止め合う。"
+        },
+        {
+          "id": "large-bullet-block",
+          "actor": "entity:large-bullet",
+          "target": "entity:block",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "大型bulletの中心がblock内"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:block",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "bullet-tank",
+          "actor": "entity:bullet",
+          "target": "entity:tank",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "矩形の重なり"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:tank",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "大型bulletも同じ。enemy本体とtankの接触判定はない。"
+        },
+        {
+          "id": "enemy-arrive",
+          "actor": null,
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "小型150 frameごと、大型1000 frameごと"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": "画面中心から見てtankの反対側寄り、中心から画面幅75%の距離（最初の1体は上端中央）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "tank-angle",
+        "original_name": "tank-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:tank",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "tank-position",
+        "original_name": "tank-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:tank",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "開始(中央,画面高70%)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "fire-wait",
+        "original_name": "Tank.fireTicks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:tank",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "shot-chain",
+        "original_name": "Shot.nextScore",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": "entity:shot",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "block-velocity",
+        "original_name": "block-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "block-damage",
+        "original_name": "Block.damage",
+        "category": "health",
+        "scope": "session",
+        "owner": "entity:block",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "enemy-angle",
+        "original_name": "enemy-angle",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "enemy-clock",
+        "original_name": "Enemy.ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:enemy",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。tankは画面内にclamp。enemyは画面外（中心から画面幅75%）から来る。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:block"
+          ],
+          "kind": "placed_object",
+          "scope": "run",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [],
+              "expression": "止まったblockは壊されるまで残る",
+              "description": "止まったblockは壊されるまで残る"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "frequency",
+          "refs": [
+            "state:fire-wait"
+          ],
+          "window": {
+            "value": 30,
+            "unit": "frame",
+            "expression": "cannon/block共通の発射間隔30 frame"
+          },
+          "description": "同じ間隔を攻撃と設置で分け合う。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "bullet-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "bulletがtankに当たる",
+              "description": "bulletがtankに当たる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "endGame：score記録formとranking表示。mouse press→releaseで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "enemy-points",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "shot-enemy"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "小型10×撃破順",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:shot-enemy"
+          ]
+        },
+        {
+          "id": "large-enemy-points",
+          "trigger": {
+            "category": "destruction",
+            "refs": [],
+            "description": "大型enemyをshotで破壊"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "100×撃破順",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "pierce-chain",
+          "category": "chain",
+          "refs": [
+            "state:shot-chain"
+          ],
+          "conditions": [],
+          "expression": "1発のshotが貫通して倒したenemyの順に×1、×2、×3…",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "TANK FIRES BLOCK主要型接続。旋回して向きへ進むtank、発射間隔を共有するcannon（貫通）とblock（跳ねて止まり障害物として残る）、blockが小型bulletとenemyの移動を止め大型bulletには壊されること、貫通shotの撃破順倍率、bullet被弾終了を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ac12b6dee0451b13903f",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Tank.update/hit/Shot.update/Block.update/hit/Enemy/Enemy.update/hit/Bullet/Bullet.update/hit、Actor.checkHit/checkHitVel、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "TANK FIRES BLOCK主要15slot原資料第二読。Tank.updateの旋回/向きへの移動/checkHitVelでの軸停止/fireTicksとbutton1優先、Shot.updateの判定3種（callHitのみで自身は消えない）、Block.updateの移動条件/反射/damage式/5 frame以降のtank判定、Enemy生成位置とupdateの60 frame位相/77 frame発射/軸停止、Enemy.hitの加点とnextScore++、Bulletの大小別判定とtank判定、出現間隔（150/1000固定）を照合。Bulletのspeed式3+sqrt(ticks*0.01)はBullet自身のticks（生成時0）を参照する位置にあり、値は3。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ac12b6dee0451b13903f",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：Game main logic：initialize/update/Tank.update/hit/Shot.update/Block.update/hit/Enemy/Enemy.update/hit/Bullet/Bullet.update/hit、Actor.checkHit/checkHitVel、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作driveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ac12b6dee0451b13903f",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Tank.update/hit/Shot.update/Block.update/hit/Enemy/Enemy.update/hit/Bullet/Bullet.update/hit、Actor.checkHit/checkHitVel、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：tank、tank-angle）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fire-cannonの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ac12b6dee0451b13903f",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Tank.update/hit/Shot.update/Block.update/hit/Enemy/Enemy.update/hit/Bullet/Bullet.update/hit、Actor.checkHit/checkHitVel、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作fire-blockの目的はlocate。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ac12b6dee0451b13903f",
+            "location": "page.html:page.html埋め込みAS3：Game main logic：initialize/update/Tank.update/hit/Shot.update/Block.update/hit/Enemy/Enemy.update/hit/Bullet/Bullet.update/hit、Actor.checkHit/checkHitVel、Key、beginGame/endGame/updateGame/Random",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：block）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1539 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "inoutcar",
+  "variant_id": "inoutcar-web-f75cdd0-standard",
+  "catalog_work_ids": [
+    "c8c5aaf2151fceec"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "jsgame256の固定commit内にある個別HTML版。別版を併合しない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "f75cdd083296d06810a994a3954648a55cae6d47",
+      "mode": "standard",
+      "revision": "f75cdd083296d06810a994a3954648a55cae6d47",
+      "artifact_hash": null
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-576046d216bef0b6c4e1",
+        "location": "src/inoutcar.ts:U/setup/draw または生成処理"
+      },
+      {
+        "source_id": "s-2c3afc9b13296823f9c0",
+        "location": "docs/inoutcar.html:U/setup/draw または生成処理"
+      },
+      {
+        "source_id": "s-ae85a5f3cf54b4aaa9a4",
+        "location": "builder.js:U/setup/draw または生成処理"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "browser実行・pixel renderer・全体戦略・別版",
+        "reason": "not_yet_investigated",
+        "detail": "ソース読解の主要規則を記録。実プレイ/renderer実行の確認は未着手。"
+      }
+    ],
+    "limitations": [
+      "語彙対応と必要slotの第二読は未完了。共有clockと個別resetを区別。",
+      "2026-10-11:接触resetを配信U/drawの次フレーム初期化まで追い、run失敗/自動再開へ分類。過去の同run継続penalty記述は補修済み。実プレイ/詳細分布/全体戦略は未調査。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-576046d216bef0b6c4e1",
+      "type": "source_code",
+      "url": "https://github.com/abagames/jsgame256",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "version": "f75cdd083296d06810a994a3954648a55cae6d47",
+      "revision": "f75cdd083296d06810a994a3954648a55cae6d47"
+    },
+    {
+      "id": "s-2c3afc9b13296823f9c0",
+      "type": "source_code",
+      "url": "https://github.com/abagames/jsgame256/blob/f75cdd083296d06810a994a3954648a55cae6d47/docs/inoutcar.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "version": "f75cdd083296d06810a994a3954648a55cae6d47",
+      "revision": "f75cdd083296d06810a994a3954648a55cae6d47"
+    },
+    {
+      "id": "s-ae85a5f3cf54b4aaa9a4",
+      "type": "source_code",
+      "url": "https://github.com/abagames/jsgame256/blob/f75cdd083296d06810a994a3954648a55cae6d47/builder.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "version": "f75cdd083296d06810a994a3954648a55cae6d47",
+      "revision": "f75cdd083296d06810a994a3954648a55cae6d47"
+    }
+  ],
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "個別HTMLの題名、p5依存とmouse入力。単一の入力系を持つ。公開年と著者意図は再確定しない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:setup/draw/inline U",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "主要機能型を以下へ記録。",
+        "targets": [
+          "/entities/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "Uの描画対象/入力の作用対象。car",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "Uの描画対象/入力の作用対象。b",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "r半径（body_sizeと同一視しない）、d角度、車位置、亀位置/速度、S、T。角度/半径分類は未構造化。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "r半径（body_sizeと同一視しない）、d角度、車位置、亀位置/速度、S、T。角度/半径分類は未構造化。; S",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "r半径（body_sizeと同一視しない）、d角度、車位置、亀位置/速度、S、T。角度/半径分類は未構造化。; T",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "r半径（body_sizeと同一視しない）、d角度、車位置、亀位置/速度、S、T。角度/半径分類は未構造化。; r",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "r半径（body_sizeと同一視しない）、d角度、車位置、亀位置/速度、S、T。角度/半径分類は未構造化。; d",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "r半径（body_sizeと同一視しない）、d角度、車位置、亀位置/速度、S、T。角度/半径分類は未構造化。; x,y",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "r半径（body_sizeと同一視しない）、d角度、車位置、亀位置/速度、S、T。角度/半径分類は未構造化。; b[*][0..1]",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "r半径（body_sizeと同一視しない）、d角度、車位置、亀位置/速度、S、T。角度/半径分類は未構造化。; b[*][2]",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "半径rは10..40にclamp。角度dは自動で0.05加算し車の円周位置を更新。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "半径rは10..40にclamp。角度dは自動で0.05加算し車の円周位置を更新。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "半径rは10..40にclamp。角度dは自動で0.05加算し車の円周位置を更新。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "M保持で半径+1、解除で-1。X/YをUは使わない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:setup/draw/inline U",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "車描画前のget(x,y).alphaが非0ならS=0,T=-1。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "車描画前のget(x,y).alphaが非0ならS=0,T=-1。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "5つの亀を同じ配列要素で再配置する。役割変更なしの読解結果。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "亀x<=0でx=99、y/速度再抽選、S++。初期5個もこの枝を通る。衝突で得点0。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "亀x<=0でx=99、y/速度再抽選、S++。初期5個もこの枝を通る。衝突で得点0。",
+        "targets": [
+          "/conversions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "固定canvas。車は中心(39,49)周辺を回る。亀は左へ進む。毎U clear。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:setup/draw/inline U",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "共有drawはU後T++。T=-1なら次UでT=0となりb,d,rを初期化。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:setup/draw/inline U",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "ステージ分岐なし、衝突後再初期化して継続。 亀のx<=0が再配置条件。 再配置時の速度抽選上限1+T/999。既存亀へ毎tick同じ増加を掛けない。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "pixel衝突でS=0,T=-1、次Uに再初期化。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "亀の再配置で1点。画面を抜けた成功だけと説明しない（初回5点を含む）。 加点修飾なし。 pixel衝突でS=0,T=-1、次Uに再初期化。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要U全体にはattached_to/owned_by/contains/targetsとして維持する個体間関係がない。配列の要素保持、位置の再利用、軌道parameter共有を物体間関係へ読み替えない。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要Uは継続更新する単一領域。stage/level/waveを進める状態や分岐はない。失敗によるT/S再設定を段階進行へ読み替えない。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:setup/draw/U",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "100x100固定canvasでclear後に物体を描画する。drawは入力なしでもUの後にT++。失敗枝のT=-1なら次UはT=0で初期化、T=0なら次UはT=1でその初期化を通らない。時計の再設定を時間操作reverseと分類しない。",
+        "targets": [
+          "/space/data",
+          "/time/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:setup/draw/U",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "U全体には移動軌跡/配置物/破壊跡/地形変更として残し後続判定へ使う残留物がない。既存物体の配列保持や座標更新は残留物として数えない。",
+        "targets": [
+          "/space/data/persistence"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:setup/draw/U",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-radius-20261011",
+        "claim": "rは車の円軌道半径で、車体サイズではない。holdで増加、非holdで減少しsin/cosによる座標算出へ用いる。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体、座標計算/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-angle-20261011",
+        "claim": "dは毎update増える軌道角でsin/cosに用いる。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体、座標計算/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-scope-20261011",
+        "claim": "車は固定中心から半径clampによる円軌道。角度は増え続ける。亀は左へ進みx<=0で右側へ再配置。固定2D連続座標、スクロールなし。設置物/軌跡なし。 hold中に軌道半径増加、非holdで減少。保持時間で到達半径が変わる。 配信drawはU後にT++する。 接触時T=-1→drawのT++で0となり、次Uの!Tで亀群と軌道角/半径を初期化する。run境界の分類は引き続き保留。",
+        "targets": [
+          "/space/data",
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:U / draw",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-speed-range-20261011",
+        "claim": "1+T/999が生成速度の抽選上限として時間進行で増加する。生成済み個体は保存した速度で移動し、失敗時T resetで次回の上限も下がる。",
+        "targets": [
+          "/state_variables/items/7",
+          "/progression/data/difficulty_changes/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体、生成速度抽選と移動",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-run-reset-20261011",
+        "claim": "接触でS=0,T=-1、draw末尾T++で0となり、次Uの!T分岐で亀群と軌道角/半径が初期化される。この得点・時間・主要世界/操作状態の再初期化をrun失敗と自動再開として分類する。部分resetで同じ状態を継続するSINEBOMB/BOXPRESSとは異なる。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U initial branch/contact branch",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-2c3afc9b13296823f9c0",
+            "location": "docs/inoutcar.html:U / draw T++",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作radius-controlの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-576046d216bef0b6c4e1",
+            "location": "src/inoutcar.ts:U全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：radius）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  },
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "inoutcar",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "p5.js 0.6.0"
+      ],
+      "version": "f75cdd083296d06810a994a3954648a55cae6d47",
+      "mode": "standard",
+      "ruleset": "commit内HTMLのU",
+      "variants": [
+        "inoutcar-web-f75cdd0-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "c8c5aaf2151fceec"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "mouse入力をUへ渡す",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c1"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "car",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "turtle",
+        "original_name": "b",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c2",
+      "c3",
+      "c4"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "S",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "T",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "radius",
+        "original_name": "r",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8",
+          "c-core-radius-20261011"
+        ]
+      },
+      {
+        "id": "angle",
+        "original_name": "d",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9",
+          "c-core-angle-20261011"
+        ]
+      },
+      {
+        "id": "position",
+        "original_name": "x,y",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "turtle-position",
+        "original_name": "b[*][0..1]",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "turtle-speed",
+        "original_name": "b[*][2]",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "spawn-speed-limit",
+        "original_name": "1+T/999 (速度抽選上限の計算値)",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "coordinate/update upper bound",
+        "initial": null,
+        "bounded": false,
+        "minimum": 0,
+        "maximum": null,
+        "functions": [
+          {
+            "refs": [
+              "rule:elapsed-change"
+            ],
+            "description": "生成/再配置時の速度抽選上限。実際に抽選された速度とは別の計算パラメータ。"
+          }
+        ],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-speed-range-20261011"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-speed-range-20261011"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要状態カテゴリ集合は確認済み。詳細lifecycleの網羅接続は後回し。"
+    ],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c-core-radius-20261011",
+      "c-core-angle-20261011",
+      "c-core-speed-range-20261011"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "radius-control",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:radius",
+            "value": null,
+            "expression": "r=max(10,min(40,r+(M?1:-1)))",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "orbit",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:angle",
+            "value": null,
+            "expression": "d += 0.05",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "x=sin(d)*r+39; y=cos(d)*r+49",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c13",
+      "c14",
+      "c15"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "p5 mouse",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "input0",
+          "device_id": "device:mouse",
+          "category": "hold",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "mapping0",
+          "signal_ids": [
+            "signal:input0"
+          ],
+          "action_ids": [
+            "action:radius-control"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c16"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "hit",
+          "actor": "entity:player",
+          "target": "entity:turtle",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:player",
+              "entity:turtle"
+            ],
+            "description": "get(x,y)[3] != 0"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "get(x,y)[3] != 0",
+              "description": "U内の成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 0,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ticks",
+              "value": -1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c27"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c19"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "recycle-score",
+        "inputs": [],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": 1,
+            "expression": "1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "c[0]<=0"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "c[0]<=0",
+            "description": "U内の成立条件"
+          }
+        ],
+        "reversible": null,
+        "evidence_ids": [
+          "c21"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c21"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要ルールの記録を優先。解釈・個別因果表は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要ルールの記録を優先。解釈・個別因果表は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要ルールの記録を優先。解釈・個別因果表は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "車は固定中心から半径clampによる円軌道。角度は増え続ける。亀は左へ進みx<=0で右側へ再配置。固定2D連続座標、スクロールなし。設置物/軌跡なし。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c29",
+      "c30",
+      "c-core-scope-20261011"
+    ],
+    "field_coverage": {
+      "/persistence": "confirmed",
+      "/boundaries": "confirmed"
+    }
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:radius"
+          ],
+          "window": null,
+          "description": "hold中に軌道半径増加、非holdで減少。保持時間で到達半径が変わる。",
+          "evidence_ids": [
+            "c-core-scope-20261011"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c29",
+      "c-core-scope-20261011"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-change",
+          "target": "state:spawn-speed-limit",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "Tの進行"
+          },
+          "expression": "at recycling: c[2]=R(0.5,1+T/999)",
+          "description": "失敗reset間のT進行で速度抽選上限が増える。既存個体への毎update加速や個々の抽選速度の単調増加を意味しない。",
+          "evidence_ids": [
+            "c24",
+            "c-core-speed-range-20261011"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "全乱数過程・parameter分布は範囲外。"
+    ],
+    "evidence_ids": [
+      "c24",
+      "c28",
+      "c-core-speed-range-20261011"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "contact-run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:hit"
+              ],
+              "expression": "get(x,y)[3] != 0",
+              "description": "車中心の非透明pixel接触。"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 0,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ticks",
+              "value": -1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "notes": "得点を0、時間を-1にし、drawのT++後、次Uで亀群と軌道角/半径を初期化して自動再開。終了待機画面はない。",
+          "evidence_ids": [
+            "c-core-run-reset-20261011"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c29",
+      "c-core-run-reset-20261011"
+    ],
+    "field_coverage": {
+      "/penalties_without_termination": "confirmed",
+      "/conditions": "confirmed",
+      "/no_termination_scopes": "confirmed"
+    }
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "add-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "c[0]<=0 at start of turtle update"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "c[0]<=0 at start of turtle update",
+              "description": "U内の成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        {
+          "id": "failure-reset",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "get(x,y)[3] != 0"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "get(x,y)[3] != 0",
+              "description": "U内の成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 0,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ticks",
+              "value": -1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略は未調査。",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "score_survival_relationは未調査。"
+    ],
+    "evidence_ids": [
+      "c26"
+    ]
+  }
+}

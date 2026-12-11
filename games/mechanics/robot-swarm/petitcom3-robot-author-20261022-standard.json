@@ -1,0 +1,998 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "robot-swarm",
+  "variant_id": "petitcom3-robot-author-20261022-standard",
+  "catalog_work_ids": [
+    "d85382f853aa9eba"
+  ],
+  "surveyed_at": "2026-10-22",
+  "variant_split_reason": "資料が残っていないため、著者の2026-10-22の言明（README引用）だけで記録した。版の区別はできない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Petitcom 3 (Nintendo 3DS)",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": null
+    },
+    "methods": [
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "author-20261022",
+        "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実装・数値・実行",
+        "reason": "unavailable",
+        "detail": "著者によれば資料は残っていない。"
+      }
+    ],
+    "limitations": [
+      "著者の記憶による言明だけが根拠。数値・判定の細部・実装は未確認。",
+      "methodsのdocument_readingは、READMEに引用した著者の言明を読んだことを指す（言明を聞き取る方法を表す値は語彙に無い）。",
+      "機種名は2026-11-05に英語表記（Petitcom 3 (Nintendo 3DS)、日本版のプチコン3号）へ統一した。著者の判断（「a」）。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "author-20261022",
+      "type": "author_commentary",
+      "url": null,
+      "local_path": "games/mechanics/robot-swarm/README.md",
+      "retrieved_at": "2026-10-22",
+      "version": null,
+      "revision": null,
+      "notes": "著者による直接の言明（2026-10-22）をREADMEに引用して保存。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "ROBOT SWARM",
+      "author": null,
+      "platforms": [
+        "Petitcom 3 (Nintendo 3DS)"
+      ],
+      "implementation": [
+        "SmileBASIC"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "petitcom3-robot-author-20261022-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "d85382f853aa9eba"
+        }
+      ],
+      "year": 2014,
+      "date_basis": "provisional",
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人がアナログスティックで照準と発射を行う",
+            "evidence_ids": [
+              "a-core"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "weapon:explosion",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        },
+        {
+          "tag": "weapon:artillery",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-2"
+          ]
+        },
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "stick",
+          "category": "analog_stick",
+          "original_name": "アナログスティック",
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "stick-pull",
+          "device_id": "device:stick",
+          "category": "analog_value",
+          "evidence_ids": [
+            "a-core",
+            "a-aim"
+          ],
+          "notes": "下に引く量と向き。"
+        },
+        {
+          "id": "stick-release",
+          "device_id": "device:stick",
+          "category": "release",
+          "evidence_ids": [
+            "a-core"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "aim-map",
+          "signal_ids": [
+            "signal:stick-pull"
+          ],
+          "action_ids": [
+            "action:aim"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "a-core",
+            "a-aim"
+          ]
+        },
+        {
+          "id": "fire-map",
+          "signal_ids": [
+            "signal:stick-release"
+          ],
+          "action_ids": [
+            "action:fire"
+          ],
+          "temporal_mode": [
+            "release_triggered"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "a-core",
+            "a-aim"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-core",
+      "a-aim"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "aim",
+        "category": "aim",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:landing-point",
+            "value": null,
+            "expression": "引く量で距離、向きで左右が決まる",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "a-core",
+          "a-aim",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "adjust_angle"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:weapon",
+            "value": null,
+            "expression": "放すと、着弾点へ放物線を描いて飛ぶ武器を発射。連続で撃てる",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "a-core",
+          "a-aim",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "throw"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core",
+      "a-aim"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "プレイヤー",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "a-core"
+        ],
+        "notes": "画面下端中央にいる。"
+      },
+      {
+        "id": "robot",
+        "original_name": "ロボット",
+        "roles": [
+          "enemy"
+        ],
+        "evidence_ids": [
+          "a-core",
+          "a-robot"
+        ],
+        "notes": "画面上部から下へ迫る。撃ってこない。種類・耐久力の違いは無い。"
+      },
+      {
+        "id": "weapon",
+        "original_name": "武器",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "a-core"
+        ],
+        "notes": "放物線を描いて着弾点へ飛ぶ。"
+      },
+      {
+        "id": "explosion",
+        "original_name": "爆発",
+        "roles": [
+          "weapon"
+        ],
+        "evidence_ids": [
+          "a-core",
+          "a-blast"
+        ],
+        "notes": "着弾点で起き、範囲内のロボットを全て倒す。playerには当たらない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "a-none",
+      "a-robot"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "weapon-lands",
+          "actor": "entity:weapon",
+          "target": "entity:explosion",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:landing-point"
+            ],
+            "description": "着弾点に届く"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:weapon",
+              "value": null,
+              "expression": "着弾",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:explosion",
+              "value": null,
+              "expression": "着弾点で爆発",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "a-core"
+          ]
+        },
+        {
+          "id": "blast-robot",
+          "actor": "entity:explosion",
+          "target": "entity:robot",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "爆発の範囲に入る"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:robot",
+              "value": null,
+              "expression": "範囲内は全て倒れる",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1体あたり一定",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "a-blast",
+            "a-score"
+          ]
+        },
+        {
+          "id": "robot-reaches-bottom",
+          "actor": "entity:robot",
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "ロボットが画面の下端に届く"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "a-robot"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [
+      "爆発の大きさ、倒れたロボットが爆発して他を巻き込むかは未確認。"
+    ],
+    "evidence_ids": [
+      "a-core",
+      "a-blast",
+      "a-robot",
+      "a-none"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "得点",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-score",
+            "a-blast"
+          ]
+        },
+        "evidence_ids": [
+          "a-score",
+          "a-blast"
+        ],
+        "notes": "ロボット1体あたり一定、bonusあり。"
+      },
+      {
+        "id": "landing-point",
+        "original_name": "着弾点",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-aim"
+          ]
+        },
+        "evidence_ids": [
+          "a-aim"
+        ],
+        "notes": "スティックを引く量で距離、向きで左右。",
+        "domain": {
+          "components": [
+            {
+              "name": "distance",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "lateral",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "robot-count",
+        "original_name": "ロボットの数",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "a-diff"
+          ]
+        },
+        "evidence_ids": [
+          "a-diff"
+        ],
+        "notes": "ランダムな出方で増えるだけ。きっかけは未確認。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "a-core"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "a-none"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": null,
+      "boundary_scope": "固定画面。ロボットは画面上部から下へ迫り、playerは画面下端中央にいる。武器は放物線を描いて飛び、着弾点（距離と左右）で爆発する。描画が立体視かは言明に無い。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [
+      "描画（立体視の有無）は未確認。"
+    ],
+    "evidence_ids": [
+      "a-core",
+      "a-none"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "release_timing",
+          "refs": [
+            "action:fire"
+          ],
+          "window": null,
+          "description": "スティックを放した時に、その時点の着弾点へ発射する。連続で撃てる。",
+          "evidence_ids": [
+            "a-core",
+            "a-aim"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "武器が着弾点へ飛ぶ時間は未確認。"
+    ],
+    "evidence_ids": [
+      "a-core",
+      "a-aim"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "more-robots",
+          "target": "state:robot-count",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "進むにつれて（きっかけが時間か撃破数かは未確認）"
+          },
+          "expression": null,
+          "description": "ロボットが単に増える。",
+          "evidence_ids": [
+            "a-diff"
+          ]
+        }
+      ],
+      "random_processes": [
+        {
+          "id": "robot-spawn",
+          "target_refs": [
+            "entity:robot"
+          ],
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ロボットが出る"
+          },
+          "mechanism": "random_parameter",
+          "outcomes": null,
+          "distribution": null,
+          "frequency": null,
+          "evidence_ids": [
+            "a-diff"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "ロボットが増えるきっかけは未確認。"
+    ],
+    "evidence_ids": [
+      "a-core",
+      "a-diff"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "robot-at-bottom",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:robot-reaches-bottom"
+              ],
+              "expression": "ロボットが下端に届く",
+              "description": "1体でも下端に届くとgame over"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "a-robot"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "a-robot",
+      "a-blast"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "robot-point",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "interaction:blast-robot"
+            ],
+            "description": "爆発でロボットを倒す"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "1体あたり一定",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "a-score"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "multi-kill-bonus",
+          "category": "chain",
+          "refs": [
+            "interaction:blast-robot"
+          ],
+          "conditions": [],
+          "expression": null,
+          "notes": "1回の爆発で複数を倒したときのbonusと読んだ（解釈）。量と条件は未確認。",
+          "evidence_ids": [
+            "a-blast"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": [
+          "a-score"
+        ]
+      }
+    },
+    "gaps": [
+      "bonusの量と条件、得点と生存の関係は未確認。"
+    ],
+    "evidence_ids": [
+      "a-score",
+      "a-blast"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "a-core",
+        "claim": "著者によれば、固定画面で、画面上部から迫るロボット群を、画面下端中央にいるplayerが攻撃して倒すgame。アナログスティックを下に引いて、放物線を描いて飛ぶ武器の着弾点を調整し、放すと発射、着弾点で爆発する。",
+        "targets": [
+          "/game/data",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-aim",
+        "claim": "著者によれば、スティックを下に引く量と向きで着弾点の距離も左右も決まり（「距離も左右も決まる」）、武器は連続で撃てる（「連続」）。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/time/data",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-blast",
+        "claim": "著者によれば、爆発の範囲に入ったロボットは全て倒れ、bonusがある（「全て倒れ、ボーナス」）。爆発がplayerに当たることは無い（「ない」）。bonusは1回の爆発で複数を倒したときのもの、という問いへの答えと読んだ（解釈）。",
+        "targets": [
+          "/interactions/data",
+          "/scoring/data",
+          "/termination/data",
+          "/entities/items",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-robot",
+        "claim": "著者によれば、ロボットは下へ迫ってくる（「下へ寄ってくる」）。撃ってこず、倒しにくいロボット（耐久力・種類の違い）は無い（「撃ってこない。ない。」）。ロボットが下端に届くとgame over（「下端に届くとゲームオーバー」）。",
+        "targets": [
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/termination/data",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-score",
+        "claim": "著者によれば、ロボット1体あたりの点は一定（「一定」）。",
+        "targets": [
+          "/scoring/data",
+          "/interactions/data/items",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-diff",
+        "claim": "著者によれば、ロボットの出方はランダムで、数が増えるだけ（「ランダムで単に増える」）。面に分かれず、速くなる等の変化は無いと読んだ。",
+        "targets": [
+          "/progression/data",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "a-none",
+        "claim": "著者によれば、減っていく資源（弾数等）、拾うもの、画面に残るもの（爆発の跡等）は無い（「ない」）。ロボットは撃ってこず、playerへ寄ることも、種類や耐久力の違いも無いので、継続関係と同じ個体の役の変化は無いとした。",
+        "targets": [
+          "/interactions/data/object_relationships",
+          "/conversions/items",
+          "/space/data",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作aimの目的はadjust_angle。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "操作の記録（入力：analog_value、効果：landing-point）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fireの目的はthrow。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "操作の記録（入力：release、効果：weapon）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグweapon:explosionに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "武器が着弾点で爆発する（explosion）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-2",
+        "claim": "この作品は著者のタグweapon:artilleryに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "放すと着弾点へ放物線を描いて飛ぶ。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/2"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "author-20261022",
+            "location": "games/mechanics/robot-swarm/README.md:著者による直接の言明（2026-10-22）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": "ロボットが1体でも下端に届くと失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,2968 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "tobitaro",
+  "variant_id": "web-0150ee4a-standard",
+  "catalog_work_ids": [
+    "c5191766ce5cec70"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "固定commitの保存bundle bytes hashを対象版とし、Parcel ZCfcと採用util moduleを接続。別version/移植は混ぜない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:0150ee4aebaf5b7a1bd3177118e2c601527fe783aa72949cbc0e04b04a30b9f8",
+      "mode": "standard",
+      "revision": "d794de8178d23b24df004cde2e750e155438df36",
+      "artifact_hash": "sha256:0150ee4aebaf5b7a1bd3177118e2c601527fe783aa72949cbc0e04b04a30b9f8"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-44b7d373fd8d6683ed05",
+        "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "保存bundleのゲームmodule全体と入力/actor/vec/math/random/view-sizeの採用helpersを主要15項目範囲で第二読。text/音声内部全体、全生成分布/同時接触/実プレイ/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-44b7d373fd8d6683ed05",
+      "type": "source_code",
+      "url": "https://github.com/abagames/tobitaro",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d794de8178d23b24df004cde2e750e155438df36",
+      "artifact_hash": "sha256:0150ee4aebaf5b7a1bd3177118e2c601527fe783aa72949cbc0e04b04a30b9f8"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "TOBITARO",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "bundled local util/simpleGameActor"
+      ],
+      "version": "sha256:0150ee4aebaf5b7a1bd3177118e2c601527fe783aa72949cbc0e04b04a30b9f8",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-0150ee4a-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "c5191766ce5cec70"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "key",
+          "category": "keyboard",
+          "original_name": "arrows/WASD/numpad and Z/X/C/V/B/N/M/comma/period/slash/Ctrl/Shift/Alt/Space/Enter as button",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "document mousedown/up",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "touch",
+          "category": "touchscreen",
+          "original_name": "document touchstart/end",
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:key",
+          "category": "press",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "release",
+          "device_id": "device:key",
+          "category": "release",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "mouse-press",
+          "device_id": "device:mouse",
+          "category": "press",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "mouse-release",
+          "device_id": "device:mouse",
+          "category": "release",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "touch-press",
+          "device_id": "device:touch",
+          "category": "press",
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "touch-release",
+          "device_id": "device:touch",
+          "category": "release",
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "press-turn",
+          "signal_ids": [
+            "signal:press",
+            "signal:mouse-press",
+            "signal:touch-press"
+          ],
+          "action_ids": [
+            "action:turn"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "inGame&&!dying",
+              "description": "inGame&&!dying"
+            }
+          ],
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "release-ground-jump",
+          "signal_ids": [
+            "signal:release",
+            "signal:mouse-release",
+            "signal:touch-release"
+          ],
+          "action_ids": [
+            "action:jump"
+          ],
+          "temporal_mode": [
+            "release_triggered"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "grounded、初回接地release消費後",
+              "description": "grounded、初回接地release消費後"
+            }
+          ],
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c37",
+      "c47",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "turn",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!dying",
+            "description": "!dying"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-velocity",
+            "value": null,
+            "expression": "vx*=-1",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c34",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "turn"
+        ]
+      },
+      {
+        "id": "jump",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!dying && !airborne && isJustReleased && !firstRelease",
+            "description": "!dying && !airborne && isJustReleased && !firstRelease"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:airborne",
+            "value": true,
+            "expression": null,
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:player-velocity",
+            "value": null,
+            "expression": "vy=-2/sqrt(difficulty)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c35",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "jump"
+        ]
+      },
+      {
+        "id": "auto-player",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-position",
+            "value": null,
+            "expression": "q.update: pos+=vel*difficulty、updaterの後",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c36"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c34",
+      "c35",
+      "c36",
+      "c47",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "hazard",
+        "original_name": "hazard",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "score-item",
+        "original_name": "score-item",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "life-item",
+        "original_name": "life-item",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "badge",
+        "original_name": "badge",
+        "roles": [
+          "resource"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "badge-spent-role",
+        "entity": "entity:badge",
+        "remove_roles": [
+          "resource"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "interaction:hit-reserve"
+          ],
+          "description": "hit-reserve"
+        },
+        "conditions": [],
+        "notes": "同bがcから外れdeadfall演出になり、予備資源の機能を失う。",
+        "evidence_ids": [
+          "c39"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c39",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "land-ground",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "airborne && pos.y>=40"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:airborne",
+              "value": false,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:player-position",
+              "value": null,
+              "expression": "y=40",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-velocity",
+              "value": null,
+              "expression": "vy=0",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "consume-first-release",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "input",
+            "refs": [],
+            "description": "grounded && release && firstRelease"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:first-release",
+              "value": false,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "notes": "以後の接地releaseからjump、空中releaseではflagを消さない。",
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "hit-reserve",
+          "actor": "entity:hazard",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "I updater strict AABB && invulnerability<=0 && reserve>0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "consume_resource",
+              "target": "state:reserve-count",
+              "value": 1,
+              "expression": null,
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:badge-spent",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:badge-velocity",
+              "value": null,
+              "expression": "lastBadge vx=1,vy=-2/sqrt(y)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:invulnerability",
+              "value": 100,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "notes": "last badge.dead後c.pop、同badgeは落下演出を続ける。Cは除去せず、w100で同frame後続C被弾を防ぐ。",
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "fatal-hit",
+          "actor": "entity:hazard",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "I updater strict AABB && invulnerability<=0 && reserve==0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:dying",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-velocity",
+              "value": null,
+              "expression": "vx*=-2;vy=-3/sqrt(y)",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "当frameR/_回収は続く。次updater以降はdying早期returnで入力/回収なし。 複数Cが重なる場合の当frame繰り返しを、i設定で一回に制限したとはしない。",
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "dying-exit",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "dying updater old pos.y>66"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:scene",
+              "value": null,
+              "expression": "gameOver/ticks0/clearJustPressed",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "collect-score",
+          "actor": "entity:player",
+          "target": "entity:score-item",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "R strict AABB while normal updater"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "old chain",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:chain",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:chain-time",
+              "value": 60,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:score-item",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "notes": "回収後同updaterでchainTime--、0でchain1。item除去後pool.getのalive絞り込みで以後queryから外れる。",
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "collect-life",
+          "actor": "entity:player",
+          "target": "entity:life-item",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "_ strict AABB while normal updater"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:badge",
+              "value": null,
+              "expression": "index=c.length の別bを生成/c.push",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:reserve-count",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:life-item",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "score-threshold",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "inGame Pでscore>=v"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:life-threshold",
+              "value": 100,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:pending-life",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "notes": "Pはplayer回収前、threshold超えが次frameに反映。一frameに一段ずつ。pending trueをitem回収とはしない。",
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "spawn-hazard",
+          "actor": null,
+          "target": "entity:hazard",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "--spawnTime<0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:hazard",
+              "value": null,
+              "expression": "getInt6方向、横左右各ground/高所/上方下進二種",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:spawn-time",
+              "value": null,
+              "expression": "100/difficulty*random.get(.75,1)",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "main mはscene前に生成、title/gameOverでもactor更新が進む。start fはpoolreset。",
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "spawn-items",
+          "actor": "entity:hazard",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "C constructor"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:life-item",
+              "value": null,
+              "expression": "横C&&pending&&reserve<2なら後ろ25*velの_",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:pending-life",
+              "value": null,
+              "expression": "横C&&pendingならfalse、reserve>=2でも消費",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:score-item",
+              "value": null,
+              "expression": "前記ifでない時random<.2なら後ろ9個R",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "横C pending branchとR branchは排他。縦Cでもpendingがある場合R branchに入れる。_とRはCのpos/velをcopyした別actor、C自身をpickupに変えない。",
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "actor-retire",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "C/R/_ out bounds 又は spent badge pos.y>63"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:hazard",
+              "value": null,
+              "expression": "C x<-6/x>126/y>40",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:score-item",
+              "value": null,
+              "expression": "移動向き側x外/y>40",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:life-item",
+              "value": null,
+              "expression": "移動向き側x外/y>40",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:badge",
+              "value": null,
+              "expression": "spentだけgravity/下退出",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "各actorの条件付き処理。未回収score item退出は減点/chain即resetではない。",
+          "evidence_ids": [
+            "c38"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "reserved-badge",
+          "subject": "entity:badge",
+          "relation": "owned_by",
+          "object": "entity:player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "badgeをglobal c reserve配列に保持",
+              "description": "badgeをglobal c reserve配列に保持"
+            }
+          ],
+          "notes": "c中のbadgeだけreserve lifeとしてplayer被弾で消費、deadで配列から外れる。",
+          "evidence_ids": [
+            "c38"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c38",
+      "c47",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "game-ticks",
+        "original_name": "game-ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "player-velocity",
+        "original_name": "player-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "airborne",
+        "original_name": "airborne",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "dying",
+        "original_name": "dying",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "first-release",
+        "original_name": "first-release",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "invulnerability",
+        "original_name": "invulnerability",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "chain",
+        "original_name": "chain",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "chain-time",
+        "original_name": "chain-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        "evidence_ids": [
+          "c19"
+        ]
+      },
+      {
+        "id": "reserve-count",
+        "original_name": "reserve-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 2,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        "evidence_ids": [
+          "c20"
+        ]
+      },
+      {
+        "id": "life-threshold",
+        "original_name": "life-threshold",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 100,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        "evidence_ids": [
+          "c21"
+        ]
+      },
+      {
+        "id": "pending-life",
+        "original_name": "pending-life",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        "evidence_ids": [
+          "c22"
+        ]
+      },
+      {
+        "id": "spawn-time",
+        "original_name": "spawn-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        "evidence_ids": [
+          "c23"
+        ]
+      },
+      {
+        "id": "hazard-position",
+        "original_name": "hazard-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:hazard",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c24"
+        ]
+      },
+      {
+        "id": "hazard-velocity",
+        "original_name": "hazard-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:hazard",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c25"
+        ]
+      },
+      {
+        "id": "item-position",
+        "original_name": "item-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:score-item",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c26"
+        ]
+      },
+      {
+        "id": "item-velocity",
+        "original_name": "item-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:score-item",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c27"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c27"
+        ]
+      },
+      {
+        "id": "life-position",
+        "original_name": "life-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:life-item",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "life-velocity",
+        "original_name": "life-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:life-item",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c29"
+        ]
+      },
+      {
+        "id": "badge-position",
+        "original_name": "badge-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:badge",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c30"
+        ]
+      },
+      {
+        "id": "badge-velocity",
+        "original_name": "badge-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:badge",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c31"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c31"
+        ]
+      },
+      {
+        "id": "badge-spent",
+        "original_name": "badge-spent",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:badge",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        "evidence_ids": [
+          "c32"
+        ]
+      },
+      {
+        "id": "scene",
+        "original_name": "scene",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "enum",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "domain": {
+          "allowed_values": [
+            "title",
+            "inGame",
+            "gameOver"
+          ]
+        },
+        "evidence_ids": [
+          "c33"
+        ]
+      }
+    ],
+    "gaps": [
+      "共通15項目の主要状態は分類済み。詳細初期値/全内部変数/全lifecycleは後段。"
+    ],
+    "evidence_ids": [
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c28",
+      "c29",
+      "c30",
+      "c31",
+      "c32",
+      "c33",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "chain-points",
+        "inputs": [
+          {
+            "ref": "entity:score-item",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "old chain",
+            "consumed": false
+          },
+          {
+            "ref": "state:chain",
+            "quantity": null,
+            "expression": "old+1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [
+            "interaction:collect-score"
+          ],
+          "description": "collect-score"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:collect-score"
+        ],
+        "evidence_ids": [
+          "c40"
+        ]
+      },
+      {
+        "id": "life-pickup",
+        "inputs": [
+          {
+            "ref": "entity:life-item",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:badge",
+            "quantity": null,
+            "expression": "1 new badge",
+            "consumed": false
+          },
+          {
+            "ref": "state:reserve-count",
+            "quantity": null,
+            "expression": "+1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [
+            "interaction:collect-life"
+          ],
+          "description": "collect-life"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:collect-life"
+        ],
+        "evidence_ids": [
+          "c40"
+        ]
+      },
+      {
+        "id": "reserve-hit",
+        "inputs": [
+          {
+            "ref": "state:reserve-count",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:invulnerability",
+            "quantity": null,
+            "expression": "100 ticks",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "interaction:hit-reserve"
+          ],
+          "description": "hit-reserve"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:hit-reserve"
+        ],
+        "evidence_ids": [
+          "c40"
+        ]
+      },
+      {
+        "id": "pending-life-use",
+        "inputs": [
+          {
+            "ref": "state:pending-life",
+            "quantity": null,
+            "expression": "pending true",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:life-item",
+            "quantity": null,
+            "expression": "reserve<2でのみ1",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:spawn-items"
+          ],
+          "description": "spawn-items"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:spawn-items"
+        ],
+        "evidence_ids": [
+          "c40"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c40",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "fatal-to-end",
+        "source": "interaction:fatal-hit",
+        "relation": "triggers",
+        "target": "rule:death-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:fatal-hit",
+          "rule:death-failure"
+        ],
+        "notes": "予備なし被弾でdying落下に移り、下退出後run終了。",
+        "evidence_ids": [
+          "c41"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要run失敗経路のみ。全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c41",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "120x60 field、normal player updater先にx0..120/y0..60 clamp、地面y40；dyingはclampせずoldy66退出。C/item x±6/y40外除去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c42",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:collect-score",
+            "interaction:score-threshold",
+            "action:auto-player"
+          ],
+          "window": null,
+          "description": "m scene前hazard生成→P y増加/旧score threshold→pool登録順各Actor updater→各q motion。player queryはitem/hazardの更新前位置、R回収後chain timerを同updaterで減らす。",
+          "evidence_ids": [
+            "c43"
+          ]
+        },
+        {
+          "category": "duration",
+          "refs": [
+            "state:invulnerability",
+            "state:chain-time"
+          ],
+          "window": null,
+          "description": "被弾w100、R回収o60。w>0 branchは--して当frameは無敵query無し、0の次updateからquery。",
+          "evidence_ids": [
+            "c43"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c43",
+      "c47",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "time-speed",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [
+              "state:game-ticks"
+            ],
+            "description": "inGame P"
+          },
+          "expression": "y+=.0002/update",
+          "description": "全q actor移動はvel*y、jump vy=-2/sqrt(y)、生成interval100/y。",
+          "evidence_ids": [
+            "c45"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要進行/難易度対象を接続。全生成表/乱数分布は後段。"
+    ],
+    "evidence_ids": [
+      "c45",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "death-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "dying && pos.y>66",
+              "description": "dying && pos.y>66"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c46"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:hit-reserve"
+          ],
+          "continues_scope": "run",
+          "description": "予備life1消費/同badge落下、100 updater ticks無敵で継続。",
+          "evidence_ids": [
+            "c46"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c46",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "item-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [
+              "interaction:collect-score"
+            ],
+            "description": "collect-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "old chain",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:collect-score"
+          ],
+          "evidence_ids": [
+            "c44"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "pickup-chain",
+          "category": "chain",
+          "refs": [
+            "state:chain",
+            "state:chain-time"
+          ],
+          "conditions": [],
+          "expression": "回収ごとold chain加点後chain++/timer60、同updater末に--、0で1",
+          "evidence_ids": [
+            "c44"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略/生存関係は後段。",
+        "evidence_ids": [
+          "c44"
+        ]
+      }
+    },
+    "gaps": [
+      "score_survival_relation/全体戦略は後段。"
+    ],
+    "evidence_ids": [
+      "c44",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:create/step/sub/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:create/step/sub/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "自動横歩行/press反転/release jump。予備なし被弾で操作停止/落下後gameOver。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "6方向生成C。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "Cの後ろの9個R、同じ速度、回収で連続点。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "pending threshold後の横Cから出る_。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "global cに登録した予備lifeのb表示actor。",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 difficulty を difficulty に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 game-ticks を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 score を score に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 player-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 player-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 airborne を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 dying を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 first-release を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 invulnerability を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 chain を multiplier に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要状態 chain-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要状態 reserve-count を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要状態 life-threshold を score に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要状態 pending-life を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要状態 spawn-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/14"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要状態 hazard-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/15"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要状態 hazard-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/16"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要状態 item-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/17"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要状態 item-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/18"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 life-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/19"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 life-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/20"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要状態 badge-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/21"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要状態 badge-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/22"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要状態 badge-spent を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/23"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要状態 scene を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/24"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "press反転、Holdによる跳躍はない。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "接地releaseだけjump。firstRelease trueはflagfalseにするだけ、airborne releaseは消費しない。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "通常updaterでclamp→入力/重力/着地/接触、その後位置を動かす。dyingはclampせずgravity.2/下退出判定。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "ゲーム進行中の機能入力一覧。releaseの音だけはmapping/actionに含めない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "主要入力/接触/生成/回収/損失経路と関係を接続。予備badgeの所属と消費。hazard/itemはコピーされたpos/velを持つ別actorでattach追従なし。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "同badgeのreserve機能喪失、pickup→badgeは別instance生成。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "主要資源/対象の消費・非消費と出力。数量式は説明を保持し、初期比較へ式の同値性を要求しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "主要run失敗への明示的接続。その他因果の全列挙は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "120x60 field、normal player updater先にx0..120/y0..60 clamp、地面y40；dyingはclampせずoldy66退出。C/item x±6/y40外除去。主要残留物の有無は演出と区別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "入力なしにもupdateが進む。主要時間窓/処理順を記録、TOBITAROは入力に関わらずscene update、TWIN VECTORはpause/freeze gateを記録。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c44",
+        "claim": "主要score triggerを同一現象のinteractionへdescribesで対応付ける。主要修飾因子を分類。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c45",
+        "claim": "主要構造/段階進行と難易度対象。全生成/乱数分布は後段。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c46",
+        "claim": "主要run失敗と終了しない損失。endは自機/対象のdestroyを意味しない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c47",
+        "claim": "TOBITAROのinput edgeはkeyboard/pointer別edgeのORで、releaseはglobal全device解放とは限らない。actor alive絞込み/登録順live array、updater先に実行しq motion後、reset pool flag。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/time/data",
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-read-core-20261011",
+        "claim": "主要15項目と原資料を第二読。固定commit d794de8178d23b24df004cde2e750e155438df36、bundle SHA256 0150ee4a...のParcel ZCfcゲーム全体と+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted helperを再照合。音声/text描画bundle内部の全確認/実行は未実施。 pressはvx反転、ground releaseだけjump、first ground releaseはflag消費。airborneは.1 gravity/oldy40で着地、dyingは.2 gravity/oldy66でremove/gameOver。qはupdater→ticks→pos+=vel*y、strict AABB。keyboard/pointer別のpress/release edgeをORし、global全device解放とは限らない。 reserve cのlast badge.dead/c.popで予備life1消費/w100、同badgeのresource機能喪失と落下を記録。_回収は別badgeをspawnするconversion、R/C/_は親pos/velコピーでfollow関係ではない。 R回収は旧chain加点→chain++/o60→同updater末o--、0でchain1。旧scoreをPでthreshold照合、pending trueは次横Cでc<2なら_生成/c>=2でも消費、R branchと排他。pending中の縦CはR branchへ入れる。 通常player updaterはhazard query後にR/_回収を続ける。予備なしfatalhitでi trueにしても同frame処理を中断せず、重なった複数Cによるfatal処理もwで防がない。i早期returnは次updaterから。 inGame Pはy+.0002、全q motionはvel*y、jump/badge死速度はsqrt(y)補正、生成intervalは100/y。main mはscene前spawn、title/gameOverもactor更新。stage/wave/objective clear進行は採用ゲームmoduleにない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data",
+          "/conversions/items",
+          "/role_transitions/items",
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作turnの目的はturn。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：player-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作jumpの目的はjump。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-44b7d373fd8d6683ed05",
+            "location": "docs/taro/main.8672aad1.js:Parcel ZCfc/+iJG/yTBb/+kme/iUdv/iXZc/HIZ7/pR4u/YCKg adopted source",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：release、効果：airborne、player-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

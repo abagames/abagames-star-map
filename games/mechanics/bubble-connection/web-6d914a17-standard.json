@@ -1,0 +1,1618 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "bubble-connection",
+  "variant_id": "web-6d914a17-standard",
+  "catalog_work_ids": [
+    "ccfb9b182bdfc64b"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:6d914a17d076613dbcb71c9936d0af676617adffdf409e63f6ad669f4aaf659e",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:6d914a17d076613dbcb71c9936d0af676617adffdf409e63f6ad669f4aaf659e"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-ebf82ce6a55defcd0513",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-d264db796582bcbf4810",
+        "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "全15 slot第二読実施済み。不足分類/同時処理と実行未実施を維持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-ebf82ce6a55defcd0513",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/bc/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:6d914a17d076613dbcb71c9936d0af676617adffdf409e63f6ad669f4aaf659e"
+    },
+    {
+      "id": "s-d264db796582bcbf4810",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/bc/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:2dfe15e543252d1518e705c41bc84f8af933a8200dde7367beaa84642c24d1f5"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "BUBBLE CONNECTION",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "external framework not yet bound"
+      ],
+      "version": "sha256:6d914a17d076613dbcb71c9936d0af676617adffdf409e63f6ad669f4aaf659e",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-6d914a17-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "ccfb9b182bdfc64b"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "rule:chain",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "mouse/touch",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "position",
+          "device_id": "device:pointer",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        {
+          "id": "held",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "position-control",
+          "signal_ids": [
+            "signal:position"
+          ],
+          "action_ids": [
+            "action:move-pointer"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        {
+          "id": "burst-control",
+          "signal_ids": [
+            "signal:held"
+          ],
+          "action_ids": [
+            "action:burst"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c16",
+      "c26"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-pointer",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:pointer-position",
+            "value": null,
+            "expression": "Spike.p=M.p",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "burst",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:chain-depth",
+            "value": null,
+            "expression": "held selects nearest intact bubble whose distance<rd; selected.cnc(1)",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:scroll-impulse",
+            "value": null,
+            "expression": "Spike.hit adds .006*G.df(2,2)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "attack"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15",
+      "c26"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "bubble",
+        "original_name": "bubble",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "propagate",
+          "actor": "entity:bubble",
+          "target": "entity:bubble",
+          "trigger": {
+            "category": "proximity",
+            "refs": [],
+            "description": "Bubble.cnc recursion"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "b!==this && b.dss<=0 && distance<rd+b.rd",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:chain-depth",
+              "value": null,
+              "expression": "neighbor.cnc(dss+1)",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:burst-delay",
+              "value": null,
+              "expression": "dst=bdst=(dss-1)*10",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ],
+          "notes": "cncは泡の配列順に深さ優先で再帰するので、2通りの経路で届く泡は先にたどった経路の深さ（=点）になる。"
+        },
+        {
+          "id": "finish-burst",
+          "actor": "entity:bubble",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "--dst<0"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "dss>0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bubble",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "if(G.ib && goCnt<=0) add dss",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "miss-intact",
+          "actor": "entity:bubble",
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "p.y<rd while dss<=0"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib && goCnt<=0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bubble",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:failure-delay",
+              "value": 60,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c23",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "pointer-position",
+        "original_name": "pointer-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "bubble-position",
+        "original_name": "bubble-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "radius",
+        "original_name": "radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "chain-depth",
+        "original_name": "chain-depth",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9",
+          "r3-states"
+        ],
+        "notes": "泡1個の点（破裂で+dss）。破裂までの遅延(dss-1)*10も決める。"
+      },
+      {
+        "id": "burst-delay",
+        "original_name": "burst-delay",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "failure-delay",
+        "original_name": "failure-delay",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "scroll-impulse",
+        "original_name": "scroll-impulse",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "scroll-difficulty",
+        "original_name": "G.df()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要stateの分類は確定。初期値の一部は未記入。"
+    ],
+    "evidence_ids": [
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c29",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bubble-to-depth-score",
+        "inputs": [
+          {
+            "ref": "entity:bubble",
+            "quantity": 1,
+            "expression": "bursting instance with --dst<0",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "instance.dss",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [
+            "interaction:finish-burst"
+          ],
+          "description": "burst delay ends"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "G.ib && goCnt<=0",
+            "description": "play中かつ失敗待ち前の加点"
+          }
+        ],
+        "reversible": null,
+        "evidence_ids": [
+          "c24"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c24"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "泡横はrdと1-rdで外向きvx反転、下方1+2rdで下向きvy反転、未破裂上方p.y<rdは失敗待ち。上方scrollと位置補正/破裂impulseを維持する。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "mixed",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c28",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:burst-delay",
+            "state:failure-delay"
+          ],
+          "window": {
+            "value": null,
+            "unit": "update-call",
+            "expression": "burst countdown / failure wait"
+          },
+          "description": "破裂深度dssは開始後に固定されdst=(dss-1)*10、--dst<0で終了。未破裂泡の上端退出でgoCnt=60を設定し、次のwindow.updateから減らして0でG.e。htは形状復帰clockで、保持による次泡選択を禁止するcooldownではない。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c27"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-scroll-scale",
+          "target": "state:scroll-difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "G.t進行"
+          },
+          "expression": "sqrt(G.t*.0001)+1; burst uses df(2,2)",
+          "description": "Game.df(speed,scale)=sqrt(G.t*speed*.0001)*scale+1。基礎scroll倍率と破裂scroll impulse倍率が経過時間で増える。",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要生成/速度依存を第二読。全分布は範囲外。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c26",
+      "c29"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "timeout",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "goCnt>0 and --goCnt<=0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c26"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "burst-score",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "finish-burst"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib && goCnt<=0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "dss",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "recursive-depth",
+          "category": "chain",
+          "refs": [
+            "state:chain-depth",
+            "interaction:propagate"
+          ],
+          "conditions": [],
+          "expression": "score each bubble dss after delay; dss+1 per recursive neighbor",
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c18",
+      "c23"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Spike.u/window.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "Spike操作対象/泡の主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Spike/Bubble",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "Spike操作対象/泡の主要機能型 bubble",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Spike/Bubble",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 pointer-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 bubble-position",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 radius",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 chain-depth",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 burst-delay",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 failure-delay",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 scroll-impulse",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "pointer座標へ操作対象を配置。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Spike.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "保持中に範囲内の最寄り未破裂泡を選ぶ。ht>0でもこの保持判定は実行される。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Spike.u/hit",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要論理入力と機能対応。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要連鎖/照合と直接効果、継続関係は未接続。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要加点triggerと量。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "Bubble横はrd/1-rdで外向きvx反転、下側は1+rd*2で下向きvy反転。Bubble群は上方へ強制scrollし、最低位置/破裂入力から追加scroll。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "連鎖深度ごとに(dst=(dss-1)*10)遅延し、泡見逃し後goCnt=60で終了。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "基礎scrollはG.df、burst impulseはG.df(2,2)に依存。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "失敗条件 goCnt>0 and --goCnt<=0でG.e。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "cncはdssを先に設定して再帰し、他の未破裂泡に距離<双方rd和ならdss+1を渡す。破裂開始後は泡移動を止めず、深度ごとのdelay終了で除去/加点する。恒久的隣接参照リストは保存しない。",
+        "targets": [
+          "/interactions/data",
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d264db796582bcbf4810",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要消費付き変換。加点条件を除去条件から区別する。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d264db796582bcbf4810",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "Bubbleは破裂phaseへ変わるが当該instanceはtarget役割を維持し、delay後除去する。別機能型へのroles変更は主要ルールにない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d264db796582bcbf4810",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要入力/行動、反復構造、得点/終了を第二読。Game.eはplay中にendGame/beginTitle。専用のrun非終了penaltyは主要ルールで確認されない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/progression/data/structure",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d264db796582bcbf4810",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/Fiber/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "破裂深度dssは開始後に固定されdst=(dss-1)*10、--dst<0で終了。未破裂泡の上端退出でgoCnt=60を設定し、次のwindow.updateから減らして0でG.e。htは形状復帰clockで、保持による次泡選択を禁止するcooldownではない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d264db796582bcbf4810",
+            "location": "mgl.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "泡横はrdと1-rdで外向きvx反転、下方1+2rdで下向きvy反転、未破裂上方p.y<rdは失敗待ち。上方scrollと位置補正/破裂impulseを維持する。 新runはActor.clearで主要actorを消す。主要persistenceは演出を除けばない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d264db796582bcbf4810",
+            "location": "mgl.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "Game.df(speed,scale)=sqrt(G.t*speed*.0001)*scale+1。基礎scroll倍率と破裂scroll impulse倍率が経過時間で増える。",
+        "targets": [
+          "/progression/data/difficulty_changes",
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d264db796582bcbf4810",
+            "location": "mgl.js:主要更新/生成/時計/境界",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "Bubble.cnc(dss)はdssと遅延を設定してからA.s(Bubble)を配列順に走査し、未破裂で接する泡へcnc(dss+1)を再帰的に呼ぶ（深さ優先）。未破裂の泡がp.y<rdに達すると、最初の1個がgoCnt=60・自機除去・GAME OVER表示とし、goCnt>0の間の破裂は加点しない。updateはgoCntを減らし0でG.e。groupはdisplayPriority順に更新される。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Bubble.cnc/Bubble.u/update/Spike.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d264db796582bcbf4810",
+            "location": "mgl.js:ActorGroup.update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "破裂した泡は--dst<0でG.sc+=dssとする。dssは泡1個の点そのものなので、FIGURE OF EIGHTの個体価値と同じくscoreに分類した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Bubble.cnc/Bubble.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Bubble.uは左右（p.x<rd、p.x>1-rd）で外向きv.xを反転、下（p.y>1+2rd）で下向きv.yを反転し、上（p.y<rd）は未破裂なら失敗。いずれも縁のある閉領域としてboundedに分類した。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Bubble.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作move-pointerの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Spike.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：pointer-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作burstの目的はattack。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Spike.u/hit",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：chain-depth、scroll-impulse）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグrule:chainに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Spike.u/window.update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-ebf82ce6a55defcd0513",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "泡を割ると、つながった泡が連鎖して割れる（chain-depth）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

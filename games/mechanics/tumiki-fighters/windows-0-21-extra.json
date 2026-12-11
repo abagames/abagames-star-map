@@ -1,0 +1,3098 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "tumiki-fighters",
+  "variant_id": "windows-0-21-extra",
+  "catalog_work_ids": [
+    "5ab369f1a5ef0679"
+  ],
+  "surveyed_at": "2026-10-07",
+  "variant_split_reason": "公式0.21 ZIPの既定EXTRAのみ。NORMAL分岐はあるが調査した起動・タイトル経路で選択手段を確認できないため公開modeとして別variantを創作しない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Windows",
+      "version": "0.21",
+      "mode": "EXTRA",
+      "revision": null,
+      "artifact_hash": "sha256:774cbeab652c128e57cab6d4c03e262c28ab128241984ae755daa31c989b5e36"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "tf-code",
+        "location": "tf/readme_e.txt:How to play"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/ship.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/splinter.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/stuckenemy.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/enemy.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/bulletactor.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/gamemanager.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/stagemanager.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/field.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/boot.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/attractmanager.d:selected gameplay functions"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/tumiki.d:draw"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/bulletinst.d:rank"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/stuckenemy.d:StuckEnemy.set/move/checkHit/breakIntoSplinter、StuckEnemyPool.pullIn/pushOut/checkHit/removeStuckEnemy/flyinAllEnemies/move（2026-10-20第二読）"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/splinter.d:Splinter.set/move、SplinterPool.checkHit（2026-10-20第二読）"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/bulletactor.d:BulletActor.move/checkShipHit（2026-10-20第二読）"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/enemy.d:Enemy.move/checkHit/checkAttackFormChange（2026-10-20第二読）"
+      },
+      {
+        "source_id": "tf-code",
+        "location": "tf/src/abagames/tf/gamemanager.d:startInGame/addScore/shipDestroyed/bossDestroyed/moveInGame/moveGameover（2026-10-20第二読）"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      },
+      {
+        "area": "NORMAL分岐・古い版・Blast Works",
+        "reason": "out_of_scope",
+        "detail": "NORMALは到達可能な公開ルールとして未確認。0.1/0.11/0.2とWii版は混在させない。"
+      },
+      {
+        "area": "全stage/enemy/BulletMLパターン",
+        "reason": "not_yet_investigated",
+        "detail": "主要クラスの調査。全敵の値と出現表・弾幕は未調査。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "2026-10-07第1段階着手時、move.effectsと座標stateを補修。2026-10-20に採用主要15slotを原資料第二読し、落下中の破片による敵弾の遮断、引き込みによる付着物の武器・遮蔽の一時停止、continueを追記した。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "tf-code",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/windows/tf0_21.zip",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "0.21",
+      "artifact_hash": "sha256:774cbeab652c128e57cab6d4c03e262c28ab128241984ae755daa31c989b5e36"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "TUMIKI Fighters",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Windows"
+      ],
+      "implementation": [
+        "D",
+        "SDL",
+        "libBulletML"
+      ],
+      "version": "0.21",
+      "mode": "EXTRA",
+      "ruleset": "EXTRA",
+      "variants": [
+        "windows-0-21-extra"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "5ab369f1a5ef0679"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c56"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:follow",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c57"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "direction-device",
+          "category": "dpad",
+          "original_name": "Arrow / Num / WASD / Joystick",
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        {
+          "id": "attack-device",
+          "category": "button",
+          "original_name": "Z / L-Ctrl / . / Trigger 1,4,5,8",
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        {
+          "id": "special-device",
+          "category": "button",
+          "original_name": "X / L-Alt / L-Shift / / / Trigger 2,3,6,7",
+          "evidence_ids": [
+            "c14"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "direction-signal",
+          "device_id": "device:direction-device",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        {
+          "id": "attack-hold",
+          "device_id": "device:attack-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        {
+          "id": "special-hold",
+          "device_id": "device:special-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c14"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "direction-move",
+          "signal_ids": [
+            "signal:direction-signal"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "hold-shoot",
+          "signal_ids": [
+            "signal:attack-hold"
+          ],
+          "action_ids": [
+            "action:shoot"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "hold-slow-pull",
+          "signal_ids": [
+            "signal:special-hold"
+          ],
+          "action_ids": [
+            "action:slow",
+            "action:pull-in"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "pause、quit、タイトル、continueの詳細mappingはこの初期比較から除外。"
+    ],
+    "evidence_ids": [
+      "c14",
+      "c20",
+      "c21",
+      "c22"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-position",
+            "value": null,
+            "expression": "pos += vel; clamp x/y to +/-fieldLimitX/Y",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "repair-move-position",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "shoot",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:player-bullet",
+            "value": null,
+            "expression": null
+          }
+        ],
+        "evidence_ids": [
+          "c16",
+          "r2-ship",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "FIRE_INTERVAL 2（3 updateに1回）。弾はship.degの向きへ出る。",
+        "purpose": [
+          "shoot"
+        ]
+      },
+      {
+        "id": "slow",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:speed",
+            "value": null,
+            "expression": "speed + (0.33-speed)*0.2",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "r2-ship",
+          "c-purpose-20261106-3"
+        ],
+        "notes": "保持中は射撃方向（ship.deg）の更新も止まる。離すとdegは上下の移動量×1.5へ5%ずつ寄る。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "pull-in",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:pull-in-ratio",
+            "value": null,
+            "expression": "1-pullInCnt/16",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c-purpose-20261106-4"
+        ],
+        "purpose": [
+          "inhale"
+        ]
+      },
+      {
+        "id": "attachment-fire",
+        "category": "attack",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [
+              "state:pull-in-ratio"
+            ],
+            "expression": "pullInCnt == 0",
+            "description": "完全に押し出された状態"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:player-bullet",
+            "value": null,
+            "expression": null
+          }
+        ],
+        "evidence_ids": [
+          "c19"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "repair-move-position",
+      "r2-ship"
+    ]
+  },
+  "entities": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Ship",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "EnemyPart",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "splinter",
+        "original_name": "Splinter",
+        "roles": [
+          "collectible",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c3",
+          "r2-splinter-block"
+        ]
+      },
+      {
+        "id": "attachment",
+        "original_name": "StuckEnemy",
+        "roles": [
+          "attachment",
+          "weapon",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c4",
+          "r2-pull-roles"
+        ]
+      },
+      {
+        "id": "enemy-bullet",
+        "original_name": "BulletInst.Type.ENEMY",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "player-bullet",
+        "original_name": "BulletInst.Type.SHIP",
+        "roles": [
+          "projectile",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [
+      "全敵型・地形型の差分は未調査。"
+    ],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "pull-in-disarms",
+        "entity": "entity:attachment",
+        "remove_roles": [
+          "weapon",
+          "obstacle"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:pull-in-ratio"
+          ],
+          "description": "slow保持でpullInCntが0から1以上になる"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "r2-pull-roles"
+        ]
+      },
+      {
+        "id": "push-out-rearms",
+        "entity": "entity:attachment",
+        "remove_roles": [],
+        "add_roles": [
+          "weapon",
+          "obstacle"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:pull-in-ratio"
+          ],
+          "description": "slowを離してpullInCntが0へ戻る（pullInRatio=1）"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "r2-pull-roles"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c30",
+      "r2-pull-roles"
+    ]
+  },
+  "interactions": {
+    "coverage": "partial",
+    "data": {
+      "items": [
+        {
+          "id": "enemy-break",
+          "actor": "entity:player-bullet",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:player-bullet",
+              "entity:enemy"
+            ],
+            "description": "弾が敵partに命中"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ep.shield <= 0",
+              "description": "命中後にshieldが尽きる"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:splinter",
+              "value": 1,
+              "expression": null,
+              "notes": "poolに空きがある場合だけ生成。part位置、形状、弾幕情報を渡す。"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "ep.spec.tumikiSet.score",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c24",
+            "r2-enemy"
+          ],
+          "notes": "登場して最初の経路点へ着くまではdamage 0。partの破壊でdamageToMainBodyを本体shieldから引く。本体（part 0）のshieldが尽きると敵全体を消し、bossならboss bonus。本体shieldの減少で攻撃formが替わり、指定partは破片なしで消える。"
+        },
+        {
+          "id": "catch",
+          "actor": "entity:player",
+          "target": "entity:splinter",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:player",
+              "entity:attachment",
+              "entity:splinter"
+            ],
+            "description": "ship/既存付着物との接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:pull-in-ratio"
+              ],
+              "expression": "pullInCnt == 0 && !isBoss",
+              "description": "引き込みでない通常破片。respawn gateとpool空きも必要"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:splinter",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:attachment",
+              "value": 1,
+              "expression": null,
+              "notes": "別StuckEnemy instanceのsetが成功した場合"
+            },
+            {
+              "operation": "attach",
+              "target": "entity:attachment",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "(tumikiSet.score / 2 / 10) * 10",
+              "value_mode": "add",
+              "notes": "!flyinの場合だけ。再回収flyinには加点しない。"
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "attachment-hit",
+          "actor": "entity:enemy-bullet",
+          "target": "entity:attachment",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:enemy-bullet",
+              "entity:attachment"
+            ],
+            "description": "展開した付着物への弾接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:pull-in-ratio"
+              ],
+              "expression": "pullInCnt == 0",
+              "description": "引き込み途中・中は対象外"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:attachment",
+              "value": null,
+              "expression": null,
+              "notes": "命中partと、根元へ接続できなくなるpartを除去"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": null
+            }
+          ],
+          "evidence_ids": [
+            "c26",
+            "r2-pull-roles"
+          ]
+        },
+        {
+          "id": "ship-hit",
+          "actor": "entity:enemy-bullet",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:enemy-bullet",
+              "entity:player"
+            ],
+            "description": "破片・付着物による遮断がない弾の軌跡接触"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ship.cnt > 0",
+              "description": "無敵・再開待ちではdestroyedが無効"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "damage",
+              "target": "state:left",
+              "value": 1,
+              "expression": null,
+              "value_mode": "subtract"
+            }
+          ],
+          "evidence_ids": [
+            "c27"
+          ]
+        },
+        {
+          "id": "ship-loss-release",
+          "actor": "entity:player",
+          "target": "entity:attachment",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "interaction:ship-hit"
+            ],
+            "description": "自機撃墜"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:attachment",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:splinter",
+              "value": null,
+              "expression": null,
+              "notes": "各付着物をflyinとして別生成"
+            }
+          ],
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        {
+          "id": "splinter-block",
+          "actor": "entity:splinter",
+          "target": "entity:enemy-bullet",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:splinter",
+              "entity:enemy-bullet"
+            ],
+            "description": "落下中の破片の当たり判定に敵弾が入る"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": null,
+              "notes": "破片は消えずに残る。"
+            }
+          ],
+          "evidence_ids": [
+            "r2-splinter-block"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "stuck-to-ship",
+          "subject": "entity:attachment",
+          "relation": "attached_to",
+          "object": "entity:player",
+          "conditions": [],
+          "binding": {
+            "subject_selection": "matching_instances",
+            "object_selection": "controlled_instance",
+            "cardinality": "many_to_one",
+            "description": "複数StuckEnemyがshipと接続ネットワークを作る。"
+          },
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全敵型・全弾幕の例外は未調査。地形は描画だけで、自機・敵弾とfield境界以外の接触はない。"
+    ],
+    "evidence_ids": [
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c28",
+      "c29",
+      "r2-splinter-block",
+      "r2-enemy"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "GameManager.score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "point",
+        "initial": 0,
+        "bounded": null,
+        "minimum": 0,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "left",
+        "original_name": "GameManager.left",
+        "category": "health",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "spare-ship",
+        "initial": 2,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 2,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "stage",
+              "preserved": true,
+              "conditions": []
+            },
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "speed",
+        "original_name": "Ship.speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": "world-coordinate/update",
+        "initial": 0.4,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0.4,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "pull-in-ratio",
+        "original_name": "StuckEnemyPool.pullInRatio",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "ratio",
+        "initial": 1,
+        "bounded": true,
+        "minimum": 0,
+        "maximum": 1,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 1,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "total-size",
+        "original_name": "StuckEnemyPool.totalSize",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "tumiki-size",
+        "initial": 0,
+        "bounded": null,
+        "minimum": 0,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "rank",
+        "original_name": "StageManager.rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "rank",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "stage",
+        "original_name": "GameManager.stage",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "stage-index",
+        "initial": 0,
+        "bounded": true,
+        "minimum": 0,
+        "maximum": 5,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "pos",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": "game-coordinate",
+        "initial": null,
+        "bounded": true,
+        "minimum": null,
+        "maximum": null,
+        "functions": [
+          {
+            "refs": [
+              "action:move"
+            ],
+            "description": "方向入力で更新し、自機操作領域へclampする"
+          }
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": "game-coordinate",
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": "game-coordinate",
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "repair-move-position"
+          ]
+        },
+        "evidence_ids": [
+          "repair-move-position"
+        ]
+      }
+    ],
+    "gaps": [
+      "個別敵shield、bossTimer、continue credit、全状態の持ち越しは未列挙。stage再開とcontinueを新規runの初期化と混同しない。"
+    ],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "repair-move-position"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c31"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "pull-disables-fire",
+        "source": "action:pull-in",
+        "relation": "disables",
+        "target": "action:attachment-fire",
+        "conditions": [],
+        "evidence_ids": [
+          "c32"
+        ]
+      },
+      {
+        "id": "pull-disables-catch",
+        "source": "action:pull-in",
+        "relation": "disables",
+        "target": "interaction:catch",
+        "conditions": [],
+        "evidence_ids": [
+          "c33"
+        ]
+      },
+      {
+        "id": "pull-disables-part-hit",
+        "source": "action:pull-in",
+        "relation": "disables",
+        "target": "interaction:attachment-hit",
+        "conditions": [],
+        "evidence_ids": [
+          "c34"
+        ]
+      },
+      {
+        "id": "size-increases-rank",
+        "source": "state:total-size",
+        "relation": "increases",
+        "target": "state:rank",
+        "conditions": [],
+        "evidence_ids": [
+          "c35"
+        ]
+      },
+      {
+        "id": "score-enables-extend",
+        "source": "state:score",
+        "relation": "triggers",
+        "target": "state:left",
+        "conditions": [
+          {
+            "refs": [
+              "state:score"
+            ],
+            "expression": "score > extendScore",
+            "description": "strict >。大幅加点でも1呼出しで1機だけ"
+          }
+        ],
+        "evidence_ids": [
+          "c53"
+        ]
+      },
+      {
+        "id": "rank-affects-barrage",
+        "source": "state:rank",
+        "relation": "triggers",
+        "target": "entity:enemy-bullet",
+        "conditions": [],
+        "notes": "BulletInst.rank()はENEMY属性だけstageManager.rankを反映する。各BulletMLがrankを使うかは未調査。",
+        "evidence_ids": [
+          "c59"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c32",
+      "c33",
+      "c34",
+      "c35",
+      "c53",
+      "c59"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "3d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "自機x,yはfieldLimitX/Yへclamp。描画はOpenGLの3D model、操作面は2D。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:attachment"
+          ],
+          "kind": "placed_object",
+          "scope": "stage",
+          "duration": null,
+          "reset_conditions": [
+            {
+              "refs": [
+                "interaction:ship-loss-release"
+              ],
+              "expression": "ship destroyed",
+              "description": "撃墜時飛散"
+            },
+            {
+              "refs": [],
+              "expression": "boss destroyed or boss timer expires",
+              "description": "boss終了時remove"
+            }
+          ],
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c36",
+      "r2-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [
+        {
+          "category": "pause",
+          "initiator": "player",
+          "conditions": [],
+          "scope": "IN_GAME",
+          "usage": "menu",
+          "notes": "Pでpause/resume",
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "action:pull-in"
+          ],
+          "window": {
+            "value": 16,
+            "unit": "move-call",
+            "expression": null
+          },
+          "description": "pullInCnt上限16。release後も0になるまでpushOutする。",
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c37"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "next-stage",
+          "category": "objective_completion",
+          "refs": [
+            "state:stage"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "bossDstCnt > 360",
+              "description": "boss撃破またはtimeoutの後。最終面では別ending条件"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c39"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "size-rank-rule",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:total-size"
+            ],
+            "description": "付着物のmove合計"
+          },
+          "expression": "rank = totalSize * 0.02 * 0.24",
+          "description": "EXTRAの付着量によるrank。rankが各弾幕へどう入るかの全経路は未調査。",
+          "evidence_ids": [
+            "c40"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "全stage出現・全弾幕・乱数分布は未調査。"
+    ],
+    "evidence_ids": [
+      "c38",
+      "c39",
+      "c40"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "life-lost",
+          "scope": "life",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:ship-hit"
+              ],
+              "expression": "ship.cnt > 0",
+              "description": "自機命中"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c42"
+          ]
+        },
+        {
+          "id": "run-gameover",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:left"
+              ],
+              "expression": "left < 0",
+              "description": "予備機が尽きた"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c43",
+            "r2-continue"
+          ],
+          "notes": "GAME OVERの後、credit（開始時2）が残っていれば左右で選んでcontinueでき、score 0・left 2で同じstageの最初から再開する（startInGame）。700 update経つか続けないとtitleへ戻り、high scoreとstageを保存する。"
+        },
+        {
+          "id": "mission-completed",
+          "scope": "run",
+          "outcome": "success",
+          "category": "objective_completion",
+          "conditions": [
+            {
+              "refs": [
+                "state:stage"
+              ],
+              "expression": "bossDstCnt > 240 && stage >= 4",
+              "description": "最終面のboss終了待ち"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c44"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:attachment-hit"
+          ],
+          "continues_scope": "life",
+          "description": "付着物損失だけでは自機lifeを失わない。",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c41",
+      "c42",
+      "c43",
+      "c44",
+      "r2-continue"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "enemy-score",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "interaction:enemy-break"
+            ],
+            "description": "enemy part shield depletion"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "ep.spec.tumikiSet.score",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:enemy-break"
+          ],
+          "evidence_ids": [
+            "c47"
+          ]
+        },
+        {
+          "id": "catch-score",
+          "trigger": {
+            "category": "collection",
+            "refs": [
+              "interaction:catch"
+            ],
+            "description": "通常破片回収"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!flyin",
+              "description": "撃墜後の再回収ではない"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "(tumikiSet.score / 2 / 10) * 10",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:catch"
+          ],
+          "evidence_ids": [
+            "c48"
+          ]
+        },
+        {
+          "id": "held-bonus",
+          "trigger": {
+            "category": "periodic",
+            "refs": [
+              "entity:attachment"
+            ],
+            "description": "cnt % fireScoreInterval == 0"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "fireScoreInterval > 0 && !field.checkHit(pos)",
+              "description": "場外等を除外"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "tumikiSet.fireScore * (pullInRatio >= 1 ? 5 : 1)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c49",
+            "c60"
+          ]
+        },
+        {
+          "id": "boss-score",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "entity:enemy"
+            ],
+            "description": "boss本体破壊"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "clamp((int(bossTimer)/60)*10+10000,10000,20000)*3",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c50"
+          ]
+        },
+        {
+          "id": "ending-left-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "rule:mission-completed"
+            ],
+            "description": "ending開始"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "left * 30000",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c51"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "pull-bonus-modifier",
+          "category": "multiplier",
+          "refs": [
+            "action:pull-in",
+            "state:pull-in-ratio",
+            "event:held-bonus"
+          ],
+          "conditions": [],
+          "expression": "pullInRatio >= 1 ? 5 : 1",
+          "evidence_ids": [
+            "c52"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": "conditional",
+        "scope": "life",
+        "basis": "rule_analysis",
+        "explanation": "引き込みは付着物の被弾と攻撃を止め、周期bonusを1/5へ。加点はextendで予備機も増やす。最適戦略・全体生存率は未実証。",
+        "evidence_ids": [
+          "c46"
+        ]
+      }
+    },
+    "gaps": [
+      "全敵型のscore量・全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c45",
+      "c47",
+      "c48",
+      "c49",
+      "c50",
+      "c51",
+      "c52",
+      "c60"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c54"
+    ]
+  },
+  "derived_patterns": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "input-multiplexing",
+        "pattern": "input_effect_multiplexing",
+        "basis": [
+          "mapping:hold-slow-pull",
+          "action:slow",
+          "action:pull-in"
+        ],
+        "reasoning": "単一slow入力から速度・向き・付着・攻撃・報酬への複数の確認済み効果を抽象化する。",
+        "evidence_ids": [
+          "c55"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c55"
+    ]
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "自機はShipとして操作される。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:Ship",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "攻撃対象はenemy part。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/enemy.d:Enemy.checkHit",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "破壊したenemy partは別のSplinter instanceを生成する。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/enemy.d:325-356",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "回収でStuckEnemy instanceを作り、shipへ接続する。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/splinter.d:180-201",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "ENEMY type bulletが自機・付着物へ当たる。",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletactor.d:247-265",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "SHIP type bulletがenemyへdamage。",
+        "targets": [
+          "/entities/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletactor.d:267-275",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "startInGameでscore=0、正の加点のみ受理する。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:159-174,256-273",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "left=2で開始、撃墜で1減らしleft<0でgameover。実際は予備機の数であり現在機を含まない。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:80-88,159-174,275-280",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "BASE_SPEED=0.4、slow中は0.33へ20%補間。移動を計算した後で速度を更新する。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:BASE_SPEED,SLOW_SPEED,start,194-241",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "16回のpullInで1から0へ。pushOutで戻り、完全復帰まで武器停止と当たり判定無効が継続する。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:365-386,514-536",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "各moveで非自機StuckEnemyのtumikiSet.sizeを合算して0.02倍をsetRankへ渡す。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:284-286,564-575",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "setRankでr*0.24。EXTRAでは付着量からrを算出。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stagemanager.d:75-76,155-158",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "全5stage。開始0、boss終了後に増える。最終stage後はending。5は終了側の値。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:178-186,336-346",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "公式操作説明とコードの論理入力。キーの同義入力はoriginal_nameへ保存し、別actionとして数えない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/readme_e.txt:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "方向入力で平面移動。斜めは0.707倍し、左右上下の限界でclamp。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:194-218",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "shot保持・fireCnt<=0でSHIP弾を生成する。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:221-232",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "slow保持で速度を低速へ補間し、角度の更新を止める。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:233-241",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "EXTRAでslow保持は付着物を引き込み、攻撃停止・衝突無効・加点倍率の低下を起こす。",
+        "targets": [
+          "/actions/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:233-241",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:514-536",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "付着物のtop bulletsはSHIP属性で自動発射。引き込みでdeactivated、完全復帰でactivate。",
+        "targets": [
+          "/actions/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:119-122,514-563",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "方向がmoveへ対応。",
+        "targets": [
+          "/input/data/mappings/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:194-218",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "shot保持がshootへ対応。",
+        "targets": [
+          "/input/data/mappings/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:221-232",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "同じslow入力が速度・向き・付着物へ作用する。",
+        "targets": [
+          "/input/data/mappings/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:233-241",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要な破壊・付着・弾接触を以下で記録。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletactor.d:247-275",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "partを除去して別Splinterを生成する。main bodyが生きていればenemy全体は残る。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/enemy.d:325-362",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "catchはSplinterを消し別StuckEnemyを作る。同一instanceのrole transitionではない。",
+        "targets": [
+          "/interactions/data/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/splinter.d:170-203",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "付着物が弾を受け、命中物と接続が切れた物が消える。自機lifeは継続。",
+        "targets": [
+          "/interactions/data/items/2",
+          "/termination/data/penalties_without_termination"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletactor.d:247-265",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:472-484",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "shipDestroyedで予備機を減らす。自機の当たり判定は付着物の判定と別。",
+        "targets": [
+          "/interactions/data/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletactor.d:184-202,247-265",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:157-168",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:275-280",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "自機撃墜で付着物を別の飛散Splinterへ変える。",
+        "targets": [
+          "/interactions/data/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:157-176",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "付着位置はship座標とofs、接続グラフで管理。",
+        "targets": [
+          "/interactions/data/object_relationships/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:100-113,253-286,339-356",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "調査したenemy→Splinter→StuckEnemy→flyinは別instance生成。これらを同一個体のrole transitionとして登録しない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/enemy.d:325-362",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/splinter.d:180-203",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:196-211",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "破片回収・付着武器生成・報酬はinteractionへ記録。この試行範囲では独立した数量付き資源交換として登録しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/splinter.d:180-203",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "引き込みは付着物の攻撃を停止する。",
+        "targets": [
+          "/causal_relations/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:514-563",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "pullInCnt>0ではcatch用checkHitがfalse。",
+        "targets": [
+          "/causal_relations/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:387-397",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "引き込み中は付着物へ弾接触しない。",
+        "targets": [
+          "/causal_relations/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:400-413",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "totalSize*0.02をsetRankへ渡しr*0.24にする。",
+        "targets": [
+          "/causal_relations/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:564-575",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stagemanager.d:155-158",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "操作面は2D。背景はfield.scrollSpeedで進む。付着物は保持されるが撃墜・boss終了で除去する。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:226-254",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/field.d:91-125",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:283-300,376-389",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/tumiki.d:draw and OpenGL vertices",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "moveは入力なしでも進行。Pはメニューpause。引き込みは16呼出しで完了し復帰にも時間を要する。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:334-397",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:365-386,514-536",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "5stage構造。敵出現表と乱数をすべては調べていない。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stagemanager.d:32-44,66-80",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "boss後待ちで次stageへ。timeoutでもbossDstCntが進むので撃破だけに限定しない。",
+        "targets": [
+          "/progression/data/advancement_conditions/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:336-346,376-389",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "付着量がrankを増やすルール。",
+        "targets": [
+          "/progression/data/difficulty_changes/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:564-575",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stagemanager.d:155-158",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "life喪失とrunのgameover、最終stage後のendingを分ける。continueは別途調査範囲として残す。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:275-280,336-346",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "life終了後も予備機があれば再開。",
+        "targets": [
+          "/termination/data/conditions/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:187-201",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "left<0でgameoverへ移る。",
+        "targets": [
+          "/termination/data/conditions/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:275-280",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c44",
+        "claim": "最終面boss終了後にMISSION COMPLETEDへ。",
+        "targets": [
+          "/termination/data/conditions/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:190-197,336-342",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c45",
+        "claim": "EXTRAは引き込みで周期bonus倍率5→1。得点は予備機増加にもつながる。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:267-284",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:256-273",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c46",
+        "claim": "(inferred) 局所規則では保護と報酬/攻撃力が結合するが、得点は予備機も増やすため単一の全体tradeoffとしては確定しない。",
+        "targets": [
+          "/scoring/data/score_survival_relation"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:267-284,514-563",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:256-273",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "引き込みの防護・攻撃停止・得点倍率とextendを比較した局所ルール上の解釈。プレイ戦略検証はない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c47",
+        "claim": "敵part破壊は固有scoreを加算。",
+        "targets": [
+          "/scoring/data/events/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/enemy.d:325-337",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c48",
+        "claim": "回収bonusはflyinでない場合。",
+        "targets": [
+          "/scoring/data/events/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/splinter.d:190-196",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c49",
+        "claim": "付着物の周期bonus。EXTRAでは展開5倍、引き込み中1倍。",
+        "targets": [
+          "/scoring/data/events/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:267-284",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c50",
+        "claim": "EXTRA boss bonusは残timerからの量を制限して3倍。",
+        "targets": [
+          "/scoring/data/events/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:283-300",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c51",
+        "claim": "endingでEXTRA予備機bonus。",
+        "targets": [
+          "/scoring/data/events/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:77-88,190-197",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c52",
+        "claim": "引き込みのbonus倍率切替。",
+        "targets": [
+          "/scoring/data/modifiers/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:267-284",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c53",
+        "claim": "score>extendScoreで予備機+1。EXTRA初回200000、次500000、以後500000ずつ。",
+        "targets": [
+          "/causal_relations/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:80-88,163-174,256-273",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c54",
+        "claim": "調べたship操作はpad抽象入力で、特定キー配置や特定実機性を利用するメカニクスは確認しない。",
+        "targets": [
+          "/hardware_affordances/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/readme_e.txt:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c55",
+        "claim": "(inferred) 同じslow入力が複数効果へ接続されるパターン。",
+        "targets": [
+          "/derived_patterns/items/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:272-283",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "同じPAD_BUTTON2分岐からslowとpullInへ接続する。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c56",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/readme_e.txt:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c57",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/readme_e.txt:1-7,How to play",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:50-53",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c58",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/readme_e.txt:1-7,How to play",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:50-53",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c59",
+        "claim": "ENEMY BulletInst.rankはstageManager.rank/(1+morphNum*0.33)をsuper.rankへ補間し、最大1に制限する。",
+        "targets": [
+          "/causal_relations/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletinst.d:52-60",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "repair-move-position",
+        "claim": "方向入力による自機座標更新と領域制限を構造化。初期座標・reset詳細はこの補修では未調査。",
+        "targets": [
+          "/state_variables/items/7",
+          "/actions/items/0/effects"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:194-218",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-ship",
+        "claim": "Ship.moveはFIRE_INTERVAL 2でshot保持時にSHIP弾をship.degの向きへ出す。slow保持中は速度を0.33へ寄せ、degを更新しない。離すとdegは(vel.y*1.5-deg)*0.05ずつ寄る。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:Ship.move",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-splinter-block",
+        "claim": "敵弾は移動ごとにSplinterPool.checkHitで落下中の破片に入ると消える（removeForcedVisible）。破片自体は消えない。",
+        "targets": [
+          "/interactions/data/items/5",
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletactor.d:BulletActor.move",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/splinter.d:SplinterPool.checkHit",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-pull-roles",
+        "claim": "EXTRAでslowを保持するとpullInの最初にdeactivateTopBulletsで付着物の弾を止め、pullInCnt>0の間はStuckEnemyPool.checkHit/checkHitWithoutMyShipが常にfalse（敵弾を受けず、破片も付かない）。pushOutでpullInCntが0に戻るとactivateTopBulletsで再開する。同じStuckEnemy instanceの武器・遮蔽の役が一時的に外れて戻る。",
+        "targets": [
+          "/role_transitions/items",
+          "/entities/items/3",
+          "/interactions/data/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:StuckEnemyPool.pullIn/pushOut/checkHit/checkHitWithoutMyShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-enemy",
+        "claim": "Enemy.checkHitは最初の経路点に着く前はdamage 0。partのshieldが尽きるとpart固有scoreを加算し、damageToMainBodyを本体から引き、Splinterを生成（bossの本体破片はisBossで回収不可）。本体shieldが尽きると敵全体を消し、bossならbossDestroyedのbonusを加える。checkAttackFormChangeは本体shieldが閾値を下回るとformを進め、指定partを破片なしで消す。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/enemy.d:Enemy.checkHit/checkAttackFormChange",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-space",
+        "claim": "操作面はfield.size内の固定画面で、背景はscrollSpeedで流れる。自機はfieldLimit内へclampし、地形との当たり判定はない（field.checkHitは境界判定）。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/field.d:Field.move/checkHit",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:Ship.move",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-continue",
+        "claim": "moveGameoverはcnt>64でbutton入力を受け、creditが残れば左右でcontinueを選べる。continueはcredit-1でstartInGame（score=0、left=2、同じstageを最初から）。700 update経過か非continueでstartTitle。startGameoverでhigh scoreとstageを保存する。",
+        "targets": [
+          "/termination/data",
+          "/termination/data/conditions/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:startInGameFirst/startInGame/startGameover/moveGameover",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261020",
+        "claim": "TUMIKI Fighters EXTRA主要15slot原資料第二読。Ship.move（8方向・斜め0.707・clamp、FIRE_INTERVAL、slowの速度0.33と向きの固定、EXTRAのpullIn/pushOut）、StuckEnemy（set時の接続判定、ship.degでの回転とpullInRatioでの引き込み、fireScoreIntervalごとの加点×5/×1、totalSizeからsetRank(×0.02)→rank×0.24）、removeStuckEnemyの接続走査、flyinAllEnemies、Splinter（重力落下、付着判定、flyinは加点なし、boss破片）、BulletActor（破片で敵弾消去、付着物命中、線分による自機判定）、Enemy.checkHit（到着前damage 0、part score、本体破壊とboss bonus×3）、GameManager（left 2、extend 200000/以後500000、shipDestroyed、bossTimerのtimeout、STAGE_END_CNT、5 stageとending bonus left×30000、continue credit 2）を照合。既存記録に誤りは見つからず、破片による敵弾の遮断、引き込みによる付着物の役の一時停止、continue、cameraを追記した。全敵・全弾幕・stage出現表、実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/splinter.d:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletactor.d:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/enemy.d:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/gamemanager.d:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stagemanager.d:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/bulletinst.d:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/readme_e.txt:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c60",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`held-bonus`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（tf/src/abagames/tf/stuckenemy.d:225-228）。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:225-228",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:194-218",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作shootの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:221-232",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:Ship.move",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：player-bullet）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作slowの目的はmove。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:233-241",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:Ship.move",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-4",
+        "claim": "操作pull-inの目的はinhale。",
+        "targets": [
+          "/actions/items/3/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:233-241",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/stuckenemy.d:514-536",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：pull-in-ratio）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグplayer:followに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/ship.d:Ship",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "tf-code",
+            "location": "tf/src/abagames/tf/enemy.d:Enemy.checkHit",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "分解した敵の破片を自機に付けて連れて歩く（attachment attached_to player）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1447 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "earth-defense-sticks",
+  "variant_id": "flash-f02a813b-standard",
+  "catalog_work_ids": [
+    "e4abf0984c02d5a7"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "公式掲載ページhttps://abagames.sakura.ne.jp/flash/eds/がlinkするMain.hx（sha256 f02a813b…）のルールを採用。配信SWF/title画面の背景動作と区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:f02a813be386407690a4bec6a13194551d8103150f7adef78c99a67f7c52de4e"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-cdd313329ec58911bec5",
+        "location": "Main.hx:Main.begin/update、Stick.update、Earth.update、Ball.begin/update、EatenBall.updateCounts/update"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed"
+      },
+      {
+        "source_id": "s-cdd313329ec58911bec5",
+        "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/update、Stick.update、Earth.update、Ball.begin/update、EatenBall.updateCounts/update"
+      },
+      {
+        "source_id": "s-d47ddf406b35804dd1c7",
+        "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r"
+      },
+      {
+        "source_id": "s-fcc8fbb34816c433e388",
+        "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn"
+      },
+      {
+        "source_id": "s-e5fd0d38877c4889716f",
+        "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated"
+      },
+      {
+        "source_id": "s-670ec011fcefc44879ee",
+        "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)"
+      },
+      {
+        "source_id": "s-26c1d21c4f38bd2c4770",
+        "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)"
+      },
+      {
+        "source_id": "s-71c665e4d5f1d7c54533",
+        "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias"
+      },
+      {
+        "source_id": "s-41b2655cea23dfd59201",
+        "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "MGLのSound/DotPixelArt/Text/Particle内部、乱数分布、稀な同frame多重、配信SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "公式掲載Main.hxとMGL HEAD選択ファイルによる主要15slot原資料第二読済み。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-cdd313329ec58911bec5",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/flash/eds/Main.hx",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:f02a813be386407690a4bec6a13194551d8103150f7adef78c99a67f7c52de4e"
+    },
+    {
+      "id": "s-d47ddf406b35804dd1c7",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:027cbcb2fe0aa26c1709dfdfeae224cdbb6e7f0e4e8f5e581709b1f1c33f1fa7"
+    },
+    {
+      "id": "s-fcc8fbb34816c433e388",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:868122fa3e83dccd3972bbbc26775ab08f0fa00e87d2d73086206f7e77b69df8"
+    },
+    {
+      "id": "s-e5fd0d38877c4889716f",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:73c6a77bd381f2037c17423102b478c50050509aeb9fe9a0f57559b95e5a677d"
+    },
+    {
+      "id": "s-670ec011fcefc44879ee",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:6e491ab47a703f7b246d119ebbdb4ea8d2ae2de3f496209e990846ad3316f800"
+    },
+    {
+      "id": "s-26c1d21c4f38bd2c4770",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:77332f460aeb09adfa0ae3a45ae9d6aaa7b2bf768a2aa8b234bce6a59c774516"
+    },
+    {
+      "id": "s-71c665e4d5f1d7c54533",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:cd0bc976376207f5ad61ab9c5f5571bfc4301e098ea9313f5be8e6257ce41c91"
+    },
+    {
+      "id": "s-41b2655cea23dfd59201",
+      "type": "source_code",
+      "url": "https://github.com/abagames/mgl",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-12",
+      "revision": "a999653becec0958c2669cf3399cba53a1bf629f",
+      "version": null,
+      "artifact_hash": "sha256:147c0f3ef6b1acc7b831cac423c87e6b0020b473ddaf87a79d6fc28d6472ae5e"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "EARTH DEFENSE STICKS",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "Haxe",
+        "MGL"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-f02a813b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "e4abf0984c02d5a7"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:earth",
+              "entity:stick"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/WASD（MGL Key、gamepad stickも加算）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "保持（K.st）。"
+        },
+        {
+          "id": "dir-press",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "各方向の押下edge（K.ipu/ipr/ipd/ipl）。"
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Main.update毎tick",
+              "description": "Main.update毎tick"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "thrust-map",
+          "signal_ids": [
+            "signal:dir-press"
+          ],
+          "action_ids": [
+            "action:thrust"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "その方向のstickが伸縮中でない",
+              "description": "その方向のstickが伸縮中でない"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "同じ方向keyが移動と突きを兼ねる。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "方向保持",
+            "description": "方向保持"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:earth",
+            "value": null,
+            "expression": "中心centerP+=正規化stick*.01、.05〜.95へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "Earthと4本のStickは同じcenterPに追従。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "thrust",
+        "category": "attack",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "方向押下edge&&extend-clock<=0",
+            "description": "方向押下edge&&extend-clock<=0"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:extend-clock",
+            "value": null,
+            "expression": "12",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:stick-length",
+            "value": null,
+            "expression": "6 tick +.1、続く6 tick -.1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "entity:earth",
+            "value": null,
+            "expression": "後半6 tickは突いた方向へ.01ずつ",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-2"
+        ],
+        "notes": "前半6 tickは長さ*1.2の判定でballを捕獲。",
+        "purpose": [
+          "attack"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "earth",
+        "original_name": "Earth",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "stick",
+        "original_name": "Stick",
+        "roles": [
+          "weapon",
+          "obstacle",
+          "attachment"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "上下左右4本。常時ballを反射し、突き中は捕獲する。"
+      },
+      {
+        "id": "ball",
+        "original_name": "Ball",
+        "roles": [
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      },
+      {
+        "id": "eaten-ball",
+        "original_name": "EatenBall",
+        "roles": [],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "捕獲後にstick沿いを往復して精算される別instance。接触判定の対象ではない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "ball-spawn",
+          "actor": null,
+          "target": "entity:ball",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "Fiber wait=30/(1+sqrt(G.t*.0002))"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "画面中心から半径.75の円周、中心付近へ向かう速度、直径.07〜.16",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "速度=rand(.005,.01+sqrt(G.t*.0001)*.01)/(直径/.07)。画面+.3外で除去。"
+        },
+        {
+          "id": "deflect",
+          "actor": "entity:stick",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Ball\")（stick矩形.03×length）"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ball.hit-cooldown<=0",
+              "description": "ball.hit-cooldown<=0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": "stick軸に対し速度方向を鏡映、hit-cooldown=10",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "cooldown中のballは中心から外向きへ速度の20%を加算されるだけ。"
+        },
+        {
+          "id": "capture",
+          "actor": "entity:stick",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "突き前半、長さ*1.2の矩形でisHit"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ball.hit-cooldown<=0",
+              "description": "ball.hit-cooldown<=0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:eaten-ball",
+              "value": null,
+              "expression": "ball位置、進行方向=stick向き、count=extend-clock",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "eaten-score",
+          "actor": "entity:eaten-ball",
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "eaten-ballのcount<0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "その方向のeat-score",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:eat-window",
+              "value": null,
+              "expression": "10",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:eaten-ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "eat-window>0ならeat-scoreを2倍にしてから加点、そうでなければ1へ戻す。原コードのisHit(\"ArmCenter\")は該当classがなく成立しない。"
+        },
+        {
+          "id": "earth-hit",
+          "actor": "entity:ball",
+          "target": "entity:earth",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "isHit(\"Ball\")（円）"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:earth",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "Stickも全消去しG.eg。"
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "stick-on-earth",
+          "subject": "entity:stick",
+          "relation": "attached_to",
+          "object": "entity:earth",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "常時",
+              "description": "常時"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "共有のcenterPから毎tick位置を決める。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "center-position",
+        "original_name": "Stick.centerP",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:earth",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "初期(.5,.5)。",
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "stick-length",
+        "original_name": "length",
+        "category": "body_size",
+        "scope": "session",
+        "owner": "entity:stick",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0.07,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "extend-clock",
+        "original_name": "extendCount",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:stick",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "12→0。>6が伸び、<=6が縮み。"
+      },
+      {
+        "id": "ball-velocity",
+        "original_name": "ball-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:ball",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "hit-cooldown",
+        "original_name": "hitCount",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:ball",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "反射で10、毎tick--。>0の間は反射/捕獲されない。"
+      },
+      {
+        "id": "eat-window",
+        "original_name": "EatenBall.eatCounts",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "方向別(4)。精算で10、毎tick--。"
+      },
+      {
+        "id": "eat-score",
+        "original_name": "EatenBall.eatScores",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "方向別(4)。window内の連続精算で2倍ずつ。initializeで一度だけ初期化しrun間で明示resetしない。"
+      },
+      {
+        "id": "ball-wait",
+        "original_name": "ball-wait",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "ball生成Fiberの残count。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ball-to-score",
+        "inputs": [
+          {
+            "ref": "entity:ball",
+            "quantity": null,
+            "expression": "1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:eaten-ball",
+            "quantity": null,
+            "expression": "1",
+            "consumed": false
+          },
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "精算時のeat-score",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "capture"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "正規化画面固定。中心は.05〜.95へclamp。ballは画面中心半径.75から生成し画面+.3外で除去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:extend-clock",
+            "state:eat-window"
+          ],
+          "window": {
+            "value": 12,
+            "unit": "tick",
+            "expression": "突き12 tick（伸び6/縮み6）、連続精算window 10 tick"
+          },
+          "description": "突き中は再入力できない。同方向の精算がwindow内に続くと倍化。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "ball-rate",
+          "target": "state:ball-wait",
+          "direction": "decrease",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "G.t"
+          },
+          "expression": "間隔30/(1+sqrt(G.t*.0002))",
+          "description": "時間でball生成間隔が縮む。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "ball-speedup",
+          "target": "state:ball-velocity",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "G.t"
+          },
+          "expression": "速度上限.01+sqrt(G.t*.0001)*.01",
+          "description": "ballの速度上限が上がる。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "earth-death",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Earth.isHit(\"Ball\")",
+              "description": "Earth.isHit(\"Ball\")"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "G.eg：save→Main.end→beginTitle（actorは残り背景動作を続ける）。click/touch/key押下後の解放でbeginGame（Actor/Fiber clear、ticks0）。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "eat-points",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "eaten-score"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "eat-score",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:eaten-score"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "eat-chain",
+          "category": "chain",
+          "refs": [
+            "state:eat-score",
+            "state:eat-window"
+          ],
+          "conditions": [],
+          "expression": "同方向で10 tick以内に続く精算ごとに2倍（1,2,4…）、途切れると1",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "EARTH DEFENSE STICKS主要型接続。方向保持の中心移動と方向edgeの突き、stickの常時反射と突き前半の捕獲、別EatenBallの遅延精算と方向別倍化、ballのEarth接触終了、生成間隔/速度の難度を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-cdd313329ec58911bec5",
+            "location": "Main.hx:Main.begin/update、Stick.update、Earth.update、Ball.begin/update、EatenBall.updateCounts/update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "EARTH DEFENSE STICKS主要15slot原資料第二読。centerP共有と移動clamp、反射式とhitCount10、extendCount12の伸縮と後半のcenterP移動、捕獲判定の長さ*1.2とhitCount gate、EatenBallのcount<0精算とeatCounts/eatScoresの倍化、ArmCenter class不在、title時のStick/Earth除去を照合。MGLはGitHub HEAD a999653を参照（短縮名aliasの存在を確認）。SWF build時のMGL版・配信SWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-cdd313329ec58911bec5",
+            "location": "Main.hx:採用主要15slot/Pointerを原資料第二読：Main.begin/update、Stick.update、Earth.update、Ball.begin/update、EatenBall.updateCounts/update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:採用主要15slot/Pointerを原資料第二読：updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:採用主要15slot/Pointerを原資料第二読：setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:採用主要15slot/Pointerを原資料第二読：updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:採用主要15slot/Pointerを原資料第二読：wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:採用主要15slot/Pointerを原資料第二読：get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:採用主要15slot/Pointerを原資料第二読：clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:採用主要15slot/Pointerを原資料第二読：n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-cdd313329ec58911bec5",
+            "location": "Main.hx:Main.begin/update、Stick.update、Earth.update、Ball.begin/update、EatenBall.updateCounts/update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：earth）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作thrustの目的はattack。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-cdd313329ec58911bec5",
+            "location": "Main.hx:Main.begin/update、Stick.update、Earth.update、Ball.begin/update、EatenBall.updateCounts/update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-d47ddf406b35804dd1c7",
+            "location": "src/mgl/Actor.hx:updateAll/updateFrame(move→fibers→update)/get_m(p+=v,addWay)/isHit/getActors/scroll/get_r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fcc8fbb34816c433e388",
+            "location": "src/mgl/Vector.hx:setValue/add/sub/multiply/addWay/wayTo/distanceTo/distanceToDistorted/isIn",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-e5fd0d38877c4889716f",
+            "location": "src/mgl/Game.hx:updateFrame(Mouse/Key→Actor.updateAll→Fiber.updateAll→main.update→ticks++)/beginGame/initializeGame/get_eg/beginTitle/handleTitleScreen/onDeactivated",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-670ec011fcefc44879ee",
+            "location": "src/mgl/Fiber.hx:wait/addWait/decrementWait/get_u(auto decrement→count<=0→loop→block)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-26c1d21c4f38bd2c4770",
+            "location": "src/mgl/Key.hx:get_iu/id/ir/il(矢印/WASD/pad)/get_st(正規化stick)/get_ib1/ButtonState.update(edge)",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-71c665e4d5f1d7c54533",
+            "location": "src/mgl/Util.hx:clamp/aimWay/loopRange/random系alias",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-41b2655cea23dfd59201",
+            "location": "src/mgl/Random.hx:n/f/ni/fi/pm/bst/dc/setSeed",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：earth、extend-clock、stick-length）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

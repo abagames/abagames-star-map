@@ -1,0 +1,1010 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "consomaton",
+  "variant_id": "web-3a855127-standard",
+  "catalog_work_ids": [
+    "e508ba12eafafff6"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "配信bundle.jsのmodule 1（automaton本体）（sha256 3a855127…）のルールを採用。配信物/title画面の背景動作と区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Web",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:3a8551271243b963b2722bf1eec7ecae9ebfd4cc13ce4340098a0b00bcec7ed4"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-721b3f4be3b96c0ff076",
+        "location": "bundle.js:module 1：init/initMode/initQuiz/play/stop/pause/update/equalsToGoal/solveQuiz/matchRule/testMatch/setAfter/copyCurrentToNext/getCell/setNextCell/onCharSet/saveAsUrl/getStateFromDataStr"
+      },
+      {
+        "source_id": "s-3a6b698fc2f77e0755a7",
+        "location": "page.html:title CONSOMATON、canvasとbundle.js"
+      },
+      {
+        "source_id": "s-721b3f4be3b96c0ff076",
+        "location": "bundle.js:採用主要15slot/Pointerを原資料第二読：module 1：init/initMode/initQuiz/play/stop/pause/update/equalsToGoal/solveQuiz/matchRule/testMatch/setAfter/copyCurrentToNext/getCell/setNextCell/onCharSet/saveAsUrl/getStateFromDataStr"
+      },
+      {
+        "source_id": "s-3a6b698fc2f77e0755a7",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：title CONSOMATON、canvasとbundle.js"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "engine内部/稀な同frame/配信物同一性/実行/戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存sourceによる主要15slot原資料第二読済み。配信bundle.jsのmodule 1（規則/盤面/実行/正解判定/保存）を読解した。console入力、main menu（quiz進行の保存）、tutorial、25問の内容、共通library内部・実行・解法は未確認。採用範囲はquiz mode。playgroundからquizを作る機能は同じmoduleにあるが、ここでは補足として扱う。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-721b3f4be3b96c0ff076",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/16/consomaton/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:3a8551271243b963b2722bf1eec7ecae9ebfd4cc13ce4340098a0b00bcec7ed4"
+    },
+    {
+      "id": "s-3a6b698fc2f77e0755a7",
+      "type": "official_manual",
+      "url": "https://abagames.sakura.ne.jp/16/consomaton/",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:3547a3b6277b3c2008e19f61ded4320e65dc97d768b322ba4dfcec365d895255"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "CONSOMATON",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Web"
+      ],
+      "implementation": [
+        "JavaScript (webpack bundle)",
+        "lodash",
+        "lz-string"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-3a855127-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "e508ba12eafafff6"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:rule"
+            ],
+            "assignment": "一人が規則を編集して実行する",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "文字入力、矢印でcursor移動、Backspaceで空白",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "button（PLAY/STOP、NEXT、SAVE、MAIN MENU等）とcursor位置の指定",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "typing",
+          "device_id": "device:keyboard",
+          "category": "press",
+          "key_range": "whole_keyboard",
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-key-range-20261106"
+          ],
+          "notes": "key_range：文字：文字を打って規則を編集する。"
+        },
+        {
+          "id": "click",
+          "device_id": "device:mouse",
+          "category": "press",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "edit-map",
+          "signal_ids": [
+            "signal:typing"
+          ],
+          "action_ids": [
+            "action:edit-rule"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "cursorが規則の3×3枠の中",
+              "description": "cursorが規則の3×3枠の中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "run-map",
+          "signal_ids": [
+            "signal:click"
+          ],
+          "action_ids": [
+            "action:run",
+            "action:stop"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "quiz mode",
+              "description": "quiz mode"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "edit-rule",
+        "category": "manipulate",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "規則枠（before/after各3×3）への文字入力",
+            "description": "規則枠（before/after各3×3）への文字入力"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:rule-set",
+            "value": null,
+            "expression": "その規則のbeforeまたはafterの1文字を書き換える",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "実行中に規則を書き換えると自動でSTOPし、盤面は初期状態へ戻る。 語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      },
+      {
+        "id": "run",
+        "category": "manipulate",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "PLAY button",
+            "description": "PLAY button"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:running",
+            "value": null,
+            "expression": "true",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:board-cells",
+            "value": null,
+            "expression": "初期盤面から開始",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "以後は入力なしで、10 frameごとに全規則が盤面へ適用される。 語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      },
+      {
+        "id": "stop",
+        "category": "manipulate",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "STOP button",
+            "description": "STOP button"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:running",
+            "value": null,
+            "expression": "false",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:board-cells",
+            "value": null,
+            "expression": "初期盤面へ戻す",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "rule",
+        "original_name": "rules[i]",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "before 3×3とafter 3×3の文字patternの組。quizごとに与えられた個数（最大8）の枠を編集する。"
+      },
+      {
+        "id": "cell",
+        "original_name": "cells[x][y]",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "16×16の盤面の1文字。上下左右は反対側へつながる。"
+      },
+      {
+        "id": "goal-board",
+        "original_name": "goalCells",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "目標の盤面。常に表示される。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "apply-rules",
+          "actor": "entity:rule",
+          "target": "entity:cell",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "実行中の10 frameごと"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "transform",
+              "target": "entity:cell",
+              "value": null,
+              "expression": "盤面の各位置で、beforeの空白でない文字が全て一致したら、afterの空白でない文字を書き、beforeが非空白でafterが空白の所は消す。両方空白の所と、どの規則も書かなかったcellは元のまま",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "全規則は同じ「今の盤面」を読んで「次の盤面」へ書く。同じcellへ複数が書く場合は、後の規則・後の走査位置が上書きする。"
+        },
+        {
+          "id": "solve",
+          "actor": "entity:cell",
+          "target": "entity:goal-board",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "実行中、次の書き換えの前に全256 cellが目標と一致（空白とnullは同じ扱い）"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:running",
+              "value": null,
+              "expression": "一時停止して規則編集を無効にする",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:cleared-quiz",
+              "value": null,
+              "expression": "そのquizを解決済みとして保存（最終問を除く）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "SOLVEDと表示され、NEXTで次のquizへ。最終問ではALL QUIZZES ARE SOLVED!!と表示され、playgroundで自作quizを作るよう促される。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "board-cells",
+        "original_name": "cells/nextCells",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:cell",
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "16×16の文字。cell番号*256+文字codeの整数集合として表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "init-cells",
+        "original_name": "initCells",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "初期盤面。同じ表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "goal-cells",
+        "original_name": "goalCells",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:goal-board",
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "目標盤面。同じ表現。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "rule-set",
+        "original_name": "rules",
+        "category": "configuration",
+        "scope": "session",
+        "owner": "entity:rule",
+        "value_type": "set",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "規則ごとのbefore/afterの18文字。(規則番号*18+位置)*256+文字codeの整数集合として表現。適用順は規則番号順。",
+        "domain": {
+          "element_type": "integer"
+        }
+      },
+      {
+        "id": "running",
+        "original_name": "isPlaying/isPausing",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "enum",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0停止/1実行中/2一時停止。",
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "id": "quiz-number",
+        "original_name": "quizNumber",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "0〜24（全25問）。"
+      },
+      {
+        "id": "cleared-quiz",
+        "original_name": "clearedQuizNumber",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "解決済みの番号。main menu側で保存される（内部は未確認）。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "rules-to-board",
+        "inputs": [
+          {
+            "ref": "state:rule-set",
+            "quantity": null,
+            "expression": "全規則（消費しない）",
+            "consumed": false
+          },
+          {
+            "ref": "state:board-cells",
+            "quantity": null,
+            "expression": "今の盤面",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:board-cells",
+            "quantity": null,
+            "expression": "次の盤面",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "timeout",
+          "refs": [],
+          "description": "apply-rules"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:apply-rules"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "wrap"
+      ],
+      "boundary_scope": "16×16 cellの文字盤面。3×3の近傍は上下左右とも反対側へつながる。規則の編集枠と目標盤面は別の領域に表示される。",
+      "connectivity": [
+        "grid"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [
+        {
+          "category": "pause",
+          "initiator": "player",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "実行中",
+              "description": "実行中"
+            }
+          ],
+          "scope": "盤面",
+          "usage": "mechanic",
+          "notes": "STOPで実行を止め、盤面を初期状態へ戻して規則を直す。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "timing_dependencies": [
+        {
+          "category": "frequency",
+          "refs": [
+            "state:board-cells"
+          ],
+          "window": {
+            "value": 10,
+            "unit": "frame",
+            "expression": "実行中は10 frameごとに1世代進む"
+          },
+          "description": "実行は自動で、操作は規則の編集と開始/停止だけ。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "levels"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "quiz-solved",
+          "category": "objective_completion",
+          "refs": [
+            "entity:goal-board"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "実行中の盤面が目標盤面と一致する",
+              "description": "実行中の盤面が目標盤面と一致する"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "固定の25問。URLから読み込んだ自作quizには番号がなく、解いても進行は保存されない。"
+        }
+      ],
+      "difficulty_changes": [],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "all-solved",
+          "scope": "run",
+          "outcome": "success",
+          "category": "objective_completion",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "最終問を解く",
+              "description": "最終問を解く"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "ALL QUIZZES ARE SOLVED!!と表示。失敗や時間切れで終わる経路はない。"
+        }
+      ],
+      "no_termination_scopes": [
+        {
+          "scope": "stage",
+          "description": "各quizに失敗/制限時間/回数制限の処理がない。合わなければSTOPして規則を直し、何度でも実行できる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "penalties_without_termination": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "CONSOMATON主要型接続。3×3のbefore/after規則を文字で編集しPLAYで自動実行すること、規則の一致と書き換え/消去/保持の規則、端のつながり、目標盤面との一致で解決、固定25問の進行、scoreと失敗がないことを接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-721b3f4be3b96c0ff076",
+            "location": "bundle.js:module 1：init/initMode/initQuiz/play/stop/pause/update/equalsToGoal/solveQuiz/matchRule/testMatch/setAfter/copyCurrentToNext/getCell/setNextCell/onCharSet/saveAsUrl/getStateFromDataStr",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-3a6b698fc2f77e0755a7",
+            "location": "page.html:title CONSOMATON、canvasとbundle.js",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "CONSOMATON主要15slot原資料第二読。update（実行中かつ非一時停止、testPlay/quizでequalsToGoalならsolveQuiz、clearNextCells→全規則matchRule→copyCurrentToNext→swap）、testMatch（beforeの非空白だけ照合）、setAfter（after非空白は書く、before非空白かつafter空白は空白を書く）、getCell/setNextCellのwrap、equalsToGoal（null/空白同等）、solveQuiz（最終問の分岐、storeQuizSolved、NEXT）、play/stop（初期盤面の復元）、onCharSet（実行中の編集でstop）を照合。配信bundle.jsのmodule 1（規則/盤面/実行/正解判定/保存）を読解した。console入力、main menu（quiz進行の保存）、tutorial、25問の内容、共通library内部・実行・解法は未確認。採用範囲はquiz mode。playgroundからquizを作る機能は同じmoduleにあるが、ここでは補足として扱う。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-721b3f4be3b96c0ff076",
+            "location": "bundle.js:採用主要15slot/Pointerを原資料第二読：module 1：init/initMode/initQuiz/play/stop/pause/update/equalsToGoal/solveQuiz/matchRule/testMatch/setAfter/copyCurrentToNext/getCell/setNextCell/onCharSet/saveAsUrl/getStateFromDataStr",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-3a6b698fc2f77e0755a7",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：title CONSOMATON、canvasとbundle.js",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-key-range-20261106",
+        "claim": "信号typingは、押すキーの選び方そのものが操作の内容になる（キーボード全体を使う）。文字：文字を打って規則を編集する。",
+        "targets": [
+          "/input/data/signals/0/key_range"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-721b3f4be3b96c0ff076",
+            "location": "bundle.js:module 1：init/initMode/initQuiz/play/stop/pause/update/equalsToGoal/solveQuiz/matchRule/testMatch/setAfter/copyCurrentToNext/getCell/setNextCell/onCharSet/saveAsUrl/getStateFromDataStr",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-3a6b698fc2f77e0755a7",
+            "location": "page.html:title CONSOMATON、canvasとbundle.js",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

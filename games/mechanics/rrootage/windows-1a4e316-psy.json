@@ -1,0 +1,2990 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "rrootage",
+  "variant_id": "windows-1a4e316-psy",
+  "catalog_work_ids": [
+    "32c6e38b33f1da30"
+  ],
+  "surveyed_at": "2026-10-07",
+  "variant_split_reason": "PSYのspecial入力・防御・資源規則を固定コミットで分離。速度/得点だけの差ではなく成立条件が異なる。",
+  "survey_scope": {
+    "target": {
+      "platform": "Windows",
+      "version": "0.24",
+      "mode": "PSY",
+      "revision": "1a4e316f0791b16492597f502426352bcacd1f89",
+      "artifact_hash": null
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "rr-code",
+        "location": "README.md:How to play"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/ship.c:moveShip,initShip,destroyShip"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/foe.cc:moveFoes"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/boss.cc:damageBossLaser,moveBoss"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/attractmanager.c:initGameState,addScore,decrementShip"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/laser.c:moveLasers"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/ship.c:initShip/resetPlayer/moveShip/destroyShip（2026-10-20第二読）"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/foe.cc:moveFoes/clearFoes/clearFoesZako/wipeBullets（2026-10-20第二読）"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/boss.cc:createBoss/destroyBoss/moveBoss/damageBoss/damageBossLaser（2026-10-20第二読）"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/attractmanager.c:gotoNextScene/initStageState/initGameStateFirst/addScore/extendShip/initBossScoreAtr/moveBossScoreAtr/moveGameover（2026-10-20第二読）"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/rr.c:initGame/move/main（pause）（2026-10-20第二読）"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/laser.c:addLaser/moveLasers（2026-10-20第二読）"
+      },
+      {
+        "source_id": "rr-code",
+        "location": "src/shot.c:addShot/moveShots（2026-10-20第二読）"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      },
+      {
+        "area": "全stage生成・BulletMLパターン・boss形態・射撃全種",
+        "reason": "not_yet_investigated",
+        "detail": "mode差と主要衝突/得点処理を優先。全ランダム分布、全終了経路、全stateは未調査。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "2026-10-07第1段階着手時、move.effectsと座標stateを補修。2026-10-20に採用主要15slotを原資料第二読し、boss撃破bonus、sceneとstage clear、boss制限時間、rank、pause・弾数による減速等を追記した。STAGE_NUM/SAME_RANK_STAGE_NUMを定義するheaderは保存資料になく、stage数の具体値は未確認。",
+      "2026-10-07第1段階着手時、move.effectsと座標stateを補修。既存全claimの再照合は未完了。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "rr-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/rrootage",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "0.24",
+      "revision": "1a4e316f0791b16492597f502426352bcacd1f89"
+    },
+    {
+      "id": "author-20261020",
+      "type": "author_commentary",
+      "url": null,
+      "local_path": "games/mechanics/rrootage/README.md",
+      "retrieved_at": "2026-10-20",
+      "version": null,
+      "revision": null,
+      "notes": "著者による直接の言明（2026-10-20）をrRootage READMEに引用して保存。IKAのcolorをconfigurationとする分類は同日の著者判断。"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "rRootage",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Windows"
+      ],
+      "implementation": [
+        "C",
+        "C++",
+        "SDL",
+        "libBulletML"
+      ],
+      "version": "0.24",
+      "mode": "PSY",
+      "ruleset": "PSY",
+      "variants": [
+        "windows-1a4e316-normal",
+        "windows-1a4e316-psy",
+        "windows-1a4e316-ika",
+        "windows-1a4e316-gw"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "32c6e38b33f1da30"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c41"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "rule:proximity bonus",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c42"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "direction-device",
+          "category": "dpad",
+          "original_name": "Arrow / Joystick",
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        {
+          "id": "attack-device",
+          "category": "button",
+          "original_name": "Z / Trigger 1,4",
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        {
+          "id": "special-device",
+          "category": "button",
+          "original_name": "X / Trigger 2,3",
+          "evidence_ids": [
+            "c13"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "direction-signal",
+          "device_id": "device:direction-device",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        {
+          "id": "attack-hold",
+          "device_id": "device:attack-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        {
+          "id": "special-hold",
+          "device_id": "device:special-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c13"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "direction-move",
+          "signal_ids": [
+            "signal:direction-signal"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        {
+          "id": "laser-input",
+          "signal_ids": [
+            "signal:attack-hold"
+          ],
+          "action_ids": [
+            "action:laser-fire"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "rolling-input",
+          "signal_ids": [
+            "signal:special-hold"
+          ],
+          "action_ids": [
+            "action:rolling"
+          ],
+          "temporal_mode": [
+            "continuous",
+            "duration_sensitive"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "stage・modeの選択とquitはtitle menu（gameplay外）。pauseはtimeへ記録。"
+    ],
+    "evidence_ids": [
+      "c13",
+      "c16",
+      "c17",
+      "c19",
+      "r2-flow"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-position",
+            "value": null,
+            "expression": "ship.pos += (ship.speed*shipMv[sd])>>8; clamp x/y to field margins",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "repair-move-position",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "laser-fire",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:laser",
+            "value": null,
+            "expression": null
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      },
+      {
+        "id": "rolling",
+        "category": "rotate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:speed",
+            "value": null,
+            "expression": "max(speed-50,300)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c-purpose-20261106-3"
+        ],
+        "purpose": [
+          "rotate"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15",
+      "c18",
+      "repair-move-position"
+    ]
+  },
+  "entities": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "ship",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "boss",
+        "original_name": "boss",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "enemy-bullet",
+        "original_name": "Foe (spc != BATTERY)",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "laser",
+        "original_name": "Laser",
+        "roles": [
+          "weapon",
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "gaps": [
+      "全boss形態・弾幕型の差異は未調査。"
+    ],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c26"
+    ]
+  },
+  "interactions": {
+    "coverage": "partial",
+    "data": {
+      "items": [
+        {
+          "id": "bullet-hit",
+          "actor": "entity:enemy-bullet",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:enemy-bullet",
+              "entity:player"
+            ],
+            "description": "弾軌跡と自機への接触"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:inv-count"
+              ],
+              "expression": "invCnt<=0 && grzInvCnt<=0 && status==IN_GAME",
+              "description": "無敵中はdestroyShipが無効"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "damage",
+              "target": "state:left",
+              "value": 1,
+              "expression": null,
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": null,
+              "notes": "軌跡が自機に当たった弾は、無敵でdestroyShipが無効でもremoveFoeで消える。"
+            }
+          ],
+          "evidence_ids": [
+            "c21",
+            "r2-hit"
+          ],
+          "notes": "撃墜時はresetPlayer（bonusScore 10、bomb 3等）、invCnt 240、boss本体以外の弾を全消去（clearFoesZako）。"
+        },
+        {
+          "id": "laser-hit",
+          "actor": "entity:laser",
+          "target": "entity:boss",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:laser",
+              "entity:boss"
+            ],
+            "description": "laserがboss範囲に到達"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "damage",
+              "target": "state:boss-health",
+              "value": null,
+              "expression": "40-cnt",
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-score",
+              "value": null,
+              "expression": "(40-cnt)/8",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "graze",
+          "actor": "entity:enemy-bullet",
+          "target": "entity:player",
+          "trigger": {
+            "category": "proximity",
+            "refs": [
+              "entity:enemy-bullet",
+              "entity:player"
+            ],
+            "description": "graze幅へ入ってから外へ出た時"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:inv-count"
+              ],
+              "expression": "ship.invCnt <= 0 && fe.grzRng == -1",
+              "description": "同じ弾は処理後24更新のgate"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:graze-meter",
+              "value": null,
+              "expression": "rollingCnt>0 ? 12 : 10",
+              "value_mode": "add"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 50,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c23"
+          ],
+          "execution": {
+            "phase": "moveFoes",
+            "before": [],
+            "after": [
+              "interaction:bullet-hit"
+            ],
+            "simultaneous_policy": "コードは自機への軌跡衝突を先に処理し、命中した弾をremoveしてcontinueする。後段のmode防御は当該弾へ実行されない。",
+            "evidence_ids": [
+              "c23"
+            ]
+          }
+        },
+        {
+          "id": "laser-graze-charge",
+          "actor": "entity:laser",
+          "target": "entity:boss",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "interaction:laser-hit"
+            ],
+            "description": "laser命中"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:graze-meter",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "invincible-fallthrough-absorb",
+          "actor": "entity:player",
+          "target": "entity:enemy-bullet",
+          "trigger": {
+            "category": "proximity",
+            "refs": [
+              "entity:enemy-bullet"
+            ],
+            "description": "PSY caseで通常無敵中はIKA caseへfall through"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:inv-count",
+                "state:color"
+              ],
+              "expression": "ship.invCnt > 0 && sd < ship.fldWdt && fe.color == ship.color",
+              "description": "先行する軌跡衝突でcontinueした弾は除外"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:enemy-bullet",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:abs-energy",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 100,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "notes": "実装された条件付き分岐を記録。著者の言明（2026-10-20）ではPSYに色の属性はなく、PSYの規則は「敵弾に一定量かすると一定時間無敵になる」。この吸収はPSY分岐のbreakがinvCnt<=0の中にあるため無敵中にIKAの処理へ進む実装上の挙動で、作者の規則ではない。自機color 0と一致するのは表示色0の弾だけ。(unverified) 意図、プレイでの発生頻度と影響。PSYにはenergy消費shot生成を登録しない。",
+          "evidence_ids": [
+            "c46",
+            "r2-psy-color",
+            "r2-author-psy"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [
+      "全boss形態・弾幕型の例外は未調査。boss本体との接触による撃墜はない（判定は弾の軌跡だけ）。"
+    ],
+    "evidence_ids": [
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c46",
+      "r2-hit",
+      "r2-author-psy"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "point",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "run",
+              "preserved": false,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "left",
+        "original_name": "left",
+        "category": "health",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "spare-ship",
+        "initial": 2,
+        "bounded": null,
+        "minimum": null,
+        "maximum": 9,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 2,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "inv-count",
+        "original_name": "ship.invCnt",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": "move-call",
+        "initial": 240,
+        "bounded": null,
+        "minimum": 0,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 240,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "boss-health",
+        "original_name": "boss shield",
+        "category": "health",
+        "scope": "entity",
+        "owner": "entity:boss",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": 70000,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8",
+          "r2-boss"
+        ],
+        "notes": "createBossで30000+scene*10000（scene 4で70000）。ATTACKING中は約27〜30%（patternChangeShield）で止まり形態変化（CHANGE→LAST_ATTACK）、LAST_ATTACKで0になると撃破。"
+      },
+      {
+        "id": "bonus-score",
+        "original_name": "bonusScore",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "point",
+        "initial": 10,
+        "bounded": true,
+        "minimum": 10,
+        "maximum": 1000,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 10,
+              "expression": null,
+              "description": "原資料にある初期化"
+            },
+            {
+              "on": "life_end",
+              "refs": [],
+              "value": 10,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "speed",
+        "original_name": "ship.speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": "internal-coordinate/move",
+        "initial": 500,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 500,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "graze-meter",
+        "original_name": "ship.grzCnt",
+        "category": "charge",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "meter",
+        "initial": 0,
+        "bounded": null,
+        "minimum": 0,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "life",
+              "preserved": true,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "graze-inv-count",
+        "original_name": "ship.grzInvCnt",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "move-call",
+        "initial": 0,
+        "bounded": true,
+        "minimum": 0,
+        "maximum": 120,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "原資料にある初期化"
+            },
+            {
+              "on": "life_end",
+              "refs": [],
+              "value": 0,
+              "expression": null,
+              "description": "原資料にある初期化"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "abs-energy",
+        "original_name": "ship.absEng",
+        "category": "energy",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "absorbed-bullet",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c44"
+          ]
+        },
+        "evidence_ids": [
+          "c44"
+        ]
+      },
+      {
+        "id": "color",
+        "original_name": "ship.color",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "enum",
+        "unit": "attribute",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c45"
+          ]
+        },
+        "domain": {
+          "allowed_values": [
+            0
+          ]
+        },
+        "evidence_ids": [
+          "c45",
+          "r2-psy-color",
+          "r2-author-psy"
+        ],
+        "notes": "PSYに色の属性はない（著者の言明2026-10-20）。ship.colorはinitShipで0のまま操作で変わらない内部値で、無敵中にIKAの吸収処理へ進む分岐でだけ弾の表示色と比べられる。IKAと同じconfigurationに分類。"
+      },
+      {
+        "id": "player-position",
+        "original_name": "ship.pos",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": "fixed-point-coordinate",
+        "initial": null,
+        "bounded": true,
+        "minimum": null,
+        "maximum": null,
+        "functions": [
+          {
+            "refs": [
+              "action:move"
+            ],
+            "description": "方向入力で更新し、自機操作領域へclampする"
+          }
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "integer",
+              "unit": "fixed-point-coordinate",
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "integer",
+              "unit": "fixed-point-coordinate",
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "repair-move-position"
+          ]
+        },
+        "evidence_ids": [
+          "repair-move-position"
+        ]
+      },
+      {
+        "id": "scene",
+        "original_name": "scene",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "boss-index",
+        "initial": 0,
+        "bounded": true,
+        "minimum": 0,
+        "maximum": 4,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": 0,
+              "expression": "initStageStateでscene=-1からgotoNextScene",
+              "description": "stage開始で最初のboss"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "life",
+              "preserved": true,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "r2-flow"
+          ]
+        },
+        "notes": "1 stageは5体のboss（scene 0〜4）。",
+        "evidence_ids": [
+          "r2-flow"
+        ]
+      },
+      {
+        "id": "boss-timer",
+        "original_name": "bossTimer",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": "ms相当（毎update +17）",
+        "initial": 0,
+        "bounded": true,
+        "minimum": 0,
+        "maximum": 90000,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "round_end",
+              "refs": [
+                "state:scene"
+              ],
+              "value": 0,
+              "expression": null,
+              "description": "createBossごとに0"
+            }
+          ],
+          "carryover": [
+            {
+              "across": "life",
+              "preserved": true,
+              "conditions": []
+            }
+          ],
+          "evidence_ids": [
+            "r2-boss"
+          ]
+        },
+        "notes": "ATTACKING/LAST_ATTACK中だけ進む。90000で時間切れ。",
+        "evidence_ids": [
+          "r2-boss"
+        ]
+      },
+      {
+        "id": "stage-rank",
+        "original_name": "rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": [
+            {
+              "on": "run_start",
+              "refs": [],
+              "value": null,
+              "expression": "initStageState(stg)",
+              "description": "選んだstageで決まり、stage中は変わらない"
+            }
+          ],
+          "carryover": null,
+          "evidence_ids": [
+            "r2-flow"
+          ]
+        },
+        "notes": "0.1+Σ(1.25×k)（k=1..stage/SAME_RANK_STAGE_NUM）。範囲外のstageは0。",
+        "evidence_ids": [
+          "r2-flow"
+        ]
+      }
+    ],
+    "gaps": [
+      "全state、boss形態別の細部は未調査。内部単位を実秒へ換算していない。"
+    ],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c44",
+      "c45",
+      "repair-move-position",
+      "r2-flow",
+      "r2-boss",
+      "r2-psy-color",
+      "r2-author-psy"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "charge-to-invincible",
+        "inputs": [
+          {
+            "ref": "state:graze-meter",
+            "quantity": 2000,
+            "expression": null,
+            "consumed": true,
+            "unit": "meter"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:graze-inv-count",
+            "quantity": 120,
+            "expression": null,
+            "unit": "move-call"
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "state:graze-meter"
+          ],
+          "description": "grzCnt >= 2000"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "damage-reduces-health",
+        "source": "interaction:laser-hit",
+        "relation": "decreases",
+        "target": "state:boss-health",
+        "conditions": [],
+        "describes": [
+          "interaction:laser-hit"
+        ],
+        "evidence_ids": [
+          "c27"
+        ]
+      },
+      {
+        "id": "graze-enables-invincible",
+        "source": "state:graze-meter",
+        "relation": "enables",
+        "target": "conversion:charge-to-invincible",
+        "conditions": [],
+        "describes": [
+          "conversion:charge-to-invincible"
+        ],
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "score-extend",
+        "source": "state:score",
+        "relation": "triggers",
+        "target": "state:left",
+        "conditions": [
+          {
+            "refs": [
+              "state:score"
+            ],
+            "expression": "score>=nextExtend",
+            "description": "上限left<=8"
+          }
+        ],
+        "evidence_ids": [
+          "c39"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c28",
+      "c39"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "3d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "自機pos.x/yをFIELD境界へclamp。3D OpenGL描画と2D操作面を分ける。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29",
+      "r2-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [
+        {
+          "category": "pause",
+          "initiator": "player",
+          "conditions": [],
+          "scope": "IN_GAME",
+          "usage": "menu",
+          "notes": "P/Trigger 5〜9でpauseと再開。",
+          "evidence_ids": [
+            "r2-time"
+          ]
+        },
+        {
+          "category": "slow",
+          "initiator": "system",
+          "conditions": [
+            {
+              "refs": [
+                "entity:enemy-bullet"
+              ],
+              "expression": "foeNum > 180",
+              "description": "画面の弾が180を超える"
+            }
+          ],
+          "scope": "game loop",
+          "usage": "mechanic",
+          "notes": "interval += (foeNum-180)*INTERVAL_BASE/180（上限2倍）。弾が多いほどgame全体が遅くなる。",
+          "evidence_ids": [
+            "r2-time"
+          ]
+        }
+      ],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:boss-timer"
+          ],
+          "window": {
+            "value": 90000,
+            "unit": "bossTimer（毎update +17）",
+            "expression": "BOSS_TIME_UP 1000*90"
+          },
+          "description": "boss戦の制限時間。時間切れでbossは撃破扱いで消え、撃破bonusは0、次のsceneへ進む。",
+          "evidence_ids": [
+            "r2-boss"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "実秒への換算は未確認（17/update、INTERVAL_BASEは保存header外）。"
+    ],
+    "evidence_ids": [
+      "c30",
+      "r2-time",
+      "r2-boss"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "stages",
+        "boss_cycles"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "next-scene",
+          "category": "destruction",
+          "refs": [
+            "entity:boss",
+            "state:scene",
+            "state:boss-timer"
+          ],
+          "conditions": [
+            {
+              "refs": [
+                "state:boss-health",
+                "state:boss-timer"
+              ],
+              "expression": "LAST_ATTACKでshield<=0、またはbossTimer>=90000",
+              "description": "撃破か時間切れ。破壊演出の後、撃破bonus表示（600 update、160以降はbuttonで送る）を経てgotoNextScene"
+            }
+          ],
+          "scope": "round",
+          "notes": "sceneごとにbombUsed/shipUsedを0に戻す。",
+          "evidence_ids": [
+            "r2-flow"
+          ]
+        },
+        {
+          "id": "stage-clear",
+          "category": "objective_completion",
+          "refs": [
+            "state:scene"
+          ],
+          "conditions": [
+            {
+              "refs": [
+                "state:scene"
+              ],
+              "expression": "scene > 3（5体目）",
+              "description": "5体目のbossの後"
+            }
+          ],
+          "scope": "stage",
+          "notes": "STAGE CLEARを表示し、high scoreとclear記録を保存してtitleへ戻る。",
+          "evidence_ids": [
+            "r2-flow"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "stage-rank-select",
+          "target": "state:stage-rank",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:stage-rank"
+            ],
+            "description": "titleで選ぶstage（rank群が上がるほど）"
+          },
+          "expression": "rank=0.1; rb=0; rank群ごとに rb+=1.25, rank+=rb",
+          "description": "stage選択がrankを決め、bossの攻撃rank・弾速rank・limiterの上限に入る。stage中は固定。",
+          "evidence_ids": [
+            "r2-flow"
+          ]
+        },
+        {
+          "id": "boss-growth",
+          "target": "state:boss-health",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:scene"
+            ],
+            "description": "sceneが進む"
+          },
+          "expression": "shield=30000+scene*(70000-30000)/4、大きさwx=18000+rand(scene*2000+5000)",
+          "description": "同じstage内では後のbossほど硬く大きい。",
+          "evidence_ids": [
+            "r2-boss"
+          ]
+        }
+      ],
+      "random_processes": [
+        {
+          "id": "boss-generation",
+          "target_refs": [
+            "entity:boss"
+          ],
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:scene"
+            ],
+            "description": "gotoNextSceneでcreateBoss"
+          },
+          "mechanism": "procedural_generation",
+          "outcomes": null,
+          "distribution": {
+            "kind": "custom",
+            "parameters": null,
+            "description": "seed=seed*8513+179からboss形状・砲台・弾幕を生成。stageのseedはstg*10357+5449+mode*947で固定、rank群の最後のstage（R）だけrand()。"
+          },
+          "frequency": null,
+          "evidence_ids": [
+            "r2-flow"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "BulletMLの個々の弾幕と生成の分布は未調査。"
+    ],
+    "evidence_ids": [
+      "c31",
+      "r2-flow",
+      "r2-boss"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "life-end",
+          "scope": "life",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:bullet-hit",
+                "state:inv-count"
+              ],
+              "expression": "status==IN_GAME && invCnt<=0 && grzInvCnt<=0",
+              "description": "通常命中時"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        {
+          "id": "run-end",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:left"
+              ],
+              "expression": "left<0",
+              "description": "decrement後"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        {
+          "id": "stage-clear-end",
+          "scope": "run",
+          "outcome": "success",
+          "category": "stage_clear",
+          "conditions": [
+            {
+              "refs": [
+                "rule:stage-clear"
+              ],
+              "expression": "scene > 3",
+              "description": "5体目のbossの後"
+            }
+          ],
+          "effects": [],
+          "notes": "stageを選んで遊ぶ1 runは1 stage。clearでtitleへ戻る。",
+          "evidence_ids": [
+            "r2-flow"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:boss-timer"
+          ],
+          "continues_scope": "run",
+          "description": "boss戦の時間切れはmissにならず、撃破bonusが0になって次のsceneへ進む。",
+          "evidence_ids": [
+            "r2-boss"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "continueはない（moveGameoverは900 updateかbuttonでtitleへ戻る）。"
+    ],
+    "evidence_ids": [
+      "c32",
+      "c33",
+      "c34",
+      "r2-flow",
+      "r2-boss"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "laser-periodic-score",
+          "trigger": {
+            "category": "periodic",
+            "refs": [
+              "interaction:laser-hit"
+            ],
+            "description": "boss.damagedが立つ更新"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "boss.damaged && (boss.cnt & 15)==0",
+              "description": "連続damage時の周期加点"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "bonusScore/10*10",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c36",
+            "c48"
+          ]
+        },
+        {
+          "id": "defense-score",
+          "trigger": {
+            "category": "proximity",
+            "refs": [
+              "interaction:graze"
+            ],
+            "description": "mode別防御成立"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 50,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:graze"
+          ],
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        {
+          "id": "fallthrough-score",
+          "trigger": {
+            "category": "proximity",
+            "refs": [
+              "interaction:invincible-fallthrough-absorb"
+            ],
+            "description": "PSY通常無敵中のfall through吸収"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 100,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:invincible-fallthrough-absorb"
+          ],
+          "evidence_ids": [
+            "c47"
+          ]
+        },
+        {
+          "id": "boss-bonus",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "rule:next-scene"
+            ],
+            "description": "boss破壊演出の後の表示128 update目"
+          },
+          "conditions": [
+            {
+              "refs": [
+                "state:boss-timer"
+              ],
+              "expression": "bossTimer < 90000",
+              "description": "時間切れでは0"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "bs=(bossDstBaseTime*3-bossTimer)*5000/(bossDstBaseTime*2)（負なら0）×100; bs/(1+shipUsed+bombUsed)/10*10",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "rule:next-scene"
+          ],
+          "evidence_ids": [
+            "r2-boss"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "proximity-damage",
+          "category": "proximity",
+          "refs": [
+            "interaction:laser-hit",
+            "state:bonus-score"
+          ],
+          "conditions": [],
+          "expression": "damage follows 40-cnt; bonusScore += (40-cnt)/8",
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        {
+          "id": "boss-bonus-time-miss",
+          "category": "speed",
+          "refs": [
+            "state:boss-timer"
+          ],
+          "conditions": [],
+          "expression": "早く倒すほど撃破bonusが大きく、そのsceneで使った機数とbomb数の和+1で割る",
+          "evidence_ids": [
+            "r2-boss"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "mode別局所加点・防御は記録したが全体戦略は未調査。",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "得点と生存の全体戦略は未調査。addLeftBonus（left×100000）は定義されているが、保存したsourceに呼び出しは見当たらない。"
+    ],
+    "evidence_ids": [
+      "c35",
+      "c36",
+      "c37",
+      "c38",
+      "c47",
+      "r2-boss",
+      "c48"
+    ],
+    "field_coverage": {
+      "/score_survival_relation": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c40"
+    ]
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "Shipがプレイヤー操作対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:initShip,moveShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "laserの攻撃対象boss。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/laser.c:moveLasers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "Foe弾は自機衝突・各mode防御の対象。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:moveFoes",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "保持射撃はlaserを連続生成。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "initGameStateFirstでscore=0。addScoreが更新。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/attractmanager.c:145-170",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "予備機2から開始。減らして負ならgameover。extendはleft>8で拒否。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/attractmanager.c:145-184",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "initShipで240。moveShipで減少し>0ならdestroyShipが無効。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:40-78,389-391,482-496",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "laserはbossへdamage。初期shieldと全形態は未調査。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:damageBossLaser",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "resetPlayerで10。laser命中で(40-cnt)/8増、無命中moveで10減、上下限を設定。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:resetPlayer",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:691-719,832-840",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "mode別速度。NORMALはlaser保持で500へ、PSY rolling保持で300へ、IKA/GWは800。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:29-33,58-84,151-243",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "initShipで0。graze・laser命中で増える。2000以上で2000消費し無敵。destroyShipのresetPlayerはgrzCntをリセットしない。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:initShip,resetPlayer,moveShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:198-199,296-313",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:832-840",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "meter2000でgrzInvCnt=120、そのupdateで1減る。destroyShipの無敵条件として使用。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:258-278,482-484",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "公式操作説明とコードの論理入力。キーの同義入力はoriginal_nameへ保存し、別actionとして数えない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "README.md:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "方向入力が8方向速度へ変換され、画面限界でclamp。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "button1保持・IN_GAMEでlaserを追加する。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:144-166",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "direction input→move。",
+        "targets": [
+          "/input/data/mappings/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "laser保持が射撃へ。",
+        "targets": [
+          "/input/data/mappings/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:144-166",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "保持でrollingCnt=45・低速化。graze幅を広げ、離した後も残りrollingCntを減らす。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:194-199,220-237,253-257",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "保持/tapの時間でrollingCnt・速度が変わる。",
+        "targets": [
+          "/input/data/mappings/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:194-199,220-237",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "自機命中・laser/boss・mode別防御を調査。付着・所有・包含の継続関係はこの範囲で確認しない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:moveFoes",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "軌跡判定からdestroyShip。無敵ならlife減少しない。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:265-292",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:482-498",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "飛翔cntが小さい近距離laserほどdamageとbonusScore増加量が大きい。",
+        "targets": [
+          "/interactions/data/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/laser.c:moveLasers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:832-840",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "grazeは近接開始そのものではなく範囲外へ出る時。rollingで量12、通常10。",
+        "targets": [
+          "/interactions/data/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:296-313",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "laser命中もgraze-meterを1増やす。",
+        "targets": [
+          "/interactions/data/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:832-840",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "meterを2000消費し無敵timerを120へ設定する。",
+        "targets": [
+          "/conversions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:258-278",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "この範囲で自機/弾の同一instanceの機能役割変化は登録しない。属性変化はstate、IKA/GW反撃は別shot生成。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "laser命中がboss healthを減らす。",
+        "targets": [
+          "/causal_relations/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:832-840",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "2000蓄積が無敵変換の条件。",
+        "targets": [
+          "/causal_relations/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:258-278",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "操作は2D bounded。OpenGL model描画を3dとして記録。camera/残留物は未調査。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/screen.c:drawShipShape",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "moveShipは入力なしでもtimer等を進める。実行loopの速度変動とpauseは未構造化。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "READMEにはstage選択・巨大bossの撃破。全scene遷移・生成・難易度・乱数は未構造化。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "README.md:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "自機命中のlife喪失と予備機枯渇のrun終了を分ける。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:482-498",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "life喪失は無敵状態を除外してdecrementShip。",
+        "targets": [
+          "/termination/data/conditions/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:482-498",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "予備機left<0でinitGameover。",
+        "targets": [
+          "/termination/data/conditions/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:482-498",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/attractmanager.c:180-184",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "boss damage期間のbonusScore加点とmode防御の加点。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:691-719",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "NORMALは8周期、他modeは16周期。laser-hitそのものの直接scoreではない。",
+        "targets": [
+          "/scoring/data/events/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:691-709",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "graze50、absorb/reflect100のうち対象modeだけを記録。",
+        "targets": [
+          "/scoring/data/events/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:296-339",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "近いlaserは飛翔cntが少なく、damageとbonusScore増量。",
+        "targets": [
+          "/scoring/data/modifiers/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/laser.c:moveLasers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:832-840",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "score>=nextExtendで予備機増。200000、500000、以後500000刻み。",
+        "targets": [
+          "/causal_relations/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/attractmanager.c:145-177",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "keyboard/joystickの抽象入力へ置換可能な主要規則。調査範囲ではハード固有性を利用していない。",
+        "targets": [
+          "/hardware_affordances/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "README.md:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "README.md:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "README.md:1-9,How to play",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "README.md:1-9,How to play",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c44",
+        "claim": "PSYでもinitShipでcolor=0、resetPlayerでabsEng=0。invCnt>0のPSY防御分岐はIKAへfall throughするのでこれらのstateが参照される。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:resetPlayer,initShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:296-326",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c45",
+        "claim": "PSYでもinitShipでcolor=0、resetPlayerでabsEng=0。invCnt>0のPSY防御分岐はIKAへfall throughするのでこれらのstateが参照される。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:resetPlayer,initShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:296-326",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c46",
+        "claim": "PSY case内breakはinvCnt<=0分岐の中にあるため、通常無敵中はIKA同属性吸収コードへ進む。absEng+1、100点、弾除去。",
+        "targets": [
+          "/interactions/data/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:296-326",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c47",
+        "claim": "PSYの条件付きfall through吸収による100点。",
+        "targets": [
+          "/scoring/data/events/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:296-326",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "repair-move-position",
+        "claim": "方向入力による自機座標更新と領域制限を構造化。初期座標・reset詳細はこの補修では未調査。",
+        "targets": [
+          "/state_variables/items/10",
+          "/actions/items/0/effects"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:317-330",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-hit",
+        "claim": "moveFoesは弾の前回位置からの線分と自機の距離がSHIP_HIT_WIDTH未満ならdestroyShipを呼び、続けてremoveFoeで弾を消す（destroyShipが無敵で何もしなくても弾は消える）。destroyShipはshipUsed++、resetPlayer、decrementShip、生存ならinvCnt=240とclearFoesZako。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:moveFoes",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:destroyShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-boss",
+        "claim": "createBossはshield=30000+round*10000、patternChangeShieldは約27〜30%、bossDstBaseTime=(shield/40)*17、bossTimer=0。moveBossはATTACKING/LAST_ATTACK中bossTimer+=17、90000で時間切れのdestroyBoss。破壊演出後のbonusはbs=(base*3-bossTimer)*5000/(base*2)（負か時間切れなら0）×100。initBossScoreAtrでbs/(1+shipUsed+bombUsed)/10*10を表示128 update目に加える。",
+        "targets": [
+          "/state_variables/items",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:createBoss/moveBoss/damageBoss/destroyBoss",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/attractmanager.c:initBossScoreAtr/moveBossScoreAtr",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-flow",
+        "claim": "initGameはinitGameState(stg)でscore 0・left 2・nextExtend 200000、initStageStateでrank（rank群ごとに1.25ずつ増える増分の累計+0.1）とseedを決めgotoNextSceneでscene 0のbossを作る。moveBossScoreAtrは表示の後gotoNextScene（seed更新、bombUsed/shipUsed=0）。initBossScoreAtrはscene>3ならSTAGE_CLEARとし、表示の後setHiScore(1)でtitleへ。gameoverはmoveGameoverで900 updateかbuttonでtitleへ戻りcontinueはない。",
+        "targets": [
+          "/input/data",
+          "/state_variables/items",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/rr.c:initGame/move",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/attractmanager.c:initStageState/gotoNextScene/initGameState/initBossScoreAtr/moveBossScoreAtr/moveGameover",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-space",
+        "claim": "弾・自機の座標は固定画面のfield（FIELD_WIDTH 320×FIELD_HEIGHT 480の<<8単位）内で、自機は端から3単位内側へclampし、弾はfield外へ出るか遅い移動が60 update続くと消える。場に残る物はない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:moveFoes",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.h:FIELD_WIDTH/FIELD_HEIGHT",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-time",
+        "claim": "main loopはPAD_BUTTONPの押下でIN_GAMEとPAUSEを切り替える。moveFoesは弾数が180を超えるとinterval += (foeNum-180)*INTERVAL_BASE/180（上限2倍）として処理を遅くする。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/rr.c:main",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:moveFoes",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261020",
+        "claim": "rRootage PSY主要15slot原資料第二読。moveShip（8方向・clamp、laser保持、mode別special：NORMAL bomb・PSY rolling・IKA属性・GW reflector）、moveFoes（線分の自機判定と弾の消去、PSY graze・invCnt>0でのIKA分岐へのfall through、IKA同属性吸収、GW反射、弾数による減速）、wipeBullets、moveLasers/damageBossLaser（40-cnt、IKA/GWは2/3、bonusScore、grzCnt+1）、moveShots（IKA 64/GW 30）、boss（shield 30000+scene×10000、形態変化、90000の制限時間、撃破bonus）、attractmanager（score/left/extend、rank、scene 0〜4とstage clear、gameover）、rr.cのpauseを照合。既存の mode別規則に誤りは見つからず、撃破bonus・scene/stage clear・制限時間・rank・pause/減速・無敵中の弾消去を追記した。BulletMLの弾幕、boss形状の生成分布、headerの定数、実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/attractmanager.c:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/rr.c:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/laser.c:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/shot.c:採用主要15slot/Pointerを原資料第二読",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "README.md:How to play",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-psy-color",
+        "claim": "PSYでは自機colorを変える処理がなく、initShipの0のまま。弾の色はsetBatteryShapeでIKA以外randN(BULLET_COLOR_NUM)の表示色で、addFoeが0/1へ揃えるのはIKAだけ。moveFoesのPSY分岐はinvCnt>0のときIKA分岐へ進み、sd<fldWdtかつfe.color==ship.color（表示色0の弾）を吸収する。",
+        "targets": [
+          "/state_variables/items/9",
+          "/interactions/data/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:initShip/moveShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:setBatteryShape",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/foe.cc:addFoe/moveFoes",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r2-author-psy",
+        "claim": "著者の言明（2026-10-20）：「PSY にはカラーは無く、 敵弾に一定量かすると一定時間無敵になる」。PSYの規則はgraze meterによる一定時間の無敵で、色の属性はない。",
+        "targets": [
+          "/state_variables/items/9",
+          "/interactions/data/items/4",
+          "/interactions/data/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "author-20261020",
+            "location": "games/mechanics/rrootage/README.md:著者による直接の言明（2026-10-20）",
+            "observation_kind": "reported"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c48",
+        "claim": "2026-11-05再照合（語彙0.4）：得点イベント`laser-periodic-score`は、update（または一定の間隔）が来ること自体をきっかけに、続いている状態に応じて加点する定期的な得点である（src/boss.cc:705-706（damageBossLaser、boss.damaged中））。著者判断（2026-11-05）で、trigger.categoryをtimeoutから語彙0.4のperiodicへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/scoring/data/events"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/boss.cc:705-706（damageBossLaser、boss.damaged中）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:moveShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:317-330",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作laser-fireの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:144-166",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：laser）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作rollingの目的はrotate。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:194-199,220-237,253-257",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグrule:proximity bonusに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "rr-code",
+            "location": "src/ship.c:initShip,moveShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "rr-code",
+            "location": "src/laser.c:moveLasers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "敵弾に近づくと得点とかすりのメーターが増える（proximity）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

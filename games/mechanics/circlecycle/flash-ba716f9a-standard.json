@@ -1,0 +1,1166 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "circlecycle",
+  "variant_id": "flash-ba716f9a-standard",
+  "catalog_work_ids": [
+    "6b58da038e299cad"
+  ],
+  "surveyed_at": "2026-10-13",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=8MLEに埋め込まれたAS3 listing（page sha256 ba716f9a…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:ba716f9ac5e012d84d5f74de30cfd2d4a6a2e3cc25f26d437f86ba7eb84c43b5"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-1bc40a47d7f367c9affc",
+        "location": "page.html:page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key"
+      },
+      {
+        "source_id": "s-1bc40a47d7f367c9affc",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-1bc40a47d7f367c9affc",
+      "type": "official_manual",
+      "url": "http://wa.zozuar.org/code.php?c=8MLE",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:ba716f9ac5e012d84d5f74de30cfd2d4a6a2e3cc25f26d437f86ba7eb84c43b5"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "CircleCycle",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-ba716f9a-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "6b58da038e299cad"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261013"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "rule:time limit",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "keyboard",
+          "category": "keyboard",
+          "original_name": "矢印/W/A/S/D、button（Z/X/.//）",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir",
+          "device_id": "device:keyboard",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "btn",
+          "device_id": "device:keyboard",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "game中",
+              "description": "game中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "fire-map",
+          "signal_ids": [
+            "signal:btn"
+          ],
+          "action_ids": [
+            "action:fire"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "画面上のshotが7以下",
+              "description": "画面上のshotが7以下"
+            },
+            {
+              "refs": [],
+              "expression": "吹き飛ばされ中でない（|vy|<1）",
+              "description": "吹き飛ばされ中でない（|vy|<1）"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "Player.update",
+            "description": "Player.update"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:player",
+            "value": null,
+            "expression": "速度9（斜めは各軸.7倍）、画面内へclamp",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "button保持&&発射間隔2 frame&&shot数<=7&&|vy|<1",
+            "description": "button保持&&発射間隔2 frame&&shot数<=7&&|vy|<1"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "上向きに.1 rad刻みの7方向、速度24",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "Player",
+        "roles": [
+          "player",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "壊れない。被弾すると下へ吹き飛ばされ、残り時間が半分になる。"
+      },
+      {
+        "id": "shot",
+        "original_name": "Shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      },
+      {
+        "id": "circle",
+        "original_name": "Circle (isTop)",
+        "roles": [
+          "enemy",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "stageごとに乱数で作られる円の編隊の親。上端の外から画面上部へ降りてくる。当たり判定を持つのは親だけで、shieldは半径*.7発ぶん。"
+      },
+      {
+        "id": "child-circle",
+        "original_name": "Circle (children)",
+        "roles": [
+          "enemy"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "親の周りを回る子の円（入れ子2段）。末端の円がbulletを撃つ。親が壊れると全て消える。"
+      },
+      {
+        "id": "bullet",
+        "original_name": "Bullet",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "notes": "画面上半分にいる末端の円から、編隊の回転や自機狙いに沿って撃たれる。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "shot-circle",
+          "actor": "entity:shot",
+          "target": "entity:circle",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<親の表示半径+20"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:circle-shield",
+              "value": null,
+              "expression": "-1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "circle-destroyed",
+          "actor": "entity:shot",
+          "target": "entity:circle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "shield<=0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:circle",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:child-circle",
+              "value": null,
+              "expression": "全ての子",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "bullet-hit",
+          "actor": "entity:bullet",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "距離<=5"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "吹き飛ばされ中でない（vy<1）",
+              "description": "吹き飛ばされ中でない（vy<1）"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:time-left",
+              "value": null,
+              "expression": "半分にする",
+              "value_mode": "multiply"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-knockback",
+              "value": null,
+              "expression": "vy+=20",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "吹き飛ばされ中（vy>=1）に触れたbulletは消えるだけ。その間は撃てない。"
+        },
+        {
+          "id": "stage-clear",
+          "actor": null,
+          "target": "entity:circle",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "circleが0個"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "加点はgame中かつ最初のstage以外",
+              "description": "加点はgame中かつ最初のstage以外"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "残り時間（ms）",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:stage",
+              "value": null,
+              "expression": "1",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:time-left",
+              "value": null,
+              "expression": "5000",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:circle",
+              "value": null,
+              "expression": "新しい編隊",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        {
+          "id": "clock",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "game中",
+              "description": "game中"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:time-left",
+              "value": null,
+              "expression": "-33",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013",
+            "c-20261105"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "parent-child",
+          "subject": "entity:circle",
+          "relation": "contains",
+          "object": "entity:child-circle",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "親が存在する間",
+              "description": "親が存在する間"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "Circle.children参照。子の位置は毎frame親の位置と回転角から決まる。"
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "stage",
+        "original_name": "stage",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "time-left",
+        "original_name": "time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 5000,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "ms表示。毎frame-33。0以下で終了。自機の下にbarでも表示。"
+      },
+      {
+        "id": "circle-shield",
+        "original_name": "Circle.shield",
+        "category": "health",
+        "scope": "session",
+        "owner": "entity:circle",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "player-knockback",
+        "original_name": "Player.vel.y",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261013",
+          "c-second-core-20261013"
+        ],
+        "notes": "毎frame*.9。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "time-to-score",
+        "inputs": [
+          {
+            "ref": "state:time-left",
+            "quantity": null,
+            "expression": "残り全量（次のstageで5000へ戻る）",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "残り時間",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "stage-clear"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ],
+        "describes": [
+          "interaction:stage-clear"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465画面（左右に帯）。自機の左右位置に応じて画面が少し横へずれる。shot/bulletは範囲外か300 frameで消える。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "player_driven",
+      "camera": "player_follow",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:time-left"
+          ],
+          "window": {
+            "value": 5000,
+            "unit": "ms",
+            "expression": "各stageの持ち時間5000 ms（約151 frame）"
+          },
+          "description": "持ち時間が体力と得点を兼ねる。早く壊すほど残り時間が点になり、被弾すると半分になる。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "circle-cleared",
+          "category": "destruction",
+          "refs": [
+            "entity:circle"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "circleが0個",
+              "description": "circleが0個"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "最終stageはない。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "fire-rate",
+          "target": "state:stage",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "stage clear"
+          },
+          "expression": "発射間隔=砲門数*50/(20+stage)+1",
+          "description": "stageが進むほど編隊の発射間隔が詰まる。編隊の形と弾速（5〜9）はstageごとの乱数。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "time-up",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "timeout",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "残り時間<=0",
+              "description": "残り時間<=0"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "notes": "GAME OVER表示150 frameの後titleへ。30 frame以降はbuttonで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:bullet-hit"
+          ],
+          "continues_scope": "stage",
+          "description": "壊れず継続するが、残り時間が半分になり、吹き飛ばされている間は撃てない。",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "clear-points",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "stage-clear"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "残り時間（ms）",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ],
+          "describes": [
+            "interaction:stage-clear"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "time-remaining",
+          "category": "timing",
+          "refs": [
+            "state:time-left"
+          ],
+          "conditions": [],
+          "expression": "clear時の残り時間そのもの。被弾のたび半分",
+          "evidence_ids": [
+            "c-core-typed-20261013"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261013"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261013",
+      "c-second-core-20261013"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261013",
+        "claim": "CircleCycle主要型接続。移動と7方向shot、親の円だけが持つ当たり判定とshield、親の破壊で編隊全体が消えること、持ち時間5000 msの減算と時間切れ終了、clear時の残り時間加点、被弾で残り時間が半分になり吹き飛ばされること、stageごとの発射間隔を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1bc40a47d7f367c9affc",
+            "location": "page.html:page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261013",
+        "claim": "CircleCycle主要15slot原資料第二読。updateの進行（circles 0でgoToNextStage、time-=33、time<=0でGAME_OVER）、goToNextStageの加点条件（gameOverTicks<0&&stage>0）とtime=5000/addCircles引数、Player.updateの移動/clamp/発射条件/bullet距離5と分岐（vel.y<1でvel.y+=20とtime/=2、それ以外bullet除去）、Shot.checkHitのhasCollision条件と距離、Circle.damage/remove、Circle.updateの発射条件（pos.y<0、fireInterval）、addCirclesのhasCollision設定とfireInterval式、Keyの割当を照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1bc40a47d7f367c9affc",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：clock（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-1bc40a47d7f367c9affc",
+            "location": "page.html:page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-1bc40a47d7f367c9affc",
+            "location": "page.html:page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：player）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fireの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-1bc40a47d7f367c9affc",
+            "location": "page.html:page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-20261106-1",
+        "claim": "この作品は著者のタグrule:time limitに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-1bc40a47d7f367c9affc",
+            "location": "page.html:page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-1bc40a47d7f367c9affc",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/goToNextStage/start/Player.update/Shot.update/checkHit/Bullet.update/Circle.update/fire/damage/remove/CircleSpec.set/Waveform/addCircles/createCircleSpecs/addCircleChildren/Field/Key",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "残り時間が尽きると終わり、被弾で時間が減る（time-left、timeout）。著者のタグはなく、調査者が記録から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

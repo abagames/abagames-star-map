@@ -1,0 +1,1958 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "flip-o",
+  "variant_id": "flip-o-web-5f2086b-standard",
+  "catalog_work_ids": [
+    "7d5dcda54db408c3"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "固定コミットの公開standard。メニュー、replayを別ルールvariantとして数えない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "mode": "standard",
+      "revision": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "artifact_hash": null
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "p-code",
+        "location": "docs/flipo/main.js:全updateと補助関数"
+      },
+      {
+        "source_id": "p-code",
+        "location": "docs/index.html:crisp-game-lib@1.1.1"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/main.ts:_update,initInGame,addScore,end"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/input.ts:update"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/collision.ts:checkHitBoxes"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/rect.ts:addRect,arc,drawLine"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/letter.ts:drawLetter"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/util.ts:remove"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/vector.ts:Vector"
+      },
+      {
+        "source_id": "cgl-code",
+        "location": "src/loop.ts:update"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ、browser実行、戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "第1段階を固定コードで確認。描画依存の端点や同時接触の実行頻度は確認していない。"
+      },
+      {
+        "area": "別コミット、1x111収録版、全乱数分布、演出",
+        "reason": "out_of_scope",
+        "detail": "標準の主要ルールに限定。別版の制限時間等を混ぜない。"
+      }
+    ],
+    "limitations": [
+      "ライブラリのGit tag v1.1.1とpackage.jsonの版を照合。配信CDN bundleとのbyte同一性は未確認。",
+      "新ballの追加はballs.length===0による終了判定より後。最後のballを同tickに失った場合、赤blockから後で生成しても先行end()は取り消されない。",
+      "2026-10-11:主要角度分類をorientationへ補修後、共通15項目の採用範囲・参照・主要効果を最終再照合。詳細lifecycle/乱数分布/戦略は初期比較範囲外として保存。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "p-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib-11-games",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "revision": "5f2086b6d8bab3a544d5b4e244c29da451e0389c"
+    },
+    {
+      "id": "cgl-code",
+      "type": "source_code",
+      "url": "https://github.com/abagames/crisp-game-lib",
+      "local_path": "sources/mechanics-evidence.json",
+      "retrieved_at": "2026-10-07",
+      "version": "1.1.1",
+      "revision": "4042498623a174c30dc553acfcb11487eb888f51"
+    },
+    {
+      "id": "s-mechanic-tags-2023",
+      "type": "author_commentary",
+      "url": "https://github.com/abagames/action-mini-game-mechanic-tags",
+      "local_path": "sources/mechanic-tags-2023.json",
+      "revision": "f2a12bdf2b75bfdb5f1424af9edf9bc653432170",
+      "artifact_hash": "sha256:c32d7261c83f63165e5be9a1c9c3576950ada2af80d4fb22f96d18bd77224b17",
+      "retrieved_at": "2026-11-06",
+      "notes": "著者の2023年のメカニクスタグ（src/games.csv）。KBの写しはsources/mechanic-tags-2023.md。"
+    }
+  ],
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "主要機能型を以下へ分離。描画だけの背景とparticleを含めない。",
+        "targets": [
+          "/entities/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "flipCountで二本のflipper角度が切り替わる操作対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:52-82",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "重力・摩擦で自動移動するball、各ballがmultiplierを持つ。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:29-39,84-150",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "ball接触で消える通常block。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:42-50,95-105,152-169",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "ball接触で別ball instanceを追加して消えるblock。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:152-169",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "天井・左右壁と固定斜面はballを反射。",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:58-64,108-119",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態を以下へ列挙。全内部変数の一覧ではない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "操作側の機能的行動を以下へ列挙。敵AI、音、表示を除外。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要相互作用。操作側に継続する所有・付着関係はない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "main.jsのtitle、単一論理入力と操作対象。indexはcrisp-game-lib@1.1.1を指定。著者名・年代は本調査で再確定しない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:title,description,options,update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/index.html:script",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "addScoreはscoreへ加算。initInGameで0へ戻る。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:addScore,initInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "各updateの前にdifficulty=ticks/3600+1。通常run開始時ticks=0で1。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update,initInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "pressで(flipCount+1)%2、左右flipperの角度を切り替える。初期語彙に角度/向きの状態分類がないため保留。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:39,52-82",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "各ballのposへ速度とscrを加算。初期ballは(80,10)、追加ballはblock座標。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:29-39,84-92,157-164",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "vel.y+=0.1、vel*=0.99。接触で反射・押し上げ。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:84-138,185-201",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "blockへのhit毎に加点後増える。press tickのflipper接触で1へ戻る。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:36,95-97,120-130,162",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "赤block破壊で1増え、下限外へ落下で減る。0ならrun終了。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:29-39,134-141,157-164",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "block最下y<29なら(30-maxBlockY)*0.1、他はsqrt(difficulty)*0.02。pressでsqrt(difficulty)*0.3*balls.lengthを加える。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:42-56",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "pressはflipper切替とscroll増加を兼ねる。接触時の押上げはinteractionへ接続。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:51-82",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "操作側のballは重力/摩擦で自動移動。block生成などsystem全行動を数えない。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:84-92",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "押下でflipとscroll加速。ballがpurpleへ接触した同じtickなら押上げが成立。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:52-56,120-130",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/input.ts:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "ball側で加点/反射してmultiplier増加、後続block側の描画接触で除去。赤block生成は別interaction。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:95-106,152-169",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "赤blockのhasBallは別ballをspawnする。blockの同一instance変身ではない。",
+        "targets": [
+          "/interactions/data/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:152-169",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "天井・左右壁・固定斜面で法線方向に反射。",
+        "targets": [
+          "/interactions/data/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:108-119,185-201",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "非press tickの紫flipper接触は通常反射。",
+        "targets": [
+          "/interactions/data/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:119-132",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "press tickの接触は旧角度、上向き、新角度で反射し、押上げ分を速度へ加えてmultiplierを1へ。",
+        "targets": [
+          "/interactions/data/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:120-132",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "各ball同士の近接反射もある。",
+        "targets": [
+          "/interactions/data/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:143-150",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "ball落下は個別除去。残っていればrunは継続する。",
+        "targets": [
+          "/interactions/data/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:134-141",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "固定斜面または紫flipperがblockへ接触すると即end()。ball在庫0以外の終了経路。",
+        "targets": [
+          "/interactions/data/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:63-76",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "block列は基礎scrで下降し、pressで加速する。ballにもscrを加えるが壁/斜面/flipperは固定。設置痕や破壊痕は残さない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:42-92,152-183",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "入力なしでもballとblock列の運動が進む。scroll速度は変えるが時間進行そのものを変更しない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:51-141",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update,updateInGame",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "block除去と別ball追加。ball/壁/flipperに同一instance役割変更はない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "以下の資源変換は既存interactionとdescribesで対応する。別の出来事として二重計上しない。可逆性は未調査。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "通常runはend()まで繰り返す。stage clearはない。経過tickでdifficultyが上がり、ball移動係数とblock基礎下降/press加速にsqrt(difficulty)。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:_update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "下記がゲームコードの通常run終了と、run継続中の損失。end()はライブラリでgameOverへ遷移する。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "cgl-code",
+            "location": "src/main.ts:end,initGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "下記がmain.js内のaddScore呼出しと、その主な修飾。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-36",
+        "claim": "通常cyan blockも後続のremove(blocks)でblackのball描画へ接触したら除去する。",
+        "targets": [
+          "/interactions/data/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:152-169",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "review-37",
+        "claim": "赤blockを消費して別ball一個を生成。",
+        "targets": [
+          "/conversions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:152-169",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-orientation-20261011",
+        "claim": "flipCountはTapごとに二つのフリッパー角度配置を切り替え、接触反射方向に用いるorientation。個体の役割変更ではない。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:update flipCount/f1a/f2a/reflect",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作flipの目的はreverse_state。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:FLIP O",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "p-code",
+            "location": "docs/flipo/main.js:51-82",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "著者のタグon pressed:reverse stateによる。入力（press）で起きるこの操作がそれに当たるという対応は調査者の判断。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tags-20261106",
+        "claim": "著者の2023年のメカニクスタグで、この作品に付いた自機・武器・障害物・規則のタグはplayer:multiple、rule:physics。",
+        "targets": [
+          "/game/data/mechanic_tags/0",
+          "/game/data/mechanic_tags/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-mechanic-tags-2023",
+            "location": "src/games.csv:FLIP O",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "flipper",
+        "original_name": "purple flippers",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "ball",
+        "original_name": "balls",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "block",
+        "original_name": "cyan blocks",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "ball-block",
+        "original_name": "red blocks/hasBall",
+        "roles": [
+          "target",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "wall",
+        "original_name": "light_cyan/light_blue/blue bumpers",
+        "roles": [
+          "terrain",
+          "obstacle"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "point",
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "ticks/3600+1",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "flip-state",
+        "original_name": "flipCount",
+        "category": "orientation",
+        "scope": "entity",
+        "owner": "entity:flipper",
+        "value_type": "enum",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "domain": {
+          "allowed_values": [
+            0,
+            1
+          ]
+        },
+        "evidence_ids": [
+          "c13",
+          "c-core-orientation-20261011"
+        ]
+      },
+      {
+        "id": "ball-position",
+        "original_name": "b.pos",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "vector",
+        "unit": "game-coordinate",
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": "game-coordinate",
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": "game-coordinate",
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "ball-velocity",
+        "original_name": "b.vel",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "vector",
+        "unit": "game-coordinate/update",
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": "game-coordinate/update",
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": "game-coordinate/update",
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "ball-multiplier",
+        "original_name": "b.multiplier",
+        "category": "multiplier",
+        "scope": "entity",
+        "owner": "entity:ball",
+        "value_type": "integer",
+        "unit": "factor",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "ball-count",
+        "original_name": "balls.length",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "ball",
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "scroll-speed",
+        "original_name": "scr",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": "game-coordinate/update",
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c7",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c-core-orientation-20261011"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "flip",
+        "category": "rotate",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:flip-state",
+            "value": null,
+            "expression": "(flipCount+1)%2",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:scroll-speed",
+            "value": null,
+            "expression": "scr += sqrt(difficulty)*0.3*balls.length",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19",
+          "c-purpose-20261106-1"
+        ],
+        "execution": {
+          "evidence_ids": [
+            "c19"
+          ],
+          "before": [
+            "action:ball-motion"
+          ],
+          "simultaneous_policy": "flip/scroll計算とbar描画を先に行い、その後ball更新と接触を評価する。"
+        },
+        "purpose": [
+          "reverse_state"
+        ]
+      },
+      {
+        "id": "ball-motion",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:ball-velocity",
+            "value": null,
+            "expression": "vel.y +=0.1; vel*=0.99",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:ball-position",
+            "value": null,
+            "expression": "pos += vel*sqrt(difficulty)*0.5; pos.y += scr",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c20"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c8",
+      "c19",
+      "c20"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "hit-block",
+          "actor": "entity:ball",
+          "target": null,
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:ball",
+              "entity:block",
+              "entity:ball-block"
+            ],
+            "description": "c.red||c.cyan"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "b.multiplier*balls.length",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ],
+          "notes": "対象はentity:blockまたはentity:ball-block。赤/青どちらも加点し、後続のremove(blocks)で接触したblockを除去。"
+        },
+        {
+          "id": "release-ball",
+          "actor": "entity:ball",
+          "target": "entity:ball-block",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:ball",
+              "entity:ball-block"
+            ],
+            "description": "block描画はrect.blackを検出"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball-block",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:ball",
+              "value": 1,
+              "expression": null,
+              "notes": "初期vel=vec(1,0).rotate(PI*2)。角度だけrnd。"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-count",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c23"
+          ],
+          "describes": []
+        },
+        {
+          "id": "wall-bounce",
+          "actor": "entity:ball",
+          "target": "entity:wall",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:ball",
+              "entity:wall"
+            ],
+            "description": ""
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "flipper-bounce",
+          "actor": "entity:flipper",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:flipper",
+              "entity:ball"
+            ],
+            "description": "purple"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!input.isJustPressed",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "flipper-impulse",
+          "actor": "entity:flipper",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:flipper",
+              "entity:ball"
+            ],
+            "description": "purple"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "input.isJustPressed",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-velocity",
+              "value": null,
+              "expression": "vel += displaced position through reflect calls",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        },
+        {
+          "id": "ball-ball",
+          "actor": "entity:ball",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "proximity",
+            "refs": [
+              "entity:ball"
+            ],
+            "description": "異なるball同士の距離<=ballRadius*2"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "reflect",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null
+            }
+          ],
+          "evidence_ids": [
+            "c27"
+          ]
+        },
+        {
+          "id": "ball-loss",
+          "actor": "entity:ball",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ball-position"
+            ],
+            "description": "pos.y>99+ballRadius"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-count",
+              "value": 1,
+              "expression": null,
+              "value_mode": "subtract"
+            }
+          ],
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        {
+          "id": "block-crush",
+          "actor": "entity:block",
+          "target": null,
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:block",
+              "entity:ball-block",
+              "entity:flipper",
+              "entity:wall"
+            ],
+            "description": "bar c.cyan||c.red"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "c29"
+          ],
+          "notes": "危険接触対象は紫flipperと固定blue斜面。操作対象だけに限定しない。"
+        },
+        {
+          "id": "remove-cyan-block",
+          "actor": "entity:ball",
+          "target": "entity:block",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:ball",
+              "entity:block"
+            ],
+            "description": "対応interactionに同じ現象を詳述。特徴抽出では二重に数えない。"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:block",
+              "value": null,
+              "expression": null
+            }
+          ],
+          "evidence_ids": [
+            "review-36"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c9",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c28",
+      "c29",
+      "review-36"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "主要因果はactions/interactionsへ接続。別途の因果関係集計は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "FLIP O",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.1.1"
+      ],
+      "version": "5f2086b6d8bab3a544d5b4e244c29da451e0389c",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flip-o-web-5f2086b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "7d5dcda54db408c3"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:flipper"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c10"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "player:multiple",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        },
+        {
+          "tag": "rule:physics",
+          "basis": "author_index_2023",
+          "evidence_ids": [
+            "c-mechanic-tags-20261106"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c10"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button-device",
+          "category": "button",
+          "original_name": "ゲームの共通button入力",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "button-signal",
+          "device_id": "device:button-device",
+          "category": "press",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "button-mapping",
+          "signal_ids": [
+            "signal:button-signal"
+          ],
+          "action_ids": [
+            "action:flip"
+          ],
+          "temporal_mode": [
+            "instantaneous",
+            "timing_sensitive"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "左右壁x0..5/95..100、天井y0..5。底は開口で落球除去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "mixed",
+      "camera": "mixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "synchronization",
+          "refs": [
+            "action:flip",
+            "interaction:flipper-impulse"
+          ],
+          "window": null,
+          "description": "ball接触とjustPressedが同tickなら押上げ/倍率reset",
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c31"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c32"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "red-block-to-ball",
+        "inputs": [
+          {
+            "ref": "entity:ball-block",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:ball",
+            "quantity": 1,
+            "expression": null
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "interaction:release-ball"
+          ],
+          "description": "対応interactionに同じ現象を詳述。特徴抽出では二重に数えない。"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:release-ball"
+        ],
+        "evidence_ids": [
+          "review-37"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c33",
+      "review-37"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "ticksの増加"
+          },
+          "expression": "ticks/3600+1",
+          "description": "ball移動係数とblock基礎下降/press加速にsqrt(difficulty)。",
+          "evidence_ids": [
+            "c34"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数過程の分布・全生成条件は第1段階の範囲外。"
+    ],
+    "evidence_ids": [
+      "c34"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "all-balls-lost",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [
+                "state:ball-count"
+              ],
+              "expression": "balls.length===0",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        {
+          "id": "blocks-reach-flippers",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "interaction:block-crush"
+              ],
+              "expression": "bar collision cyan || red",
+              "description": "コードの成立条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:ball-loss"
+          ],
+          "continues_scope": "run",
+          "description": "個別ball脱落後、他ballが残れば継続。",
+          "evidence_ids": [
+            "c35"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c35"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "block-points",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "interaction:hit-block"
+            ],
+            "description": ""
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "b.multiplier*balls.length",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "ball-chain",
+          "category": "multiplier",
+          "refs": [
+            "state:ball-multiplier"
+          ],
+          "conditions": [],
+          "expression": "increments at block collision; resets at press flipper collision",
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        {
+          "id": "multi-ball",
+          "category": "multiplier",
+          "refs": [
+            "state:ball-count"
+          ],
+          "conditions": [],
+          "expression": "score *= balls.length",
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体の戦略・生存との関係は未調査。",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c36"
+    ],
+    "field_coverage": {
+      "/score_survival_relation": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "第1段階の主要ルール確認を優先。特徴的解釈は未調査。"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "第1段階の主要ルール確認を優先。特徴的解釈は未調査。"
+    ],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,1448 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "barrage-reactor",
+  "variant_id": "piece-0-1-1378e4cb-standard",
+  "catalog_work_ids": [
+    "a2fac07933058a00"
+  ],
+  "surveyed_at": "2026-10-20",
+  "variant_split_reason": "公式page配布source br0_1.zipのgamemanager.c（sha256 1378e4cb…）のルールを採用。",
+  "survey_scope": {
+    "target": {
+      "platform": "P/ECE",
+      "version": "0.1",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:1378e4cbec745eb0a468890802dbc11e13b670914fd9732869497790e04b4072"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-f0af086a77f8a2d24f75",
+        "location": "br/src/gamemanager.c:startGame/addScore/nextAttack/moveGamemanager/downRank/extendShip/decrementShip"
+      },
+      {
+        "source_id": "s-de68791cde68b5b329b5",
+        "location": "br/src/ship.c:moveShip（8方向移動、A/Bで砲塔旋回、自動のlaser）/destroyShip"
+      },
+      {
+        "source_id": "s-5c96eb8e44ac13e0b0c2",
+        "location": "br/src/shot.c:addShot/moveShots"
+      },
+      {
+        "source_id": "s-40fd66ce7e7634966fe5",
+        "location": "br/src/seed.c:addSeed/moveSeeds（壁沿いの移動、shield 8、自機との接触）/handleLimiter"
+      },
+      {
+        "source_id": "s-a21780fe66916b88ece8",
+        "location": "br/src/foe.c:弾とlaser・自機の当たり"
+      },
+      {
+        "source_id": "s-6ea7583e3c698ccec510",
+        "location": "br/src/frag.c:moveFrags（吸い寄せと回収でaddScore）"
+      },
+      {
+        "source_id": "s-c14d7747083c441b771b",
+        "location": "br/src/reactor.c:hitReactor（楕円/長方形/くびれの3形）"
+      },
+      {
+        "source_id": "s-f5584989ec2ebc4efb7f",
+        "location": "br/readme.txt:遊び方"
+      },
+      {
+        "source_id": "s-16a5be799821484cd1aa",
+        "location": "page.html:紹介"
+      },
+      {
+        "source_id": "s-f0af086a77f8a2d24f75",
+        "location": "br/src/gamemanager.c:採用主要15slot/Pointerを原資料第二読：startGame/addScore/nextAttack/moveGamemanager/downRank/extendShip/decrementShip"
+      },
+      {
+        "source_id": "s-de68791cde68b5b329b5",
+        "location": "br/src/ship.c:採用主要15slot/Pointerを原資料第二読：moveShip（8方向移動、A/Bで砲塔旋回、自動のlaser）/destroyShip"
+      },
+      {
+        "source_id": "s-5c96eb8e44ac13e0b0c2",
+        "location": "br/src/shot.c:採用主要15slot/Pointerを原資料第二読：addShot/moveShots"
+      },
+      {
+        "source_id": "s-40fd66ce7e7634966fe5",
+        "location": "br/src/seed.c:採用主要15slot/Pointerを原資料第二読：addSeed/moveSeeds（壁沿いの移動、shield 8、自機との接触）/handleLimiter"
+      },
+      {
+        "source_id": "s-a21780fe66916b88ece8",
+        "location": "br/src/foe.c:採用主要15slot/Pointerを原資料第二読：弾とlaser・自機の当たり"
+      },
+      {
+        "source_id": "s-6ea7583e3c698ccec510",
+        "location": "br/src/frag.c:採用主要15slot/Pointerを原資料第二読：moveFrags（吸い寄せと回収でaddScore）"
+      },
+      {
+        "source_id": "s-c14d7747083c441b771b",
+        "location": "br/src/reactor.c:採用主要15slot/Pointerを原資料第二読：hitReactor（楕円/長方形/くびれの3形）"
+      },
+      {
+        "source_id": "s-f5584989ec2ebc4efb7f",
+        "location": "br/readme.txt:採用主要15slot/Pointerを原資料第二読：遊び方"
+      },
+      {
+        "source_id": "s-16a5be799821484cd1aa",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：紹介"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "稀な同frame/配信物同一性/実機実行/戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "公式page配布のsource zip（br0_1.zip）のC（gamemanager/ship/shot/seed/foe/frag/reactorの該当部）と配布readmeを読解した。BulletMLの弾幕pattern（bml_*.h）と解釈器（bmlmng/bmlprs）、rankから弾幕の速さ・変形の配分の細部、描画、P/ECE実機での実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-f0af086a77f8a2d24f75",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br0_1.zip",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-20",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:1378e4cbec745eb0a468890802dbc11e13b670914fd9732869497790e04b4072"
+    },
+    {
+      "id": "s-de68791cde68b5b329b5",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br0_1.zip",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-20",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:29d9ef7f0e882e2ea4ffd291777b0f9df4e2f92c8f2a2aadbbcb04c7b3e1acd5"
+    },
+    {
+      "id": "s-5c96eb8e44ac13e0b0c2",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br0_1.zip",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-20",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:abd36d8897b222fb727670b28b0007c157f4927d2210f7d6b597fdaa512ca308"
+    },
+    {
+      "id": "s-40fd66ce7e7634966fe5",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br0_1.zip",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-20",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:23639f3353e630ca5aaf24c0841a231a3f50d3a47a31cfb4fcae7d441774ed6c"
+    },
+    {
+      "id": "s-a21780fe66916b88ece8",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br0_1.zip",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-20",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:5ae4ea58b9858d70805497ecd072a95b2ec6a71b80e22805391490bc3da17964"
+    },
+    {
+      "id": "s-6ea7583e3c698ccec510",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br0_1.zip",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-20",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:f514526f65d561d3ed4acefad82ae7327eeee42a2f1e206c5ee9cc6fb9001209"
+    },
+    {
+      "id": "s-c14d7747083c441b771b",
+      "type": "source_code",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br0_1.zip",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-20",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:9aa19440f32545a5269a8ce7fc9c5856aebcd396558ff166276b24c0a4f48497"
+    },
+    {
+      "id": "s-f5584989ec2ebc4efb7f",
+      "type": "official_manual",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br0_1.zip",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-20",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:301dfc1955ab7adcccb58ad3ba5337bfaf9e7c87d485935644cfdaef96a47f6a"
+    },
+    {
+      "id": "s-16a5be799821484cd1aa",
+      "type": "official_manual",
+      "url": "https://www.asahi-net.or.jp/~cs8k-cyu/piece/br.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:10798768fbd633bec2f229e40df1ef80eb1c8563743f5dce459ff05afe8dd501"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "Barrage Reactor",
+      "author": "Kenta Cho",
+      "platforms": [
+        "P/ECE"
+      ],
+      "implementation": [
+        "C"
+      ],
+      "version": "0.1",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "piece-0-1-1378e4cb-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "a2fac07933058a00"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:ship"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261020"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pad",
+          "category": "dpad",
+          "original_name": "方向key（移動）、A（砲塔右旋回）、B（砲塔左旋回）",
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "dir-keys",
+          "device_id": "device:pad",
+          "category": "discrete_direction",
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        {
+          "id": "ab-hold",
+          "device_id": "device:pad",
+          "category": "hold",
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-map",
+          "signal_ids": [
+            "signal:dir-keys"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "game中",
+              "description": "game中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        {
+          "id": "turret-map",
+          "signal_ids": [
+            "signal:ab-hold"
+          ],
+          "action_ids": [
+            "action:rotate-turret"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "game中",
+              "description": "game中"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "方向keyを押す",
+            "description": "方向keyを押す"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:ship-position",
+            "value": null,
+            "expression": "8方向へ毎update 24",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "炉の壁から出られず押し戻される。",
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "rotate-turret",
+        "category": "rotate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "A（右）/B（左）を押す",
+            "description": "A（右）/B（左）を押す"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:turret-angle",
+            "value": null,
+            "expression": "毎update ±20（1024で1周）",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "rotate"
+        ]
+      },
+      {
+        "id": "auto-laser",
+        "category": "attack",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "game中、2 updateごと",
+            "description": "game中、2 updateごと"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:laser",
+            "value": null,
+            "expression": "砲塔の向きへ",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ],
+        "notes": "撃つ操作はなく、常に撃ち続ける。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship",
+        "original_name": "ship",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ]
+      },
+      {
+        "id": "laser",
+        "original_name": "shot[]（最大8）",
+        "roles": [
+          "projectile",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ]
+      },
+      {
+        "id": "seed",
+        "original_name": "seed（弾幕源、最大8）",
+        "roles": [
+          "enemy",
+          "target",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ],
+        "notes": "炉の壁沿いに現れて壁に沿って動き、8 update育つと弾幕を撃つ。"
+      },
+      {
+        "id": "bullet",
+        "original_name": "foe（弾）",
+        "roles": [
+          "projectile",
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ]
+      },
+      {
+        "id": "fragment",
+        "original_name": "frag（破片）",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ]
+      },
+      {
+        "id": "reactor-wall",
+        "original_name": "reactor（炉の壁）",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ],
+        "notes": "楕円/長方形/くびれた形の3種。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "laser-seed",
+          "actor": "entity:laser",
+          "target": "entity:seed",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "laserが弾幕源に当たる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:seed-shield",
+              "value": null,
+              "expression": "-1",
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:fragment",
+              "value": null,
+              "expression": "4個（壊すと24個）",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ],
+          "notes": "shieldが0で破壊。8個壊すと次の攻撃pattern。"
+        },
+        {
+          "id": "laser-bullet",
+          "actor": "entity:laser",
+          "target": "entity:bullet",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "laserが弾に当たる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:fragment",
+              "value": null,
+              "expression": "5個",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        {
+          "id": "collect-fragment",
+          "actor": "entity:ship",
+          "target": "entity:fragment",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "破片に触れる（近くの破片は吸い寄せる）"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:fragment",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:score",
+              "value": null,
+              "expression": "+1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        {
+          "id": "ship-hit",
+          "actor": "entity:bullet",
+          "target": "entity:ship",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "弾、または育った弾幕源に触れる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:lives",
+              "value": null,
+              "expression": "-1",
+              "value_mode": "subtract"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rank",
+              "value": null,
+              "expression": "×0.75",
+              "value_mode": "multiply"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ],
+          "notes": "画面上の弾幕源と弾を全て消し、30 update無敵。"
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "gameStatus.score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-second-core-20261020"
+        ]
+      },
+      {
+        "id": "lives",
+        "original_name": "gameStatus.left",
+        "category": "health",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 2,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-second-core-20261020"
+        ],
+        "notes": "残機（表示left）。上限9。"
+      },
+      {
+        "id": "rank",
+        "original_name": "gameStatus.rank",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 0.1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-second-core-20261020"
+        ],
+        "notes": "毎update +0.0032。攻撃patternの強さ。"
+      },
+      {
+        "id": "seed-max",
+        "original_name": "gameStatus.seedMax",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 4,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-second-core-20261020"
+        ],
+        "notes": "3+(score%1000)/180+score/1000（上限8）。"
+      },
+      {
+        "id": "seed-shield",
+        "original_name": "Seed.shield",
+        "category": "health",
+        "scope": "entity",
+        "owner": "entity:seed",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 8,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-second-core-20261020"
+        ]
+      },
+      {
+        "id": "ship-position",
+        "original_name": "ship.pos",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": {
+          "x": 0,
+          "y": 0
+        },
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-second-core-20261020"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "integer",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "integer",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "turret-angle",
+        "original_name": "ship.shotD",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 512,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-second-core-20261020"
+        ]
+      },
+      {
+        "id": "reactor-type",
+        "original_name": "reactorType",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "enum",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261020",
+          "c-second-core-20261020"
+        ],
+        "notes": "1000点ごとに楕円→長方形→くびれの順に替わる。",
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "fragments-to-score",
+        "inputs": [
+          {
+            "ref": "entity:seed",
+            "quantity": null,
+            "expression": "弾幕源や弾をlaserで壊す",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "破片1個1点",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [],
+          "description": "破片の回収"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ],
+        "describes": [
+          "interaction:collect-fragment"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261020"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "炉の内側。自機は中央から始まり、炉の壁の外へ出られない。弾幕源は壁の上を動き、弾は壁で消える。炉の形は1000点ごとに替わる。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "next-reactor",
+          "category": "score",
+          "refs": [
+            "state:score"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "scoreが1000の倍数に達する",
+              "description": "scoreが1000の倍数に達する"
+            }
+          ],
+          "scope": "stage",
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ],
+          "notes": "弾と弾幕源を消し、炉の形と攻撃patternが替わる。3000点ごとに1機増える。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "rank-up",
+          "target": "state:rank",
+          "direction": "increase",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎update"
+          },
+          "expression": "rank += 0.0032。miss時は×0.75",
+          "description": "時間とともに弾幕が強く（数・速さ・変形）なり、missで少し戻る。",
+          "evidence_ids": [
+            "c-core-typed-20261020",
+            "c-20261105"
+          ]
+        },
+        {
+          "id": "more-seeds",
+          "target": "state:seed-max",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "scoreが増える"
+          },
+          "expression": "同時の弾幕源の上限3+(score%1000)/180+score/1000、出現間隔(100−(score%1000)/12)×5/(5+score/1000)",
+          "description": "稼ぐほど弾幕源が多く速く出る。",
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020",
+      "c-20261105"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "no-ships",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "残機が尽きる",
+              "description": "残機が尽きる"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ],
+          "notes": "GAME OVER。high scoreをfileに保存。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:ship-hit"
+          ],
+          "continues_scope": "run",
+          "description": "1機失い、弾と弾幕源が消え、rankが3/4に下がって続く。",
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "fragment-point",
+          "trigger": {
+            "category": "collection",
+            "refs": [],
+            "description": "collect-fragment"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "+1",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261020"
+          ],
+          "describes": [
+            "interaction:collect-fragment"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261020"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261020",
+      "c-second-core-20261020"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261020",
+        "claim": "Barrage Reactor主要型接続。炉の中の自機を方向keyで動かし、A/Bで砲塔を回す。laserは自動で撃ち続け、炉の壁沿いの弾幕源（shield 8）と弾を壊すと破片が出て、回収1個1点。弾か弾幕源に触れると1機失いrank×0.75。rankは時間で上がり、1000点ごとに炉の形と攻撃が替わり、3000点ごとにextend。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f0af086a77f8a2d24f75",
+            "location": "br/src/gamemanager.c:startGame/addScore/nextAttack/moveGamemanager/downRank/extendShip/decrementShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-de68791cde68b5b329b5",
+            "location": "br/src/ship.c:moveShip（8方向移動、A/Bで砲塔旋回、自動のlaser）/destroyShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-5c96eb8e44ac13e0b0c2",
+            "location": "br/src/shot.c:addShot/moveShots",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-40fd66ce7e7634966fe5",
+            "location": "br/src/seed.c:addSeed/moveSeeds（壁沿いの移動、shield 8、自機との接触）/handleLimiter",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a21780fe66916b88ece8",
+            "location": "br/src/foe.c:弾とlaser・自機の当たり",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6ea7583e3c698ccec510",
+            "location": "br/src/frag.c:moveFrags（吸い寄せと回収でaddScore）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c14d7747083c441b771b",
+            "location": "br/src/reactor.c:hitReactor（楕円/長方形/くびれの3形）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f5584989ec2ebc4efb7f",
+            "location": "br/readme.txt:遊び方",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-16a5be799821484cd1aa",
+            "location": "page.html:紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261020",
+        "claim": "Barrage Reactor主要15slot原資料第二読。moveShip（SHIP_SPEED 24、A/BでshotD±20、SHOT_INTERVALごとのaddShot、炉の壁で押し戻し）、moveSeeds（shield 8、laserで-1、0で24破片とseedDstCnt、育った後の接触でdestroyShip）、foe（laserで5破片、接触でdestroyShip）、moveFrags（回収でaddScore）、addScore（score++、seedMax、1000ごとのreactorTypeと攻撃更新、scr%3==0でextend、seedAppItv）、moveGamemanager（rank+=0.0032、seedDstCnt>=8でnextAttack）、destroyShip/downRank（×0.75、無敵30）、readmeの記述を照合。公式page配布のsource zip（br0_1.zip）のC（gamemanager/ship/shot/seed/foe/frag/reactorの該当部）と配布readmeを読解した。BulletMLの弾幕pattern（bml_*.h）と解釈器（bmlmng/bmlprs）、rankから弾幕の速さ・変形の配分の細部、描画、P/ECE実機での実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f0af086a77f8a2d24f75",
+            "location": "br/src/gamemanager.c:採用主要15slot/Pointerを原資料第二読：startGame/addScore/nextAttack/moveGamemanager/downRank/extendShip/decrementShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-de68791cde68b5b329b5",
+            "location": "br/src/ship.c:採用主要15slot/Pointerを原資料第二読：moveShip（8方向移動、A/Bで砲塔旋回、自動のlaser）/destroyShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-5c96eb8e44ac13e0b0c2",
+            "location": "br/src/shot.c:採用主要15slot/Pointerを原資料第二読：addShot/moveShots",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-40fd66ce7e7634966fe5",
+            "location": "br/src/seed.c:採用主要15slot/Pointerを原資料第二読：addSeed/moveSeeds（壁沿いの移動、shield 8、自機との接触）/handleLimiter",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a21780fe66916b88ece8",
+            "location": "br/src/foe.c:採用主要15slot/Pointerを原資料第二読：弾とlaser・自機の当たり",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6ea7583e3c698ccec510",
+            "location": "br/src/frag.c:採用主要15slot/Pointerを原資料第二読：moveFrags（吸い寄せと回収でaddScore）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c14d7747083c441b771b",
+            "location": "br/src/reactor.c:採用主要15slot/Pointerを原資料第二読：hitReactor（楕円/長方形/くびれの3形）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f5584989ec2ebc4efb7f",
+            "location": "br/readme.txt:採用主要15slot/Pointerを原資料第二読：遊び方",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-16a5be799821484cd1aa",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：rank-up（毎update）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/progression"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-f0af086a77f8a2d24f75",
+            "location": "br/src/gamemanager.c:startGame/addScore/nextAttack/moveGamemanager/downRank/extendShip/decrementShip",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f0af086a77f8a2d24f75",
+            "location": "br/src/gamemanager.c:startGame/addScore/nextAttack/moveGamemanager/downRank/extendShip/decrementShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-de68791cde68b5b329b5",
+            "location": "br/src/ship.c:moveShip（8方向移動、A/Bで砲塔旋回、自動のlaser）/destroyShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-5c96eb8e44ac13e0b0c2",
+            "location": "br/src/shot.c:addShot/moveShots",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-40fd66ce7e7634966fe5",
+            "location": "br/src/seed.c:addSeed/moveSeeds（壁沿いの移動、shield 8、自機との接触）/handleLimiter",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a21780fe66916b88ece8",
+            "location": "br/src/foe.c:弾とlaser・自機の当たり",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6ea7583e3c698ccec510",
+            "location": "br/src/frag.c:moveFrags（吸い寄せと回収でaddScore）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c14d7747083c441b771b",
+            "location": "br/src/reactor.c:hitReactor（楕円/長方形/くびれの3形）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f5584989ec2ebc4efb7f",
+            "location": "br/readme.txt:遊び方",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-16a5be799821484cd1aa",
+            "location": "page.html:紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：discrete_direction、効果：ship-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作rotate-turretの目的はrotate。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-f0af086a77f8a2d24f75",
+            "location": "br/src/gamemanager.c:startGame/addScore/nextAttack/moveGamemanager/downRank/extendShip/decrementShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-de68791cde68b5b329b5",
+            "location": "br/src/ship.c:moveShip（8方向移動、A/Bで砲塔旋回、自動のlaser）/destroyShip",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-5c96eb8e44ac13e0b0c2",
+            "location": "br/src/shot.c:addShot/moveShots",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-40fd66ce7e7634966fe5",
+            "location": "br/src/seed.c:addSeed/moveSeeds（壁沿いの移動、shield 8、自機との接触）/handleLimiter",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-a21780fe66916b88ece8",
+            "location": "br/src/foe.c:弾とlaser・自機の当たり",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6ea7583e3c698ccec510",
+            "location": "br/src/frag.c:moveFrags（吸い寄せと回収でaddScore）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c14d7747083c441b771b",
+            "location": "br/src/reactor.c:hitReactor（楕円/長方形/くびれの3形）",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-f5584989ec2ebc4efb7f",
+            "location": "br/readme.txt:遊び方",
+            "observation_kind": "documented"
+          },
+          {
+            "source_id": "s-16a5be799821484cd1aa",
+            "location": "page.html:紹介",
+            "observation_kind": "documented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：turret-angle）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

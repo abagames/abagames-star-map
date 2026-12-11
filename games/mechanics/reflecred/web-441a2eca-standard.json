@@ -1,0 +1,2293 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "reflecred",
+  "variant_id": "web-441a2eca-standard",
+  "catalog_work_ids": [
+    "7777b349e8680b9b"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "公式掲載先保存main/mgl bytes hash束。Git commitは不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:441a2ecaeda04e58307fabf77aea76c738681a0b8462cff55deadbab79f3dd11",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:441a2ecaeda04e58307fabf77aea76c738681a0b8462cff55deadbab79f3dd11"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-48c49bbc789d70b81c88",
+        "location": "main.js:主要更新/入力/生成/終了"
+      },
+      {
+        "source_id": "s-9c81764bb1f0f34263ef",
+        "location": "mgl.js:主要更新/入力/生成/終了"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "主要state/空間時間/全15 slot第二読は未完了。取得時差と配信版同一性は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-48c49bbc789d70b81c88",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/rr/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:441a2ecaeda04e58307fabf77aea76c738681a0b8462cff55deadbab79f3dd11"
+    },
+    {
+      "id": "s-9c81764bb1f0f34263ef",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/rr/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:9df1386b4d2f5000c8fd66d5745dc1396f87e864e2e0143f14f7022944150d64"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "REFLECRED",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "mgl.js"
+      ],
+      "version": "sha256:441a2ecaeda04e58307fabf77aea76c738681a0b8462cff55deadbab79f3dd11",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-441a2eca-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "7777b349e8680b9b"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "mouse/touch",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "down",
+          "device_id": "device:pointer-device",
+          "category": "press",
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "pointer",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "up",
+          "device_id": "device:pointer-device",
+          "category": "release",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "mapping0",
+          "signal_ids": [
+            "signal:down"
+          ],
+          "action_ids": [
+            "action:create-wall"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "mapping1",
+          "signal_ids": [
+            "signal:pointer"
+          ],
+          "action_ids": [
+            "action:shape-wall"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "mapping2",
+          "signal_ids": [
+            "signal:up"
+          ],
+          "action_ids": [
+            "action:remove-wall"
+          ],
+          "temporal_mode": [
+            "release_triggered"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "create-wall",
+        "category": "place",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:wall",
+            "value": 1,
+            "expression": null,
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "locate"
+        ]
+      },
+      {
+        "id": "shape-wall",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "M.ip",
+            "description": "主要ルール成立条件"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:wall-position",
+            "value": null,
+            "expression": "p=bp+(M.p-bp)/2",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:wall-length",
+            "value": null,
+            "expression": "Wall.l=(M.p-bp).length",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:wall-heading",
+            "value": null,
+            "expression": "w=(M.p-bp).w",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c40",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "locate"
+        ]
+      },
+      {
+        "id": "remove-wall",
+        "category": "release",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!M.ip",
+            "description": "主要ルール成立条件"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "destroy",
+            "target": "entity:wall",
+            "value": null,
+            "expression": null,
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19"
+        ],
+        "notes": "語彙0.6のpurposeの31語に当たる目的がないため付けない。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c28",
+      "c40"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "wall",
+        "original_name": "wall",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "ball",
+        "original_name": "ball",
+        "roles": [
+          "projectile",
+          "target"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c33"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "reflect",
+          "actor": "entity:wall",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Ball.oc(Wall)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "scl>.9 && whc<0",
+              "description": "主要ルール成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:ball-speed",
+              "value": null,
+              "expression": "v.y*=-1.1",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:ball-score",
+              "value": null,
+              "expression": "sc+=floor(Wall.l*10+1)*mlt",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:reflection-multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "contact-lock",
+          "actor": "entity:wall",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:wall",
+              "entity:ball"
+            ],
+            "description": "scl>.9 && oc(Wall)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "scl>.9 && oc(Wall)",
+              "description": "原コードの成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:reflection-lock",
+              "value": 20,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "lock-countdown",
+          "actor": "entity:ball",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:appearance-size"
+            ],
+            "description": "else of eligible-contact branch"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!(scl>.9 && oc(Wall))",
+              "description": "原コードの成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:reflection-lock",
+              "value": 1,
+              "expression": null,
+              "value_mode": "subtract"
+            }
+          ],
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "correct-exit",
+          "actor": "entity:ball",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "entity:ball"
+            ],
+            "description": "red above .1 or blue below .9"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "(ci==0&&p.y<.1)||(ci==1&&p.y>.9)",
+              "description": "原コードの成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c29",
+      "c30",
+      "c33"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "wall-position",
+        "original_name": "wall-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "wall-length",
+        "original_name": "wall-length",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "ball-position",
+        "original_name": "ball-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "ball-speed",
+        "original_name": "ball-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "ball-score",
+        "original_name": "ball-score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "reflection-multiplier",
+        "original_name": "reflection-multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "reflection-lock",
+        "original_name": "reflection-lock",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "appearance-size",
+        "original_name": "appearance-size",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "ball-color",
+        "original_name": "Ball.ci",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        "evidence_ids": [
+          "c35",
+          "c-core-ball-color-20261011"
+        ]
+      },
+      {
+        "id": "wall-heading",
+        "original_name": "Wall.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        "evidence_ids": [
+          "c36",
+          "c-core-wall-heading-20261011"
+        ]
+      },
+      {
+        "id": "wall-origin",
+        "original_name": "Wall.bp",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c37"
+          ]
+        },
+        "evidence_ids": [
+          "c37"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "spawn-interval",
+        "original_name": "fiber.c",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        "evidence_ids": [
+          "c38"
+        ]
+      },
+      {
+        "id": "generation-scale",
+        "original_name": "Game.df()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c39"
+          ]
+        },
+        "evidence_ids": [
+          "c39"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要状態カテゴリ集合は確認済み。詳細lifecycleは未接続。"
+    ],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c35",
+      "c36",
+      "c37",
+      "c38",
+      "c39",
+      "c-core-ball-color-20261011",
+      "c-core-wall-heading-20261011"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bank-ball-score",
+        "inputs": [
+          {
+            "ref": "state:ball-score",
+            "quantity": null,
+            "expression": "Ball.sc",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "Ball.sc",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "entity:ball"
+          ],
+          "description": "correct-exit"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "G.ib && Ball.sc>0",
+            "description": "原コードの成立条件"
+          }
+        ],
+        "reversible": null,
+        "evidence_ids": [
+          "c32"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c32"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "Mouse.pはmouse/touch handlerで0..1へclamp。壁のbpと終点がこの域にあり、Ballはy<.1/y>.9で色条件の退出。Ball.xは生成範囲.2..8から水平運動しない。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": [
+        {
+          "entity_refs": [
+            "entity:wall"
+          ],
+          "kind": "placed_object",
+          "scope": "run",
+          "duration": {
+            "value": null,
+            "unit": "update-call",
+            "expression": "until !M.ip / new run"
+          },
+          "reset_conditions": [
+            {
+              "refs": [
+                "signal:up"
+              ],
+              "expression": "!M.ip || Game.initializeGame",
+              "description": "非保持または新run"
+            }
+          ],
+          "evidence_ids": [
+            "c41"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c41",
+      "c42"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:reflection-lock",
+            "state:appearance-size",
+            "interaction:reflect"
+          ],
+          "window": {
+            "value": null,
+            "unit": "update-call",
+            "expression": null
+          },
+          "description": "反射可能な接触でwhc=20、else枝の更新回数でwhcを減らし、whc<0まで次反射を制限する。出現scl>.9の条件も保持。",
+          "evidence_ids": [
+            "c43"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c43"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-generation-scale",
+          "target": "state:generation-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "Game.df()=sqrt(G.t*.0001)+1",
+          "description": "生成/速度/待ちのスカラー係数。実際の座標/抽選結果は別。",
+          "evidence_ids": [
+            "c44"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "dfのtarget/categoryと主要難易度差の接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c25",
+      "c34",
+      "c44"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "wrong-exit",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "(p.y<.1||p.y>.9) && !((ci==0&&p.y<.1)||(ci==1&&p.y>.9))",
+              "description": "主要ルール成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [
+      "終了しない損失の接続と全slot第二読は未完了。"
+    ],
+    "evidence_ids": [
+      "c26",
+      "c34"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "bank-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "(ci==0&&p.y<.1)||(ci==1&&p.y>.9)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib && sc>0",
+              "description": "主要ルール成立条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Ball.sc",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "reflection-chain",
+          "category": "multiplier",
+          "refs": [
+            "state:reflection-multiplier"
+          ],
+          "conditions": [],
+          "expression": "Ball.sc += floor(Wall.l*10+1)*Ball.mlt; Ball.mlt++",
+          "evidence_ids": [
+            "c27"
+          ]
+        },
+        {
+          "id": "wall-length-reward",
+          "category": "multiplier",
+          "refs": [
+            "state:wall-length"
+          ],
+          "conditions": [],
+          "expression": "floor(Wall.l*10+1)",
+          "evidence_ids": [
+            "c31",
+            "c-core-length-factor-20261011"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "主要得点補正は確認済み。score_survival_relationと全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c27",
+      "c30",
+      "c31",
+      "c-core-length-factor-20261011"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:window.update/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:actor/入力対象",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 wall",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:actor/入力対象",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 ball",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:actor/入力対象",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 ticks",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 wall-position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 wall-length",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 ball-position",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 ball-speed",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 ball-score",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 reflection-multiplier",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 reflection-lock",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 appearance-size",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "M.ipdでWall生成、bp=M.pを保存。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:window.update/Wall.b",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "開始pointerから現在pointerまでの壁中心/長さ/角度を更新。角度state未接続。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Wall.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "非保持で壁除去。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Wall.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "Ballの自律移動はActor.postUpdateによるp+=v。player actionへ数えず環境対象のstate更新として記録する。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Ball.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "M.ip/M.ipd/M.pの主要mouse/touch入力。条件/解除の全mappingは第二読待ち。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:window.update/actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要接触/反射/回収のtyped因果。全機能型の接続は第二読待ち。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "正規化領域。赤は上端y<.1、青は下端y>.9への退出で個体scを確定。反射直後はrun scoreへ加算しない。壁は保持中だけ残る。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:scroll/actor.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "共通updateFrameはwindow.update→Actor→fiber。Ball.whcは接触時20、非接触時のみ減り、scl>.9/whc<0で反射を許可する。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:window.update/actor.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "Ball生成fiberが反復。生成待ち(80..120)/dfと初速抽選*df。主要ルールにstage advancementなし。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:window.begin/update/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要失敗枝はG.e、共通getterはplay中endGameを呼びbeginTitleへ戻す。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "加点triggerと蓄積/確定を分ける。壁長依存やbonus連続回収修飾の分類は未接続。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:加点枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "Ballは生成fiberから生じる自律対象。playerが操作する機能は壁の生成/形状変更/除去。Ballの飛行は状態/相互作用へ保持しplayer actionとして数えない。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "壁接触可能なscl>.9かつoc(Wall)の枝はwhc=20。else枝だけwhc--。反射はその接触枝内のwhc<0時だけ。",
+        "targets": [
+          "/interactions/data/items/1",
+          "/interactions/data/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "正しい色方向への退出ではsc=0でもBall.dstにより除去し、G.eを呼ばない。sc>0かつplay中だけG.scへ蓄積点を加える。",
+        "targets": [
+          "/interactions/data/items/3",
+          "/scoring/data/events"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "反射で加点する個体scの量はWall.lに依存する。壁長のmodifierカテゴリは未確定で、multiplierだけを全modifierとして扱わない。",
+        "targets": [
+          "/scoring/data/modifiers/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要得点への変換を入力/出力/消費へ接続。正しい退出時に個体scをG.scへ移し、Ball除去で個体に保存した資源の保持を終える。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要型は生成/除去や速度・得点の変更を行うが、同じinstanceのroles変更はない。固定の個体間attached_to/owned_by/contains/targetsリンクもない。",
+        "targets": [
+          "/role_transitions/items",
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "主要main.jsはendless生成を反復し、別stage advancementがない。失敗はG.eでrun終了しタイトルへ戻る。",
+        "targets": [
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:全体/各actor.u/b/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/Mouse/ActorGroup/Vector",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "主要状態 Ball.ci を Noneへ接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "主要状態 Wall.w を Noneへ接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "主要状態 Wall.bp を positionへ接続。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "主要状態 fiber.c を timeへ接続。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "主要状態 Game.df() を difficultyへ接続。",
+        "targets": [
+          "/state_variables/items/14"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "壁の形状更新はw=(M.p-bp).wも設定する。wall-headingをtyped stateへ接続し、カテゴリ保留は維持する。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "Wallは押下で配置し、保持中に形状を更新して後続接触を反射する。解除の非保持枝で除去し、新runのActor.clearでも消える。",
+        "targets": [
+          "/space/data/persistence"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "Mouse.pはmouse/touch handlerで0..1へclamp。壁のbpと終点がこの域にあり、Ballはy<.1/y>.9で色条件の退出。Ball.xは生成範囲.2..8から水平運動しない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "反射可能な接触でwhc=20、else枝の更新回数でwhcを減らし、whc<0まで次反射を制限する。出現scl>.9の条件も保持。 個別の速度更新とGame.dfを時計速度操作へ読み替えない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c44",
+        "claim": "Game.df()=sqrt(G.t*.0001)+1 スカラーはG.tとともに増える。生成待ちの除数と新Ball初速の倍率へ作用。実際の抽選値自体の単調増加を意味しない。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-ball-color-20261011",
+        "claim": "Ball.ciは生成時に固定され、赤/青の色と上側/下側どちらの退出が成功かを選ぶconfiguration。同一個体の役割変更ではない。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Ball.b/u / Wall.b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-wall-heading-20261011",
+        "claim": "Wall.wは押下開始点から現在pointerへの差ベクトルthis.o.wから設定するorientation。線分の長さWall.lとは区別。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Ball.b/u / Wall.b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-length-factor-20261011",
+        "claim": "反射時の蓄積得点はfloor(Wall.l*10+1)*Ball.mlt。線分長から計算する整数因子と反射回数の倍率が積として作用するのでwall-length-rewardをmultiplierへ分類する。線分長をriskの代理とは分類しない。G.scへの加算は色に対応する側への退出時のみ。",
+        "targets": [
+          "/scoring/data/modifiers/1",
+          "/scoring/data/events"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Ball.u as / sc += as*mlt / correct-side exit",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作create-wallの目的はlocate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:window.update/Wall.b",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：wall）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作shape-wallの目的はlocate。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Wall.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.e/df/updateFrame/Actor.preUpdate or postUpdate",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:主要更新/生成/入力/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-9c81764bb1f0f34263ef",
+            "location": "mgl.js:Game.df/ActorGroup/Mouse/Vector/DrawingRect.updateState/isCollided",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：wall-heading、wall-length、wall-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:window.update/Mouse",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-48c49bbc789d70b81c88",
+            "location": "main.js:Config.title/window.begin",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "球が色に合わない端へ出ると失敗する（自機がやられる以外の終了条件）。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

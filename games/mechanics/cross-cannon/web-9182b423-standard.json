@@ -1,0 +1,1854 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "cross-cannon",
+  "variant_id": "web-9182b423-standard",
+  "catalog_work_ids": [
+    "595ea12aae1045a2"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main hash版、Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Windows",
+      "version": "sha256:9182b4233788a661307df9995698713643e5cee200442ddcfe957292fe7675c2",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:9182b4233788a661307df9995698713643e5cee200442ddcfe957292fe7675c2"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-356e03087ca0352f82fe",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-fec4970a3ba5824196c0",
+        "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "CannonのShot生成はisOut Ball各個体で行うが、行列一致しない場合にもnew Shotを実行する。wの保持/undefinedとiaw=falseへのproperty代入は原実行確認を残す。",
+      "共通mglを追加取得しhashで照合。保存main取得時との配信版一致は未確認。",
+      "全15 slot第二読実施済み。分類/方向未設定/同時処理の不足と実行未実施を維持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-356e03087ca0352f82fe",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/cc/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:9182b4233788a661307df9995698713643e5cee200442ddcfe957292fe7675c2"
+    },
+    {
+      "id": "s-fec4970a3ba5824196c0",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/cc/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:2dfe15e543252d1518e705c41bc84f8af933a8200dde7367beaa84642c24d1f5"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "CROSS CANNON",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated"
+      ],
+      "version": "sha256:9182b4233788a661307df9995698713643e5cee200442ddcfe957292fe7675c2",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-9182b423-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "595ea12aae1045a2"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "MOUSE",
+          "evidence_ids": [
+            "c14"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-position",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c14"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-control",
+          "signal_ids": [
+            "signal:pointer-position"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c14"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "共通入力adapter第二読は未完了。"
+    ],
+    "evidence_ids": [
+      "c14",
+      "c29"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "Cannon: cp follows M.p max .008, clamp .2..8 then snap 3x3 centers",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c12",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "Cannon loops isOut Balls and creates Shot",
+            "value_mode": "set",
+            "notes": "isOutのballごとに毎update1発。自機と同じ列（|dx|<.01）なら上下、同じ行なら左右へ撃つ。どちらでもなければ同じloopで先に決まった向きを使い、まだ無ければ向きが未定義で位置がNaNになり次updateで除去される。"
+          }
+        ],
+        "evidence_ids": [
+          "c13",
+          "r3-fire"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c12",
+      "c13",
+      "c29",
+      "r3-fire"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "shot",
+        "roles": [
+          "projectile",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "ball",
+        "original_name": "ball",
+        "roles": [
+          "target",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "seal",
+        "original_name": "seal",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c27"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "destroy-ball",
+          "actor": "entity:shot",
+          "target": "entity:ball",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Shot.oc(Ball)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib && b.isOut",
+              "description": "主要条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:ball",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "b.asc",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        {
+          "id": "seal-hit",
+          "actor": "entity:ball",
+          "target": "entity:seal",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Ball.oc(Seal)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "v.l>0 && G.ib",
+              "description": "主要条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "cannon-reads-ball",
+          "subject": "entity:player",
+          "relation": "targets",
+          "object": "entity:ball",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "b.isOut",
+              "description": "出現済み個体"
+            }
+          ],
+          "notes": "Cannon.uで各Ball位置から行列方向を計算する。ただし不一致でもShot生成は残る。",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c15",
+      "c16",
+      "c26",
+      "c28",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "pointer",
+        "original_name": "pointer",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "ball-value",
+        "original_name": "ball-value",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        "evidence_ids": [
+          "c30"
+        ]
+      },
+      {
+        "id": "control-position",
+        "original_name": "Cannon.cp",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c31"
+          ]
+        },
+        "evidence_ids": [
+          "c31"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "ball-size",
+        "original_name": "Ball.sc",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        "evidence_ids": [
+          "c32"
+        ]
+      },
+      {
+        "id": "appeared",
+        "original_name": "Ball.isOut",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33",
+          "r3-states"
+        ],
+        "notes": "外側の筒から出て内側（p.ii(-.12)）に入るとtrue。以後撃たれ得て、点が付く。"
+      },
+      {
+        "id": "approach-direction",
+        "original_name": "Ball.apw",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        "evidence_ids": [
+          "c34",
+          "r3-states"
+        ],
+        "notes": "入ってくる向き（0上/1右/2下/3左）。点の距離の測り方も決める。"
+      },
+      {
+        "id": "generation-scale",
+        "original_name": "G.df()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        "evidence_ids": [
+          "c35"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要stateの分類は確定。初期値の一部は未記入。"
+    ],
+    "evidence_ids": [
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c30",
+      "c31",
+      "c32",
+      "c33",
+      "c34",
+      "c35",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ball-to-score",
+        "inputs": [
+          {
+            "ref": "entity:ball",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          },
+          {
+            "ref": "entity:shot",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "Ball.asc",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "Shot hits isOut Ball"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c27"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c27"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "cpを.2..8へclampし、Cannon.pは.3/.5/.7の3x3中心。Ballは外側生成後p.ii(-.12)でisOutとなり、Shotは域外で除去要求。Tubeは外周の描画、Sealは9中心の失敗判定対象。",
+      "connectivity": [
+        "grid",
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c22",
+      "c38",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "reaction_window",
+          "refs": [
+            "action:move",
+            "entity:ball"
+          ],
+          "window": null,
+          "description": "ballが内側に入ってから中央の封印に届くまでに、自機をそのballの列か行へ合わせると自動射撃で壊せる。速さはrr(.001,.001*G.df())。",
+          "evidence_ids": [
+            "r3-time"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c23",
+      "c36",
+      "r3-time"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-generation-change",
+          "target": "state:generation-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "sqrt(G.t*.0001)+1",
+          "description": "G.df()=sqrt(G.t*.0001)+1。生成waitの除数と新Ball初速抽選上限、仮想位置の追従上限.008-.004/dfへ作用。実抽選速度や軌道の単調増加とは区別する。",
+          "evidence_ids": [
+            "c37"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要処理のtyped接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c20",
+      "c24",
+      "c29",
+      "c37"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "moving Ball collides Seal",
+              "description": "主要条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [
+      "共通終了処理とscope補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c17",
+      "c26"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "ball-score",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "interaction:destroy-ball"
+            ],
+            "description": "Ball.dst"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Ball.asc: floor((inward distance from .12/.88 +.01)*100)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "inward-distance-value",
+          "category": "risk",
+          "refs": [
+            "state:ball-value"
+          ],
+          "conditions": [],
+          "expression": "asc=floor((inwardDistance+.01)*100)",
+          "evidence_ids": [
+            "c25",
+            "r3-risk"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "得点と生存の全体戦略は未調査。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c25",
+      "c29",
+      "r3-risk"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 shot",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 ball",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要機能型 seal",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 pointer",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 ball-value",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "pointer位置による移動。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "条件成立時の自動射撃。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "進行中はpointer座標を読む。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "出現済みBall接触でShotとBallを除去し進入距離由来asc加点。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Shot.u/Ball.dst",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "BallがSealに接触するとCannon.dstから失敗。",
+        "targets": [
+          "/interactions/data/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Ball.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要失敗 moving Ball collides Seal",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要spaceの原資料は読解済みだが型付き補完は未完了。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要timeの原資料は読解済みだが型付き補完は未完了。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要progressionの原資料は読解済みだが型付き補完は未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "主要scoringの原資料は読解済みだが型付き補完は未完了。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "cpを.2..8へclampし、Cannon.pは.3/.5/.7の3x3中心。Ballは外側生成後p.ii(-.12)でisOutとなり、Shotは域外で除去要求。Tubeは外周の描画、Sealは9中心の失敗判定対象。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "Ball速度sと120更新の外側配置から進入する。自動Shot生成は各Cannon.u、同時破壊/Seal到達と方向未設定枝の挙動は未確認。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "G.dfは生成waitの除数、Ball初速上限とBall.vp追従速度上限へ作用する。共通式は未読。 主要構造はendlessで別stage進行なし。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要破壊加点と修飾の因果を接続。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "ActorGroupはu→除去flagならsplice、なければpostUpdateで移動/描画。ocは保存矩形と全対象一覧を使い除去flagを明示filterしない。Game.eはplay中にendGame/beginTitle。同priority同時処理は未確認。",
+        "targets": [
+          "/interactions/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要消費付き変換を接続。同instanceのroles変更ではなく別個体生成/除去を区別する。",
+        "targets": [
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "継続参照関係を主要scopeで第二読。Cannonは発射時Ballを参照、HAVE IT COMINGはShot/Bonus等に所有者の永続参照を保存しない。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要論理入力/機能行動と得点を第二読。endless生成で別stage advancementはない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/scoring/data",
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要状態 G.tを接続。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要状態 Cannon.cpを接続。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要状態 Ball.scを接続。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要状態 Ball.isOutを接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "主要状態 Ball.apwを接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "主要状態 G.df()を接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "Ball進入状態とCannon位置から自動Shotを生成する。行列不一致時の方向未設定枝と同時破壊/Seal失敗順は未確認のため主要timing分類は保留。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "G.df()=sqrt(G.t*.0001)+1。生成waitの除数と新Ball初速抽選上限、仮想位置の追従上限.008-.004/dfへ作用。実抽選速度や軌道の単調増加とは区別する。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "対象別clamp/反転/退出を照合。新runはActor.clearで一覧を消す。主要ルールに演出以外の残留設置物/軌跡はない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-fire",
+        "claim": "Cannon.uはA.s(Ball)を順に見て、isOutでなければ飛ばし、|b.x-p.x|<.01ならw=180/0、|b.y-p.y|<.01ならw=90/270とし、どちらでもなくてもnew Shot(p,w)を作る。wは関数内の変数なので、先のballで決まった向きが残るか未定義になる。未定義のwはActorの移動でNaN位置になり、Shot.uの!p.ii(-.12)で除去される。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Cannon.u/Shot.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:Actor.postUpdate",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "ActorGroupはdisplayPriority順（Seal .8が先、他は1で生成順）に更新され、Ballのgroupは最初の射撃より先に作られる。同じupdateでは、封印に触れたballのBall.uがCannon.dst→G.eで終える処理が、そのupdateで作られたShotの命中判定より先に起きる。Shot.uの命中はisOutのballだけをdst（加点・除去）してShotを消す。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Ball.u/Shot.u/Cannon.dst/Seal.i",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-fec4970a3ba5824196c0",
+            "location": "mgl.js:ActorGroup.update/Actor.sortGroups",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Ball.uは!isOut&&p.ii(-.12)でisOut=true（色と大きさを変える）。Ball.bのapw（0..3）は入ってくる向きと点の距離の測り方を決める。isOutをmode、apwをorientationに分類し、記録を語彙0.2へ移行した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Ball.b/Ball.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Cannon.uはcpを.2..8へclampして3x3の中心（.3/.5/.7）へ置く。ballは外の筒から入り、Shotは!p.ii(-.12)で除去。縁のある固定画面としてboundedに分類した。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Cannon.u/Ball.b/Shot.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-time",
+        "claim": "ballはs=rr(.001,.001*G.df())で中央へ進み、封印（9つの交点）に触れると終わる。Cannonは同じ列/行のballへ自動で撃つので、届く前に自機を合わせる反応の窓がある。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Ball.b/Ball.u/Cannon.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-risk",
+        "claim": "Ball.uはisOut中asc=floor((入った縁からの距離+.01)*100)を更新し、壊した時にG.sc+=asc。中央の封印へ近づけるほど高いので、危険と引き換えの修飾としてriskに分類した。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Ball.u/Ball.dst",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-356e03087ca0352f82fe",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "球が中央の封印（seal）に当たると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

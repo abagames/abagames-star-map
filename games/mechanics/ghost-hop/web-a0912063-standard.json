@@ -1,0 +1,2014 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "ghost-hop",
+  "variant_id": "web-a0912063-standard",
+  "catalog_work_ids": [
+    "21a01f08093dbef6"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "保存main.js bytes hash版。固定commit/指定entry/engineを照合。別移植版は混ぜない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:a09120633487d29292621fabd50b0a7aac96eec513d002c5ab78667642e6702e",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:a09120633487d29292621fabd50b0a7aac96eec513d002c5ab78667642e6702e"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-58ac755f74652c621965",
+        "location": "docs/-revised/ghost_hop/main.js:whole update/helpers"
+      },
+      {
+        "source_id": "s-10efb6f5641e42ba1437",
+        "location": "docs/-revised/index.html:script src"
+      },
+      {
+        "source_id": "s-570caa0864f828275de1",
+        "location": "crisp-game-lib@1.5.0/docs/bundle.js:input/rect/box/line/char/remove/end/addScore/_update"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "固定main/helpersと固定revised entry/@latestの2026-10-09保存解決先1.5.0を共通15項目の範囲で第二読。詳細量/全生成/稀な例外/実プレイ/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-58ac755f74652c621965",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:a09120633487d29292621fabd50b0a7aac96eec513d002c5ab78667642e6702e"
+    },
+    {
+      "id": "s-10efb6f5641e42ba1437",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/-revised/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:26d22b7ccef038650ae23ea272eeb5e12598d25bb6744d917a621d1b36ea6a59"
+    },
+    {
+      "id": "s-570caa0864f828275de1",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.5.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": null,
+      "artifact_hash": "sha256:dcd691df35c1b1ad7fdef449aa8f9b6bd8fc189ba39db782138df034d4ebcb63"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "GHOST HOP",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.5.0"
+      ],
+      "version": "sha256:a09120633487d29292621fabd50b0a7aac96eec513d002c5ab78667642e6702e",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-a0912063-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "21a01f08093dbef6"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "keyboard/pointer OR logical button",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:button",
+          "category": "press",
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "tap-hop",
+          "signal_ids": [
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:hop"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!jumping",
+              "description": "!jumping"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c31"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "hop",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!jumping",
+            "description": "!jumping"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:jumping",
+            "value": true,
+            "expression": null,
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:jump-progress",
+            "value": 0,
+            "expression": null,
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:jump-origin",
+            "value": null,
+            "expression": "現在targetの旧座標コピー",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "jump_into_another"
+        ]
+      },
+      {
+        "id": "auto-move",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-position",
+            "value": null,
+            "expression": "非jumpはcurrent target現在座標、jumpは保存originからmoving destinationへjumpT補間",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c20"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c20",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "target",
+        "original_name": "target",
+        "roles": [
+          "terrain",
+          "target"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "bullet",
+        "original_name": "bullet",
+        "roles": [
+          "projectile",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c6",
+      "c7",
+      "c8"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "target-drift",
+          "actor": null,
+          "target": "entity:target",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎update"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:target-position",
+              "value": null,
+              "expression": "velocity*sqrt(difficulty)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:target-velocity",
+              "value": null,
+              "expression": "各軸15..85退出時反転",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:target-position",
+              "value": null,
+              "expression": "clamp15..85",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22",
+            "c34"
+          ]
+        },
+        {
+          "id": "bullet-generation",
+          "actor": null,
+          "target": "entity:bullet",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "ticks%ceil(50/difficulty)==0"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": "4edgeランダム、旧current target座標方向、生成時速度.5difficulty",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "jump中もidxは旧target、生成後は方向/速度固定。",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "landing",
+          "actor": "entity:player",
+          "target": "entity:target",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "jumpT+=.08sqrt(difficulty);jumpT>=1"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:jumping",
+              "value": false,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor(old multiplier)",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "old multiplier*2",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "current idxをjumpTargetIdxに変更。描画は既にcyanで当frame弾終了queryのyellowに該当しない。",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "bullet-motion",
+          "actor": null,
+          "target": "entity:bullet",
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "自機描画後各bullet"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:bullet-position",
+              "value": null,
+              "expression": "固定velocity",
+              "value_mode": "add"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": "x/yが-10..110域外、描画前消去",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "bullet-hit",
+          "actor": "entity:bullet",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "red bar query rect.yellow"
+          },
+          "conditions": [],
+          "effects": [],
+          "notes": "yellowはjump中のplayer body。cyan/装飾light_yellowは終了対象ではない。弾はendで除去しない。",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "multiplier-decay",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "update末尾、end後も続く"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": null,
+              "expression": "clamp(multiplier*.99,1,256)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "riding-target",
+          "subject": "entity:player",
+          "relation": "attached_to",
+          "object": "entity:target",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!jumping",
+              "description": "!jumping"
+            }
+          ],
+          "notes": "player.idxで現在個体を参照し位置追従。",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "jump-destination",
+          "subject": "entity:player",
+          "relation": "targets",
+          "object": "entity:target",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "jumping",
+              "description": "jumping"
+            }
+          ],
+          "notes": "jumpTargetIdxを保存、毎frameその現在位置を再読して補間。弾の生成時方向コピーとは区別。",
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c31",
+      "c-second-read-core-20261011",
+      "c34"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "target-position",
+        "original_name": "target-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:target",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "target-velocity",
+        "original_name": "target-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:target",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "bullet-position",
+        "original_name": "bullet-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:bullet",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "bullet-velocity",
+        "original_name": "bullet-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:bullet",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "jumping",
+        "original_name": "jumping",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "jump-progress",
+        "original_name": "jump-progress",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "jump-origin",
+        "original_name": "jump-origin",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "player-body-size",
+        "original_name": "player-body-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "player-body-angle",
+        "original_name": "tiltAngle",
+        "category": "orientation",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-second-read-core-20261011"
+          ]
+        },
+        "evidence_ids": [
+          "c-second-read-core-20261011"
+        ]
+      },
+      {
+        "id": "target-move-rate",
+        "original_name": null,
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:target",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [
+          {
+            "refs": [
+              "state:target-position"
+            ],
+            "description": "1 updateあたりの位置の変化量（難度を掛けた算出値で、変数としては保持されない）"
+          }
+        ],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33"
+        ]
+      }
+    ],
+    "gaps": [
+      "共通15項目の主要状態は分類済み。詳細初期値/全内部変数/全lifecycleは後段。"
+    ],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c-second-read-core-20261011",
+      "c33"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "landing-reward",
+        "inputs": [
+          {
+            "ref": "entity:target",
+            "quantity": null,
+            "expression": "着地先1個",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "floor(old multiplier)",
+            "consumed": false
+          },
+          {
+            "ref": "state:multiplier",
+            "quantity": null,
+            "expression": "old multiplier*2",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:landing"
+          ],
+          "description": "landing"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:landing"
+        ],
+        "evidence_ids": [
+          "c24"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "bullet-ends-run",
+        "source": "interaction:bullet-hit",
+        "relation": "triggers",
+        "target": "rule:bullet-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:bullet-hit",
+          "rule:bullet-failure"
+        ],
+        "notes": "yellow自機接触だけ。",
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要run失敗経路のみ。全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "固定100x100。target15..85で軸反転/clamp、弾は-10..110域外で削除。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:bullet-generation",
+            "action:hop",
+            "interaction:target-drift",
+            "interaction:landing",
+            "interaction:bullet-hit",
+            "interaction:multiplier-decay"
+          ],
+          "window": null,
+          "description": "弾生成→入力/旧origin保存→target drift→補間/着地加点→target/player描画→弾移動/域外消去/黄色接触→倍率減衰。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c31",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "bullet-speed",
+          "target": "state:bullet-velocity",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "framework difficulty rises with ticks"
+          },
+          "expression": ".5difficulty at generation",
+          "description": ".5difficulty at generation",
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "target-speed",
+          "target": "state:target-move-rate",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "framework difficulty rises with ticks"
+          },
+          "expression": "velocity*sqrt(difficulty)",
+          "description": "velocity*sqrt(difficulty)",
+          "evidence_ids": [
+            "c29",
+            "c33"
+          ]
+        },
+        {
+          "id": "jump-speed",
+          "target": "state:jump-progress",
+          "direction": "decrease",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "framework difficulty rises with ticks"
+          },
+          "expression": ".08sqrt(difficulty)",
+          "description": ".08sqrt(difficulty)",
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        {
+          "id": "bullet-frequency",
+          "target": "entity:bullet",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "framework difficulty rises with ticks"
+          },
+          "expression": "interval ceil(50/difficulty)",
+          "description": "interval ceil(50/difficulty)",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要進行/難易度対象を接続。全生成表/乱数分布は後段。"
+    ],
+    "evidence_ids": [
+      "c29",
+      "c31",
+      "c-second-read-core-20261011",
+      "c33"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "bullet-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [
+                "entity:bullet",
+                "entity:player"
+              ],
+              "expression": "bullet bar rect.yellow",
+              "description": "bullet bar rect.yellow"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:multiplier"
+          ],
+          "continues_scope": "run",
+          "description": "毎frame倍率*.99後1..256clamp。待機/跳躍中も倍率低下し、runは継続。",
+          "evidence_ids": [
+            "c-second-read-core-20261011"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30",
+      "c31",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "landing-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "interaction:landing"
+            ],
+            "description": "landing"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor(old multiplier)",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:landing"
+          ],
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "landing-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier"
+          ],
+          "conditions": [],
+          "expression": "着地旧倍率をfloor加点→倍率2倍→末尾毎frame*.99、1..256clamp",
+          "notes": "待機でも減衰。",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略/生存関係は後段。",
+        "evidence_ids": [
+          "c28"
+        ]
+      }
+    },
+    "gaps": [
+      "score_survival_relation/全体戦略は後段。"
+    ],
+    "evidence_ids": [
+      "c28",
+      "c31",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:title/options/update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:title/options/update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 score を score に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 difficulty を difficulty に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "idx位置追従/跳躍。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "5個driftする着地点。消費されない。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "発射時のcurrent target位置へ直進。reflectedは未使用。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 player-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 target-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 target-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 bullet-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 bullet-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 jumping を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 jump-progress を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 jump-origin を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 multiplier を multiplier に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 player-body-size を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "pressで次indexを保存、jump中press無効。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "着地判定frameのpx/pyは補間計算のまま、T clampなし。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "ゲーム進行中の機能入力一覧。releaseの音だけはmapping/actionに含めない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要入力/接触/生成/回収/損失経路と関係を接続。現在target追従と跳躍先参照を区別。弾に継続homingなし。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "playerの跳躍中だけ被弾有効というmodeでありplayer役自体は維持。target/bullet役変更なし、未使用reflectedから反射を補わない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要資源/対象の消費・非消費と出力。数量式は説明を保持し、初期比較へ式の同値性を要求しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要run失敗への明示的接続。その他因果の全列挙は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "固定100x100。target15..85で軸反転/clamp、弾は-10..110域外で削除。主要残留物の有無は演出と区別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "入力なしにもupdateが進む。主要時間窓/処理順を記録、時間操作はゲーム主要ルールにはない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要score triggerを同一現象のinteractionへdescribesで対応付ける。主要修飾因子を分類。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要構造/段階進行と難易度対象。全生成/乱数分布は後段。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要run失敗と終了しない損失。endは自機/対象のdestroyを意味しない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "固定revised entryは@latest指定。2026-10-09保存解決先を採用し公開当時latestと同一とは主張しない。採用bundleはcrisp-game-lib@1.5.0を指定。保存bundleはkeyboard/pointer OR論理ボタン、frame clear→ゲームupdate→ticks++、difficulty=ticks/3600+1。addScoreはreplay以外でscoreへ加算、endは呼出元callbackを中断しない。draw collisionは既描画hitboxを読むため、配列削除は描画済みhitbox消去ではない。",
+        "targets": [
+          "/input/data",
+          "/time/data",
+          "/interactions/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-570caa0864f828275de1",
+            "location": "crisp-game-lib@1.5.0/docs/bundle.js:input/rect/box/line/char/remove/end/addScore/_update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "同revisionの共有entryのscript srcを照合。対象mainをqueryでloadする。",
+        "targets": [
+          "/game/data/implementation",
+          "/survey_scope"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-10efb6f5641e42ba1437",
+            "location": "docs/-revised/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-read-core-20261011",
+        "claim": "保存main/helpersと記録の主要15項目を第二読。非jump pressだけ次indexを保存、originはtarget drift前の座標。jumpTは時間進度time（frame毎加算/着地threshold）で距離資源やchargeではない。destは毎frame現在位置を読むtargets、非jumpはidxのattached_to。弾は発射時方向コピーだけで追尾なし。着地px/pyは未clamp Tによる補間のまま、当frame jumping=false/cyanなのでyellow接触終了から外れる。 body-sizeはsquash/stretch/breathから算出pw/ph、body-angleはjump時originから現在destへのatan2、低角ならbox/他はbar(ph,pw*.8)。派生描画bodyの値であり別player objectにpos/angle fieldがあるとは主張しない。 floor旧倍率の着地点加点→倍率倍増→末尾*.99/1..256clamp。装飾light_yellow trailとparticleはyellow被弾bodyではなく、攻略に使う永続痕跡なし。reflected未使用、役変化/有限clear/独立stageなし。",
+        "targets": [
+          "/actions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data",
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "2026-11-05再照合：難度変化target-speed（target-position→target-move-rate）を原資料で読んだ。位置の値ではなく、難度を掛けた1 updateあたりの移動量が変わる行は、著者判断（2026-11-05）でtargetを位置からその移動量を表すspeedの算出状態へ付け替えた（前例：COMMANDMISSILEの算出した発射間隔、2026-10-24）。既存の速度状態は難度で値が変わらないので使っていない。ルールの読みは変えていない。",
+        "targets": [
+          "/progression/data/difficulty_changes",
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:99-100",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "2026-11-05再分類：target-drift（毎update）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作hopの目的はjump_into_another。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-58ac755f74652c621965",
+            "location": "docs/-revised/ghost_hop/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：jump-origin、jump-progress、jumping）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

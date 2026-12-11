@@ -1,0 +1,1946 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "row-left-right",
+  "variant_id": "web-55a951b6-standard",
+  "catalog_work_ids": [
+    "76b030b32ce84150"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:55a951b6390441686a372cb4495c4380e910078764a23d8e923cf8a5a45589a0",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:55a951b6390441686a372cb4495c4380e910078764a23d8e923cf8a5a45589a0"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-63c6f5a67a67b740d7e3",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-677d580516af7e2f7d5d",
+        "location": "mgl.js:ActorGroup.update/Vector.ii/Actor.ir/Actor.r"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "全15 slot第二読実施済み。分類/行動効果/同時処理の不足と実行未実施を維持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-63c6f5a67a67b740d7e3",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/rlr/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:55a951b6390441686a372cb4495c4380e910078764a23d8e923cf8a5a45589a0"
+    },
+    {
+      "id": "s-677d580516af7e2f7d5d",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/rlr/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:6afa6cdfeea491edd5762e41ce7a5ea37eef702236f11e1df1c1a7d98b3f9877"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "ROW LEFT RIGHT",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "external framework not yet bound"
+      ],
+      "version": "sha256:55a951b6390441686a372cb4495c4380e910078764a23d8e923cf8a5a45589a0",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-55a951b6-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "76b030b32ce84150"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "M.p",
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-signal",
+          "device_id": "device:pointer-device",
+          "category": "relative_motion",
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        {
+          "id": "side-position",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "row-control",
+          "signal_ids": [
+            "signal:pointer-signal",
+            "signal:side-position"
+          ],
+          "action_ids": [
+            "action:row"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "M.p.y-pmy>0; M.p.x<.5 left else right",
+              "description": "主要ルール条件"
+            }
+          ],
+          "evidence_ids": [
+            "c15"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c15",
+      "c25"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "row",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:boat-speed",
+            "value": null,
+            "expression": "vmy=M.p.y-pmy; if(vmy>0), svmy=sqrt(vmy*10)*50; left/right oar clamp0..150, speed += actual oar increment*.00001; speed*=.99",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:boat-position",
+            "value": null,
+            "expression": "heading += signed actual oar increment*.2; actor movement uses heading and speed",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:boat-heading",
+            "value": null,
+            "expression": "左の漕ぎはw+=増分*.2、右はw-=増分*.2",
+            "value_mode": "add"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:left-oar",
+            "value": null,
+            "expression": "左半分で下へflick：low=(low+svmy).c(0,150)、右半分ではrowを同様に",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "r3-states",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c25",
+      "r3-states"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "rock",
+        "original_name": "rock",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "branch",
+        "original_name": "branch",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "bonus",
+        "original_name": "bonus",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c23"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "collect-bonus",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Boat body or two oar Drawings hit Bonus"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!this.ir; ir getter returns isRemoving, set true by r on first get",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Bonus.sc",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-value",
+              "value": null,
+              "expression": "if sc<1000 sc+=100",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c16",
+            "r3-order"
+          ],
+          "notes": " 左oar・右oar・船体の順に判定し、getは除去flagなら何もしないので1回だけ加点。被弾判定より先。"
+        },
+        {
+          "id": "miss-bonus",
+          "actor": "entity:bonus",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "p.y>1.1"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:bonus-value",
+              "value": null,
+              "expression": "if sc>100 sc-=100",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        {
+          "id": "branch-rock",
+          "actor": "entity:branch",
+          "target": "entity:rock",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Branch.oc(Rock)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:branch",
+              "value": null,
+              "expression": "v.aw(rock.p.wt(branch.p),.001); wv*= -random(.7,1.3)",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c16",
+      "c22",
+      "c24",
+      "c38",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "boat-position",
+        "original_name": "boat-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "boat-speed",
+        "original_name": "boat-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "left-oar",
+        "original_name": "left-oar",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10",
+          "r3-states"
+        ],
+        "notes": "oarの漕ぎ角。0..150、毎update*.9。oar図形の角度になりBonusを取る。"
+      },
+      {
+        "id": "right-oar",
+        "original_name": "right-oar",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11",
+          "r3-states"
+        ],
+        "notes": "oarの漕ぎ角。0..150、毎update*.9。oar図形の角度になりBonusを取る。"
+      },
+      {
+        "id": "bonus-value",
+        "original_name": "bonus-value",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "elapsed-ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "difficulty-scale",
+        "original_name": "G.df()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29"
+        ]
+      },
+      {
+        "id": "boat-heading",
+        "original_name": "Boat.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        "evidence_ids": [
+          "c30",
+          "r3-states"
+        ],
+        "notes": "船の向き。左右の漕ぎの増分×.2で回り、進む向きになる。"
+      },
+      {
+        "id": "previous-pointer-y",
+        "original_name": "Boat.pmy",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c31"
+          ]
+        },
+        "evidence_ids": [
+          "c31"
+        ]
+      },
+      {
+        "id": "rock-spawn-distance",
+        "original_name": "raf.c",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        "evidence_ids": [
+          "c32",
+          "c40"
+        ]
+      },
+      {
+        "id": "branch-spawn-distance",
+        "original_name": "baf.c",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33",
+          "c40"
+        ]
+      },
+      {
+        "id": "score-distance",
+        "original_name": "asf.c",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        "evidence_ids": [
+          "c34",
+          "c40"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c28",
+      "c29",
+      "c30",
+      "c31",
+      "c32",
+      "c33",
+      "c34",
+      "r3-states",
+      "c40"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bonus-to-score-and-replacement",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "Bonus.sc",
+            "consumed": false
+          },
+          {
+            "ref": "entity:bonus",
+            "quantity": 1,
+            "expression": "new Bonus after removal",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "Boat body/oar-Bonus"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c23"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c23"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "wrap",
+        "bounded"
+      ],
+      "boundary_scope": "全体scrはBoat/Rock/Branch/Bonusへ移動と横wrap(-.1,1.1)。Boatのx<.45/>.65またはy<.8で追従scroll、y>1でclamp。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "mixed",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c37",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "frequency",
+          "refs": [
+            "state:score-distance"
+          ],
+          "window": {
+            "value": null,
+            "unit": "normalized-scroll-distance",
+            "expression": "distance counter<=0"
+          },
+          "description": "vmy=M.p.y-pmy>0の更新だけ漕ぐ。左右oar量*.9、Boat.s*.99で毎更新減衰。Rock/Branch/加点fiberの距離counterはscrのyで減らし、counter<=0で次phaseへ。入力待ちでも基礎scrollと全体clockは進む。preUpdateで移動/描画後u。",
+          "evidence_ids": [
+            "c35",
+            "c39"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c22",
+      "c35",
+      "c39"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:elapsed-ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "sqrt(G.t*.0001)+1",
+          "description": "df(speed,scale)=sqrt(G.t*speed*.0001)*scale+1。基礎scroll=.001*dfは増加。Branch生成距離random(.2,.3)/df(2,2)の分母が増加し抽選範囲が縮む。Rock生成距離random(.2,.4)は固定で、counter減少速度はscrollに依存。",
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c20",
+      "c26",
+      "c36"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Boat.oc(Rock) or Boat.oc(Branch)",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c21"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "entity:bonus",
+            "state:bonus-value"
+          ],
+          "continues_scope": "run",
+          "description": "Bonus.y>1.1で除去して値を100下げ（下限100）、別Bonus生成。run終了なし。",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c27"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "bonus-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "body/oar-Bonus"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!Bonus.ir",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Bonus.sc",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "distance-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "asf.c<=0 fiber"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "bonus-collection-chain",
+          "category": "chain",
+          "refs": [
+            "state:bonus-value"
+          ],
+          "conditions": [],
+          "expression": "Bonus.sc=100 initial; collect adds100 capped1000; miss subtracts100 floored100",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c17",
+      "c26"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Ship.update/Boat.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Boat/Rock/Branch/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 rock",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Boat/Rock/Branch/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 branch",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Boat/Rock/Branch/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要機能型 bonus",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Boat/Rock/Branch/Bonus",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 boat-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 boat-speed",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 left-oar",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 right-oar",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 bonus-value",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "下向きpointer差分を左右半面で振り分ける。保持buttonは読まない。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Boat.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要論理入力と機能対応。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要連鎖/照合と直接効果、継続関係は未接続。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要加点triggerと量。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "全体scrはBoat/Rock/Branch/Bonusへ移動と横wrap(-.1,1.1)。Boatのx<.45/>.65またはy<.8で追従scroll、y>1でclamp。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "左右oar量は毎更新*.9減衰。Bonus回収値は100から1000へ100ずつ増し、見逃しは100まで100ずつ減る。追加getの抑制this.irは当該mgl未照合。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "毎update下scroll .001*G.df、Boat移動による追従scrollを加える。生成距離counterはscroll.yで減らす。Branch生成距離はrandom(.2,.3)/G.df(2,2)。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "失敗条件 Boat.oc(Rock) or Boat.oc(Branch)でG.e。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "Actor.irはisRemoving getter、rはisRemoving=true。Bonus.getは最初の回収でrを設定し、同個体への追加getをirで抑制する。ActorGroupはpreUpdateで移動/描画後u。",
+        "targets": [
+          "/interactions/data",
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:ActorGroup.update/Vector.ii/Actor.ir/Actor.r",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Bonus.get/Boat.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要消費付き変換を接続。Shot-Bulletの加点は両個体を消費しないため消費付き変換へ含めない。同個体role変更は主要コードに見当たらない。",
+        "targets": [
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "継続所有/標的参照は主要actor状態に保存しない。CHARGEのBulletは生成時Ship位置へ一度方向を決め、ROWは接触時に対象を使う。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要論理入力と行動を再読。Mouse座標は0..1 clamp、ROWはpointer下向き差分と絶対x半面を使い保持buttonを読まない。ROW角度への効果接続は不足。",
+        "targets": [
+          "/input/data",
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "得点triggerとmodifier、進行を再読。",
+        "targets": [
+          "/scoring/data/events",
+          "/scoring/data/modifiers",
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "Game.eはplay時にのみ終了。主要失敗はplayer接触。見逃しによる個体除去/値損失はrun終了ではない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:入力/主要更新/生成/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 G.tを接続。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 G.df()を接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要状態 Boat.wを接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要状態 Boat.pmyを接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要状態 raf.cを接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要状態 baf.cを接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "主要状態 asf.cを接続。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "vmy=M.p.y-pmy>0の更新だけ漕ぐ。左右oar量*.9、Boat.s*.99で毎更新減衰。Rock/Branch/加点fiberの距離counterはscrのyで減らし、counter<=0で次phaseへ。入力待ちでも基礎scrollと全体clockは進む。preUpdateで移動/描画後u。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "df(speed,scale)=sqrt(G.t*speed*.0001)*scale+1。基礎scroll=.001*dfは増加。Branch生成距離random(.2,.3)/df(2,2)の分母が増加し抽選範囲が縮む。Rock生成距離random(.2,.4)は固定で、counter減少速度はscrollに依存。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "対象別clamp/反転/退出を照合。主要プレイ対象に残留設置物/軌跡の生成処理は見当たらない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "主要相互作用を再読。集合push/除去flagと保存描画矩形を使う。同priority同時接触の最終結果は未確認。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "Wakeだけがdp(.5)で先頭、他はpriority 1で生成順。title中のbeginでBonus（直接生成）、fiberでRock・Branchのgroupができ、Boatはgame開始時なので、game中はWake→Bonus→Rock→Branch→Boat。Boat.uは左oar・右oar・船体の順にoc(Bonus, get)を行い、Bonus.getはir（除去flag）なら何もしないので、同じBonusは1回だけ加点される。getが作る新しいBonusはBonus groupの更新後に入るので次のupdateから動く。Boatは同じuの最後にRock/Branchとの接触を判定するので、同じupdateで取ったBonusの加点は被弾の前に入る。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:begin/Boat.u/Bonus.get/Wake.i",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:Actor.s/Actor.oc/ActorGroup.update/Actor.ir",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Boat.low/rowは左右のoarの漕ぎ角（0..150にclampし毎update*.9）で、oarの描画図形をw+170-low / w-170+rowの角度で回し、その図形でBonusを取る。Boat.wは船の向きで、左を漕ぐと+、右を漕ぐと-へ増分×.2だけ回り、速度sの進む向きになる。いずれも角度なのでorientationに分類した。",
+        "targets": [
+          "/state_variables/items",
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Boat.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "scrはBoat/Rock/Branch/Bonusをx∈[-.1,1.1)でlr（周回）し、Wakeはx,yとも周回する。Boatはy>1で1に止め、x<.45/>.65やy<.8なら全体をscrollして画面内へ戻す。Rock/Branch/Bonusはy>1.1で除去。横は周回、縦は止める・除去なのでwrapとboundedとした。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:scr/Boat.u/Rock.u/Branch.u/Bonus.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-677d580516af7e2f7d5d",
+            "location": "mgl.js:Actor.sc/Number.lr",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "2026-11-05再分類：time.data.timing_dependenciesのduration行（0番目→frequency）は、記録済みの説明（第二読で原資料から書いたもの）のとおり発射・生成の待ちを数える周期のカウンタなのでfrequencyへ移した（著者判断、2026-11-05：durationは時間の長さが規則に効くもの）。説明とwindowは変えていない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "2026-11-05再照合（語彙0.5）：rock-spawn-distance（position→distance：スクロール量で減り0以下でRockを生成して戻る）、branch-spawn-distance（position→distance：スクロール量で減り0以下でBranchを生成して戻る）、score-distance（position→distance：スクロール量で減り0以下で加点して.02へ戻る）。原資料で確かめた残り距離なので、著者判断（2026-11-05）のとおりstateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:41-67,95-97（raf.c・baf.c・asf.c）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作rowの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-63c6f5a67a67b740d7e3",
+            "location": "main.js:Boat.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・relative_motion、効果：boat-heading、boat-position、boat-speed、left-oar）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,2207 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "bubble-ascent",
+  "variant_id": "web-0ba8b2eb-standard",
+  "catalog_work_ids": [
+    "0df46cf73ee92575"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "保存main.js bytes hash版。固定commit/固有entry/local helperを照合。別移植版は混ぜない。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:0ba8b2eb8c5375e199ba2304819d4fcc06438f96368c126c09988c6d9217cce5",
+      "mode": "standard",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:0ba8b2eb8c5375e199ba2304819d4fcc06438f96368c126c09988c6d9217cce5"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-c48e095d3ceaeca540df",
+        "location": "docs/bubble-ascent/main.js:whole update/helpers"
+      },
+      {
+        "source_id": "s-eb3b8d0e460724e29816",
+        "location": "docs/bubble-ascent/index.html:script src"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "主要15項目の型付き接続。原資料との第二読と採用Pointerは別チェック表。詳細量/全stage/稀な例外/実プレイ/戦略は後段。",
+      "固定main/helpersと同revision固有entry/p5.js依存指定/main local helperを共通15項目の範囲で第二読。詳細量/全生成/稀な例外/実プレイ/戦略は後段。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-c48e095d3ceaeca540df",
+      "type": "source_code",
+      "url": "https://github.com/abagames/chat-craft-click",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:0ba8b2eb8c5375e199ba2304819d4fcc06438f96368c126c09988c6d9217cce5"
+    },
+    {
+      "id": "s-eb3b8d0e460724e29816",
+      "type": "official_page",
+      "url": "https://github.com/abagames/chat-craft-click",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-09",
+      "revision": "6e337908d9567680c817a0fb850c28edf09b7cc4",
+      "artifact_hash": "sha256:be7fa66c4ad8ec0298a7a2a50f46ff6c56b4e910089228e57dc25bbadd4a2793"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "Bubble Ascent",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "p5.js@1.4.0"
+      ],
+      "version": "sha256:0ba8b2eb8c5375e199ba2304819d4fcc06438f96368c126c09988c6d9217cce5",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-0ba8b2eb-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "0df46cf73ee92575"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:bottomless",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "key/mouse/touch callbacks share button.pressed; any release clears it",
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:button",
+          "category": "press",
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "tap-rise",
+          "signal_ids": [
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:rise"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!knockedBack",
+              "description": "!knockedBack"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "hold-less-sink",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:hold-buoyancy"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c-local-helpers"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "rise",
+        "category": "move",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!fish.isKnockedBack",
+            "description": "!fish.isKnockedBack"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-velocity",
+            "value": null,
+            "expression": "vy += -25*difficulty、後clamp[-6,6]",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c21",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "flap"
+        ]
+      },
+      {
+        "id": "hold-buoyancy",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!fish.isKnockedBack",
+            "description": "!fish.isKnockedBack"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:player-velocity",
+            "value": null,
+            "expression": "非Hold時だけvy+=.1を省略",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c22",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "auto-swim",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:player-position",
+            "value": null,
+            "expression": "通常x+=vx、gravity .3difficulty/入力/clamp後y+=vy；knock時x+=.5vx,y+=vy",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:player-velocity",
+            "value": null,
+            "expression": "knock時vy+=.45、通常gravity .3difficulty",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c23"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c22",
+      "c23",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player",
+          "weapon"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "rock",
+        "original_name": "rock",
+        "roles": [
+          "hazard",
+          "target"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "bubble",
+        "original_name": "bubble",
+        "roles": [
+          "resource",
+          "target"
+        ],
+        "evidence_ids": [
+          "c9"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "power-gain",
+        "entity": "entity:player",
+        "remove_roles": [],
+        "add_roles": [
+          "weapon"
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [
+            "interaction:bubble-collect"
+          ],
+          "description": "bubble-collect"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "!powered before collection",
+            "description": "!powered before collection"
+          }
+        ],
+        "evidence_ids": [
+          "c26"
+        ]
+      },
+      {
+        "id": "power-loss",
+        "entity": "entity:player",
+        "remove_roles": [
+          "weapon"
+        ],
+        "add_roles": [],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:power-reset"
+          ],
+          "description": "power-reset"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "powered && normal side bounce",
+            "description": "powered && normal side bounce"
+          }
+        ],
+        "evidence_ids": [
+          "c26"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "side-bounce",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "x<width/2 OR x>400-width/2"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:player-position",
+              "value": null,
+              "expression": "x端clamp",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-velocity",
+              "value": null,
+              "expression": "vxは内向き絶対値",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "通常branchでpowerがあればresetPowerUp、knockbranchの壁処理ではpower resetなし。",
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "power-reset",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "通常branch壁接触 && powered"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:powered",
+              "value": false,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rocks-destroyed",
+              "value": 0,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-velocity",
+              "value": null,
+              "expression": "vx=2*旧向き",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "object-scroll",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "fish更新後、各pool逆順"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:rock-position",
+              "value": null,
+              "expression": "y+=1.5difficulty*factor",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:bubble-position",
+              "value": null,
+              "expression": "y+=1.5difficulty*factor+vy、x+=sin(wobble)*.5",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:rock",
+              "value": null,
+              "expression": "y>500 OR destroyed",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:bubble",
+              "value": null,
+              "expression": "y>500 OR collected",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "rock-break",
+          "actor": "entity:player",
+          "target": "entity:rock",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "powered && 中心AABB player寸法*.8 / rock寸法"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:rock",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:rocks-destroyed",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "加算後rocksDestroyed",
+              "value_mode": "add"
+            }
+          ],
+          "notes": "pool逆順で連続rock加点。",
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "rock-knock",
+          "actor": "entity:rock",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "!powered && !knock && 同AABB"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:knocked-back",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:knockback-timer",
+              "value": 18,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-velocity",
+              "value": null,
+              "expression": "vy=6",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "rockは消さない。bubble処理はこの後なので同frameknockなら回収不可。",
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "bubble-collect",
+          "actor": "entity:player",
+          "target": "entity:bubble",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "!knock && circle distance<fish.width/2+bubble.size/2"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bubble",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:powered",
+              "value": true,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:player-velocity",
+              "value": null,
+              "expression": "vx=5*旧向き",
+              "value_mode": "set"
+            }
+          ],
+          "notes": "直接加点なし、既存rocksDestroyedもresetしない。",
+          "evidence_ids": [
+            "c25"
+          ]
+        },
+        {
+          "id": "bottom-exit",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "fish物理後y>450+20"
+          },
+          "conditions": [],
+          "effects": [],
+          "evidence_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c4"
+          ]
+        },
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "difficulty",
+        "original_name": "difficulty",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "game-time",
+        "original_name": "game-time",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "player-position",
+        "original_name": "player-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "player-velocity",
+        "original_name": "player-velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "powered",
+        "original_name": "powered",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "knocked-back",
+        "original_name": "knocked-back",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "knockback-timer",
+        "original_name": "knockback-timer",
+        "category": "time",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "rocks-destroyed",
+        "original_name": "rocks-destroyed",
+        "category": "inventory",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "rock-position",
+        "original_name": "rock-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:rock",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "rock-size",
+        "original_name": "rock-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:rock",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      },
+      {
+        "id": "bubble-position",
+        "original_name": "bubble-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:bubble",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c18"
+        ]
+      },
+      {
+        "id": "bubble-size",
+        "original_name": "bubble-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:bubble",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        "evidence_ids": [
+          "c19"
+        ]
+      },
+      {
+        "id": "object-speed-factor",
+        "original_name": "object-speed-factor",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        "evidence_ids": [
+          "c20"
+        ]
+      }
+    ],
+    "gaps": [
+      "共通15項目の主要状態は分類済み。詳細初期値/全内部変数/全lifecycleは後段。"
+    ],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bubble-power",
+        "inputs": [
+          {
+            "ref": "entity:bubble",
+            "quantity": null,
+            "expression": "回収bubble1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:powered",
+            "quantity": null,
+            "expression": "true",
+            "consumed": false
+          },
+          {
+            "ref": "state:player-velocity",
+            "quantity": null,
+            "expression": "vx=±5",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collection",
+          "refs": [
+            "interaction:bubble-collect"
+          ],
+          "description": "bubble-collect"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:bubble-collect"
+        ],
+        "evidence_ids": [
+          "c27"
+        ]
+      },
+      {
+        "id": "rock-score",
+        "inputs": [
+          {
+            "ref": "entity:rock",
+            "quantity": null,
+            "expression": "破壊rock1",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "加算後rocksDestroyed",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [
+            "interaction:rock-break"
+          ],
+          "description": "rock-break"
+        },
+        "conditions": [],
+        "reversible": null,
+        "describes": [
+          "interaction:rock-break"
+        ],
+        "evidence_ids": [
+          "c27"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "bottom-ends-run",
+        "source": "interaction:bottom-exit",
+        "relation": "triggers",
+        "target": "rule:bottom-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:bottom-exit",
+          "rule:bottom-failure"
+        ],
+        "notes": "fish.updateはreturnするがupdateGameは続き、後続rock/泡処理/生成/timeも当frame実行。",
+        "evidence_ids": [
+          "c28"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要run失敗経路のみ。全因果要約は後段。"
+    ],
+    "evidence_ids": [
+      "c28"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "400x450、fish左右15..385clamp反転、通常上y30clamp/下y470終了、object下500除去。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "forced",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:knockback-timer"
+          ],
+          "window": null,
+          "description": "18更新減算、0になったframeもknockbranchで入力/通常物理をskip。",
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "category": "sequence",
+          "refs": [
+            "interaction:rock-knock",
+            "interaction:bubble-collect"
+          ],
+          "window": null,
+          "description": "button edge計算→背景→depth更新→fish/退出→rock逆順→bubble逆順→演出→生成→fish描画/time/difficulty。",
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "time-difficulty",
+          "target": "state:difficulty",
+          "direction": "increase",
+          "trigger": {
+            "category": "timeout",
+            "refs": [
+              "state:game-time"
+            ],
+            "description": "gameTime++後%600===0"
+          },
+          "expression": "difficulty+=.1",
+          "description": "game-local600更新ごと増加。",
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        {
+          "id": "gravity-scaling",
+          "target": "state:player-velocity",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "difficulty"
+          },
+          "expression": ".3difficulty gravity、-25difficulty Tap、通常vyは±6clamp",
+          "description": "knockgravity .45はdifficulty非依存。",
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        {
+          "id": "scroll-scaling",
+          "target": "state:object-speed-factor",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:difficulty"
+            ],
+            "description": "difficulty"
+          },
+          "expression": "1.5difficulty*個体factor",
+          "description": "岩/泡の下降scroll。",
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        {
+          "id": "generation-scaling",
+          "target": "state:difficulty",
+          "direction": "adaptive",
+          "trigger": {
+            "category": "timeout",
+            "refs": [
+              "state:game-time"
+            ],
+            "description": "update末尾"
+          },
+          "expression": "rock周期floor40/difficulty/確率.02difficulty、bubble周期floor30/difficulty/確率.03difficulty",
+          "description": "生成規則。大difficultyで周期0となる例外の実行は後段。",
+          "evidence_ids": [
+            "c32"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要進行/難易度対象を接続。全生成表/乱数分布は後段。"
+    ],
+    "evidence_ids": [
+      "c32",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "bottom-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "player_exit",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "fish.y>470",
+              "description": "fish.y>470"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "state:knocked-back",
+            "state:knockback-timer"
+          ],
+          "continues_scope": "run",
+          "description": "通常rock接触は18更新のknockback/入力無効/下速度6、直接終了ではない。",
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        {
+          "refs": [
+            "state:powered"
+          ],
+          "continues_scope": "run",
+          "description": "通常壁接触はpowerとrockchainを失う。",
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c33",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "rock-score-event",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "interaction:rock-break"
+            ],
+            "description": "rock-break"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "incremented rocksDestroyed",
+              "value_mode": "add"
+            }
+          ],
+          "describes": [
+            "interaction:rock-break"
+          ],
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "rock-chain",
+          "category": "chain",
+          "refs": [
+            "state:rocks-destroyed"
+          ],
+          "conditions": [],
+          "expression": "power中rock破壊ごと++を加点、通常壁powerresetで0",
+          "notes": "追加bubble回収ではcounterをresetしない。",
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "全体戦略/生存関係は後段。",
+        "evidence_ids": [
+          "c31"
+        ]
+      }
+    },
+    "gaps": [
+      "score_survival_relation/全体戦略は後段。"
+    ],
+    "evidence_ids": [
+      "c31",
+      "c-local-helpers",
+      "c-second-read-core-20261011"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要状態 score を score に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 difficulty を difficulty に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 game-time を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "fish、泡回収でrock破壊機能を得て壁で失う。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "power中破壊、通常時knockback。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "回収でpower/横速度変更、直接加点なし。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 player-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 player-velocity を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 powered を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 knocked-back を mode に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 knockback-timer を time に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 rocks-destroyed を inventory に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 rock-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要状態 rock-size を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要状態 bubble-position を position に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要状態 bubble-size を body_size に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "主要状態 object-speed-factor を speed に分類。詳細域/全lifecycleは後段。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "Tapだけ上impulse。bubbleTimerは演出生成頻度で攻撃力/入力gateではない。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "Holdは連続上昇impulseではなく、非Hold追加落下.1を抑える。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "knockは入力無効/速度clampなし/上clampなし、timer切れてもそのframeはknock branch。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "ゲーム進行中の機能入力一覧。releaseの音だけはmapping/actionに含めない。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要入力/接触/生成/回収/損失経路と関係を接続。幾何衝突/pool消去だけ、保存target/attach関係なし。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "同fishはbubble回収でweapon機能を得て通常壁で失う。power/knockのmodeをhealthへ読み替えない。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要資源/対象の消費・非消費と出力。数量式は説明を保持し、初期比較へ式の同値性を要求しない。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要run失敗への明示的接続。その他因果の全列挙は後段。",
+        "targets": [
+          "/causal_relations/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "400x450、fish左右15..385clamp反転、通常上y30clamp/下y470終了、object下500除去。主要残留物の有無は演出と区別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "入力なしにもupdateが進む。主要時間窓/処理順を記録、時間操作はゲーム主要ルールにはない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要score triggerを同一現象のinteractionへdescribesで対応付ける。主要修飾因子を分類。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要構造/段階進行と難易度対象。全生成/乱数分布は後段。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要run失敗と終了しない損失。endは自機/対象のdestroyを意味しない。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "同revision固有indexはp5.js@1.4.0、game-audio.js、main.jsを指定。ページの操作説明とmainを照合。p5ライブラリ内部は未調査。",
+        "targets": [
+          "/game/data/implementation",
+          "/input/data",
+          "/survey_scope"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-eb3b8d0e460724e29816",
+            "location": "docs/bubble-ascent/index.html:script src/controls",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-local-helpers",
+        "claim": "固有mainのbutton.updateは共有pressed/prevStateからedgeを生成し、key/mouse/touch callbacksの任意releaseでfalse。複数入力ORではない。drawはgameOverで分岐、addScoreはscore加算。pool/物理/衝突/endGame/game-local difficultyをmainから照合しcrisp-game-libの挙動を流用しない。",
+        "targets": [
+          "/input/data",
+          "/time/data",
+          "/interactions/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-read-core-20261011",
+        "claim": "保存main/helpersと記録の主要15項目を第二読。Tapだけvyに-25difficultyを加え±6clamp、Holdは非Hold追加.1を省略するだけ。knock18更新はtimer0frameも同branch/通常入力skip、vyはclampせず+.45、通常壁だけpower/chain reset。rock pool先・bubble後、rockhitでknockなら同framebubble不可。bubbleは直接加点なし/chain resetなし、power vx±5、壁reset vx±2。scoreはpower岩破壊のみ、reverse pool順でrocksDestroyed++後の値を加点。fish bottom end returnはfish関数だけでupdateGame後段を中断しない。depthは加算されるがscoreではない。",
+        "targets": [
+          "/actions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data",
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作riseの目的はflap。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：player-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作hold-buoyancyの目的はthrust。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：player-velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:bottomlessに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:whole update/helpers",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-c48e095d3ceaeca540df",
+            "location": "docs/bubble-ascent/main.js:initGame/updateGame/draw/input callbacks",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "魚が画面下（y>470）へ落ちると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

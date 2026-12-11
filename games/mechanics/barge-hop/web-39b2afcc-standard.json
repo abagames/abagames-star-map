@@ -1,0 +1,2097 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "barge-hop",
+  "variant_id": "web-39b2afcc-standard",
+  "catalog_work_ids": [
+    "b82523f03bc66c25"
+  ],
+  "surveyed_at": "2026-10-10",
+  "variant_split_reason": "固定main主要ルール、同commit root entryは1.4.0。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:39b2afcc17045fcfb934f2b2cbe8083fb1cb3899c52fac6022a491254385c752",
+      "mode": "standard",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:39b2afcc17045fcfb934f2b2cbe8083fb1cb3899c52fac6022a491254385c752"
+    },
+    "methods": [
+      "code_reading",
+      "document_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-5fcc6b7a68833877a9fb",
+        "location": "docs/barge-hop/main.js:whole update"
+      },
+      {
+        "source_id": "s-7fbca6c22c6be4df5816",
+        "location": "docs/index.html:script src/addGameScript"
+      },
+      {
+        "source_id": "s-6abca5af1e0735ef3c32",
+        "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-5fcc6b7a68833877a9fb",
+      "type": "source_code",
+      "url": "https://github.com/abagames/claude-one-button-game-creation",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "version": "sha256:39b2afcc17045fcfb934f2b2cbe8083fb1cb3899c52fac6022a491254385c752",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:39b2afcc17045fcfb934f2b2cbe8083fb1cb3899c52fac6022a491254385c752"
+    },
+    {
+      "id": "s-7fbca6c22c6be4df5816",
+      "type": "official_page",
+      "url": "https://raw.githubusercontent.com/abagames/claude-one-button-game-creation/d81f02a0928b35d9c979e9918aa9dc3c2770821b/docs/index.html",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "revision": "d81f02a0928b35d9c979e9918aa9dc3c2770821b",
+      "artifact_hash": "sha256:4c7302883c017f878096eeefb6141ee2e0eae13f795098c053610bcfe9ce0567"
+    },
+    {
+      "id": "s-6abca5af1e0735ef3c32",
+      "type": "source_code",
+      "url": "https://unpkg.com/crisp-game-lib@1.4.0/docs/bundle.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-10",
+      "revision": null,
+      "artifact_hash": "sha256:435d498516857230002c1fe2e443fa8dcddf065657e3422e228e9caa6e62938f"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "BARGE HOP",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "crisp-game-lib@1.4.0"
+      ],
+      "version": "sha256:39b2afcc17045fcfb934f2b2cbe8083fb1cb3899c52fac6022a491254385c752",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-39b2afcc-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "b82523f03bc66c25"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c31"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c32"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "button",
+          "category": "button",
+          "original_name": "Tap Jump / Hold Reduce gravity",
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "press",
+          "device_id": "device:button",
+          "category": "press",
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "hold",
+          "device_id": "device:button",
+          "category": "hold",
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "press-jump",
+          "signal_ids": [
+            "signal:press"
+          ],
+          "action_ids": [
+            "action:jump"
+          ],
+          "temporal_mode": [
+            "instantaneous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "hold-gravity",
+          "signal_ids": [
+            "signal:hold"
+          ],
+          "action_ids": [
+            "action:reduce-gravity"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c22",
+      "c34"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "jump",
+        "category": "evade",
+        "continuous": false,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [
+              "state:grounded"
+            ],
+            "expression": "onGround",
+            "description": "接地"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:grounded",
+            "value": null,
+            "expression": "false",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:barge-index",
+            "value": null,
+            "expression": "-1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:velocity",
+            "value": null,
+            "expression": "forward/upward jump scaled by round factor",
+            "value_mode": "set"
+          },
+          {
+            "operation": "modify_state",
+            "target": "state:draw-size",
+            "value": null,
+            "expression": "jump/landing animation affects next sampled body/foot/query dimensions",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c18",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "jump"
+        ]
+      },
+      {
+        "id": "reduce-gravity",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [
+              "state:grounded"
+            ],
+            "expression": "!onGround",
+            "description": "空中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:velocity",
+            "value": null,
+            "expression": "held vertical acceleration lower than nonheld",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c19",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "air-move",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [
+              "state:grounded"
+            ],
+            "expression": "!onGround",
+            "description": "空中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:velocity",
+            "value": null,
+            "expression": "apply gravity with hold and round factor",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "add velocity",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c20"
+        ]
+      },
+      {
+        "id": "ride",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [
+          {
+            "refs": [
+              "state:grounded",
+              "state:barge-index"
+            ],
+            "expression": "onGround && onBargeIndex>=0",
+            "description": "搭乗中"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "x += selected barge vx; y=selected top-player halfheight",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c21"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c34"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "barge",
+        "original_name": "barge",
+        "roles": [
+          "terrain",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "dock",
+        "original_name": "dock",
+        "roles": [
+          "terrain",
+          "target"
+        ],
+        "evidence_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "water",
+        "original_name": "water",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c34"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c23",
+      "c34"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "barge-move",
+          "actor": null,
+          "target": "entity:barge",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "each frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:barge-position",
+              "value": null,
+              "expression": "x += vx; y from clock/bob parameters",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c24",
+            "c35"
+          ]
+        },
+        {
+          "id": "barge-bounce",
+          "actor": "entity:barge",
+          "target": "entity:barge",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "dock boundaries or pair numeric overlap"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:barge-position",
+              "value": null,
+              "expression": "dock clamp or pair separation",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:barge-speed",
+              "value": null,
+              "expression": "dock outward reverse; head-on both reverse; same direction trailing reverse",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "barge-land",
+          "actor": "entity:player",
+          "target": "entity:barge",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "air descending, transparent tall query green and reverse-index horizontal selection"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:grounded",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:barge-index",
+              "value": null,
+              "expression": "selected index",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:position",
+              "value": null,
+              "expression": "snap y to selected top",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": null,
+              "expression": "zero",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:draw-size",
+              "value": null,
+              "expression": "landing squash animation updates next frame dimensions",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "right-land",
+          "actor": "entity:player",
+          "target": "entity:dock",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "air descending, tall query black and right dock x range"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor maxTimeBonus * remainRatio",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:round-level",
+              "value": null,
+              "expression": "increment",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:remain",
+              "value": null,
+              "expression": "add half timeLimit capped at timeLimit",
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:barge",
+              "value": null,
+              "expression": "replace round barges",
+              "value_mode": "set"
+            },
+            {
+              "operation": "move",
+              "target": "state:position",
+              "value": null,
+              "expression": "reset left dock",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": null,
+              "expression": "zero",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:grounded",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:barge-index",
+              "value": null,
+              "expression": "-1",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "water-return",
+          "actor": "entity:water",
+          "target": "entity:player",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "air descending and scaled footBottom >= visual water surface"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "state:position",
+              "value": null,
+              "expression": "left dock",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": null,
+              "expression": "zero",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:grounded",
+              "value": null,
+              "expression": "true",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:barge-index",
+              "value": null,
+              "expression": "-1",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        },
+        {
+          "id": "time-decrement",
+          "actor": null,
+          "target": null,
+          "trigger": {
+            "category": "timeout",
+            "refs": [],
+            "description": "before movement/landing"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:remain",
+              "value": null,
+              "expression": "subtract sqrt round factor",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "riding-barge",
+          "subject": "entity:player",
+          "relation": "attached_to",
+          "object": "entity:barge",
+          "conditions": [
+            {
+              "refs": [
+                "state:grounded",
+                "state:barge-index"
+              ],
+              "expression": "onGround && index>=0",
+              "description": "搭乗"
+            }
+          ],
+          "binding": {
+            "subject_selection": "controlled_instance",
+            "object_selection": "matching_instances",
+            "cardinality": "one_to_one",
+            "description": "saved index barge; jump/water/round reset detaches"
+          },
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c34",
+      "c35"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c5"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "velocity",
+        "original_name": "velocity",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "barge-position",
+        "original_name": "barge-position",
+        "category": "position",
+        "scope": "entity",
+        "owner": "entity:barge",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "barge-speed",
+        "original_name": "barge-speed",
+        "category": "speed",
+        "scope": "entity",
+        "owner": "entity:barge",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "barge-size",
+        "original_name": "barge-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:barge",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "barge-bob",
+        "original_name": "barge-bob",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:barge",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "barge-index",
+        "original_name": "barge-index",
+        "category": "configuration",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "integer",
+        "unit": null,
+        "initial": -1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "round-level",
+        "original_name": "round-level",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "remain",
+        "original_name": "remain",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": 1000,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "round-factor",
+        "original_name": "round-factor",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c15"
+          ]
+        },
+        "evidence_ids": [
+          "c15"
+        ]
+      },
+      {
+        "id": "draw-size",
+        "original_name": "draw-size",
+        "category": "body_size",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c16"
+        ]
+      },
+      {
+        "id": "grounded",
+        "original_name": "grounded",
+        "category": "mode",
+        "scope": "entity",
+        "owner": "entity:player",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": true,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c34"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "landing-reward",
+        "inputs": [
+          {
+            "ref": "entity:barge",
+            "quantity": 1,
+            "expression": "selected landing target",
+            "consumed": false
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": 1,
+            "expression": null,
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "barge-land"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c34"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "150x100固定画面、barge岸間反射、player位置clampなし/入水復帰。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c26",
+      "c34"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "sequence",
+          "refs": [],
+          "window": null,
+          "description": "remain減算/end→barge移動/分離→animation寸法→player移動/入力→着地/round→入水復帰",
+          "evidence_ids": [
+            "c27"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c27",
+      "c34"
+    ]
+  },
+  "progression": {
+    "coverage": "confirmed",
+    "data": {
+      "structure": [
+        "levels",
+        "endless"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "round-advance",
+          "category": "objective_completion",
+          "refs": [
+            "interaction:right-land"
+          ],
+          "conditions": [],
+          "scope": "round",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "round-difficulty",
+          "target": "state:round-factor",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:round-level"
+            ],
+            "description": "right dock landing increments level"
+          },
+          "expression": "initRound:1+sqrt(roundLevel*.3); update:1+roundLevel/5",
+          "description": "生成barge速度/上下frequencyはinit用係数、timer減少/重力/jump速度はupdate用係数。engine difficulty未使用。",
+          "evidence_ids": [
+            "c34"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c28",
+      "c34"
+    ]
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "time-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "timeout",
+          "conditions": [
+            {
+              "refs": [
+                "state:remain"
+              ],
+              "expression": "remain<=0",
+              "description": "先行時間判定"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:water-return"
+          ],
+          "continues_scope": "run",
+          "description": "入水左岸復帰、時間/round/barge維持",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c29",
+      "c34"
+    ]
+  },
+  "scoring": {
+    "coverage": "confirmed",
+    "data": {
+      "events": [
+        {
+          "id": "landing-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "barge-land"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        {
+          "id": "round-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "right-land"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor maxTimeBonus*remainRatio",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "remaining-time-bonus",
+          "category": "timing",
+          "refs": [
+            "state:remain"
+          ],
+          "conditions": [],
+          "expression": "remaining time ratio scales right dock bonus",
+          "evidence_ids": [
+            "c30"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略後段",
+        "evidence_ids": [
+          "c30"
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c30",
+      "c34"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "jump操作/移動/搭乗対象。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "動く足場、搭乗対象/非消費着地得点。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "左右岸、右岸着地でround進行。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "入水で左岸復帰、run終了なし。",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 velocity",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 barge-position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 barge-speed",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 barge-size",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 barge-bob",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 barge-index",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 round-level",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 remain",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 round-factor",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要状態 draw-size",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "接地mode",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "press接地jump、保存搭乗解除。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "holdで空中重力低下。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "空中自動移動。",
+        "targets": [
+          "/actions/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "保存index対象へ追従。",
+        "targets": [
+          "/actions/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "press/hold操作。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "接地/空中はmode、主要役維持。",
+        "targets": [
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "継続搭乗index関係、着地は縦長query+水平選択。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "足場非消費得点、入水player非消費復帰。",
+        "targets": [
+          "/conversions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "機能残留物なし。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "remainはround間持越し/補給、期限endは後段補給で取り消さない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "右岸着地でround再配置、有限最終clearなし。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "時間切れのみend。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "着地1点/右岸時間bonus。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "固定main/helpers全体の共通15項目をtyped Pointerへ第二読。press接地jump/搭乗解除、hold空中重力低下、barge円周でなく岸間水平移動/上下動/数値分離反射、保存index搭乗x速度加算/y上面追従、透明縦長queryと水平条件によるbarge/右岸着地、barge非消費1点と右岸時間bonus、roundLevel増加/再配置/時間補給、入水非終了左岸resetを確認。残り時間はround間持越し、先行期限endは後段補給で取り消されない。animation描画寸法はfoot/queryに機能使用。主要役変化/機能残留物なし。難度はroundLevel由来、engine difficulty未使用。entry1.4.0とengine input/frame clear/transparent rectquery/endを照合。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/role_transitions/items",
+          "/interactions/data",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/progression/data",
+          "/termination/data",
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-7fbca6c22c6be4df5816",
+            "location": "docs/index.html:script src/addGameScript",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-6abca5af1e0735ef3c32",
+            "location": "crisp-game-lib@1.4.0/docs/bundle.js:major input/collision/difficulty/end",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "2026-11-05再分類：barge-move（each frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作jumpの目的はjump。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：press、効果：barge-index、draw-size、grounded、velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作reduce-gravityの目的はthrust。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-5fcc6b7a68833877a9fb",
+            "location": "docs/barge-hop/main.js:whole update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,2298 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "have-it-coming",
+  "variant_id": "web-90d44d0b-standard",
+  "catalog_work_ids": [
+    "b48978fe28169ac2"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main hash版、Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Windows",
+      "version": "sha256:90d44d0b42766a41f47016d406ec7a1c55f8f5b2ad7204f94cce1acc1a432a97",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:90d44d0b42766a41f47016d406ec7a1c55f8f5b2ad7204f94cce1acc1a432a97"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-870d4b949ec06f6c286e",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-21bbc90690232a8148e2",
+        "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "自分のShotはTurret失敗対象でもある。Shot→別Bonus生成を同instance roles変更としない。",
+      "共通mglを追加取得しhashで照合。保存main取得時との配信版一致は未確認。",
+      "全15 slot第二読実施済み。分類/方向未設定/同時処理の不足と実行未実施を維持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-870d4b949ec06f6c286e",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/hic/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:90d44d0b42766a41f47016d406ec7a1c55f8f5b2ad7204f94cce1acc1a432a97"
+    },
+    {
+      "id": "s-21bbc90690232a8148e2",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/hic/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:2dfe15e543252d1518e705c41bc84f8af933a8200dde7367beaa84642c24d1f5"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "HAVE IT COMING",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated"
+      ],
+      "version": "sha256:90d44d0b42766a41f47016d406ec7a1c55f8f5b2ad7204f94cce1acc1a432a97",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-90d44d0b-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "b48978fe28169ac2"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:outpost",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "MOUSE",
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-position",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-control",
+          "signal_ids": [
+            "signal:pointer-position"
+          ],
+          "action_ids": [
+            "action:move"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "aim-control",
+          "signal_ids": [
+            "signal:pointer-position"
+          ],
+          "action_ids": [
+            "action:aim"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "firing-zone-control",
+          "signal_ids": [
+            "signal:pointer-position"
+          ],
+          "action_ids": [
+            "action:fire"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "M.p.y<.7",
+              "description": "射撃領域"
+            }
+          ],
+          "evidence_ids": [
+            "c32"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "共通入力adapter第二読は未完了。"
+    ],
+    "evidence_ids": [
+      "c18",
+      "c32",
+      "c37"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "Turret.x += clamp(M.p.x-x,-.01,.01)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "fire",
+        "category": "attack",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "M.p.y<.7 && --st<0: create lv Shots; reset st=44/(.5+M.p.y*3)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c16",
+          "c-purpose-20261106-2"
+        ],
+        "purpose": [
+          "shoot"
+        ]
+      },
+      {
+        "id": "aim",
+        "category": "aim",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:heading",
+            "value": null,
+            "expression": "if M.p.y<.7: w=p.wt(M.p); Shot speed .02+(.7-M.p.y)*.033",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c17",
+          "c-purpose-20261106-3"
+        ],
+        "purpose": [
+          "adjust_angle"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c15",
+      "c16",
+      "c17",
+      "c37"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "shot",
+        "roles": [
+          "projectile",
+          "weapon",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "enemy",
+        "original_name": "enemy",
+        "roles": [
+          "enemy",
+          "target",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "item",
+        "original_name": "item",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "bonus",
+        "original_name": "bonus",
+        "roles": [
+          "collectible"
+        ],
+        "evidence_ids": [
+          "c8"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c35"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "kill-enemy",
+          "actor": "entity:shot",
+          "target": "entity:enemy",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Enemy.oc(Shot)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:enemy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "if(G.ib) Turret.i.mlp",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        {
+          "id": "shot-return",
+          "actor": "entity:shot",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "Shot.p.y>.9"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:bonus",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c20"
+          ]
+        },
+        {
+          "id": "power-up",
+          "actor": "entity:shot",
+          "target": "entity:item",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Item.oc(Shot)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:item",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:level",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c21"
+          ]
+        },
+        {
+          "id": "collect",
+          "actor": "entity:player",
+          "target": "entity:bonus",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Bonus.oc(Turret)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:bonus",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:multiplier",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "own-shot-contact",
+          "actor": "entity:shot",
+          "target": "entity:player",
+          "trigger": {
+            "category": "collision",
+            "refs": [
+              "entity:shot",
+              "entity:player"
+            ],
+            "description": "重力で落ちてきた自分の弾が砲台に触れる"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set",
+              "notes": "Turret.dstでG.e（run終了）。"
+            }
+          ],
+          "evidence_ids": [
+            "r3-order"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c34",
+      "c36",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "pointer",
+        "original_name": "pointer",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "level",
+        "original_name": "level",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "multiplier",
+        "original_name": "multiplier",
+        "category": "multiplier",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "shot-wait",
+        "original_name": "shot-wait",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "heading",
+        "original_name": "Turret.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        "evidence_ids": [
+          "c17",
+          "r3-states"
+        ],
+        "notes": "砲台の向き。mouseがy<.7ならmouseの方向、そうでなければ0へ寄る（×.9）。撃つ向き。"
+      },
+      {
+        "id": "ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c38"
+          ]
+        },
+        "evidence_ids": [
+          "c38"
+        ]
+      },
+      {
+        "id": "enemy-wait",
+        "original_name": "133/(1+sqrt(G.t*.005))",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c39"
+          ]
+        },
+        "evidence_ids": [
+          "c39"
+        ]
+      },
+      {
+        "id": "bonus-age",
+        "original_name": "Bonus.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c40"
+          ]
+        },
+        "evidence_ids": [
+          "c40"
+        ]
+      },
+      {
+        "id": "shot-velocity",
+        "original_name": "Shot.v",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c41"
+          ]
+        },
+        "evidence_ids": [
+          "c41"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "bonus-size",
+        "original_name": "Bonus.d.scale",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c42"
+          ]
+        },
+        "evidence_ids": [
+          "c42"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要stateの分類は確定。初期値の一部は未記入。"
+    ],
+    "evidence_ids": [
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c17",
+      "c38",
+      "c39",
+      "c40",
+      "c41",
+      "c42",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "shot-to-bonus",
+        "inputs": [
+          {
+            "ref": "entity:shot",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": 1,
+            "expression": "at same Shot.x,.9",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "Shot.y>.9"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c35"
+        ]
+      },
+      {
+        "id": "bonus-to-multiplier",
+        "inputs": [
+          {
+            "ref": "entity:bonus",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:multiplier",
+            "quantity": 1,
+            "expression": "increment",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "Bonus hits Turret"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c35"
+        ]
+      },
+      {
+        "id": "item-to-level",
+        "inputs": [
+          {
+            "ref": "entity:item",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          },
+          {
+            "ref": "entity:shot",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:level",
+            "quantity": 1,
+            "expression": "increment",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "Item hit"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c35"
+        ]
+      },
+      {
+        "id": "enemy-to-score",
+        "inputs": [
+          {
+            "ref": "entity:enemy",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          },
+          {
+            "ref": "entity:shot",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "current mlp while play",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "Enemy hit"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c35"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c35"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "Turret.y=.9でxをpointerへ最大.01追従。Enemyは横.08/.92で外向きvx反転、y>.9で失敗。Itemは余白.1域外で除去。Shotは重力で下方へ戻りy>.9でBonusへ置換。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c24",
+      "c28",
+      "c46",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "duration",
+          "refs": [
+            "state:shot-wait",
+            "state:bonus-age"
+          ],
+          "window": {
+            "value": null,
+            "unit": "actor-update-call",
+            "expression": "st while y<.7 / Bonus.t>60"
+          },
+          "description": "射撃領域M.p.y<.7でのみstを減らし、発射後44/(.5+M.p.y*3)へ設定する。Bonusは30更新後から縮小、60更新超で除去。領域外では発射待ちの減算を停止するが全体clockは進む。",
+          "evidence_ids": [
+            "c44"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c25",
+      "c29",
+      "c44"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-generation-change",
+          "target": "state:enemy-wait",
+          "direction": "decrease",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "133/(1+sqrt(G.t*.005))",
+          "description": "敵生成wait133/(1+sqrt(G.t*.005))は時間経過で減る。Enemy/Itemの速度抽選上限1+sqrt(G.t*.001)は増えるが抽選値そのものの単調性は保証しない。",
+          "evidence_ids": [
+            "c45"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要処理のtyped接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c26",
+      "c30",
+      "c37",
+      "c45"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "objective_failure",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Enemy.p.y>.9",
+              "description": "敵下端到達"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c23"
+          ]
+        },
+        {
+          "id": "own-shot-hit",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Turret.oc(Shot)",
+              "description": "自分の弾に接触"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c33"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "entity:bonus",
+            "entity:item"
+          ],
+          "continues_scope": "run",
+          "description": "回収/射撃機会を失うが見逃しそのものではG.eを呼ばない。",
+          "evidence_ids": [
+            "c43"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "共通終了処理とscope補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c23",
+      "c33",
+      "c34",
+      "c43"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "enemy-score",
+          "trigger": {
+            "category": "destruction",
+            "refs": [
+              "interaction:kill-enemy"
+            ],
+            "description": "Enemy.oc(Shot)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ib",
+              "description": "play中"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Turret.i.mlp",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "enemy-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:multiplier",
+            "interaction:collect"
+          ],
+          "conditions": [],
+          "expression": "enemy kill adds Turret.i.mlp; Bonus collection mlp++",
+          "evidence_ids": [
+            "c31"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未調査",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "主要処理のtyped接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c27",
+      "c31",
+      "c37"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 shot",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 enemy",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要機能型 item",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要機能型 bonus",
+        "targets": [
+          "/entities/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 pointer",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 level",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 multiplier",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 shot-wait",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:各actor",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "pointer位置による移動。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "条件成立時の自動射撃。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "pointer位置は向き/初速/発射周期にも作用する。",
+        "targets": [
+          "/actions/items/2",
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "進行中はpointer座標を読む。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "敵接触で破壊と倍率加点。",
+        "targets": [
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Enemy.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "重力で戻ったShotが下端で別Bonusを生成。",
+        "targets": [
+          "/interactions/data/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Shot.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "Item射撃でlvを増やす。",
+        "targets": [
+          "/interactions/data/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Item.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "Bonus回収で敵破壊倍率を増やす。",
+        "targets": [
+          "/interactions/data/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Bonus.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "主要失敗 Turret.oc(Shot) or Enemy.p.y>.9",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "主要spaceの原資料は読解済みだが型付き補完は未完了。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要timeの原資料は読解済みだが型付き補完は未完了。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要progressionの原資料は読解済みだが型付き補完は未完了。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要scoringの原資料は読解済みだが型付き補完は未完了。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要全体",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "Turret.y=.9でxをpointerへ最大.01追従。Enemyは横.08/.92で外向きvx反転、y>.9で失敗。Itemは余白.1域外で除去。Shotは重力で下方へ戻りy>.9でBonusへ置換。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "Turret.stはpointer.y<.7の時だけ減算し、発射時44/(.5+M.p.y*3)へ設定。Bonusはt>60で除去、t>30から縮小。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "Enemy生成待ち133/(1+sqrt(G.t*.005))、新Enemy/Item速度の抽選上限は1+sqrt(G.t*.001)。 主要構造はendlessで別stage進行なし。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要破壊加点と修飾の因果を接続。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "射撃はpointer.y<.7で自動発射し、y位置から初速/方向/周期を変える。照準以外の発射条件もmappingへ明示。",
+        "targets": [
+          "/input/data/mappings"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "TurretとShotの接触はcollision失敗、Enemyのy>.9到達はobjective_failure。失敗原因を分ける。",
+        "targets": [
+          "/termination/data/conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "ActorGroupはu→除去flagならsplice、なければpostUpdateで移動/描画。ocは保存矩形と全対象一覧を使い除去flagを明示filterしない。Game.eはplay中にendGame/beginTitle。同priority同時処理は未確認。",
+        "targets": [
+          "/interactions/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "主要消費付き変換を接続。同instanceのroles変更ではなく別個体生成/除去を区別する。",
+        "targets": [
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "継続参照関係を主要scopeで第二読。Cannonは発射時Ballを参照、HAVE IT COMINGはShot/Bonus等に所有者の永続参照を保存しない。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "主要論理入力/機能行動と得点を第二読。endless生成で別stage advancementはない。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/scoring/data",
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要生成/更新/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:ActorGroup/postUpdate/Game.e/oc/Mouse",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "主要状態 G.tを接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "主要状態 133/(1+sqrt(G.t*.005))を接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "主要状態 Bonus.tを接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "主要状態 Shot.vを接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "主要状態 Bonus.d.scaleを接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c43",
+        "claim": "Bonusは回収でmlp++、60更新超で回収されず除去、Itemは域外で除去する。これらの見逃しはrun終了を呼ばない。",
+        "targets": [
+          "/termination/data/penalties_without_termination"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c44",
+        "claim": "射撃領域M.p.y<.7でのみstを減らし、発射後44/(.5+M.p.y*3)へ設定する。Bonusは30更新後から縮小、60更新超で除去。領域外では発射待ちの減算を停止するが全体clockは進む。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c45",
+        "claim": "敵生成wait133/(1+sqrt(G.t*.005))は時間経過で減る。Enemy/Itemの速度抽選上限1+sqrt(G.t*.001)は増えるが抽選値そのものの単調性は保証しない。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c46",
+        "claim": "対象別clamp/反転/退出を照合。新runはActor.clearで一覧を消す。主要ルールに演出以外の残留設置物/軌跡はない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "Turret.uは最後にoc(Shot)で自分の弾との接触を調べ、触れればdst（G.e）。Enemy.uはoc(Shot)で撃たれると加点（mlp）・弾と自分を除去し、y>.9でTurret.dst。groupはdisplayPriority順（全て1、生成順）で、Turret→Enemy（開始時のfiber）→Shot（最初の射撃）の順に作られるので、同じupdateでは砲台の自弾接触、敵の被弾・下端到達、弾の重力とBonus化の順に処理される。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:begin/Turret.u/Turret.dst/Enemy.u/Shot.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-21bbc90690232a8148e2",
+            "location": "mgl.js:ActorGroup.update/Actor.sortGroups",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Turret.uはM.p.y<.7でw=p.wt(M.p)とし、その向きへShotを撃つ。そうでなければw*=.9。向きなので語彙0.2のorientationに分類し、記録を語彙0.2へ移行した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Turretはy=.9でxをmouseへ最大.01追従。Enemyは横.08/.92で外向きvxを反転しy>.9で失敗、Itemは!p.ii(.1)で除去、Shotはy>.9でBonusに置き換わる。縁のある固定画面としてboundedに分類した。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Turret.u/Enemy.u/Item.u/Shot.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作moveの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-2",
+        "claim": "操作fireの目的はshoot。",
+        "targets": [
+          "/actions/items/1/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：shot）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-3",
+        "claim": "操作aimの目的はadjust_angle。",
+        "targets": [
+          "/actions/items/2/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Turret.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：heading）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:outpostに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Cannon/Turret.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-870d4b949ec06f6c286e",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "敵が下端（y>.9）に達すると失敗する。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

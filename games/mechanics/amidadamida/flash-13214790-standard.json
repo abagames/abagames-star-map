@@ -1,0 +1,1186 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "amidadamida",
+  "variant_id": "flash-13214790-standard",
+  "catalog_work_ids": [
+    "e7901274b0a5bd0b"
+  ],
+  "surveyed_at": "2026-10-12",
+  "variant_split_reason": "wonderfl投稿の保存ページhttp://wa.zozuar.org/code.php?c=k0GLに埋め込まれたAS3 listing（page sha256 13214790…）のルールを採用。title/game over画面の背景動作、配信SWFと区別。",
+  "survey_scope": {
+    "target": {
+      "platform": "Flash",
+      "version": null,
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:132147901f6ed78e8d11497745df3468789567a4cbb00ac51505bdbf48eac8e6"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-8501941a89c6d66d02fd",
+        "location": "page.html:page.html埋め込みAS3：update/Robot.update/addRobot/Bar/addBar/checkBars/addMouseBar/haveNearBar/getNearestBar/Lamp/setLamps/startGame/startGameOver"
+      },
+      {
+        "source_id": "s-8501941a89c6d66d02fd",
+        "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/Robot.update/addRobot/Bar/addBar/checkBars/addMouseBar/haveNearBar/getNearestBar/Lamp/setLamps/startGame/startGameOver"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "Flash runtime/外部library内部、乱数分布、稀な同frame多重、SWF同一性、実行、戦略",
+        "reason": "not_yet_investigated",
+        "detail": "共通主要15項目優先。"
+      }
+    ],
+    "limitations": [
+      "保存ページ埋め込みAS3 listingによる主要15slot原資料第二読済み。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-8501941a89c6d66d02fd",
+      "type": "source_code",
+      "url": "http://wa.zozuar.org/code.php?c=k0GL",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-07",
+      "revision": null,
+      "version": null,
+      "artifact_hash": "sha256:132147901f6ed78e8d11497745df3468789567a4cbb00ac51505bdbf48eac8e6"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "AmidaDaMida",
+      "author": "Kenta Cho",
+      "platforms": [
+        "Flash"
+      ],
+      "implementation": [
+        "ActionScript 3"
+      ],
+      "version": null,
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "flash-13214790-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "e7901274b0a5bd0b"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:mouse-bar"
+            ],
+            "assignment": "一人が操作",
+            "evidence_ids": [
+              "c-core-typed-20261012"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:connected",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "input": {
+    "coverage": "confirmed",
+    "data": {
+      "devices": [
+        {
+          "id": "mouse",
+          "category": "mouse",
+          "original_name": "mouse位置（clickは開始のみ）",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pos",
+          "device_id": "device:mouse",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "bar-map",
+          "signal_ids": [
+            "signal:pos"
+          ],
+          "action_ids": [
+            "action:aim-bar"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "aim-bar",
+        "category": "place",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "mouseが縦線の間かつ上下端から離れ、近くに既存barがない",
+            "description": "mouseが縦線の間かつ上下端から離れ、近くに既存barがない"
+          }
+        ],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "entity:mouse-bar",
+            "value": null,
+            "expression": "mouse xの線間、mouse yの高さへ仮置き",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-purpose-20261106-1"
+        ],
+        "notes": "click不要。robotがこの仮barを渡った瞬間に固定barになる。",
+        "purpose": [
+          "locate"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "mouse-bar",
+        "original_name": "mouseBar",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "仮置き中の横bar。"
+      },
+      {
+        "id": "bar",
+        "original_name": "Bar (bars内)",
+        "roles": [
+          "terrain"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "隣り合う縦線を結ぶ横bar。固定barは最大12本で、新しいbarが固定されるたび残りcountが1減り0で消える。"
+      },
+      {
+        "id": "robot",
+        "original_name": "Robot",
+        "roles": [
+          "target",
+          "resource"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "縦線を上下に自動で進み、barに出会うと隣の線へ渡る。数が加点の係数、0体で終了。"
+      },
+      {
+        "id": "lamp",
+        "original_name": "Lamp",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "7本の縦線の上下端に計14個。緑は到達目標、赤はrobotを消す。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "bar-fixed",
+        "entity": "entity:mouse-bar",
+        "remove_roles": [
+          "player"
+        ],
+        "add_roles": [
+          "terrain"
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "robotが仮barを渡る"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "同じBar objectをbars配列へ移し、新しいmouseBarを別に生成する。"
+      },
+      {
+        "id": "lamp-turns-red",
+        "entity": "entity:lamp",
+        "remove_roles": [
+          "target"
+        ],
+        "add_roles": [
+          "hazard"
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "緑lampへrobotが到達"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "isGreen=false。"
+      },
+      {
+        "id": "lamps-reset",
+        "entity": "entity:lamp",
+        "remove_roles": [
+          "hazard"
+        ],
+        "add_roles": [
+          "target"
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "全lampが赤になる"
+        },
+        "conditions": [],
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "notes": "全lampを緑へ戻す。"
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "robot-walk",
+          "actor": null,
+          "target": "entity:robot",
+          "trigger": {
+            "category": null,
+            "refs": [],
+            "description": "毎frame"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "move",
+              "target": "entity:robot",
+              "value": null,
+              "expression": "縦線上を上下にspeed、進路上のbarに達すると隣の線へ横移動",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012",
+            "c-20261105"
+          ],
+          "notes": "左右のbarのうち近い方を選ぶ。"
+        },
+        {
+          "id": "reach-green",
+          "actor": "entity:robot",
+          "target": "entity:lamp",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "線の端で緑lamp"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "現在のrobot数",
+              "value_mode": "add"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:robot",
+              "value": null,
+              "expression": "同位置から折り返す1体を追加",
+              "value_mode": "set"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:lamp-green",
+              "value": null,
+              "expression": "false",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "robotは向きを反転して進み続ける。全lampが赤になるとrank+1、全robotのspeed*1.5、全lampを緑へ。"
+        },
+        {
+          "id": "reach-red",
+          "actor": "entity:lamp",
+          "target": "entity:robot",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "線の端で赤lamp"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "isInGame",
+              "description": "isInGame"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:robot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        {
+          "id": "bar-age",
+          "actor": null,
+          "target": "entity:bar",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "仮barが固定される"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:bar-count",
+              "value": null,
+              "expression": "全固定barを-1、0で除去",
+              "value_mode": "subtract"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012",
+      "c-20261105"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "rank",
+        "original_name": "rank",
+        "category": "level",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 0,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "全lampを赤にするたび+1。"
+      },
+      {
+        "id": "robot-count",
+        "original_name": "robot-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": 1,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "robots.length。"
+      },
+      {
+        "id": "robot-speed",
+        "original_name": "robot-speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": "entity:robot",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "追加時((体数+3)%4+2)*(1+rank*.5)、親と同じなら+.5。rank上昇で*1.5。"
+      },
+      {
+        "id": "robot-line",
+        "original_name": "lineX",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:robot",
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "allowed_values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "id": "robot-y",
+        "original_name": "robot-y",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:robot",
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      },
+      {
+        "id": "robot-direction",
+        "original_name": "velY",
+        "category": "orientation",
+        "scope": "session",
+        "owner": "entity:robot",
+        "value_type": "enum",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "allowed_values": [
+            -1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "bar-count",
+        "original_name": "Bar.count",
+        "category": "time",
+        "scope": "session",
+        "owner": "entity:bar",
+        "value_type": "integer",
+        "unit": null,
+        "initial": 12,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "notes": "固定barの残り寿命。開始時の12本は1..12。"
+      },
+      {
+        "id": "bar-position",
+        "original_name": "bar-position",
+        "category": "position",
+        "scope": "session",
+        "owner": "entity:bar",
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ],
+        "domain": {
+          "components": [
+            {
+              "name": "line",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "lamp-green",
+        "original_name": "isGreen",
+        "category": "mode",
+        "scope": "session",
+        "owner": "entity:lamp",
+        "value_type": "boolean",
+        "unit": null,
+        "initial": true,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        },
+        "evidence_ids": [
+          "c-core-typed-20261012",
+          "c-second-core-20261012"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "lamp-to-robot",
+        "inputs": [
+          {
+            "ref": "entity:lamp",
+            "quantity": null,
+            "expression": "緑1個（赤になる）",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "entity:robot",
+            "quantity": null,
+            "expression": "+1",
+            "consumed": false
+          },
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "robot数",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "reach-green"
+        },
+        "conditions": [],
+        "reversible": false,
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ],
+        "describes": [
+          "interaction:reach-green"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [],
+    "gaps": [
+      "主要因果はinteraction/conversion、全因果後段。"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "465×465固定画面。7本の縦線（間隔60）と、それを結ぶ横barが経路網を成す。robotは線上だけを動く。",
+      "connectivity": [
+        "network"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "reaction_window",
+          "refs": [
+            "state:robot-y"
+          ],
+          "window": {
+            "value": null,
+            "unit": "frame",
+            "expression": "robotがその高さを通過するまで"
+          },
+          "description": "robotが通る前に仮barを置く。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "lamp-cycle",
+          "category": "collection",
+          "refs": [
+            "entity:lamp"
+          ],
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "14個全てのlampを赤にする",
+              "description": "14個全てのlampを赤にする"
+            }
+          ],
+          "scope": "round",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "全lampが緑へ戻りrank+1。有限の最終cycleはない。"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "rank-up",
+          "target": "state:robot-speed",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "lamp-cycle"
+          },
+          "expression": "全robotのspeed*1.5、以後追加されるrobotは*(1+rank*.5)",
+          "description": "cycleごとに速くなり、到達のたびrobotが増える。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "乱数分布は後段"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/random_processes": "not_investigated"
+    }
+  },
+  "termination": {
+    "coverage": "confirmed",
+    "data": {
+      "conditions": [
+        {
+          "id": "robots-empty",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "resource_depleted",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "robotが0体",
+              "description": "robotが0体"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "notes": "title表示へ戻り、clickで再開。"
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "interaction:reach-red"
+          ],
+          "continues_scope": "run",
+          "description": "赤lampへ入ったrobotは消えるが、他が残ればrun継続。",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "lamp-points",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "reach-green"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "robot数",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ],
+          "describes": [
+            "interaction:reach-green"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "robot-multiplier",
+          "category": "multiplier",
+          "refs": [
+            "state:robot-count"
+          ],
+          "conditions": [],
+          "expression": "緑lamp到達1回の点が、その時点のrobot数",
+          "evidence_ids": [
+            "c-core-typed-20261012"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "戦略未検証",
+        "evidence_ids": [
+          "c-core-typed-20261012"
+        ]
+      }
+    },
+    "gaps": [
+      "全体戦略未確認"
+    ],
+    "evidence_ids": [
+      "c-core-typed-20261012",
+      "c-second-core-20261012"
+    ],
+    "field_coverage": {
+      "/score_survival_relation/category": "not_investigated",
+      "/score_survival_relation/basis": "not_investigated"
+    }
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c-core-typed-20261012",
+        "claim": "AmidaDaMida主要型接続。mouse位置の仮bar、robotが渡った時の固定化と古いbarの寿命、線の端での緑lamp到達（加点/robot追加/赤化）と赤lampでの消滅、全lamp赤でのrank上昇、robot全滅終了を接続。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason",
+          "/game/data",
+          "/causal_relations/items",
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8501941a89c6d66d02fd",
+            "location": "page.html:page.html埋め込みAS3：update/Robot.update/addRobot/Bar/addBar/checkBars/addMouseBar/haveNearBar/getNearestBar/Lamp/setLamps/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-second-core-20261012",
+        "claim": "AmidaDaMida主要15slot原資料第二読。updateの仮bar条件（線間/上下margin/haveNearBar）、checkBarsの左右選択とaddMouseBar（全count--と同object移動）、Robot.updateの端処理（lamp index、赤なら除去、緑なら赤化/全赤時reset・rank++・speed*1.5/score+=robots.length/addRobot）、addRobotの速度式、robots0でstartGameOverを照合。wonderfl投稿の保存ページ（wa.zozuar.org）に埋め込まれたAS3 listingを採用。投稿当時のSWFとの同一性・実行・戦略は未確認。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/entities/items",
+          "/interactions/data",
+          "/role_transitions/items",
+          "/state_variables/items",
+          "/conversions/items",
+          "/space/data",
+          "/time/data",
+          "/scoring/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8501941a89c6d66d02fd",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/Robot.update/addRobot/Bar/addBar/checkBars/addMouseBar/haveNearBar/getNearestBar/Lamp/setLamps/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-20261105",
+        "claim": "2026-11-05再分類：robot-walk（毎frame）は、記録済みの説明（第二読で原資料から書いたもの）のとおり毎update行う継続処理で、時間切れ・期限ではない。著者判断（2026-11-05）で、得点以外の毎updateの処理はきっかけを持たないものとしてtrigger.categoryをnullにした（timeoutは時間切れ・期限に限る）。説明は変えていない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-8501941a89c6d66d02fd",
+            "location": "page.html:page.html埋め込みAS3：update/Robot.update/addRobot/Bar/addBar/checkBars/addMouseBar/haveNearBar/getNearestBar/Lamp/setLamps/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作aim-barの目的はlocate。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-8501941a89c6d66d02fd",
+            "location": "page.html:page.html埋め込みAS3：update/Robot.update/addRobot/Bar/addBar/checkBars/addMouseBar/haveNearBar/getNearestBar/Lamp/setLamps/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position、効果：mouse-bar）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:connectedに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-8501941a89c6d66d02fd",
+            "location": "page.html:page.html埋め込みAS3：update/Robot.update/addRobot/Bar/addBar/checkBars/addMouseBar/haveNearBar/getNearestBar/Lamp/setLamps/startGame/startGameOver",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-8501941a89c6d66d02fd",
+            "location": "page.html:採用主要15slot/Pointerを原資料第二読：page.html埋め込みAS3：update/Robot.update/addRobot/Bar/addBar/checkBars/addMouseBar/haveNearBar/getNearestBar/Lamp/setLamps/startGame/startGameOver",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "縦線を横barでつないだ経路網をロボットが進む。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

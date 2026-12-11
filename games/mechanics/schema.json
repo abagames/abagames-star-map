@@ -1,0 +1,4886 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "vocabulary_version": {
+      "enum": [
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6"
+      ]
+    },
+    "game_id": {
+      "type": "string"
+    },
+    "variant_id": {
+      "type": "string"
+    },
+    "catalog_work_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "surveyed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "record_kind": {
+      "enum": [
+        "researched",
+        "synthetic_example"
+      ]
+    },
+    "variant_split_reason": {
+      "type": "string"
+    },
+    "survey_scope": {
+      "$ref": "#/$defs/survey_scope"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "game": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/game"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "data",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/input"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "data",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "actions": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "entities": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "role_transitions": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/role_transition"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "interactions": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/interactions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "data",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "state_variables": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/state"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "conversions": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/conversion"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "causal_relations": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "space": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/space"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "data",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "data",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "progression": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/progression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "data",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "termination": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/termination"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "data",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/scoring"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "data",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "hardware_affordances": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/hardware"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "derived_patterns": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/pattern"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_investigated",
+            "not_applicable",
+            "partial"
+          ]
+        },
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "confirmed",
+              "unknown",
+              "not_investigated",
+              "not_applicable",
+              "partial"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items",
+        "gaps",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "vocabulary_version",
+    "game_id",
+    "variant_id",
+    "catalog_work_ids",
+    "surveyed_at",
+    "record_kind",
+    "variant_split_reason",
+    "survey_scope",
+    "sources",
+    "game",
+    "input",
+    "actions",
+    "entities",
+    "role_transitions",
+    "interactions",
+    "state_variables",
+    "conversions",
+    "causal_relations",
+    "space",
+    "time",
+    "progression",
+    "termination",
+    "scoring",
+    "hardware_affordances",
+    "derived_patterns",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:abagames:mechanics:0.1",
+  "title": "ABA Games mechanics record 0.1",
+  "$defs": {
+    "typed_ref": {
+      "type": "string",
+      "pattern": "^(entity|action|state|interaction|conversion|relation|event|rule|device|signal|mapping|role_transition|object_relationship|modifier|pattern|control|random_process):[a-z0-9][a-z0-9-]*$"
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "expression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "refs",
+        "expression",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "trigger": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "enum": [
+            "collision",
+            "proximity",
+            "alignment",
+            "attack",
+            "timeout",
+            "input",
+            "destruction",
+            "collection",
+            "state_threshold",
+            "periodic",
+            null
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "refs",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "enum": [
+            "destroy",
+            "damage",
+            "move",
+            "spawn",
+            "transform",
+            "attach",
+            "detach",
+            "reflect",
+            "absorb",
+            "modify_state",
+            "score",
+            "consume_resource",
+            null
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "array",
+            "object",
+            "null"
+          ]
+        },
+        "expression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value_mode": {
+          "enum": [
+            "set",
+            "add",
+            "subtract",
+            "multiply"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "component": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coordinate_system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spawn": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "position_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typed_ref"
+              }
+            },
+            "position_expression": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "count",
+            "position_refs",
+            "position_expression",
+            "description"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "target",
+        "value",
+        "expression"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "subject_selection": {
+          "enum": [
+            "triggering_instance",
+            "controlled_instance",
+            "owner_instance",
+            "all_instances",
+            "matching_instances",
+            null
+          ]
+        },
+        "object_selection": {
+          "enum": [
+            "triggering_instance",
+            "controlled_instance",
+            "owner_instance",
+            "all_instances",
+            "matching_instances",
+            null
+          ]
+        },
+        "cardinality": {
+          "enum": [
+            "one_to_one",
+            "one_to_many",
+            "many_to_one",
+            "many_to_many",
+            null
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject_selection",
+        "object_selection",
+        "cardinality",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "phase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "before": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "simultaneous_policy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cooldown": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "starts_on": {
+                  "$ref": "#/$defs/trigger"
+                },
+                "ends_on": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/trigger"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "starts_on",
+                "ends_on"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delay": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "expression": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "controller": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "ai",
+            "system"
+          ]
+        },
+        "controlled_entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "assignment": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "controlled_entities",
+        "assignment",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "game": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "platforms": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "implementation": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ruleset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "chronology_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "work_id": {
+                "type": "string"
+              },
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "work_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "year_start": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "year_end": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "date_basis": {
+          "enum": [
+            "release",
+            "revision",
+            "provisional",
+            null
+          ]
+        },
+        "control": {
+          "type": "object",
+          "properties": {
+            "human_players": {
+              "type": "object",
+              "properties": {
+                "minimum": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "maximum": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "additionalProperties": false
+            },
+            "participation": {
+              "enum": [
+                "simultaneous",
+                "alternating",
+                "single",
+                null
+              ]
+            },
+            "relationship": {
+              "enum": [
+                "solo",
+                "cooperative",
+                "competitive",
+                "mixed",
+                null
+              ]
+            },
+            "controllers": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/controller"
+              }
+            }
+          },
+          "required": [
+            "human_players",
+            "participation",
+            "relationship",
+            "controllers"
+          ],
+          "additionalProperties": false
+        },
+        "mechanic_tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mechanic_tag"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "author",
+        "platforms",
+        "implementation",
+        "version",
+        "mode",
+        "ruleset",
+        "variants",
+        "chronology_refs",
+        "year",
+        "date_basis",
+        "control"
+      ],
+      "additionalProperties": false
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "button",
+            "dpad",
+            "keyboard",
+            "mouse",
+            "stylus",
+            "joystick",
+            "analog_stick",
+            "touchscreen",
+            null
+          ]
+        },
+        "original_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "part_of": {
+          "$ref": "#/$defs/typed_ref"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "original_name",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "signal": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "device_id": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "category": {
+          "enum": [
+            "press",
+            "release",
+            "hold",
+            "discrete_direction",
+            "absolute_position",
+            "relative_motion",
+            "analog_value",
+            "path",
+            "gesture",
+            "tap_frequency",
+            null
+          ]
+        },
+        "key_range": {
+          "enum": [
+            "whole_keyboard"
+          ]
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "device_id",
+        "category",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "signal_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "action_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "temporal_mode": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "instantaneous",
+              "continuous",
+              "duration_sensitive",
+              "release_triggered",
+              "timing_sensitive",
+              "sequence_sensitive"
+            ]
+          }
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "array",
+                  "object",
+                  "null"
+                ]
+              },
+              "expression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "value",
+              "expression",
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "signal_ids",
+        "action_ids",
+        "temporal_mode",
+        "conditions",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "devices": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/device"
+          }
+        },
+        "signals": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/signal"
+          }
+        },
+        "mappings": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/mapping"
+          }
+        }
+      },
+      "required": [
+        "devices",
+        "signals",
+        "mappings"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "move",
+            "aim",
+            "attack",
+            "defend",
+            "evade",
+            "capture",
+            "release",
+            "transform",
+            "place",
+            "manipulate",
+            "select",
+            "accelerate",
+            "rotate",
+            "attach",
+            "detach",
+            null
+          ]
+        },
+        "continuous": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "automatic": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "effects": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "purpose": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "adjust_angle",
+              "attack",
+              "avoid",
+              "change_field",
+              "charge",
+              "defend",
+              "defenseless",
+              "detach",
+              "erase",
+              "extend",
+              "fall",
+              "flap",
+              "go_forward",
+              "inhale",
+              "jump",
+              "jump_into_another",
+              "locate",
+              "move",
+              "pierce",
+              "power_up",
+              "reverse_state",
+              "rotate",
+              "select",
+              "select_route",
+              "shoot",
+              "spawn",
+              "split",
+              "stop",
+              "throw",
+              "thrust",
+              "turn"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "continuous",
+        "automatic",
+        "conditions",
+        "effects",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "original_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "roles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "player",
+              "enemy",
+              "projectile",
+              "obstacle",
+              "collectible",
+              "weapon",
+              "terrain",
+              "attachment",
+              "hazard",
+              "resource",
+              "target",
+              "source",
+              "force_field",
+              "shield",
+              "breaker"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "original_name",
+        "roles",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "role_transition": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "remove_roles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "player",
+              "enemy",
+              "projectile",
+              "obstacle",
+              "collectible",
+              "weapon",
+              "terrain",
+              "attachment",
+              "hazard",
+              "resource",
+              "target",
+              "source",
+              "force_field",
+              "shield",
+              "breaker"
+            ]
+          }
+        },
+        "add_roles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "player",
+              "enemy",
+              "projectile",
+              "obstacle",
+              "collectible",
+              "weapon",
+              "terrain",
+              "attachment",
+              "hazard",
+              "resource",
+              "target",
+              "source",
+              "force_field",
+              "shield",
+              "breaker"
+            ]
+          }
+        },
+        "trigger": {
+          "$ref": "#/$defs/trigger"
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "remove_roles",
+        "add_roles",
+        "trigger",
+        "conditions",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "interaction": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/typed_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/typed_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trigger": {
+          "$ref": "#/$defs/trigger"
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "effects": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "purpose": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "adjust_angle",
+              "attack",
+              "avoid",
+              "change_field",
+              "charge",
+              "defend",
+              "defenseless",
+              "detach",
+              "erase",
+              "extend",
+              "fall",
+              "flap",
+              "go_forward",
+              "inhale",
+              "jump",
+              "jump_into_another",
+              "locate",
+              "move",
+              "pierce",
+              "power_up",
+              "reverse_state",
+              "rotate",
+              "select",
+              "select_route",
+              "shoot",
+              "spawn",
+              "split",
+              "stop",
+              "throw",
+              "thrust",
+              "turn"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "target",
+        "trigger",
+        "conditions",
+        "effects",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "object_relationship": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "relation": {
+          "enum": [
+            "attached_to",
+            "owned_by",
+            "contains",
+            "targets",
+            "linked_to",
+            "follows",
+            null
+          ]
+        },
+        "object": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "relation",
+        "object",
+        "conditions",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "interactions": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/interaction"
+          }
+        },
+        "object_relationships": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/object_relationship"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "object_relationships"
+      ],
+      "additionalProperties": false
+    },
+    "domain": {
+      "type": "object",
+      "properties": {
+        "allowed_values": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "element_type": {
+          "enum": [
+            "integer",
+            "number",
+            "boolean",
+            "enum",
+            "set",
+            "vector"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value_type": {
+                "enum": [
+                  "integer",
+                  "number",
+                  "boolean",
+                  "enum",
+                  "set",
+                  "vector"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "minimum": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "maximum": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "value_type",
+              "unit",
+              "minimum",
+              "maximum"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "reset_rules": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "enum": [
+                  "life_end",
+                  "round_end",
+                  "stage_end",
+                  "run_end",
+                  "run_start",
+                  "manual_restart"
+                ]
+              },
+              "refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/typed_ref"
+                }
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "array",
+                  "object",
+                  "null"
+                ]
+              },
+              "expression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "on",
+              "refs",
+              "value",
+              "expression",
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "carryover": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "across": {
+                "enum": [
+                  "life",
+                  "round",
+                  "stage",
+                  "run"
+                ]
+              },
+              "preserved": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "conditions": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/$defs/condition"
+                }
+              }
+            },
+            "required": [
+              "across",
+              "preserved",
+              "conditions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "reset_rules",
+        "carryover",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "original_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "enum": [
+            "health",
+            "time",
+            "energy",
+            "score",
+            "multiplier",
+            "charge",
+            "inventory",
+            "body_size",
+            "speed",
+            "visibility",
+            "difficulty",
+            "position",
+            "orientation",
+            "mode",
+            "level",
+            "configuration",
+            "force",
+            "load",
+            "distance",
+            null
+          ]
+        },
+        "scope": {
+          "enum": [
+            "entity",
+            "world",
+            "session"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/typed_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_type": {
+          "enum": [
+            "integer",
+            "number",
+            "boolean",
+            "enum",
+            "set",
+            "vector",
+            "sequence",
+            null
+          ]
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "initial": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "array",
+            "object",
+            "null"
+          ]
+        },
+        "bounded": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "minimum": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maximum": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "functions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/typed_ref"
+                }
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "refs",
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/lifecycle"
+        }
+      },
+      "required": [
+        "id",
+        "original_name",
+        "category",
+        "scope",
+        "owner",
+        "value_type",
+        "unit",
+        "initial",
+        "bounded",
+        "minimum",
+        "maximum",
+        "functions",
+        "lifecycle",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "quantity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "expression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "consumed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "quantity",
+        "expression"
+      ],
+      "additionalProperties": false
+    },
+    "conversion": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/quantity"
+          }
+        },
+        "outputs": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/quantity"
+          }
+        },
+        "trigger": {
+          "$ref": "#/$defs/trigger"
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "reversible": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reverse_conversion_id": {
+          "$ref": "#/$defs/typed_ref"
+        }
+      },
+      "required": [
+        "id",
+        "inputs",
+        "outputs",
+        "trigger",
+        "conditions",
+        "reversible",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "relation": {
+          "enum": [
+            "increases",
+            "decreases",
+            "enables",
+            "disables",
+            "converts_to",
+            "triggers",
+            "requires",
+            "risks",
+            null
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "relation",
+        "target",
+        "conditions",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "persistence": {
+      "type": "object",
+      "properties": {
+        "entity_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "kind": {
+          "enum": [
+            "movement_trace",
+            "placed_object",
+            "destruction_trace",
+            "terrain_change",
+            null
+          ]
+        },
+        "scope": {
+          "enum": [
+            "instant",
+            "round",
+            "stage",
+            "run",
+            "between_runs",
+            null
+          ]
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "expression": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reset_conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "entity_refs",
+        "kind",
+        "scope",
+        "duration",
+        "reset_conditions",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "space": {
+      "type": "object",
+      "properties": {
+        "gameplay_dimensions": {
+          "enum": [
+            "0d",
+            "1d",
+            "2d",
+            "3d",
+            null
+          ]
+        },
+        "rendering": {
+          "enum": [
+            "text",
+            "2d",
+            "pseudo3d",
+            "3d",
+            null
+          ]
+        },
+        "boundaries": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "bounded",
+              "unbounded",
+              "wrap"
+            ]
+          }
+        },
+        "boundary_scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "connectivity": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "linear",
+              "circular",
+              "grid",
+              "network",
+              "continuous"
+            ]
+          }
+        },
+        "scrolling": {
+          "enum": [
+            "none",
+            "player_driven",
+            "forced",
+            "mixed",
+            null
+          ]
+        },
+        "camera": {
+          "enum": [
+            "fixed",
+            "player_follow",
+            "forced_scroll",
+            "player_controlled",
+            "mixed",
+            null
+          ]
+        },
+        "persistence": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/persistence"
+          }
+        }
+      },
+      "required": [
+        "gameplay_dimensions",
+        "rendering",
+        "boundaries",
+        "connectivity",
+        "scrolling",
+        "camera",
+        "persistence"
+      ],
+      "additionalProperties": false
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "progression": {
+          "enum": [
+            "realtime",
+            "turn_based",
+            "hybrid",
+            null
+          ]
+        },
+        "input_dependency": {
+          "enum": [
+            "independent",
+            "action_advances",
+            "input_modulates",
+            "mixed",
+            null
+          ]
+        },
+        "manipulation": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "enum": [
+                  "pause",
+                  "slow",
+                  "accelerate",
+                  "reverse",
+                  null
+                ]
+              },
+              "initiator": {
+                "enum": [
+                  "player",
+                  "system",
+                  null
+                ]
+              },
+              "conditions": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/$defs/condition"
+                }
+              },
+              "scope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "usage": {
+                "enum": [
+                  "menu",
+                  "mechanic"
+                ]
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "category",
+              "initiator",
+              "conditions",
+              "scope",
+              "usage",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "timing_dependencies": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "enum": [
+                  "duration",
+                  "release_timing",
+                  "reaction_window",
+                  "synchronization",
+                  "sequence",
+                  "frequency",
+                  null
+                ]
+              },
+              "refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/typed_ref"
+                }
+              },
+              "window": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "expression": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "category",
+              "refs",
+              "window",
+              "description",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "progression",
+        "input_dependency",
+        "manipulation",
+        "timing_dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "advancement": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "score",
+            "survival_time",
+            "destruction",
+            "collection",
+            "distance",
+            "objective_completion",
+            null
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "refs",
+        "conditions",
+        "scope",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "difficulty": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/typed_ref"
+        },
+        "direction": {
+          "enum": [
+            "increase",
+            "decrease",
+            "cycle",
+            "adaptive",
+            null
+          ]
+        },
+        "trigger": {
+          "$ref": "#/$defs/trigger"
+        },
+        "expression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "target",
+        "direction",
+        "trigger",
+        "expression",
+        "description",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "random": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "target_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "trigger": {
+          "$ref": "#/$defs/trigger"
+        },
+        "mechanism": {
+          "enum": [
+            "random_selection",
+            "random_parameter",
+            "procedural_generation",
+            null
+          ]
+        },
+        "outcomes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "array",
+              "object",
+              "null"
+            ]
+          }
+        },
+        "distribution": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "uniform",
+                    "weighted",
+                    "custom",
+                    null
+                  ]
+                },
+                "parameters": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "parameters",
+                "description"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frequency": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "expression": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "target_refs",
+        "trigger",
+        "mechanism",
+        "outcomes",
+        "distribution",
+        "frequency",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "progression": {
+      "type": "object",
+      "properties": {
+        "structure": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "endless",
+              "stages",
+              "levels",
+              "waves",
+              "boss_cycles",
+              "single_objective",
+              "single_run"
+            ]
+          }
+        },
+        "advancement_conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/advancement"
+          }
+        },
+        "difficulty_changes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/difficulty"
+          }
+        },
+        "random_processes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/random"
+          }
+        }
+      },
+      "required": [
+        "structure",
+        "advancement_conditions",
+        "difficulty_changes",
+        "random_processes"
+      ],
+      "additionalProperties": false
+    },
+    "termination_rule": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "life",
+            "round",
+            "stage",
+            "run"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "failure",
+            "neutral"
+          ]
+        },
+        "category": {
+          "enum": [
+            "resource_depleted",
+            "collision",
+            "timeout",
+            "objective_failure",
+            "objective_completion",
+            "stage_clear",
+            "player_exit",
+            null
+          ]
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "effects": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "outcome",
+        "category",
+        "conditions",
+        "effects",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "termination": {
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/termination_rule"
+          }
+        },
+        "no_termination_scopes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "enum": [
+                  "life",
+                  "round",
+                  "stage",
+                  "run"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "scope",
+              "description",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "penalties_without_termination": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/typed_ref"
+                }
+              },
+              "continues_scope": {
+                "enum": [
+                  "life",
+                  "round",
+                  "stage",
+                  "run"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "refs",
+              "continues_scope",
+              "description",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "conditions",
+        "no_termination_scopes",
+        "penalties_without_termination"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "trigger": {
+          "$ref": "#/$defs/trigger"
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "effects": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "trigger",
+        "conditions",
+        "effects",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "modifier": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "proximity",
+            "speed",
+            "chain",
+            "multiplier",
+            "risk",
+            "timing",
+            "accuracy",
+            "visibility",
+            null
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "conditions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "expression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "refs",
+        "conditions",
+        "expression",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "modifiers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/modifier"
+          }
+        },
+        "score_survival_relation": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "enum": [
+                "aligned",
+                "tradeoff",
+                "independent",
+                "conditional",
+                null
+              ]
+            },
+            "scope": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "rule_analysis",
+                "observed_play",
+                "strategy_validation",
+                null
+              ]
+            },
+            "explanation": {
+              "type": "string"
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "category",
+            "scope",
+            "basis",
+            "explanation",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "events",
+        "modifiers",
+        "score_survival_relation"
+      ],
+      "additionalProperties": false
+    },
+    "hardware": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "feature": {
+          "enum": [
+            "touchscreen",
+            "physical_key_layout",
+            "dual_dpad",
+            "screen_orientation",
+            "analog_input",
+            null
+          ]
+        },
+        "exploited_as": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typed_ref"
+              }
+            }
+          },
+          "required": [
+            "description",
+            "refs"
+          ],
+          "additionalProperties": false
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "importance": {
+          "enum": [
+            "required",
+            "supports",
+            "incidental",
+            null
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "feature",
+        "exploited_as",
+        "refs",
+        "importance",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "pattern": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_status": {
+          "enum": [
+            "assigned",
+            "pending"
+          ]
+        },
+        "proposed_value": {
+          "type": "string"
+        },
+        "classification_reason": {
+          "type": "string"
+        },
+        "describes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "id": {
+          "type": "string"
+        },
+        "pattern": {
+          "enum": [
+            "object_role_transformation",
+            "risk_reward_coupling",
+            "action_creates_future_hazard",
+            "input_effect_multiplexing",
+            "resource_conversion_loop",
+            "hardware_affordance_exploitation",
+            "player_induced_difficulty",
+            "automatic_action_via_spatial_relation",
+            null
+          ]
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typed_ref"
+          }
+        },
+        "reasoning": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "id",
+        "pattern",
+        "basis",
+        "reasoning",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "uncertain"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "observation_kind": {
+                "enum": [
+                  "implemented",
+                  "documented",
+                  "observed",
+                  "reported"
+                ]
+              }
+            },
+            "required": [
+              "source_id",
+              "location",
+              "observation_kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "reasoning": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conflicts_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "id",
+        "claim",
+        "targets",
+        "status",
+        "references",
+        "reasoning",
+        "conflicts_with"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "source_code",
+            "official_manual",
+            "official_page",
+            "gameplay",
+            "author_commentary",
+            "secondary_source"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "local_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "protocol": {
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "retrieved_at"
+      ],
+      "additionalProperties": false
+    },
+    "survey_scope": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "object",
+          "properties": {
+            "platform": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "mode": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "revision": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "artifact_hash": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "platform",
+            "version",
+            "mode",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "code_reading",
+              "document_reading",
+              "gameplay_observation",
+              "test_execution"
+            ]
+          }
+        },
+        "inspected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source_id",
+              "location"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "play_sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "duration": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "expression": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reached": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "inputs": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "initial_conditions": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "trace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "source_id",
+              "duration",
+              "reached",
+              "inputs",
+              "initial_conditions",
+              "trace"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "area": {
+                "type": "string"
+              },
+              "reason": {
+                "enum": [
+                  "not_yet_investigated",
+                  "unavailable",
+                  "cost_deferred",
+                  "out_of_scope"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "area",
+              "reason",
+              "detail"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "target",
+        "methods",
+        "inspected",
+        "play_sessions",
+        "excluded",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "mechanic_tag": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "enum": [
+            "player:rotate",
+            "player:reciprocate",
+            "player:reflect",
+            "player:bounce",
+            "player:automatic",
+            "player:string",
+            "player:bar",
+            "player:circle",
+            "player:multiple",
+            "player:follow",
+            "player:inverted",
+            "player:limited vision",
+            "player:scaffold",
+            "player:step on",
+            "player:paint",
+            "weapon:artillery",
+            "weapon:chase",
+            "weapon:vertical",
+            "weapon:reflect",
+            "weapon:auto aiming",
+            "weapon:explosion",
+            "weapon:blow off",
+            "weapon:wipe",
+            "weapon:arc",
+            "weapon:ray",
+            "weapon:smoke",
+            "weapon:time limit",
+            "weapon:disablement",
+            "weapon:interference",
+            "weapon:change field",
+            "obstacle:fall",
+            "obstacle:chase",
+            "obstacle:bounce",
+            "obstacle:split",
+            "obstacle:stack",
+            "obstacle:foresee",
+            "obstacle:well up",
+            "obstacle:penalty",
+            "rule:match",
+            "rule:find",
+            "rule:classify",
+            "rule:surround",
+            "rule:shelter",
+            "rule:pass through gap",
+            "rule:balance",
+            "rule:mathematics",
+            "rule:physics",
+            "rule:geometry",
+            "rule:time limit",
+            "rule:control weapons",
+            "rule:proximity bonus",
+            "rule:time manipulation",
+            "rule:chain",
+            "rule:friendly fire",
+            "field:floors",
+            "field:holes",
+            "field:bottomless",
+            "field:roughness",
+            "field:spike",
+            "field:outpost",
+            "field:lanes",
+            "field:pins",
+            "field:rotate",
+            "field:press",
+            "field:gravity",
+            "field:connected",
+            "field:regenerate",
+            "field:1D",
+            "field:3D",
+            "field:multiple"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "author_index_2023",
+            "survey"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "tag",
+        "basis",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

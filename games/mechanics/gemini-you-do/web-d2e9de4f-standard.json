@@ -1,0 +1,1941 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "gemini-you-do",
+  "variant_id": "web-d2e9de4f-standard",
+  "catalog_work_ids": [
+    "ffd5671d4d260122"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:d2e9de4f7c1b56153328b046d0a99777c66d8488658f00f9e10a1eac14d18010",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:d2e9de4f7c1b56153328b046d0a99777c66d8488658f00f9e10a1eac14d18010"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-bd32655f043a22dafbc4",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-bd32655f043a22dafbc4",
+        "location": "main.js:Actor.constructor/preUpdate/ActorGroup.update/Actor.oc/Game.df"
+      },
+      {
+        "source_id": "s-bd32655f043a22dafbc4",
+        "location": "行動フラグ再照合: Ship.prototype.b:fiber"
+      },
+      {
+        "source_id": "s-bd32655f043a22dafbc4",
+        "location": "main.js:Ship.prototype.b:fiber"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "全15 slot第二読実施済み。分類/行動効果/同時処理の不足と実行未実施を維持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-bd32655f043a22dafbc4",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/gyd/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:d2e9de4f7c1b56153328b046d0a99777c66d8488658f00f9e10a1eac14d18010"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "GEMINI YOU DO",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "external framework not yet bound"
+      ],
+      "version": "sha256:d2e9de4f7c1b56153328b046d0a99777c66d8488658f00f9e10a1eac14d18010",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-d2e9de4f-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "ffd5671d4d260122"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:ship"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer-device",
+          "category": "mouse",
+          "original_name": "MOUSE / TOUCH",
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "pointer-signal",
+          "device_id": "device:pointer-device",
+          "category": "absolute_position",
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "held-signal",
+          "device_id": "device:pointer-device",
+          "category": "hold",
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "press-signal",
+          "device_id": "device:pointer-device",
+          "category": "press",
+          "evidence_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "move-control",
+          "signal_ids": [
+            "signal:pointer-signal",
+            "signal:held-signal",
+            "signal:press-signal"
+          ],
+          "action_ids": [
+            "action:move-ship"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c17",
+      "c28"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "move-ship",
+        "category": "move",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:move-target",
+            "value": null,
+            "expression": "M.ipd resets tp/pm; M.ip applies pointer delta; else M.im sets tp=M.p; clamp tp 0..1",
+            "value_mode": "set"
+          },
+          {
+            "operation": "move",
+            "target": "state:ship-position",
+            "value": null,
+            "expression": "move toward tp at min(distance,.03)",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "r3-actions",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "move"
+        ]
+      },
+      {
+        "id": "auto-fire",
+        "category": "attack",
+        "continuous": false,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "spawn",
+            "target": "entity:shot",
+            "value": null,
+            "expression": "fiber wait5; spawn at Ship.p only if A.s(Shot).length<3",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c16",
+          "c41",
+          "r3-actions"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c15",
+      "c16",
+      "c31",
+      "c41",
+      "r3-actions"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship",
+        "original_name": "ship",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "shot",
+        "original_name": "shot",
+        "roles": [
+          "projectile"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "generator",
+        "original_name": "generator",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "bullet",
+        "original_name": "bullet",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c7"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "destroy-generator",
+          "actor": "entity:shot",
+          "target": "entity:generator",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Shot.oc(Gz)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:generator",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:shot",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "if(G.ii) 10*Blt.hc()",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18",
+            "r3-order"
+          ],
+          "notes": " 除去flagは接触判定から除外されないので、同じupdateで後のShotが同じGzに重なれば再び加点し得る（図形の間隔からは起きにくい）。"
+        },
+        {
+          "id": "homing-hit",
+          "actor": "entity:bullet",
+          "target": "entity:shot",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Blt.oc(Shot)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ih && G.ii && hc--<0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Blt.hc()",
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:hit-wait",
+              "value": 30,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "generator-burst",
+          "actor": "entity:generator",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "Gz.p.y>ty"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "spawn",
+              "target": "entity:bullet",
+              "value": null,
+              "expression": "ordinary n=floor(3+(G.df(3)-1)*13); homing hn=floor(1+(G.df(3)-1)*3); radial directions; speed=.01*G.df()",
+              "value_mode": "set"
+            },
+            {
+              "operation": "destroy",
+              "target": "entity:generator",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "object_relationships": [
+        {
+          "id": "homing-target",
+          "subject": "entity:bullet",
+          "relation": "targets",
+          "object": "entity:ship",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "ih && G.ii",
+              "description": "追尾型かつplay"
+            }
+          ],
+          "notes": "Ship.i.pへの差分を速度へ加算。",
+          "evidence_ids": [
+            "c26"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c18",
+      "c24",
+      "c26",
+      "c40",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "ship-position",
+        "original_name": "ship-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "move-target",
+        "original_name": "move-target",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "bullet-position",
+        "original_name": "bullet-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "bullet-velocity",
+        "original_name": "bullet-velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "hit-wait",
+        "original_name": "hit-wait",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "homing-count",
+        "original_name": "homing-count",
+        "category": "inventory",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c14"
+          ]
+        },
+        "evidence_ids": [
+          "c14"
+        ]
+      },
+      {
+        "id": "elapsed-ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        "evidence_ids": [
+          "c32"
+        ]
+      },
+      {
+        "id": "difficulty-scale",
+        "original_name": "G.df()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33"
+        ]
+      },
+      {
+        "id": "homing-kind",
+        "original_name": "Blt.ih",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        "evidence_ids": [
+          "c34",
+          "r3-states"
+        ],
+        "notes": "生成時に決まり変わらない種類。誘導・加点・寿命の分岐を選ぶ。"
+      },
+      {
+        "id": "burst-height",
+        "original_name": "Gz.ty",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c35"
+          ]
+        },
+        "evidence_ids": [
+          "c35"
+        ]
+      },
+      {
+        "id": "bullet-age",
+        "original_name": "Blt.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c36"
+          ]
+        },
+        "evidence_ids": [
+          "c36"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c32",
+      "c33",
+      "c34",
+      "c35",
+      "c36",
+      "r3-states"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "generator-to-score",
+        "inputs": [
+          {
+            "ref": "entity:generator",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          },
+          {
+            "ref": "entity:shot",
+            "quantity": 1,
+            "expression": null,
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "10*Blt.hc()",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "collision",
+          "refs": [],
+          "description": "Shot-Gz"
+        },
+        "conditions": [
+          {
+            "refs": [],
+            "expression": "G.ii",
+            "description": "主要条件"
+          }
+        ],
+        "reversible": false,
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "Ship.tp clamp 0..1。Shot/Bltは余白.05を越すと除去。Dotのみ縦scrollし、ゲーム対象scrollとは区別。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c39",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "frequency",
+          "refs": [
+            "state:hit-wait"
+          ],
+          "window": {
+            "value": null,
+            "unit": "actor-update-call",
+            "expression": "hc--<0 then reset30"
+          },
+          "description": "Gz生成wait60、自動Shot生成wait5かつ現Shot数<3。追尾Bltのhc--<0かつShot接触で加点してhc=30。hc=0初期値では最初の判定はfalse、次の更新で-1判定となる。通常Bltはt>300で除去。移動/描画はuより前。",
+          "evidence_ids": [
+            "c37",
+            "c42"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c21",
+      "c24",
+      "c37",
+      "c42"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-difficulty",
+          "target": "state:difficulty-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:elapsed-ticks"
+            ],
+            "description": "G.t進行"
+          },
+          "expression": "sqrt(G.t*.0001)+1",
+          "description": "G.df(r)=sqrt(G.t*r*.0001)+1。生成するBlt初速=.01*df、追尾加速係数=.001*df。普通/追尾弾数はfloor(3+(df(3)-1)*13)/floor(1+(df(3)-1)*3)。生成wait60は固定。",
+          "evidence_ids": [
+            "c38"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c27",
+      "c38"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Ship.oc(Blt)",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c23"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c23",
+      "c30"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "generator-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Shot-Gz"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ii",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "10*Blt.hc()",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c19"
+          ]
+        },
+        {
+          "id": "contact-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "homing Blt-Shot"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "G.ii && ih && hc--<0",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "Blt.hc()",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c19"
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "id": "homing-population",
+          "category": "multiplier",
+          "refs": [
+            "state:homing-count"
+          ],
+          "conditions": [],
+          "expression": "Blt.hc() counts ih=true in A.s(Blt); Gz kill=10*count, homing contact=count",
+          "evidence_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全slot第二読と分類/因果補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c19",
+      "c27",
+      "c29"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.u/Racket.u/Ball.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 ship",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship/Shot/Gz/Blt",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 shot",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship/Shot/Gz/Blt",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 generator",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship/Shot/Gz/Blt",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要機能型 bullet",
+        "targets": [
+          "/entities/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship/Shot/Gz/Blt",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 ship-position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 move-target",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 bullet-position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 bullet-velocity",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 hit-wait",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 homing-count",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "pointer保持差分/非保持位置で移動先を変更。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "Shotは自動生成。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要論理入力と機能対応。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要連鎖/照合と直接効果、継続関係は未接続。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要加点triggerと量。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "Ship.tp clamp 0..1。Shot/Bltは余白.05を越すと除去。Dotのみ縦scrollし、ゲーム対象scrollとは区別。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "自動Shot wait5、追尾接触hc=30。hc--の短絡判定なので厳密な30更新周期とは未断定。通常弾はt>300で除去。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "Gz生成fiber wait60。弾数/弾速/追尾加速がG.dfに依存。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "失敗条件 Ship.oc(Blt)でG.e。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要更新/生成/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "Actorは集合へpush後b初期化。ActorGroupはpreUpdate（位置加算/fiber/描画/t++）→u→除去splice。初期t=-1。ocは対象集合を列挙し除去flagを明示filterしない。clone生成はpushされるため同callback内の集合数取得へ反映する。同priority順・複数接触結果は保留。",
+        "targets": [
+          "/interactions/data",
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Actor.constructor/preUpdate/ActorGroup.update/Actor.oc/Game.df",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要消費付き変換を第二読。同instanceのrole変更は主要コードに見当たらず、生成型・phase状態をrole転換へ読み替えない。",
+        "targets": [
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship/Shot/Gz/Blt",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要対象への継続参照/毎更新探索を接続。",
+        "targets": [
+          "/interactions/data/object_relationships"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship/Shot/Gz/Blt",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要得点triggerとendless構造を再照合。独立したstage advancementは主要保存コード内にない。",
+        "targets": [
+          "/scoring/data/events",
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship/Shot/Gz/Blt",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "Mouse mouse/touchは座標とip保持を更新。ipdはupdate時の保持立上り（pressedDisabledCount条件付き）、imは移動flag。Shipはipdで差分基準を再設定、ipで差分、非保持imで絶対座標を使う。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Mouse/Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要得点modifierを再照合。GEMINIは現追尾弾数、CAUGHTは連続hit数と現Ball数を掛ける。集合数は除去flagをfilterしない実装に従う。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Gz.dst/Blt.hc/Blt.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "Game.eはplay flagが真の場合のみendGameとbeginTitleを実行する。主要コードの終了triggerはShip-Blt接触/Block左境界。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "機能行動を再読。主要入力と移動は接続済みだが照準方向/自動移動の状態と完全な効果接続は不足。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要状態 G.tを接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要状態 G.df()を接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "主要状態 Blt.ihを接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "主要状態 Gz.tyを接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "主要状態 Blt.tを接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "Gz生成wait60、自動Shot生成wait5かつ現Shot数<3。追尾Bltのhc--<0かつShot接触で加点してhc=30。hc=0初期値では最初の判定はfalse、次の更新で-1判定となる。通常Bltはt>300で除去。移動/描画はuより前。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "G.df(r)=sqrt(G.t*r*.0001)+1。生成するBlt初速=.01*df、追尾加速係数=.001*df。普通/追尾弾数はfloor(3+(df(3)-1)*13)/floor(1+(df(3)-1)*3)。生成wait60は固定。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c39",
+        "claim": "対象別clamp/反転/退出を照合。主要プレイ対象に残留設置物/軌跡の生成処理は見当たらない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c40",
+        "claim": "主要相互作用を再読。集合push/除去flagと保存描画矩形を使う。同priority同時接触の最終結果は未確認。",
+        "targets": [
+          "/interactions/data/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c41",
+        "claim": "Ship.bのfiberがA.s(Shot).length<3なら生成しwait5。入力は移動targetへ作用し、射撃gateではない。",
+        "targets": [
+          "/actions/items/1/automatic"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.prototype.b:fiber",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "どのclassもdpを設定しないので全groupはdisplayPriority 1で、groupの生成順に更新される。title表示時のbeginでShip・Dot、G.fiでGz、Gz到達でBltのgroupができ、ShotのgroupはShipが残るgame開始後に初めてできるので、game中はShip→Dot→Gz→Blt→Shotの順。Ship.uのoc(Blt)はその回の最初の接触判定で、当たるとG.eとShipの除去。Shot.uのoc(Gz, dst)は当たった全Gzでdstを呼び（10×誘導弾数を加点しGzに除去flag）、Shotも除去flagを立てる。Actor.sは除去flagを除外しないので、同じupdateで後のShotが同じGzに重なれば再びdstして加点する（Shotは5 update間隔で縦に.15離れており、Gzの図形の大きさからは起きにくい）。同じupdateでty到達のGzはBltを撒いて除去flagを立てた後もShotに当たればdstされ得る。誘導Bltは自分のuでoc(Shot)を見て加点しhc=30で待つだけで、Shot・Bltとも除去しない。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:begin/Game.initializeGame/Actor.s/Actor.oc/ActorGroup.update/Ship.u/Shot.u/Gz.u/Gz.dst/Blt.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Blt.ihは生成時の引数で決まり以後変わらない種類で、trueの弾だけ自機へ引き寄せられ、Shotに当たると誘導弾数を加点し、300 update後の自動除去を受けない。生成後に変わらない種類として、enemy-type等の前例と同じconfigurationに分類した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Gz.u/Blt.b/Blt.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Ship.uは移動目標tpをx,yとも0..1へclampする。Shot/Bltは画面の外へ.05越えるとp.iiで除去、Gzはy=-.1から入りtyで弾を撒いて消える。Dotは背景で縦scrollするだけ。対象の境界は画面の縁での停止・除去なのでboundedとした。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.u/Shot.u/Blt.u/Gz.u/update",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-actions",
+        "claim": "Ship.uはpointerの押下中は押した点からの移動量を目標へ足し、押していない移動中は目標を位置そのものにして、毎update距離.03以内で目標へ寄る。射撃はShip.bのfiberで5 updateおきにShotが3本未満なら1本出す。自機の行動は移動と自動射撃の2つで、被弾（G.e）は相互作用と終了側にある。",
+        "targets": [
+          "/actions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.b/Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c42",
+        "claim": "2026-11-05再分類：time.data.timing_dependenciesのduration行（0番目→frequency）は、記録済みの説明（第二読で原資料から書いたもの）のとおり発射・生成の待ちを数える周期のカウンタなのでfrequencyへ移した（著者判断、2026-11-05：durationは時間の長さが規則に効くもの）。説明とwindowは変えていない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:主要状態/生成/時計/配置",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作move-shipの目的はmove。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-bd32655f043a22dafbc4",
+            "location": "main.js:Ship.b/Ship.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：absolute_position・hold・press、効果：move-target、ship-position）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

@@ -1,0 +1,2069 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "pseudo-collision",
+  "variant_id": "web-dbcb8367-standard",
+  "catalog_work_ids": [
+    "6bf58ff60a52ea8c"
+  ],
+  "surveyed_at": "2026-10-08",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:dbcb836727d6482f07fa5a8a641e9bc3c3f04661f0fcae7964e5a87ff2f02d8b",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:dbcb836727d6482f07fa5a8a641e9bc3c3f04661f0fcae7964e5a87ff2f02d8b"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-75acc00c7a6be69033e0",
+        "location": "main.js:主要全体"
+      },
+      {
+        "source_id": "s-51211e0a146f1cbeac2d",
+        "location": "mgl.js:ActorGroup/oc/cl/postUpdate/Game.e"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "追加取得mgl.jsは2026-10-08保存hash版。main.js取得時点との配信版一致は未確認。",
+      "全15 slot第二読実施済み。分類/同時処理不足と実行未実施を維持。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-75acc00c7a6be69033e0",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/pc/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:dbcb836727d6482f07fa5a8a641e9bc3c3f04661f0fcae7964e5a87ff2f02d8b"
+    },
+    {
+      "id": "s-51211e0a146f1cbeac2d",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/pc/mgl.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:2dfe15e543252d1518e705c41bc84f8af933a8200dde7367beaa84642c24d1f5"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "PSEUDO COLLISION",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "external framework not yet bound"
+      ],
+      "version": "sha256:dbcb836727d6482f07fa5a8a641e9bc3c3f04661f0fcae7964e5a87ff2f02d8b",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-dbcb8367-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "6bf58ff60a52ea8c"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      }
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "MOUSE/TOUCH HOLD",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "down",
+          "device_id": "device:pointer",
+          "category": "press",
+          "evidence_ids": [
+            "c16"
+          ]
+        },
+        {
+          "id": "held",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "run-control",
+          "signal_ids": [
+            "signal:down",
+            "signal:held"
+          ],
+          "action_ids": [
+            "action:run"
+          ],
+          "temporal_mode": [
+            "instantaneous",
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と主要分類/因果の補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c16",
+      "c27"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "run",
+        "category": "accelerate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:speed",
+            "value": null,
+            "expression": "ibs: ts=0, press clears ibs; next update target held .01 else .001; s+=(ts-s)*.2",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c35",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "thrust"
+        ]
+      },
+      {
+        "id": "advance",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "Actor.postUpdate p.aw(w,s), w=90; called after Mob.u",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15",
+          "c23"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15",
+      "c27",
+      "c35"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "obstacle",
+        "original_name": "obstacle",
+        "roles": [
+          "obstacle",
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "decoy",
+        "original_name": "decoy",
+        "roles": [
+          "target"
+        ],
+        "evidence_ids": [
+          "c6"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5",
+      "c6"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c26"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "hazard-hit",
+          "actor": "entity:player",
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Mob type0.oc(Obstacle)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "o.hc",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "pseudo-hit",
+          "actor": "entity:player",
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Mob type0.oc(Obstacle)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!o.hc",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "decoy-hit",
+          "actor": "entity:decoy",
+          "target": "entity:obstacle",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Mob type2.oc(Obstacle)"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "o.hc",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:decoy",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "stage-exit",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "p.x>1.05"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "p.x>1.05",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 20,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "spawn",
+              "target": "entity:player",
+              "value": 1,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c24",
+      "r3-order"
+    ]
+  },
+  "state_variables": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "speed",
+        "original_name": "speed",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "stage",
+        "original_name": "stage",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "integer",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "distance-remainder",
+        "original_name": "distance-remainder",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11",
+          "c38"
+        ]
+      },
+      {
+        "id": "obstacle-position",
+        "original_name": "obstacle-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c12"
+        ]
+      },
+      {
+        "id": "obstacle-period",
+        "original_name": "obstacle-period",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "start-wait",
+        "original_name": "Mob.ibs",
+        "category": "mode",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "evidence_ids": [
+          "c28",
+          "r3-states"
+        ],
+        "notes": "自機Mobの開始待ち。trueの間は速さ0で、最初の押下でfalseになり走り出す。"
+      },
+      {
+        "id": "hazard-contact",
+        "original_name": "Obstacle.hc",
+        "category": "configuration",
+        "scope": "session",
+        "owner": null,
+        "value_type": "boolean",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29",
+          "r3-states"
+        ],
+        "notes": "障害物が本物（80%、接触でrun終了）か見せかけ（20%、接触で+1点）かの属性。"
+      },
+      {
+        "id": "obstacle-phase",
+        "original_name": "(Obstacle.t+itvo)%itv",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c30"
+          ]
+        },
+        "evidence_ids": [
+          "c30",
+          "r3-states"
+        ],
+        "notes": "障害物の周期運動の位相（(t+itvo)%itv）。"
+      },
+      {
+        "id": "obstacle-heading",
+        "original_name": "Obstacle.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c31"
+          ]
+        },
+        "evidence_ids": [
+          "c31",
+          "r3-states"
+        ],
+        "notes": "回転する棒（type 2）の角度。"
+      },
+      {
+        "id": "obstacle-length",
+        "original_name": "Obstacle.lgt",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        "evidence_ids": [
+          "c32"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "G.t",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c33"
+          ]
+        },
+        "evidence_ids": [
+          "c33"
+        ]
+      },
+      {
+        "id": "stage-draw",
+        "original_name": "dfc()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c34"
+          ]
+        },
+        "evidence_ids": [
+          "c34"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要stateの分類は確定。初期値の一部は未記入。"
+    ],
+    "evidence_ids": [
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c28",
+      "c29",
+      "c30",
+      "c31",
+      "c32",
+      "c33",
+      "c34",
+      "c35",
+      "r3-states",
+      "c38"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "held-distance-to-score",
+        "inputs": [
+          {
+            "ref": "state:distance-remainder",
+            "quantity": null,
+            "expression": "holding subtracts s from asd; if asd<0 add .05 after score",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": 1,
+            "expression": null,
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [],
+          "description": "asd<0 (test is outside held branch)"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c26"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c26"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "bounded"
+      ],
+      "boundary_scope": "Mobはx=0（y=.585）から右へ進み、x>1.05で除去（自機ならstage更新）。障害物はx=.1..9に置かれ、y=.4..6の帯の中を周期で動く。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "none",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c35",
+      "r3-space"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": [
+        {
+          "category": "synchronization",
+          "refs": [
+            "action:run",
+            "state:obstacle-period",
+            "interaction:hazard-hit"
+          ],
+          "window": {
+            "value": null,
+            "unit": "actor-update-call",
+            "expression": "obstacle phase=(t+itvo)%itv; player target speed held .01 else .001"
+          },
+          "description": "周期障害の位置に対する自機移動の時点を保持速度で変える。",
+          "evidence_ids": [
+            "c36"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c36"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "stages"
+      ],
+      "advancement_conditions": [
+        {
+          "id": "right-edge-clear",
+          "category": "distance",
+          "conditions": [
+            {
+              "refs": [
+                "state:position"
+              ],
+              "expression": "Mob type0.p.x>1.05",
+              "description": "右端退出"
+            }
+          ],
+          "evidence_ids": [
+            "c24"
+          ],
+          "refs": [
+            "state:position"
+          ],
+          "scope": "stage"
+        }
+      ],
+      "difficulty_changes": [
+        {
+          "id": "stage-dependent-draw",
+          "target": "state:stage-draw",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:stage"
+            ],
+            "description": "stage生成時"
+          },
+          "expression": "U**(15/(stg+1)), fresh U at each dfc()",
+          "description": "dfc()=U^(15/(stg+1))の期待値1/(15/(stg+1)+1)はstageが進むほど大きく、障害物の数（10+dfc*20）・種類数・周期の速さが増え、道を空ける見えない走者の幅（.15-dfc*.11）が狭くなる。個々の抽選値の単調増加ではなく分布の変化。",
+          "evidence_ids": [
+            "c37",
+            "r3-diff"
+          ]
+        }
+      ],
+      "random_processes": [
+        {
+          "id": "stage-generation",
+          "target_refs": [
+            "entity:obstacle"
+          ],
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:stage"
+            ],
+            "description": "beginStage"
+          },
+          "mechanism": "procedural_generation",
+          "outcomes": null,
+          "distribution": {
+            "kind": "custom",
+            "parameters": null,
+            "description": "障害物をdfc()で決まる数・種類で乱数配置し、本物80%。続いてremoveObstaclesが見えない走者Mob(1)（幅.15-dfc*.11、自機と同じ確率で走る/歩く）を最大600 update先に動かし、その経路で接触した本物の障害物を消して通れる道を作る。"
+          },
+          "frequency": null,
+          "evidence_ids": [
+            "r3-gen"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "乱数分布の細部は範囲外。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c24",
+      "c27",
+      "c37",
+      "r3-diff",
+      "r3-gen"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "type0 collision with o.hc",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        },
+        {
+          "id": "stage-clear",
+          "scope": "stage",
+          "outcome": "success",
+          "category": "stage_clear",
+          "conditions": [
+            {
+              "refs": [
+                "state:position"
+              ],
+              "expression": "Mob type0.p.x>1.05",
+              "description": "右端退出"
+            }
+          ],
+          "effects": [],
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": [
+        {
+          "refs": [
+            "entity:decoy"
+          ],
+          "continues_scope": "run",
+          "description": "type2 Mobはhc障害接触で除去されるがG.eは呼ばない。",
+          "evidence_ids": [
+            "c24"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と主要分類/因果の補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c24",
+      "c27"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "pseudo-score",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "pseudo-hit"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "!o.hc",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "stage-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "stage-exit"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 20,
+              "expression": null,
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        },
+        {
+          "id": "held-distance-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "asd<0 after if(M.ip) asd-=s"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": 1,
+              "expression": null,
+              "value_mode": "add"
+            },
+            {
+              "operation": "modify_state",
+              "target": "state:distance-remainder",
+              "value": null,
+              "expression": "asd+=.05",
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全slot第二読と主要分類/因果の補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c18",
+      "c25"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Player/Mob.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "主要機能型 player。試走Mob type1はstage初期化用、type2はplay中の自動Mob。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.b/u/beginStage",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "主要機能型 obstacle。試走Mob type1はstage初期化用、type2はplay中の自動Mob。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.b/u/beginStage",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要機能型 decoy。試走Mob type1はstage初期化用、type2はplay中の自動Mob。",
+        "targets": [
+          "/entities/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.b/u/beginStage",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 speed",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 stage",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 distance-remainder",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 obstacle-position",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 obstacle-period",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "stage開始は押下を待ち、解除後も低速で走る。保持で高い目標速度へ追従。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.u type0",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "横移動へのs/w接続。共通actor移動は未確認。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要論理入力と機能行動。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Player/Mob.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要接触/進行と直接効果。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Player/Mob.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要加点triggerと量。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:加点枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "主要Mobはx=0開始、y=.585、右端x>1.05でstage更新/自動Mob除去。障害は段階ごとに生成し3型の周期上下/回転を行う。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:配置/移動",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "入力なしでもclockと障害の主要更新が進む。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "stg依存のdfcは各呼出しで乱数を引く。障害数/型group数/周期と試走用Mobのサイズに作用する。単一固定difficulty値としない。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:生成/進行",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要失敗条件 type0 collision with o.hc。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "自機はMob.u後のActor.postUpdateでw=90のsだけ移動し描画する。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:ActorGroup/oc/cl/postUpdate/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "stage退出は旧Mob除去要求、+20点、beginStageでMob/Obstacle一覧clear、生成/試走を行い新自機を作る。G.eはplay時にendGame/beginTitleを呼ぶ。ocは保存矩形を使い除去flagによる対象filterはない。",
+        "targets": [
+          "/interactions/data",
+          "/progression/data",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:ActorGroup/oc/cl/postUpdate/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "非危険接触の+1、距離蓄積の+1、stage退出の+20という基本加点。主要倍率/chain等のmodifierはない。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:ActorGroup/oc/cl/postUpdate/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要量の消費とscore出力を接続。実体の役割変更はなく同instance rolesは維持する。",
+        "targets": [
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:ActorGroup/oc/cl/postUpdate/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要入力/機能行動・反復構造・終了を第二読。type2 Mobの除去はrunを終了しない。接触の同時処理/画面外枝と全slot分類は不足を残す。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:ActorGroup/oc/cl/postUpdate/Game.e",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 Mob.ibsをtyped接続。",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 Obstacle.hcをtyped接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "主要状態 (Obstacle.t+itvo)%itvをtyped接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "主要状態 Obstacle.wをtyped接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "主要状態 Obstacle.lgtをtyped接続。",
+        "targets": [
+          "/state_variables/items/11"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "主要状態 G.tをtyped接続。",
+        "targets": [
+          "/state_variables/items/12"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c34",
+        "claim": "主要状態 dfc()をtyped接続。",
+        "targets": [
+          "/state_variables/items/13"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c35",
+        "claim": "Mob type0は初期p=(0,.585)、s=.001、ibs=true。最初の押下のupdateはts=0のままで、次更新からheld/非held目標へ追従。beginStageは対象Mob/Obstacleをclearし障害生成/試走を実施後、新自機を生成する。",
+        "targets": [
+          "/state_variables/items",
+          "/actions/items/0",
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c36",
+        "claim": "Actor/Game clockは入力なしでも進む。stage開始は押下でibsを解除し、障害は(t+itvo)%itvの位相で動く。入力は自機速度を変え、clockを停止/減速しない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c37",
+        "claim": "dfcは乱数Uを呼出し毎に取りU**(15/(stg+1))を返す。stageは生成完了後stg++。障害数/group数/周期係数/試走Mob幅へ各別抽選で作用する。同stageの固定値や実抽選値の単調増加としない。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-order",
+        "claim": "Mob.u（type 0）はx>1.05の判定（G.sc+=20、beginStage）を同じuの接触判定oc(Obstacle)より先に行う。beginStageはA.cl([Mob,Obstacle])で両groupを空にして新しい障害物と自機を作るので、旧自機の同じuの接触判定は新しい障害物が相手になるが、x>1.05は障害物の置かれる範囲の外なので接触しない。groupはdisplayPriority順に更新され、Mobは障害物より先に作られる。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.u/beginStage",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:Actor.cl/Actor.oc/ActorGroup.update/Actor.sortGroups",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-states",
+        "claim": "Mob.bはibs=true、Mob.u（type 0）はibs中ts=0で最初のM.ipdでfalse。Obstacle.bはhc=rr(1)<.8、Obstacle.uはt=(t+itvo)%itvで位置を決め、type 2はw=t*360/itv*rwで回る。開始待ちをmode、本物/見せかけの属性をconfiguration、位相をtime、回転角をorientationに分類し、記録を語彙0.2へ移行した。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.b/Mob.u/Obstacle.b/Obstacle.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-space",
+        "claim": "Mobはp.xy(0,.6-.015)から右進し、p.x>1.05で除去。Obstacleはx=.1.rr(.9)（type 2は.1+lgt..9-lgt）に置き、yは.4..6の範囲で周期運動する。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.b/Mob.u/Obstacle.b/Obstacle.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-diff",
+        "claim": "dfc()=pow(rr(1),15/(stg+1))。beginStageはonm=10+dfc()*20、tn=1..rri(1+dfc()*3)、Obstacle.bはitv=stgItv/floor(dt*(.5+dfc()))、Mob(1)はr(.15-dfc()*.11)。stgが大きいほど指数が小さく抽選値の期待値が上がる。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:dfc/beginStage/Obstacle.b/Mob.b",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "r3-gen",
+        "claim": "removeObstaclesはMob(1)を作り最大600回u()と移動を先に回し、各回で障害物のu()も進めて、Mob(1).uのoc(Obstacle)でo.hcの障害物をo.rで消す。x>1.05で打ち切り、Mob(1)を除去する。",
+        "targets": [
+          "/progression/data/random_processes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:removeObstacles/Mob.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c38",
+        "claim": "2026-11-05再照合（語彙0.5）：distance-remainder（position→distance：速さ分ずつ減り0を下回ると1点入って.05戻る）。原資料で確かめた残り距離なので、著者判断（2026-11-05）のとおりstateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:211-215（this.asd）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作runの目的はthrust。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:Mob.u type0",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-75acc00c7a6be69033e0",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-51211e0a146f1cbeac2d",
+            "location": "mgl.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold・press、効果：speed）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}

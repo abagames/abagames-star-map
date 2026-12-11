@@ -1,0 +1,1676 @@
+{
+  "schema_version": "0.1",
+  "vocabulary_version": "0.6",
+  "record_kind": "researched",
+  "game_id": "gravity-pushpull",
+  "variant_id": "web-4f27e27d-standard",
+  "catalog_work_ids": [
+    "f6bba5a50f036795"
+  ],
+  "surveyed_at": "2026-10-11",
+  "variant_split_reason": "保存main.js bytes hash版。Git commit不明。",
+  "survey_scope": {
+    "target": {
+      "platform": "Browser",
+      "version": "sha256:4f27e27d2e9803139c35c711745f44a5afa0e4caea695e5e83e438ca7f1a1419",
+      "mode": "standard",
+      "revision": null,
+      "artifact_hash": "sha256:4f27e27d2e9803139c35c711745f44a5afa0e4caea695e5e83e438ca7f1a1419"
+    },
+    "methods": [
+      "code_reading"
+    ],
+    "inspected": [
+      {
+        "source_id": "s-add14d98e0d4604728ed",
+        "location": "main.js:主要全体"
+      }
+    ],
+    "play_sessions": [],
+    "excluded": [
+      {
+        "area": "実プレイ・実行テスト・戦略検証",
+        "reason": "not_yet_investigated",
+        "detail": "コード・公式資料を読む試行。プレイによる確認状態へ昇格しない。"
+      }
+    ],
+    "limitations": [
+      "数値は内部単位。機械検査はルールの真偽を保証しない。",
+      "Planet.uの下方退出枝は単独r式であり、this.rではない。除去と断定しない。Geometry描画は回転するが接触は位置+固定offset矩形を検査する。",
+      "全15 slot第二読実施済み。分類/同時処理不足と実行未実施を維持。",
+      "2026-10-11:旧pending継続関係player-references-planets（各Player.uでPlanet位置/radから加速度計算）は、保存個体参照ではなく毎updateの列挙による力の相互作用と確認。旧仮分類を取り下げた。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s-add14d98e0d4604728ed",
+      "type": "source_code",
+      "url": "https://abagames.sakura.ne.jp/html5/gpp/main.js",
+      "local_path": "sources/mechanics-stage1-survey.json",
+      "retrieved_at": "2026-10-08",
+      "revision": null,
+      "artifact_hash": "sha256:4f27e27d2e9803139c35c711745f44a5afa0e4caea695e5e83e438ca7f1a1419"
+    }
+  ],
+  "game": {
+    "coverage": "confirmed",
+    "data": {
+      "title": "GRAVITY PUSHPULL",
+      "author": null,
+      "platforms": [
+        "Browser"
+      ],
+      "implementation": [
+        "JavaScript",
+        "CoffeeScript 1.7.1 generated",
+        "embedded framework"
+      ],
+      "version": "sha256:4f27e27d2e9803139c35c711745f44a5afa0e4caea695e5e83e438ca7f1a1419",
+      "mode": "standard",
+      "ruleset": "standard",
+      "variants": [
+        "web-4f27e27d-standard"
+      ],
+      "chronology_refs": [
+        {
+          "work_id": "f6bba5a50f036795"
+        }
+      ],
+      "year": null,
+      "date_basis": null,
+      "control": {
+        "human_players": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "participation": "single",
+        "relationship": "solo",
+        "controllers": [
+          {
+            "id": "human-control",
+            "kind": "human",
+            "controlled_entities": [
+              "entity:player"
+            ],
+            "assignment": "1人が自機を操作する",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mechanic_tags": [
+        {
+          "tag": "field:gravity",
+          "basis": "survey",
+          "evidence_ids": [
+            "c-mechanic-tag-survey-field-20261106-1"
+          ]
+        }
+      ]
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c2"
+    ]
+  },
+  "input": {
+    "coverage": "partial",
+    "data": {
+      "devices": [
+        {
+          "id": "pointer",
+          "category": "mouse",
+          "original_name": "mouse/touch",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "id": "held",
+          "device_id": "device:pointer",
+          "category": "hold",
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "polarity-control",
+          "signal_ids": [
+            "signal:held"
+          ],
+          "action_ids": [
+            "action:gravity-polarity"
+          ],
+          "temporal_mode": [
+            "continuous"
+          ],
+          "conditions": [],
+          "evidence_ids": [
+            "c16"
+          ]
+        }
+      ]
+    },
+    "gaps": [
+      "全slot第二読と主要分類/因果の補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c16",
+      "c26"
+    ]
+  },
+  "actions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "gravity-polarity",
+        "category": "manipulate",
+        "continuous": true,
+        "automatic": false,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "modify_state",
+            "target": "state:velocity",
+            "value": null,
+            "expression": "for each Planet whose p.ii(rad): v.aw(p.wt(planet.p),planet.rad/distance*.001*dc(2)*(held?-1:1))",
+            "value_mode": "add"
+          }
+        ],
+        "evidence_ids": [
+          "c14",
+          "c-purpose-20261106-1"
+        ],
+        "purpose": [
+          "reverse_state"
+        ]
+      },
+      {
+        "id": "drift",
+        "category": "move",
+        "continuous": true,
+        "automatic": true,
+        "conditions": [],
+        "effects": [
+          {
+            "operation": "move",
+            "target": "state:position",
+            "value": null,
+            "expression": "Actor.preUpdate p+=v; Player.u v*=.99; bottom .98 clamp and outward vy reflection",
+            "value_mode": "set"
+          }
+        ],
+        "evidence_ids": [
+          "c15"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c14",
+      "c15",
+      "c26"
+    ]
+  },
+  "entities": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "player",
+        "original_name": "player",
+        "roles": [
+          "player"
+        ],
+        "evidence_ids": [
+          "c4"
+        ]
+      },
+      {
+        "id": "planet",
+        "original_name": "planet",
+        "roles": [
+          "hazard"
+        ],
+        "evidence_ids": [
+          "c5"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c4",
+      "c5"
+    ]
+  },
+  "role_transitions": {
+    "coverage": "confirmed",
+    "items": [],
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "interactions": {
+    "coverage": "confirmed",
+    "data": {
+      "items": [
+        {
+          "id": "planet-force",
+          "actor": "entity:planet",
+          "target": "entity:player",
+          "trigger": {
+            "category": "proximity",
+            "refs": [
+              "entity:planet",
+              "entity:player"
+            ],
+            "description": "per Player.u for in-domain planet"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "planet.p.ii(planet.rad)",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:velocity",
+              "value": null,
+              "expression": "rad/distance*.001*dc(2)*(M.ip?-1:1) along planet direction",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "planet-hit",
+          "actor": "entity:player",
+          "target": "entity:planet",
+          "trigger": {
+            "category": "collision",
+            "refs": [],
+            "description": "Player.ih(Planet)"
+          },
+          "conditions": [],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c17"
+          ]
+        },
+        {
+          "id": "upward-progress",
+          "actor": "entity:player",
+          "target": null,
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:position"
+            ],
+            "description": "player.p.y<.5"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "p.y<.5",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "modify_state",
+              "target": "state:distance-remainder",
+              "value": null,
+              "expression": "asc += (.5-p.y)*.2; ads=floor(asc/.01); asc-=ads*.01",
+              "value_mode": "set"
+            },
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "ads",
+              "value_mode": "add"
+            },
+            {
+              "operation": "move",
+              "target": "state:position",
+              "value": null,
+              "expression": "scr(sx,sy) adds offsets to Player position",
+              "value_mode": "add"
+            },
+            {
+              "operation": "move",
+              "target": "state:planet-position",
+              "value": null,
+              "expression": "scr(sx,sy) adds same offsets to Planet positions",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c17",
+            "c-core-interactions-20261011"
+          ]
+        }
+      ],
+      "object_relationships": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c17",
+      "c23",
+      "c-core-planet-reference-20261011",
+      "c-core-interactions-20261011"
+    ]
+  },
+  "state_variables": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "position",
+        "original_name": "position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c6"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c6"
+        ]
+      },
+      {
+        "id": "velocity",
+        "original_name": "velocity",
+        "category": "speed",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c7"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c7"
+        ]
+      },
+      {
+        "id": "planet-position",
+        "original_name": "planet-position",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "vector",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c8"
+          ]
+        },
+        "domain": {
+          "components": [
+            {
+              "name": "x",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            },
+            {
+              "name": "y",
+              "value_type": "number",
+              "unit": null,
+              "minimum": null,
+              "maximum": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "c8"
+        ]
+      },
+      {
+        "id": "planet-radius",
+        "original_name": "planet-radius",
+        "category": "body_size",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c9"
+          ]
+        },
+        "evidence_ids": [
+          "c9"
+        ]
+      },
+      {
+        "id": "score",
+        "original_name": "score",
+        "category": "score",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c10"
+          ]
+        },
+        "evidence_ids": [
+          "c10"
+        ]
+      },
+      {
+        "id": "distance-remainder",
+        "original_name": "distance-remainder",
+        "category": "position",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c11"
+          ]
+        },
+        "evidence_ids": [
+          "c11"
+        ]
+      },
+      {
+        "id": "spawn-distance",
+        "original_name": "spawn-distance",
+        "category": "distance",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c12"
+          ]
+        },
+        "evidence_ids": [
+          "c12",
+          "c33"
+        ]
+      },
+      {
+        "id": "ticks",
+        "original_name": "ticks",
+        "category": "time",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": [],
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c13"
+          ]
+        },
+        "evidence_ids": [
+          "c13"
+        ]
+      },
+      {
+        "id": "gravity-scale",
+        "original_name": "dc(2)",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c27"
+          ]
+        },
+        "evidence_ids": [
+          "c27"
+        ]
+      },
+      {
+        "id": "scroll-scale",
+        "original_name": "dc()",
+        "category": "difficulty",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c28"
+          ]
+        },
+        "evidence_ids": [
+          "c28"
+        ]
+      },
+      {
+        "id": "heading",
+        "original_name": "Player.w",
+        "category": "orientation",
+        "scope": "session",
+        "owner": null,
+        "value_type": "number",
+        "unit": null,
+        "initial": null,
+        "bounded": null,
+        "minimum": null,
+        "maximum": null,
+        "functions": null,
+        "lifecycle": {
+          "reset_rules": null,
+          "carryover": null,
+          "evidence_ids": [
+            "c29"
+          ]
+        },
+        "evidence_ids": [
+          "c29",
+          "c-core-heading-20261011"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要状態カテゴリは確認済み。詳細初期値/lifecycleの網羅接続は未完了。"
+    ],
+    "evidence_ids": [
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c27",
+      "c28",
+      "c29",
+      "c-core-heading-20261011",
+      "c33"
+    ]
+  },
+  "conversions": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "scroll-distance-to-score",
+        "inputs": [
+          {
+            "ref": "state:distance-remainder",
+            "quantity": null,
+            "expression": "asc accumulated from sy=(.5-p.y)*.2; consume ads*.01",
+            "consumed": true
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "state:score",
+            "quantity": null,
+            "expression": "ads=floor(asc/.01)",
+            "consumed": false
+          }
+        ],
+        "trigger": {
+          "category": "state_threshold",
+          "refs": [
+            "interaction:upward-progress"
+          ],
+          "description": "p.y<.5"
+        },
+        "conditions": [],
+        "reversible": null,
+        "evidence_ids": [
+          "c25"
+        ]
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": [
+      "c25"
+    ]
+  },
+  "causal_relations": {
+    "coverage": "partial",
+    "items": [
+      {
+        "id": "planet-hit-ends-run",
+        "source": "interaction:planet-hit",
+        "relation": "triggers",
+        "target": "rule:run-failure",
+        "conditions": [],
+        "describes": [
+          "interaction:planet-hit",
+          "rule:run-failure"
+        ],
+        "evidence_ids": [
+          "c-core-interactions-20261011"
+        ]
+      }
+    ],
+    "gaps": [
+      "主要終了の因果関係を接続。他の因果網羅は未実施。"
+    ],
+    "evidence_ids": [
+      "c-core-interactions-20261011"
+    ]
+  },
+  "space": {
+    "coverage": "confirmed",
+    "data": {
+      "gameplay_dimensions": "2d",
+      "rendering": "2d",
+      "boundaries": [
+        "wrap",
+        "bounded",
+        "unbounded"
+      ],
+      "boundary_scope": "scrはPlayer/Planet/ParticleActorの横座標を-.1..1.1でwrapし、縦座標へoffsetを加えるだけ。Player.uは下端.98で位置を制限し、下向き速度を反射する。Planetの縦座標は画面外へ進める。下方退出分岐のrはRandom参照を評価するだけでactor除去を要求しない。表示域外のPlanetは力計算から除外される。Starは演出用で別の両軸wrap。",
+      "connectivity": [
+        "continuous"
+      ],
+      "scrolling": "mixed",
+      "camera": "fixed",
+      "persistence": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c19",
+      "c30",
+      "c-core-boundaries-20261011"
+    ]
+  },
+  "time": {
+    "coverage": "confirmed",
+    "data": {
+      "progression": "realtime",
+      "input_dependency": "independent",
+      "manipulation": [],
+      "timing_dependencies": []
+    },
+    "gaps": [],
+    "evidence_ids": [
+      "c20",
+      "c31"
+    ]
+  },
+  "progression": {
+    "coverage": "partial",
+    "data": {
+      "structure": [
+        "endless"
+      ],
+      "advancement_conditions": [],
+      "difficulty_changes": [
+        {
+          "id": "elapsed-gravity-scale",
+          "target": "state:gravity-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "t進行"
+          },
+          "expression": "sqrt(t*2/(60*60*3))+1",
+          "description": "時間経過スカラー。",
+          "evidence_ids": [
+            "c32"
+          ]
+        },
+        {
+          "id": "elapsed-scroll-scale",
+          "target": "state:scroll-scale",
+          "direction": "increase",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [
+              "state:ticks"
+            ],
+            "description": "t進行"
+          },
+          "expression": "sqrt(t*1/(60*60*3))+1",
+          "description": "時間経過スカラー。",
+          "evidence_ids": [
+            "c32"
+          ]
+        }
+      ],
+      "random_processes": null
+    },
+    "gaps": [
+      "主要時間依存スカラーは第二読。全乱数分布は第1段階外。"
+    ],
+    "evidence_ids": [
+      "c21",
+      "c26",
+      "c32"
+    ]
+  },
+  "termination": {
+    "coverage": "partial",
+    "data": {
+      "conditions": [
+        {
+          "id": "run-failure",
+          "scope": "run",
+          "outcome": "failure",
+          "category": "collision",
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "Player.ih(Planet)",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "destroy",
+              "target": "entity:player",
+              "value": null,
+              "expression": null,
+              "value_mode": "set"
+            }
+          ],
+          "evidence_ids": [
+            "c22"
+          ]
+        }
+      ],
+      "no_termination_scopes": [],
+      "penalties_without_termination": []
+    },
+    "gaps": [
+      "詳細同時処理例外は未実行。主要終了条件は確認済み。"
+    ],
+    "evidence_ids": [
+      "c22",
+      "c26"
+    ]
+  },
+  "scoring": {
+    "coverage": "partial",
+    "data": {
+      "events": [
+        {
+          "id": "scroll-score",
+          "trigger": {
+            "category": "state_threshold",
+            "refs": [],
+            "description": "upward-progress"
+          },
+          "conditions": [
+            {
+              "refs": [],
+              "expression": "p.y<.5",
+              "description": "主要ルール条件"
+            }
+          ],
+          "effects": [
+            {
+              "operation": "score",
+              "target": "state:score",
+              "value": null,
+              "expression": "floor((asc+sy)/.01)",
+              "value_mode": "add"
+            }
+          ],
+          "evidence_ids": [
+            "c18"
+          ]
+        }
+      ],
+      "modifiers": [],
+      "score_survival_relation": {
+        "category": null,
+        "scope": "run",
+        "basis": null,
+        "explanation": "未分類",
+        "evidence_ids": []
+      }
+    },
+    "gaps": [
+      "全slot第二読と主要分類/因果の補完は未完了。"
+    ],
+    "evidence_ids": [
+      "c18",
+      "c24"
+    ]
+  },
+  "hardware_affordances": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "derived_patterns": {
+    "coverage": "not_investigated",
+    "items": null,
+    "gaps": [
+      "未調査"
+    ],
+    "evidence_ids": []
+  },
+  "evidence": {
+    "coverage": "confirmed",
+    "items": [
+      {
+        "id": "c1",
+        "claim": "操作対象は自機。複数人・協力・対戦の制御はこの調査対象に含まれない。",
+        "targets": [
+          "/game/data/control"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player/Mob.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c2",
+        "claim": "タイトル・対象版・実装・作者・単独の自機操作。年代は既存台帳の照合キーのみを保持し、この調査で公開年を上書きしない。",
+        "targets": [
+          "/game/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c3",
+        "claim": "既存カタログとの対応。恒久作品IDとvariant IDはKB内で割り当て、既存work IDを照合キーとして保持する。",
+        "targets": [
+          "/game_id",
+          "/variant_id",
+          "/catalog_work_ids",
+          "/variant_split_reason"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c4",
+        "claim": "操作自機Player。",
+        "targets": [
+          "/entities/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c5",
+        "claim": "惑星は力の参照源かつ接触失敗対象。",
+        "targets": [
+          "/entities/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Planet/Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c6",
+        "claim": "主要状態 position",
+        "targets": [
+          "/state_variables/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c7",
+        "claim": "主要状態 velocity",
+        "targets": [
+          "/state_variables/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c8",
+        "claim": "主要状態 planet-position",
+        "targets": [
+          "/state_variables/items/2"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c9",
+        "claim": "主要状態 planet-radius",
+        "targets": [
+          "/state_variables/items/3"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c10",
+        "claim": "主要状態 score",
+        "targets": [
+          "/state_variables/items/4"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c11",
+        "claim": "主要状態 distance-remainder",
+        "targets": [
+          "/state_variables/items/5"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c12",
+        "claim": "主要状態 spawn-distance",
+        "targets": [
+          "/state_variables/items/6"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c13",
+        "claim": "主要状態 ticks",
+        "targets": [
+          "/state_variables/items/7"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:初期化/更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c14",
+        "claim": "保持で力の符号を反転。非保持時は惑星方向、保持時は逆方向の速度増分。",
+        "targets": [
+          "/actions/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c15",
+        "claim": "慣性移動、減衰、下端反発。",
+        "targets": [
+          "/actions/items/1"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Actor.preUpdate/Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c16",
+        "claim": "主要論理入力と機能行動。",
+        "targets": [
+          "/input/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player/Mob.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c17",
+        "claim": "主要接触/進行と直接効果。",
+        "targets": [
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player/Mob.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c18",
+        "claim": "主要加点triggerと量。",
+        "targets": [
+          "/scoring/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:加点枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c19",
+        "claim": "Player.xはscrで-.1..1.1へwrap、Player.y>.98でclampと下向き速度反転。Planet/Playerへの基礎下方scrollとplayer位置に依存する補正scroll。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:配置/移動",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c20",
+        "claim": "入力なしでもclockと障害の主要更新が進む。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:更新",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c21",
+        "claim": "dc(r)=sqrt(t*r/(60*60*3))+1で基礎scrollと力の強さが変化。",
+        "targets": [
+          "/progression/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:生成/進行",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c22",
+        "claim": "主要失敗条件 Player.ih(Planet)。",
+        "targets": [
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:失敗枝",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c23",
+        "claim": "惑星を消費せず上方scroll量syをascへ蓄積し、floor(asc/.01)を加点して対応量を引く。力参照の継続関係カテゴリは保留。",
+        "targets": [
+          "/conversions/items",
+          "/interactions/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c24",
+        "claim": "上方scroll量からの基本加点以外に追加倍率/chain等の主要modifierはない。量そのものの得点換算はconversionへ分ける。",
+        "targets": [
+          "/scoring/data/modifiers"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c25",
+        "claim": "主要量の消費とscore出力を接続。実体の役割変更はなく同instance rolesは維持する。",
+        "targets": [
+          "/conversions/items",
+          "/role_transitions/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c26",
+        "claim": "主要入力/機能行動・反復構造・終了を第二読。主要run非終了penaltyはない。接触の同時処理/画面外枝と全slot分類は不足を残す。",
+        "targets": [
+          "/input/data",
+          "/actions/items",
+          "/progression/data/structure",
+          "/progression/data/advancement_conditions",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要入力/生成/移動/得点/終了",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c27",
+        "claim": "主要状態 dc(2)をtyped接続。",
+        "targets": [
+          "/state_variables/items/8"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c28",
+        "claim": "主要状態 dc()をtyped接続。",
+        "targets": [
+          "/state_variables/items/9"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c29",
+        "claim": "主要状態 Player.wをtyped接続。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c30",
+        "claim": "scrはPlanet/Playerを横-.1..1.1でwrapし、基礎scrollと自機位置補正で同一world位置を変える。Player.y>.98でclampと下向きvy反転。Planet退出枝はr式のみで除去を要求しない。新runはActor.clearで一覧を消す。粒子は演出として主要persistenceから除外する。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c31",
+        "claim": "入力なしでもtとactor更新/生成scrollが進み、保持は力の符号だけを変える。主要行動に時計操作、保持期間制限、解除時点判定、cooldown等の専用timing条件はない。",
+        "targets": [
+          "/time/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c32",
+        "claim": "dc(r)=sqrt(t*r/(60*60*3))+1はt増加で増える。dc()は基礎scrollの倍率、dc(2)は力の大きさの倍率。力は入力で符号を変えるため実速度の単調増加を意味しない。",
+        "targets": [
+          "/progression/data/difficulty_changes"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:主要状態/scroll/clock/初期化/生成",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-heading-20261011",
+        "claim": "操作対象のthis.wは更新後の速度ベクトルthis.v.wから設定されるheadingで、orientationに分類する。速度の大きさや個体rolesの変更とは分ける。",
+        "targets": [
+          "/state_variables/items/10"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player.prototype.u this.w = this.v.w",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-planet-reference-20261011",
+        "claim": "Player.uは毎update A.s(Planet)を列挙し、表示域にある各惑星の位置/半径から速度への加算を計算する。特定惑星の参照をPlayerに保存せず、所有/付着/包含/継続標的関係は主要処理にない。力の作用はplanet-forceとして記録する。",
+        "targets": [
+          "/interactions/data/object_relationships",
+          "/interactions/data/items/0"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player.b / Player.u A.s(Planet) loop / Planet.b/u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-boundaries-20261011",
+        "claim": "scrはPlayer/Planet/ParticleActorの横座標を-.1..1.1でwrapし、縦座標へoffsetを加えるだけ。Player.uは下端.98で位置を制限し、下向き速度を反射する。Planetの縦座標は画面外へ進める。下方退出分岐のrはRandom参照を評価するだけでactor除去を要求しない。表示域外のPlanetは力計算から除外される。Starは演出用で別の両軸wrap。 lrは剰余によるwrap、Actor.scの縦範囲引数は省略。主要設置物/軌跡の残留処理はない。",
+        "targets": [
+          "/space/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:lr / Actor.sc / scr / Player.u / Planet.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-core-interactions-20261011",
+        "claim": "惑星ごとの力は速度への加算。上昇域では距離残余を更新して加点し、scrはPlayerとPlanetに同じoffsetを加える。Planet接触は自機除去とeg()でrun終了を引き起こす。egは得点を保存してtitleへ移る。主要型の確認に同priorityの全同時例外の実行は不要で後回し。",
+        "targets": [
+          "/interactions/data",
+          "/actions/items/0",
+          "/causal_relations/items/0",
+          "/termination/data"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player.u / scr / Actor.sc / eg",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c33",
+        "claim": "2026-11-05再照合（語彙0.5）：spawn-distance（position→distance：スクロール量で減り0を下回るとPlanetを生成して戻る）。原資料で確かめた残り距離なので、著者判断（2026-11-05）のとおりstateの分類を語彙0.5のdistanceへ移した。ルールの読みは変えていない。",
+        "targets": [
+          "/state_variables/items"
+        ],
+        "status": "explicit",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:1456-1459（scr内のthis.apt）",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": null,
+        "conflicts_with": []
+      },
+      {
+        "id": "c-purpose-20261106-1",
+        "claim": "操作gravity-polarityの目的はreverse_state。",
+        "targets": [
+          "/actions/items/0/purpose"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player.u",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "操作の記録（入力：hold、効果：velocity）から調査者が判断した。著者のタグはない。",
+        "conflicts_with": []
+      },
+      {
+        "id": "c-mechanic-tag-survey-field-20261106-1",
+        "claim": "この作品は著者のタグfield:gravityに当たる仕組みを持つ。",
+        "targets": [
+          "/game/data/mechanic_tags/0"
+        ],
+        "status": "inferred",
+        "references": [
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Player/Mob.u",
+            "observation_kind": "implemented"
+          },
+          {
+            "source_id": "s-add14d98e0d4604728ed",
+            "location": "main.js:Config.title",
+            "observation_kind": "implemented"
+          }
+        ],
+        "reasoning": "惑星（planet）の引力が自機に働く。著者のタグはなく、調査者が記録の空間・終了条件・実体の記述から判断した。",
+        "conflicts_with": []
+      }
+    ],
+    "gaps": [],
+    "evidence_ids": []
+  }
+}
