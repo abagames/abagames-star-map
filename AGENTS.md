@@ -4,7 +4,7 @@ The entry point for agents working in this repository. The canonical sources are
 
 ## What this repository is
 
-- It was separated from `work-star-map/` in the author's knowledge base (KB, `abagames-knowledge-base` `main` be47ee6). Since the separation, this repository is the canonical source of the star map's inputs.
+- It was separated from `work-star-map/` in the author's private knowledge base (KB). Since the separation, this repository is the canonical source of the star map's inputs.
   - `sources/abagames_games.csv`: the catalog of works (the star map's list of works)
   - `games/chronology.csv`: the chronology ledger (the years in Timeline)
   - `games/mechanics/`: the mechanics survey records (the Mechanics view)
