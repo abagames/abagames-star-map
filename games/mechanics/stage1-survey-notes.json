@@ -527,7 +527,8 @@
     "supplement-narrative-eiroku",
     "supplement-narrative-triple-light",
     "catalog-8fba9ee433696021",
-    "catalog-cce48e4d55a563f6"
+    "catalog-cce48e4d55a563f6",
+    "catalog-ff06ffdfa4b70b45"
   ],
   "source_snapshot": "sources/mechanics-stage1-survey.json",
   "scope": "未着手525候補の資料経路・初期文書調査。共通profile確認と17セクションへの構造化は別の未完了作業。取得のみの行を読解済みと数えない。",
@@ -229304,6 +229305,389 @@
               "execution": "not_attempted",
               "remaining_work": [
                 "各軌道・乱数分布・稀な同frame・実行・戦略は後段"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target_id": "catalog-ff06ffdfa4b70b45",
+      "reviewed_at": "2026-12-11",
+      "source_ids": [
+        "s-aa78fe4a580507488848",
+        "s-94abd84eb915adce8bc0",
+        "s-fc31735c94a2d80da7ad",
+        "s-59e2c8298fdfa1ce0227"
+      ],
+      "review_scope": "source_acquisition_only",
+      "observations": [],
+      "stage1_status": "started",
+      "required_slot_review": "not_completed",
+      "second_read": "not_completed",
+      "atlas_profile_status": "not_assessed",
+      "execution": "not_attempted",
+      "source_route_problems": [],
+      "remaining_work": [
+        "資料の取得・入口確認まで。8カテゴリ/15slotの主要効果の構造化と第二読は後続のreviewに記録。"
+      ],
+      "subsequent_reviews": [
+        {
+          "reviewed_at": "2026-12-11",
+          "review_scope": "complete_game_update_source_read",
+          "source_ids": [
+            "s-aa78fe4a580507488848",
+            "s-94abd84eb915adce8bc0"
+          ],
+          "observation_kind": "implemented",
+          "status": "explicit",
+          "scope": "固定commit 48d3526のdocs/swath/core.js（rulesの主要関数とENEMIES・WEAPONS・MOD・WAVE_DEFS）と、main.jsの入力からstepへの接続を読解。船の特性・itemの個々、描画・音・保存・review道具・実行は範囲外。所見は同じ読解から作る型付き記録の項目を要約したもの。",
+          "required_slots": [
+            {
+              "name": "gameplay_mappings",
+              "status": "read_unstructured",
+              "observation": "wave中は方向（keyboard・gamepadのstick/d-pad・touchのstick）で8方向に移動するだけ。ショップでは方向と確定で買う・reroll・売る。撃つ入力はない。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "functional_actions",
+              "status": "read_unstructured",
+              "observation": "移動、武器ごとのcooldownと照準規則（最も近い・最も遠い・密な群・周回・置く）による自動の射撃、wave間のショップで買う（武器・item・DEEPEN・REPAIR）・reroll・売る。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "main_interactions",
+              "status": "read_unstructured",
+              "observation": "弾・爆発が敵を傷つけ、盾の正面は弾を止める。倒した敵は点とshardを出す。体が触れると自機はhullと倍率の半分を失う。pickup reachのshardを取ると硬貨と倍率+1。shardは3.5秒で消える。leech・splitter・hive・launcher・dome・sapper・罠・loomの輪・borer。bellで残りは何も出さずに消える。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "ongoing_relationships",
+              "status": "read_unstructured",
+              "observation": "刃は自機の周りを回り、引いたshardは自機を追い、leechはshardを、sapperは砲台・地雷を狙い、砲台は置いた所に残る。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "same_instance_changes",
+              "status": "read_unstructured",
+              "observation": "domeは自機が近いと開き、borerは地上に出ると危険で倒せる。罠は着地後に武装、新しく来た体のwardは最初の行動で解け、bossはstun中に盾がない。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "main_state_categories",
+              "status": "read_unstructured",
+              "observation": "得点、倍率、overdrive、hull、無敵時間、硬貨、武器、item、MAIN family、能力値、位置、wave、wave時間、敵のhp、shardの寿命、leechの食べた数、ward、modifier、level、価格。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "inputs_outputs_consumption",
+              "status": "read_unstructured",
+              "observation": "倒した敵→shard、shard→硬貨1と倍率+1、硬貨→部品・REPAIR、武器→半値、runの終わりの硬貨→1枚10000点。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "space_and_persistence",
+              "status": "read_unstructured",
+              "observation": "960×640の固定の1画面。砲台・地雷・罠はwaveの間だけ残る。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "time_and_timing",
+              "status": "read_unstructured",
+              "observation": "60tick/秒の実時間。出現の予告50tick、shardの寿命210tick、chargerの構え42tick、無敵70tick、bellの後の100tick。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "score_triggers",
+              "status": "read_unstructured",
+              "observation": "倒した敵の基本点×floor(倍率)、clearでhull×1000、runの終わりに硬貨×10000。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "score_modifiers",
+              "status": "read_unstructured",
+              "observation": "倍率はshardで+1、毎秒(0.5+3.5%)減り、被弾で半分。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "structure",
+              "status": "read_unstructured",
+              "observation": "決まった表の20 wave、wave 20はboss。clear後は続けられる。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "advancement",
+              "status": "read_unstructured",
+              "observation": "waveの長さを生き延びるとbell、ショップの後に次のwave。bossを倒すとclear。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "difficulty",
+              "status": "read_unstructured",
+              "observation": "数・種類・硬さ・速さ・価格がwaveごとに上がり、決まったwaveにmodifier、shardは群れから硬い種類へ移る。clear後は表を繰り返して強くなる。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            },
+            {
+              "name": "termination_and_penalties",
+              "status": "read_unstructured",
+              "observation": "hull 0で終わり、bossを倒すとclear。被弾で倍率が半分、bellの残りは何も出さない、leechが逃げるとshardは失われる。",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0"
+              ],
+              "locations": [
+                {
+                  "source_id": "s-aa78fe4a580507488848",
+                  "location": "docs/swath/core.js:whole file"
+                },
+                {
+                  "source_id": "s-94abd84eb915adce8bc0",
+                  "location": "docs/swath/main.js:input/tick"
+                }
+              ]
+            }
+          ],
+          "second_read": {
+            "status": "not_completed",
+            "scope": "型付き記録との必要slot第二読は後続のstructured_followupsに記録。"
+          },
+          "atlas_profile_status": "not_assessed",
+          "execution": "not_attempted",
+          "remaining_work": [
+            "型付き記録と採用Pointer/claimへ接続",
+            "原資料との必要slot第二読"
+          ],
+          "timing": {
+            "first_read_start_utc": null,
+            "first_read_end_utc": null,
+            "note_writing_start_utc": null,
+            "note_writing_end_utc": null
+          },
+          "structured_followups": [
+            {
+              "reviewed_at": "2026-12-11",
+              "review_scope": "stage1_core_typed_connection",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0",
+                "s-fc31735c94a2d80da7ad",
+                "s-59e2c8298fdfa1ce0227"
+              ],
+              "scope": "保存source主要15項目型接続。",
+              "structured_record_path": "games/mechanics/swath/web-1f7ff56b-standard.json",
+              "stage1_status": "required_items_incomplete",
+              "second_read": {
+                "status": "not_completed",
+                "scope": "原資料Pointer/role/残留照合は継続"
+              },
+              "atlas_profile_status": "incomplete",
+              "execution": "not_attempted",
+              "remaining_work": [
+                "全15slot原資料第二読"
+              ]
+            },
+            {
+              "reviewed_at": "2026-12-11",
+              "review_scope": "stage1_core_typed_second_read",
+              "source_ids": [
+                "s-aa78fe4a580507488848",
+                "s-94abd84eb915adce8bc0",
+                "s-fc31735c94a2d80da7ad",
+                "s-59e2c8298fdfa1ce0227"
+              ],
+              "scope": "保存source主要15項目全15slot第二読。",
+              "structured_record_path": "games/mechanics/swath/web-1f7ff56b-standard.json",
+              "stage1_status": "required_items_confirmed",
+              "second_read": {
+                "status": "completed",
+                "scope": "主要15項目Pointer/claim原資料照合"
+              },
+              "atlas_profile_status": "eligible",
+              "execution": "not_attempted",
+              "remaining_work": [
+                "船・item・familyの個々の効果、乱数分布、稀な同tick、実行・戦略は後段"
               ]
             }
           ]

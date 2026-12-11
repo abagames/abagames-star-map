@@ -130,3 +130,12 @@ actor・targetがともにnullの相互作用のうち、効果がentity 1つだ
 ブラウザテストの件数（作品数、カテゴリ数、`play` の数、variant数）は、`tests/expected.cjs` がデータから読む。年が未確認の作品と、Atlasを作った後に加わった作品も、テストで扱えるようにした。
 
 作業用のコピーで、カタログに1行足して `update.py` を実行した。年代台帳・対象台帳・配置CSVの差分はそれぞれ追加の行だけで、検査と全ブラウザテストが通った。台帳の同期は `tests/ledger-sync.py` で確かめる（追加、削除の報告、記録の変更の報告と更新）。
+
+## SWATHの追加
+
+著者の指示（「まず csv ファイルの browser ゲームの先頭に以下のゲームSWATHの情報1行を追加できるか」「上記方針で良い。進めよ」）で、agentic-gamedev-gamesの見下ろし型アリーナシューティングSWATHをカタログのbrowserの先頭に加え、Mechanicsにも載せた。カタログのスナップショット日は2026-12-11。
+
+- **年代**：SWATHを加えたコミット（4e3d646）の年から、公開年を2026年と推した（`inferred`）。著者は公開年を個別に述べていない。
+- **記録**：固定commit 48d3526の`docs/swath/core.js`と`main.js`の入力接続を読み、[記録](../../games/mechanics/swath/README.md)（`swath` / `web-1f7ff56b-standard`）を書いた。主要15項目を原資料との第二読で確認した。42の船、level 0〜5、clear後の継続は同じルールの設定として1つのvariantにした。調査者の判断で、著者のタグ`weapon:auto aiming`を付けた（推定）。
+- **Atlasの変化**：522 variant・512作品。群の数と構成（h0.64は41、h0.73は54、h0.76は54）、確かな群の名前は変わらず、SWATHはどの群にも入らない。似ている作品3本が変わったのは521中1（PARALLAXIAの3位にSWATHが入った）。SWATHから最も近いのはBLASNAKE（0.723）、次にPARALLAXIA（0.724）で、近い作品の閾値0.7より遠いので「近い作品なし」になる。
+- **テスト**：検査、Python 3本、ブラウザ10本が通った。
