@@ -1,347 +1,347 @@
-# 作品星図の設計
+# Design of the star map of works
 
-英語UIの静的Web試作。KB本体の確定ページではなく、設計判断と実装の記録。
+A static web prototype with an English UI. Not a settled page of the KB itself, but a record of design decisions and implementation.
 
-## 体験
+## Experience
 
-作品群を眺め、分類へ入り、気になる作品を選び、公開先へ進む。タイトルを知らなくても探索を開始できる。全景と個別画像を一つの地図でつなぐ。
+Look over the body of works, go into a category, pick a work of interest, and go on to where it is published. Exploring can start without knowing any titles. One map connects the whole view and the individual images.
 
-## 参考と判断
+## References and decisions
 
-- [Radio Gardenの紹介・講評](https://www.dutchdesignawards.nl/en/gallery/radio-garden/)：地図を主操作面とし、操作部品を絞る。今回は常設サイドバーを外す。
-- [Musicmap](https://musicmap.info/)：ズームに応じて分類と細部を展開する。今回は全景で分類、近景でタイトルを表示する。
-- [t-SNE Map](https://artsandculture.google.com/experiment/t-sne-map/7wH9ip7DnTX-bA?hl=en)：画像群を探索する空間。今回は画像類似性の計算を採らず、元CSV分類を使用する。
-- [Generous Interfaces](https://mtchl.net/generous-interfaces-for-digital-cultural-collections/)：検索語を求める前に収録物を見せる。初期画面から地図を表示する。
+- [An introduction and review of Radio Garden](https://www.dutchdesignawards.nl/en/gallery/radio-garden/): the map is the main surface for interaction, with few controls. Here the permanent sidebar is dropped.
+- [Musicmap](https://musicmap.info/): categories and details unfold with zoom. Here categories show in the whole view and titles when close.
+- [t-SNE Map](https://artsandculture.google.com/experiment/t-sne-map/7wH9ip7DnTX-bA?hl=en): a space for exploring a set of images. Here image similarity is not computed; the categories of the source CSV are used.
+- [Generous Interfaces](https://mtchl.net/generous-interfaces-for-digital-cultural-collections/): show the collection before asking for a search term. The map is shown from the first screen.
 
-上記は公開説明を参考にした設計判断であり、各サービスを利用者として操作評価した記録ではない。
+These are design decisions informed by the public descriptions; they are not a record of evaluating each service as a user.
 
-## 比較
+## Comparison
 
-暗い宇宙と光る点は全景で作品の違いが見えにくい。画像グリッドは読みやすいが、量の広がりが通常の一覧に収まる。初回は淡い図譜の画像星図を採用したが、作者から星図らしく見えないとの指摘を受けた。現行版は深い墨色の背景に星群を配置し、近づくと作品画像へ切り替わる。検索・一覧は同じデータへの代替経路として残す。
+A dark space with glowing points makes it hard to see differences between works in the whole view. An image grid is easy to read, but the breadth of the collection fits into an ordinary list. The first version used a pale, plate-like image map, but the author pointed out that it did not look like a star map. The current version places star clusters on a deep ink background, switching to the work images when close. Search and the list remain as alternative routes to the same data.
 
-背景 #10171E、文字 #D9E1E4、選択 #E5B97F。遠景は作品画像から抽出した特徴色の星。近景の画像は縦横比を保つ。分類ラベルの罫線を外す。星はすべてカタログ項目に対応し、装飾用の星や根拠のない接続線は追加しない。弱い光のにじみを星にだけ付ける。星のサイズ差は識別のための装飾であり、人気や重要性を表さない。星の色は画像に由来し、分類・年代・面白さを表さない。
+Background #10171E, text #D9E1E4, selection #E5B97F. In the distance, stars in the characteristic colour extracted from each work's image. Close up, images keep their aspect ratio. The rules around category labels are removed. Every star corresponds to a catalog item; no decorative stars or unfounded connecting lines are added. A faint glow is applied only to stars. Differences in star size are decoration for telling stars apart, and do not represent popularity or importance. Star colours come from the images, and do not represent category, era or how fun a work is.
 
-## 配置
+## Layout
 
-元CSVは17分類。One Button 245、Flash 114、Browser 92が451件を占める。この偏りを画像群の大きさで示す。三大分類を上部と中央に、小分類を周囲に配置。固定シードで分類ごとに楕円形の星群を生成し、中心側に密度を寄せる。星同士は最低47ワールド単位の間隔を確保する。位置は再読み込みで変わらない。作品の人気・年代・影響関係を距離やサイズに読ませない。小分類はラベルを確保するため件数に比例しない余白を持つ。
+The source CSV has 17 categories. One Button 245, Flash 114 and Browser 92 make up 451 entries. This imbalance is shown by the size of the clusters. The three large categories are placed at the top and centre, the small ones around them. With a fixed seed, an elliptical star cluster is generated per category, with density drawn towards the centre. Stars keep at least 47 world units apart. Positions do not change on reload. Distance and size are not to be read as popularity, era or influence. Small categories get margins not proportional to their counts, to make room for labels.
 
-遠景では星として表示。倍率1.05〜1.85の間で作品画像を徐々に表示し、画像取得もその時点から開始する。取得できないものは短いタイトル。倍率2.1以上で作品名を表示する。スマートフォンの全景では注記の重なりを避けるため大分類を表示し、小分類名は拡大時に表示する。作品名の全文は詳細・検索・一覧で読める。
+In the distance, works show as stars. Between zoom 1.05 and 1.85 the work images fade in, and fetching images starts at that point. Those that cannot be fetched show a short title. At zoom 2.1 and above, work names show. In the whole view on smartphones, the large categories are shown to avoid overlapping annotations, and small category names show on zooming in. The full names of works can be read in the details, search and list.
 
-## 操作と状態
+## Interaction and state
 
-分類ボタンでその範囲にフィット。検索結果の選択で作品へ移動。検索・プレイ先フィルター中も座標を変えず対象外を薄くする。一覧は同じ絞り込み結果を共有。詳細は選択時のみ開き、閉じてもカメラは維持。作品IDをURLフラグメントに保存して、同じ作品へ直接アクセス可能。全体ボタンは検索条件を解除しない。
+A category button fits the view to that range. Selecting a search result moves to the work. While search or the play-destination filter is active, coordinates do not change and the rest is dimmed. The list shares the same filtered result. Details open only on selection, and closing them keeps the camera. The work ID is kept in the URL fragment, so the same work can be reached directly. The whole-view button does not clear the search conditions.
 
-モバイルは分類ボタンと一覧から、ピンチなしでも到達可能。詳細は下部。タップ対象は最低44px。ホバー限定操作は作らない。地図自体の全作品をTab移動する代わりに、同じ作品のDOM一覧を用意する。
+On mobile everything can be reached from the category buttons and the list, even without pinching. Details are at the bottom. Tap targets are at least 44px. There are no hover-only interactions. Instead of tabbing through every work on the map itself, a DOM list of the same works is provided.
 
-## 証拠とデータ
+## Evidence and data
 
-入力は ../sources/abagames_games.csv の513行（2026-08-15）。元データのURL、分類、タイトルを保持する。公開年を推定しない。プレイ先333件、紹介先180件は元CSVの分類。5件の公開先未設定を保持する。確認済みの個別KBページへの少数の対応リンクのみ手動で付ける。
+The input is the 513 rows of ../sources/abagames_games.csv (2026-08-15). The source data's URLs, categories and titles are kept. Publication years are not estimated. The 333 play destinations and 180 introduction destinations are the source CSV's classification. The 5 entries without a destination are kept. Only a few links to confirmed individual KB pages are added by hand.
 
-画像は外部取得。動作保証・全期間網羅・面白さの順位を表示しない。補足作品や外部成果物を元CSVの513件へ無条件に加算しない。
+Images are fetched externally. Guarantees that works run, coverage of all periods, and rankings of fun are not shown. Supplementary works and external artefacts are not added unconditionally to the 513 entries of the source CSV.
 
-## 試作で残る検討
+## Open questions from the prototype
 
-- 全景で星群の大小と分類が伝わるか。小さな画面で小分類が埋もれないか。
-- 中心側の密度と分類同士の距離が探索に役立つか。
-- 大小の画像の視認性、タイトルの密度、詳細パネルの高さ。
-- 現状の瞬時カメラ移動と200〜300msの補間の比較。初版は瞬時移動。
-- フォーカスの戻し先、スマートフォンの実機操作、利用者による探索テスト。
-- 公開版でKB記録をHTMLとして読ませる方法、画像のキャッシュ方針。
+- Whether the sizes of clusters and categories come across in the whole view, and whether small categories get buried on small screens.
+- Whether the density towards the centre and the distances between categories help exploration.
+- Visibility of large and small images, density of titles, height of the details panel.
+- Comparing the current instant camera movement with a 200–300ms interpolation. The first version moves instantly.
+- Where focus returns to, operation on real smartphones, exploration tests with users.
+- How to let readers read KB records as HTML in the public version, and the caching policy for images.
 
-見た目の最適性・操作感は未確定。機械的な操作確認と人間による探索評価を区別する。
+Visual optimality and feel are unsettled. Mechanical checks of operation and human evaluation of exploration are kept distinct.
 
-## 星の色：作品画像との対応
+## Star colours: matching the work images
 
-作者が選択した「作品画面の色」を実装。ビルド時に画像を取得し、ブラウザで最初のフレームを64×64に縮小して分析する。透明画素、明度0.10未満・0.92超、彩度0.20未満を除外。24の色相区間へ分類し、彩度の二乗で重み付けした最多区間のRGB平均を代表色とする。暗色背景で判別できるよう表示色の彩度を48〜90%、明度を59〜73%に調整し、元RGBも保存する。これは画像の特徴色の近似であり、温度やプレイ内容の測定ではない。
+Implements "the colours of the work screen", chosen by the author. At build time the image is fetched, and the first frame is reduced to 64×64 in the browser and analysed. Transparent pixels, lightness under 0.10 or over 0.92, and saturation under 0.20 are excluded. Pixels are sorted into 24 hue bins, and the RGB average of the bin with the most weight (weighted by saturation squared) is the representative colour. To be distinguishable on a dark background, the display colour's saturation is adjusted to 48–90% and lightness to 59–73%; the original RGB is kept too. This approximates the characteristic colour of the image; it is not a measurement of temperature or of what play is like.
 
-抽出対象が8画素未満なら白、有効画像がなければ灰。画面の凡例と詳細の色見本で意味を説明する。選択中も星の色を保ち、金色の輪郭で選択を示す。遠景では色JSONだけを読み、外部画像取得は拡大時に行う。ブラウザで外部画像を直接分析する方式を避け、CORSと通信待ちに全景の色表示を依存させない。
+If fewer than 8 pixels qualify, white; if there is no valid image, grey. The on-screen legend and the colour swatch in the details explain the meaning. Stars keep their colour while selected; selection is shown by a gold outline. In the distance only the colour JSON is read, and external images are fetched on zooming in. Analysing external images directly in the browser is avoided, so that colours in the whole view do not depend on CORS or network waits.
 
-`data/colors.json` はカタログのハッシュ、元画像URL、取得画像ハッシュ、抽出結果、欠測理由を持つ。GitHubのrawリンクは同等のraw.githubusercontent.comへ解決し、URL末尾の空白を取得時のみ除去する。元URLは保持する。画像は取得時点の内容であり、カタログのスナップショット当時の画像と同じことは保証しない。画像ファイルは一時キャッシュだけに保存し、成果物へ複製しない。生成手順はREADME参照。アニメーション全体の色の変化は調査対象外。
+`data/colors.json` holds the catalog hash, the original image URLs, the fetched image hashes, the extraction results and the reasons for missing values. GitHub raw links are resolved to the equivalent raw.githubusercontent.com, and trailing spaces in URLs are removed only when fetching. The original URLs are kept. Images are their content at fetch time, with no guarantee that they are the same as at the catalog snapshot. Image files are kept only in a temporary cache and not copied into the outputs. See the README for how to generate. Colour changes across whole animations are out of scope.
 
-## キーボード操作
+## Keyboard
 
-`+` / `=`：拡大、`-`：縮小、矢印：地図を移動、Shift＋矢印：大きく移動、`0` / Home：全体表示、`/` / `F`：検索、`L`：星図・一覧切替、`?`：説明、Escape：検索・詳細を閉じる。検索欄などへの入力中、IME変換中、説明ダイアログ内では地図ショートカットを発動しない。Ctrl・Command・Altを伴うブラウザ操作を維持する。一覧では拡大・縮小・地図移動を発動しない。
+`+` / `=`: zoom in, `-`: zoom out, arrows: move the map, Shift + arrows: move further, `0` / Home: whole view, `/` / `F`: search, `L`: switch between map and list, `?`: help, Escape: close search or details. Map shortcuts do not fire while typing in the search field and the like, during IME composition, or inside the help dialog. Browser shortcuts with Ctrl, Command or Alt are left alone. In the list, zooming and moving the map do not fire.
 
-## CSVの改訂
+## Revising the CSV
 
-`scripts/update.py --snapshot YYYY-MM-DD` で派生データと色を更新する。画面の件数・収録日は固定しない。新しい分類は既存の星群の外側へ自動配置し、分類名は元データの値を使う。画像URLが同じ項目の色を再利用し、削除項目の色を除去する。画像内容だけが変わった場合の再分析は明示的に `--refresh-colors` を指定する。元CSVとKB本文は更新処理で変更しない。形式エラー・処理失敗時は派生JSONを復元し、同時実行を防ぐ。
+`scripts/update.py --snapshot YYYY-MM-DD` updates the derived data and colours. The counts and the collection date on screen are not fixed. New categories are placed automatically outside the existing clusters, with category names taken from the source data. Colours of items with the same image URL are reused, and colours of removed items are dropped. Re-analysing when only the image content has changed requires `--refresh-colors` explicitly. The update does not change the source CSV or the KB text. On format errors or failures the derived JSON is restored, and concurrent runs are prevented.
 
-## 年代方向への投影
+## Projecting onto the time axis
 
-著者の依頼により、星図を横から見る年代ビューを追加した。上から見る既存の星群配置は保持し、別の座標セットへ切り替える。横方向の年と縦方向のカテゴリで、制作媒体の移り変わり・各年の作品の密度・画像パレットの変化を読める。同年内の3列は可読性のための配置で、月日や制作順序を示さない。カテゴリー帯の高さは混雑に合わせるため、面積を活動量として読む図ではない。
+At the author's request, a chronological view that looks at the star map from the side was added. The existing top-down cluster layout is kept, and the view switches to a separate set of coordinates. With years horizontally and categories vertically, the shift in platforms, the density of works each year and changes in the image palette can be read. The 3 columns within a year are placed for readability and do not indicate month, day or order of making. The height of category bands is fitted to crowding, so the area is not to be read as amount of activity.
 
-資料上の年範囲は開始年で位置を決め、詳細では範囲を残す。著者指定・推定・改訂版の年も利用し、その性質を詳細へ明示する。星の色を確度へ転用せず、従来の画像代表色との対応を維持した。カテゴリへの移動、拡大、検索、一覧、作品の外部リンクは同じ操作系を使う。
+Year ranges in the sources are positioned by their start year, and the details keep the range. Years specified by the author, estimated, and of revised editions are also used, with their nature stated in the details. Star colour is not repurposed for certainty; the correspondence to each image's representative colour is kept. Moving to categories, zooming, search, the list and external links to works use the same controls.
 
-## 投影切り替えの連続性
+## Continuity when switching projection
 
-切り替え時の全景へのリセットを廃止し、選択星または画面中央近くの星を基準に座標を補間する。倍率は固定し、基準星の移動分だけカメラを補正する。入力によるカメラ移動はこの補正と共存し、途中反転は現在位置から開始する。720msのsmoothstep補間で始端・終端の速度を抑える。年代軸は投影の進行に合わせてフェードし、カテゴリ名の位置も移る。モーション低減設定は即時切り替えとする。
+The reset to the whole view on switching was removed; coordinates are interpolated relative to the selected star or the star nearest the centre of the screen. Zoom stays fixed, and the camera is corrected by the movement of the reference star. Camera movement from input coexists with this correction, and reversing midway starts from the current position. A 720ms smoothstep interpolation keeps the start and end speeds low. The year axis fades with the projection's progress, and the category names move too. With reduced motion set, the switch is instant.
 
-ブラウザテストで選択星の途中・完了後の画面座標と倍率、途中反転時の配置復元、モーション低減時の即時完了を確認する。
+Browser tests check the screen coordinates and zoom of the selected star midway and after completion, restoring the layout on reversing midway, and instant completion with reduced motion.
 
-## Timelineカテゴリ名の平均Yへの整列
+## Aligning Timeline category names to the mean Y
 
-帯の上端に置いていたカテゴリ名を、全作品の星中心の算術平均Yへ変更した。検索・絞り込みでは平均を再計算せず、世界座標における対応を安定させる。左端の表示位置を固定し、カメラ移動と倍率はYへ反映する。画面上でラベル同士が衝突する場合だけ高さを補正し、細い引き出し線で本来の高さを示す。既存の星図配置・年代座標は変更しない。
+Category names, which had been at the top edge of their bands, were moved to the arithmetic mean Y of the star centres of all works. Search and filtering do not recompute the mean, keeping the correspondence in world coordinates stable. The display position at the left edge is fixed, and camera movement and zoom are reflected in Y. Height is adjusted only when labels collide on screen, with a thin leader line showing the true height. The existing star map layout and chronological coordinates are not changed.
 
-## 両投影のカテゴリ上下関係
+## Vertical order of categories in both projections
 
-Timelineのカタログ順の帯配置を、Starの全作品の星中心のカテゴリ別平均Yによる昇順へ変更した。同じ平均値ではカテゴリ識別子で順序を固定する。Starの配置そのものは変えず、Timelineでカテゴリの上下関係を引き継ぐ。検索・絞り込みでは再ソートしない。カテゴリ内の年代Xと読みやすい間隔、ラベルの平均Yへの対応、基準星の画面位置と倍率を保つ切り替えを維持する。ブラウザ検証で両投影のカテゴリ順序が一致することを確認する。
+The band order in Timeline, which followed the catalog order, was changed to ascending order of each category's mean Y of the star centres of all works in Star. Equal means are ordered by category identifier. The Star layout itself is unchanged; Timeline inherits the vertical relationship of categories. Search and filtering do not re-sort. The chronological X and readable spacing within a category, label alignment to the mean Y, and switching that keeps the reference star's screen position and zoom are maintained. A browser check confirms that the category order matches in both projections.
 
-## 詳細閲覧から探索へ戻るカメラ
+## The camera returning from details to exploring
 
-最初の作品選択で倍率・カメラ位置・投影・画面中央近くの星とその画面相対位置を保存する。続けて別作品を選んでも、この探索状態を維持する。選択時は最低3倍へ拡大し、詳細が重ならない位置へ移動する。閉じると同じ投影・画面寸法ならカメラ値を復元し、投影または画面寸法が変わった場合は保存した星の相対画面位置を現在の投影へ対応させる。
+On the first selection of a work, the zoom, camera position, projection, and the star near the centre of the screen with its relative screen position are saved. Selecting other works in succession keeps this exploring state. On selection, the view zooms to at least 3× and moves to where the details do not cover it. On closing, the camera values are restored if the projection and screen size are the same; if they changed, the saved star's relative screen position is mapped to the current projection.
 
-カメラ移動は520msのsmoothstepを用い、倍率を対数補間、カメラ中心の世界座標を線形補間する。手動操作で中断可能。投影変更は進行中のカメラ移動を中断し、既存の選択星を基準にした補間へ引き継ぐ。一覧の選択も地図へ移動し、閉じると一覧の元のスクロール位置を復元する。
+Camera movement uses a 520ms smoothstep, interpolating zoom logarithmically and the world coordinates of the camera centre linearly. Manual input can interrupt it. A projection change interrupts camera movement in progress and hands over to the interpolation based on the selected star. Selections from the list also move the map, and closing restores the list's original scroll position.
 
-## Star全景の全カテゴリ名
+## All category names in the Star whole view
 
-Starの小分類を倍率で隠す制約を外し、初期全景で全17カテゴリ名を表示する。ラベルの衝突時は星の座標を変えずに表示位置を調整する。狭い画面は左右の列に分散し、縦方向の重なりを避ける。Timelineの小分類表示条件は維持する。PC・390px・320pxで全17ラベルの表示、画面内への収まり、ラベル矩形の非重複を検証する。
+The restriction that hid small categories in Star by zoom was removed, and all 17 category names show in the initial whole view. When labels collide, their display positions are adjusted without changing star coordinates. On narrow screens they are spread into left and right columns to avoid vertical overlap. The conditions for showing small categories in Timeline are kept. All 17 labels showing, fitting on screen and non-overlapping label rectangles are checked on PC, 390px and 320px.
 
-## Starラベルを星群のすぐ上へ
+## Star labels right above their clusters
 
-Starのラベル下端を星群最上部の星中心から約5px上へ置き、文字が離れて見える原因となっていた余白とボタン高を減らした。モバイルでも星群近傍の配置を優先し、近傍では全ラベルを収められない狭い画面でだけ左右への分散を使う。重なり回避では縦方向の移動を横方向より重く評価し、遠くへ浮かせにくくする。必要な移動には細い線で星群への対応を示す。全カテゴリ表示とTimelineの平均Y整列を維持する。
-
-## 拡大画像とカテゴリ名の非重複
-
-Starのカテゴリ名の基準を、遠景では星群上端、画像が現れる倍率ではスクリーンショット上端へ寄せる。位置調整では表示中の作品画像と作品名の矩形も障害物として扱う。安全な近傍がない場合や投影遷移中に重なる場合は、そのカテゴリ名を一時非表示にする。引いた状態の全カテゴリ名の配置は変更しない。
-
-## ラベル幅に基づく衝突判定
+The bottom edge of Star labels was placed about 5px above the centre of the topmost star of the cluster, reducing the margin and button height that had made the text look detached. On mobile, placement near the cluster is preferred too, and spreading left and right is used only on screens too narrow to fit all labels nearby. Overlap avoidance weighs vertical movement more than horizontal, making labels less likely to float far away. Where movement is needed, a thin line shows the link to the cluster. Showing all categories and the Timeline mean-Y alignment are kept.
+
+## Category names not overlapping zoomed images
+
+The reference for Star category names is the top of the cluster in the distance, and moves to the top of the screenshot at zooms where images appear. Position adjustment also treats the rectangles of visible work images and work names as obstacles. When there is no safe nearby position, or when overlapping during a projection transition, that category name is hidden for the time being. The layout of all category names when zoomed out is unchanged.
+
+## Collision tests based on label width
 
-短いカテゴリ名にも一律110〜180pxの幅を使っていたため、文字は重ならないのにラベルが移動していた。カテゴリ名と件数の実測幅に12pxの余白を足した幅（最低42px）へ変更し、表示幅と衝突判定を揃えた。特にiAPPLIなど短い名前の不要なずれを抑える。拡大画像を避ける判定も同じ幅で維持する。
+Short category names were given a uniform width of 110–180px, so labels moved even when the text did not overlap. The width was changed to the measured width of the category name and count plus a 12px margin (minimum 42px), aligning the displayed width and the collision test. This particularly prevents needless shifts of short names such as iAPPLI. Avoiding zoomed images keeps using the same width.
 
-## Mechanics / Axes ビュー
+## Mechanics / Axes views
 
-著者の指示で、[拡張案](docs/history/atlas-plan-and-trials.md#aba-games-atlas-ビューア拡張案)の初版を既存の星図へ加えた。Star / Timeline はカタログ522項目の点、Mechanics / Axes は第1段階の主要ルールを調査した522 variantの点で、点の集合を置き換えない。距離・近傍・射影・Axesの値はオフライン生成物（`data/atlas/`）を読むだけで、ブラウザでは計算しない。生成物は初めてMechanics / Axesを開いたときに読み、manifestの版と各ファイルのSHA-256を照合する。一致しない場合は新しい2ビューだけを止め、理由を表示する。
+At the author's instruction, the first version of [the extension plan](docs/history/atlas-plan-and-trials.md#aba-games-atlas-viewer-extension-plan) was added to the existing star map. Star / Timeline are points for the 522 catalog items, and Mechanics / Axes are points for the 522 variants whose main rules were surveyed in stage 1; the sets of points do not replace each other. Distances, neighbours, the projection and Axes values are only read from offline outputs (`data/atlas/`) and are not computed in the browser. The outputs are read when Mechanics / Axes is first opened, and the manifest version and each file's SHA-256 are checked. If they do not match, only the 2 new views stop, with the reason shown.
 
-- **切り替え**（集合をまたぐ切り替えにも動きを加えた。下の「ビューをまたぐ切り替えの動き」）：同じ点の集合どうし（Star⇄Timeline、Mechanics⇄Axes）は従来どおり基準点を保って補間する。集合が変わる切り替えは、選択中または画面中央近くの点の対応先（カタログ項目⇄variant）を同じ画面位置へ置く。倍率はビューごとに記憶し、初めて開くビューは全体が収まる倍率にする。対応先がない作品は位置を作らない。
-- **選択**：単一variantの作品はそのvariantへ移す。複数variantの作品は、選び直すまで標準版を推定せず選択肢を出す。調査対象外の24項目（ツール・ライブラリ・文章など）は「Not mapped in Mechanics」と記録上の種別を示し、Star / Timelineへの移動ボタンを出す。
-- **詳細**：比較が第1段階の主要ルール（profile stage1-core-sets-v1）であることを最初に示す。似ている作品は元の距離による他作品の最大3本で、同じ作品の別variantは別枠にする。理由は共有tokenの多いカテゴリを最大3つ、各3項目まで示し、「規則の骨格の共有」と書いて条件・量の一致とは言わない。距離の数値は折りたたみ、確率でないことを添える。Compareは共有・片側のみをカテゴリごとに並べる（全カテゴリ確認済みのため、片側のみは確認済みの相違）。規則の構造は特徴ファイルを開いたときに読む。著者の言明だけに基づく記録には、その旨を示す。
-- **表示**：選択中は同じ作品のvariantを細線で結び、似ている作品を点線の輪で示す。重なった点を押すと候補一覧を出す。Mechanicsの注記で、画面上の距離は近似であること、空白は未探索ではないこと、まとまりはジャンルではないことを示す。
-- **Axes**：既定は Signal variety × Automation。値ごとに格子へ置き、同じ値の点は表示のためだけに渦状に並べる（保存しない。凡例と注記で値の差でないことを示す）。点を選ぶと、同じ位置の候補一覧を詳細に出す。座標の大きさはMechanicsと揃え、同じ倍率で同程度に見えるようにする。
-- **色**：Image / Year / Platform / Input / None をビューごとに記憶する（初期値はStar・TimelineがImage、Mechanics・AxesがYear。全ビュー共通へ変更、下の「色の統一」）。Yearは全カタログの年範囲の開始年で、不明は灰。Platformは、Star / Timelineではカタログ分類、Mechanics / Axesでは調査した版のplatformのまとまり。Inputは、variantごとの信号の分類（Discrete / Continuous / Gesture / Mixed / Automatic only / Unknown）。カタログ項目では、対応するvariantの分類が混ざればMixed、調査対象外は Not compared とする。
-- **狭い画面**：600px未満ではヘッダーのボタン名を短くし（Find / Time / Mech / Axes / List）、正式名は読み上げ用ラベルに残す。メカニクスの詳細は1列にする。
-- **キーボード**：M・X で切り替え、同じキーでStarへ戻る（変更。下の「ビューの選択」）。一覧は現在の点の集合（Mechanics / Axesでは522 variant）を並べる。
+- **Switching** (movement was later added to switches between sets too; see "Movement when switching across views" below): between views with the same set of points (Star⇄Timeline, Mechanics⇄Axes), interpolation keeps the reference point as before. A switch that changes the set places the counterpart (catalog item⇄variant) of the selected point, or the point near the centre of the screen, at the same screen position. Zoom is remembered per view, and a view opened for the first time uses the zoom that fits everything. Works with no counterpart get no position.
+- **Selection**: a work with a single variant moves to that variant. A work with several variants offers a choice, without guessing a standard version until one is chosen. The 24 items out of the survey's scope (tools, libraries, writing and the like) show "Not mapped in Mechanics" and their recorded type, with a button to go to Star / Timeline.
+- **Details**: first states that the comparison is of the main rules of stage 1 (profile stage1-core-sets-v1). Similar works are up to 3 other works by the original distance, with other variants of the same work in a separate box. Reasons show up to 3 categories with the most shared tokens, up to 3 items each, described as "sharing the skeleton of the rules", without claiming that conditions or amounts match. The distance value is folded away, with a note that it is not a probability. Compare lists the shared and one-sided items by category (all categories are confirmed, so one-sided items are confirmed differences). The structure of the rules is read when the feature file is opened. Records based only on the author's statements say so.
+- **Display**: while selected, variants of the same work are joined by thin lines and similar works are marked with dotted rings. Pressing overlapping points opens a list of candidates. The Mechanics notes say that distances on screen are approximate, that empty space is not unexplored, and that clusters are not genres.
+- **Axes**: the default is Signal variety × Automation. Points are placed on a grid by value, and points with the same value are arranged in a spiral for display only (not saved; the legend and notes say it is not a difference in value). Selecting a point lists the candidates at the same position in the details. The coordinate scale matches Mechanics, so things look about the same size at the same zoom.
+- **Colour**: Image / Year / Platform / Input / None, remembered per view (initially Image for Star and Timeline, Year for Mechanics and Axes; changed to be shared by all views, see "Unifying colour" below). Year is the start year of the year range across the whole catalog, grey if unknown. Platform is the catalog category in Star / Timeline, and the grouping of the surveyed version's platform in Mechanics / Axes. Input is the classification of signals per variant (Discrete / Continuous / Gesture / Mixed / Automatic only / Unknown). For catalog items, Mixed if the classifications of the corresponding variants differ, and Not compared for items out of the survey's scope.
+- **Narrow screens**: below 600px the header buttons get short names (Find / Time / Mech / Axes / List), with the full names kept as labels for screen readers. Mechanics details become one column.
+- **Keyboard**: M and X switch views, and the same key returns to Star (changed; see "Choosing the view" below). The list shows the current set of points (522 variants in Mechanics / Axes).
 
-未確定：実機・利用者による探索評価、画像が取得できる環境での表示密度、Axesの並べ方の読み取りやすさ、Mechanicsの形（n_neighbors=5による腕・小さな鎖）の受け取られ方。
+Unsettled: evaluation of exploring on real devices and by users, display density in environments where images can be fetched, readability of the Axes arrangement, how the shapes in Mechanics (arms and small chains from n_neighbors=5) are received.
 
-初版で実装していない案の項目：モバイルの「最初のtapは簡易情報、Detailsで詳細」（現状は従来どおり最初のtapで詳細を開く）、役割変化の図（現状は規則の構造を文で一覧する）、年代・platform別の調査対応表、作品単位の対応数の常時表示（ステータスはvariant数とgame数、作品の対応は検索と詳細で示す）、改訂時の旧配置への整列（初版のため前版がない）。
+Items of the plan not implemented in the first version: on mobile, "the first tap shows brief information, Details shows the details" (currently the first tap opens the details as before), a diagram of role changes (currently the structure of the rules is listed in prose), survey coverage tables by era and platform, always showing coverage counts per work (the status shows the variant and game counts; coverage of works shows in search and details), aligning to the old layout on revision (no previous version, as this is the first).
 
-## Mechanics / Axes 第2版：群と似ている理由
+## Mechanics / Axes version 2: groups and reasons for similarity
 
-[試行3](docs/history/atlas-plan-and-trials.md#atlas-試行3の報告群群の名前規則の量孤立度)への著者判断（すべて案のとおり）に基づいて加えた。群・群の名前・確かさは`data/atlas/clusters.json`（clusters-0.2）から読み、ブラウザでは計算しない。このファイルがない、または版が違う場合は、群の表示だけを省く。
+Added on the basis of the author's decisions on [trial 3](docs/history/atlas-plan-and-trials.md#atlas-trial-3-report-groups-group-names-rule-volume-isolation) (all as proposed). Groups, group names and certainty are read from `data/atlas/clusters.json` (clusters-0.2) and are not computed in the browser. If this file is missing or its version differs, only the group display is omitted.
 
-- **群の領域**：Mechanicsで、元の距離から作った群を各メンバーの点を中心とする円の集まりとして薄く塗る。同じ群の円が重なっても濃くならないように、1枚の層に描いてから重ねる。確かな群だけを群ごとの色で塗る。不安定な群は、表示も選択もしない（地図の塗り、領域からの選択、詳細の「Groups」、カードの関連群、Group色、直接リンクのいずれにも出さない。著者判断）。データの`clusters.json`には残す。
-- **縮尺に応じた段**：全体が収まる倍率に対し、1.8倍未満は粗い段（h0.65）、3.5倍未満は中間（h0.60）、それ以上は細かい段（h0.50）を出す。
-- **領域から群を開く**：名前が近くにない群のために、確かな群の塗りの上（点のない所）にカーソルを置くとその群を強調し、ステータスに「Group: … — click to open」を出す。押すと群のカードを開く。点の上では従来どおり作品を選ぶ。塗りの半径は最小18pxで、点の当たり判定（12px）の外側に押せる縁を残す（全体表示で塗りの約3〜4割、拡大すると5〜8割が押せる。著者判断）。
-- **群の名前**：確かな群の代表作の上に置く。大きい群を優先し、重なる名前とスクリーンショットが出る倍率では出さない。名前は群に偏るtokenの最初の2つ。入力と操作は同じ事実なので1つの観点として扱う。アイテムの取得（「The player picks up a collectible」「The player removes a resource」と「A collectible/resource is used up for …」）、得点のきっかけ（`score_trigger`と`trigger_op=…|score`）、規則によるプレイヤーの除去（`interaction=none|destroy|player`）と失敗で終わる終了条件も、それぞれ1つの観点として扱う。全体の30%以上のgameが持つありふれたtokenは名前にしない（群の違いを伝えるため。いずれも生成側、著者判断）。そのため名前が1〜2要素の群もある。全員に共通する要素はカードの「Shared by all」で見られる。
-- **群のカード**：名前を押すと詳細に、次の内容を出す。画像は代表作のもので、その旨を添える。代表作1本のリンク（Play / Visit page）は群のリンクと紛らわしいので出さず、代表作の詳細から開く。カードを開くと、全メンバーが詳細パネルに隠れない範囲（デスクトップでは右のパネルの左、狭い画面では下のパネルの上）に収まるようカメラを動かす。全員がすでに見えていて、収めてもほとんど拡大しない（1.15倍以下）ときだけ動かさない（広がりが大きくても点が小さい群は拡大する）。カードを開いている間は、倍率にかかわらずその群の段の領域を描く。閉じると元の位置に戻る。地図では群のメンバー以外を暗くする。`#view=mechanics&group=<id>`で直接開ける。
-  - 偏るtokenと群内・群外の割合
-  - 全員が持つtoken、群内で割れているtoken
-  - 確かさ（最も崩れた条件）
-  - 代表作、別の群に近い作品とその群
-  - 粗い段・細かい段の群
-  - メンバー
-- **作品の詳細**：
-  - 似ている作品ごとに寄与バーを出す。各カテゴリの比較での重み（幅）と、共有されている割合（塗り）を示し、「Shared most in」で上位のカテゴリを文字でも示す。
-  - 3つの段で属する群を一覧にする。
-- **共有点を光らせる**：詳細の規則の骨格（似ている理由、Compare、規則の構造、群のカード）は、hover・focusでその骨格を持つ全variantを光らせ、他を暗くする。ステータスに「N of 522 variants（G games）」を出す。ありふれた骨格では地図全体が光り、それが理由にならないことが見える。MechanicsとAxesの両方で使える。
-- **近傍線**：Mechanicsで選んだ作品から、似ている3作品へ線を引く。太さは元の距離で、2D上で遠い相手にも引く。
-- **色**：Mechanics / AxesにGroup（粗い段の群ごとの色、群なしは灰）を加えた。Axesでは群を領域・名前で重ねず、色だけで示す。
-- **Axes**：Rule count・Isolationを選択肢に加えた（既定は変えない。続く軸の見直しでRule countは外した。下の「軸の見直し」）。値の種類が多い軸は、値ごとではなく切りのよい数で目盛りを打つ。使っている軸の注記として、規則の量は記録の細かさに左右されること、孤立度は調査済み作品の中での相対値でNoveltyではないことを示す。
-- **実装上の制約による処理の除外**：jsgame256の5作品で、衝突時に得点とフレームカウンターを戻す効果は、256文字の制約によるもので作品の特徴ではない（著者の言明）。Atlasのtokenから外す（feature `tokens-0.4`。記録は変えない）。
-- **処理順の除外**：`timing_dependencies`の`sequence`は、記録では1フレーム内の処理順なので比較から外す（feature `tokens-0.5`、[token点検](docs/history/atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)、著者判断）。
-- **カタログ外の作品**：第1段階で補足候補として調査した11作品（zyoukuu、rowcov、crisp-game-lib-12-gamesの3作品、rewindersの2作品、業平、solitaire-forgeの2作品、sample-deep-diver）は、カタログの行がなく画像・リンクを持たない。読み込み失敗と紛らわしくならないよう「Not in the catalog — surveyed from its source. No image or play link is recorded.」と示し、調査で読んだ資料の最初のURLを「Source ↗」として出す（`variants.json`の`source_urls`、生成器0.3.1）。計算からは外さない（著者判断）。
-- **表記**：tokenは短い英文で示す（例：`signal>action=hold>move`は「Hold to move」、`interaction=player|score|state:score`は「The player scores」、`termination=run|failure|collision`は「The run ends on collision (failure)」）。1行の場所（地図上の群の名前、カードの見出し、ステータス）では「 / 」で区切り、詳細パネルでは1項目1行の箇条書きにする（著者判断）。旧表記の「·」は要素の内側の「→」と区切りの区別がつきにくかった。プレイヤーがcollectibleを除去する作用は「The player picks up a collectible」と書く（記録の語彙に取得の作用がなく、取得を除去として記録しているため）。resourceの除去は約85%が取得だが例外があるため「The player removes a resource (mostly pickups)」と書く。プレイヤーの実体の別の役割（target等）から作られたtokenには「(the player)」を添える（作品の詳細ではその作品の記録で判定し、群では保持作品の半数以上で判定）。種別がtimeの状態変数（パワーアップの残り時間、待ち時間、フレームカウンターなど）は「a timer」と書き、時間の流れの操作（「Time can slow down」など、`time_manipulation`）と区別する。以前の「The player changes the time」は、jsgame 256の作品（lineart、piyopoyonなど）の「衝突で得点とフレームカウンターを戻す」規則を時間操作のように見せていた。得点の`timeout`は「Scores over time or distance (timeout)」、作用の`timeout`は「A timer (timeout) causes …」と表示する。調査した記録の多くが定期的な加点・処理だったため（語彙の確認はBACKLOGの候補）。
+- **Group areas**: in Mechanics, a group made from the original distances is shaded faintly as a union of circles centred on each member's point. To keep overlapping circles of the same group from getting darker, they are drawn on one layer and then composited. Only stable groups are shaded, in a colour per group. Unstable groups are neither shown nor selectable (not in the map shading, selection from areas, the details' "Groups", related groups on cards, the Group colour, or direct links; the author's decision). They remain in `clusters.json` in the data.
+- **Levels by scale**: relative to the zoom that fits everything, below 1.8× the coarse level (h0.65), below 3.5× the middle (h0.60), and above that the fine level (h0.50) is shown.
+- **Opening a group from its area**: for groups whose name is not nearby, hovering over the shading of a stable group (where there are no points) highlights that group and shows "Group: … — click to open" in the status. Pressing opens the group's card. Over a point, a work is selected as before. The shading radius is at least 18px, leaving a pressable rim outside the points' hit area (12px) (in the whole view about 30–40% of the shading is pressable, 50–80% when zoomed; the author's decision).
+- **Group names**: placed above the representative work of a stable group. Larger groups take priority, and names are not shown where they overlap or at zooms where screenshots appear. A name is the first 2 tokens that lean towards the group. Input and action are the same fact, so they are treated as one aspect. Picking up items ("The player picks up a collectible", "The player removes a resource" and "A collectible/resource is used up for …"), triggers of scoring (`score_trigger` and `trigger_op=…|score`), and removal of the player by a rule (`interaction=none|destroy|player`) with termination ending in failure are each treated as one aspect as well. Common tokens held by 30% or more of all games are not used in names (to convey differences between groups; all on the generator side, the author's decision). So some groups have names of 1–2 elements. Elements shared by all members can be seen under "Shared by all" on the card.
+- **Group cards**: pressing a name shows the following in the details. The image is the representative work's, with a note saying so. The link to the single representative work (Play / Visit page) is not shown, as it could be confused with a link for the group; it opens from the representative work's details. Opening a card moves the camera so that all members fit in the area not hidden by the details panel (left of the right panel on desktop, above the bottom panel on narrow screens). It only stays put when all members are already visible and fitting them would barely zoom in (1.15× or less) (a group with points that are small, even if widely spread, is zoomed). While a card is open, that group's level of areas is drawn regardless of zoom. Closing returns to the original position. On the map, everything other than the group's members is dimmed. `#view=mechanics&group=<id>` opens it directly.
+  - Leaning tokens and their proportions inside and outside the group
+  - Tokens held by all, and tokens split within the group
+  - Certainty (the condition that broke it most)
+  - The representative work, and works close to another group with that group
+  - Groups at the coarse and fine levels
+  - Members
+- **Work details**:
+  - A contribution bar for each similar work. It shows the weight in each category's comparison (width) and the share that is shared (fill), and "Shared most in" names the top categories in text too.
+  - The groups it belongs to at the 3 levels are listed.
+- **Lighting up shared points**: for the rule skeletons in the details (reasons for similarity, Compare, the structure of rules, group cards), hover and focus light up all variants with that skeleton and dim the rest. The status shows "N of 522 variants (G games)". A common skeleton lights up the whole map, showing that it is not a reason. Works in both Mechanics and Axes.
+- **Neighbour lines**: in Mechanics, lines go from the selected work to its 3 similar works. Thickness reflects the original distance, and lines are drawn even to partners that are far away in 2D.
+- **Colour**: Group (a colour per coarse-level group, grey for none) was added to Mechanics / Axes. In Axes, groups are shown by colour only, without overlaying areas or names.
+- **Axes**: Rule count and Isolation were added to the choices (the default unchanged; Rule count was later removed in the review of axes, see "Reviewing the axes" below). Axes with many kinds of values get ticks at round numbers instead of one per value. As notes on the axes in use, it is stated that the amount of rules depends on how fine-grained the record is, and that isolation is relative among surveyed works and not Novelty.
+- **Excluding processing due to implementation constraints**: in 5 jsgame256 works, the effect of resetting the score and frame counter on collision is due to the 256-character constraint and is not a feature of the works (the author's statement). It is removed from the Atlas tokens (feature `tokens-0.4`; the records are unchanged).
+- **Excluding processing order**: `sequence` in `timing_dependencies` is the processing order within a frame in the records, so it is excluded from comparison (feature `tokens-0.5`, [the token audit](docs/history/atlas-token-audits.md#atlas-token-audit-unsuitable-and-self-evident-elements), the author's decision).
+- **Works outside the catalog**: the 11 works surveyed as supplementary candidates in stage 1 (zyoukuu, rowcov, 3 works of crisp-game-lib-12-games, 2 works of rewinders, 業平 / Narihira, 2 works of solitaire-forge, sample-deep-diver) have no catalog row and no images or links. To avoid confusion with load failures they show "Not in the catalog — surveyed from its source. No image or play link is recorded.", and the first URL of the sources read in the survey is shown as "Source ↗" (`source_urls` in `variants.json`, generator 0.3.1). They are not excluded from computation (the author's decision).
+- **Wording**: tokens are shown as short English sentences (for example `signal>action=hold>move` as "Hold to move", `interaction=player|score|state:score` as "The player scores", `termination=run|failure|collision` as "The run ends on collision (failure)"). In one-line places (group names on the map, card headings, the status) they are separated by " / ", and in the details panel they are a bulleted list, one item per line (the author's decision). The old separator "·" was hard to tell from the "→" inside elements. The player removing a collectible is written "The player picks up a collectible" (the records' vocabulary has no pick-up effect, and pick-ups are recorded as removal). About 85% of resource removals are pick-ups, but there are exceptions, so it is written "The player removes a resource (mostly pickups)". Tokens made from another role of the player's entity (target and the like) get "(the player)" (in a work's details judged by that work's record, for groups by more than half of the holding works). State variables of kind time (remaining power-up time, waiting time, frame counters and the like) are written "a timer", distinguished from manipulating the flow of time ("Time can slow down" and the like, `time_manipulation`). The former "The player changes the time" made the rule of jsgame 256 works (lineart, piyopoyon and others), "reset the score and frame counter on collision", look like time manipulation. Score `timeout` is shown as "Scores over time or distance (timeout)", and effect `timeout` as "A timer (timeout) causes …", because many of the surveyed records were periodic scoring or processing (checking the vocabulary is a candidate in the BACKLOG).
 
-未確定：群の名前・領域が利用者にどう読まれるか、群の色の数（37色が繰り返す）。名前の選び方には、得点（`score_trigger`）と作用（`trigger_op=…|score`）が同じ事実を別カテゴリで述べる重複と、「Collision has no direct effect」のように意味の伝わりにくい要素が残る（試行3の報告「判断の反映」）。
+Unsettled: how users read group names and areas, and the number of group colours (37 colours repeat). The way names are chosen still has the duplication where scoring (`score_trigger`) and effects (`trigger_op=…|score`) state the same fact in different categories, and elements whose meaning is hard to convey, such as "Collision has no direct effect" ("Reflecting the decisions" in the trial 3 report).
 
-## 一覧のキーボード操作とマウスの競合
+## Conflict between keyboard and mouse in the list
 
-`tests/hover-status.cjs`がときどき失敗する原因を調べた。
+The cause of `tests/hover-status.cjs` failing now and then was investigated.
 
-- **起きていたこと**：一覧の上にマウスカーソルを置いたままキーボードで作品にフォーカスすると、一覧がスクロールする。止まっているカーソルの下に別の作品が来ると、ブラウザがその作品にpointerenter（前の作品にはpointerleave）を送る。そのため、ステータスがフォーカスした作品ではなく、カーソルの下の作品（または既定の表示）に書き換わっていた。
-- **影響**：ステータスは読み上げの対象（aria-live）なので、キーボードと画面読み上げの利用者に別の作品名が伝わっていた。検査では、直前のクリックでカーソルが残る位置と、スクロール位置の重なりによって、ときどき失敗していた。
-- **対処**：一覧にフォーカスがある間は、カーソルの座標が最後に実際に動いた位置と同じpointerenter/pointerleave（スクロールで要素が下に来ただけのもの）を無視する。項目の上でカーソルが実際に動いたときは、その項目を表示する。
-- **検査**：カーソルを一覧の先頭に置いたまま、離れた作品へキーボードでフォーカスする手順を加えた。直す前のコードでは毎回失敗し、直した後は10回続けて通った。
+- **What happened**: focusing a work with the keyboard while the mouse cursor rested over the list scrolled the list. When another work came under the resting cursor, the browser sent that work a pointerenter (and the previous work a pointerleave). So the status was rewritten to the work under the cursor (or the default text), not the focused work.
+- **Effect**: the status is read aloud (aria-live), so keyboard and screen reader users were told the name of a different work. In the test, it failed now and then depending on where the previous click left the cursor and how that overlapped the scroll position.
+- **Fix**: while the list has focus, pointerenter/pointerleave whose cursor coordinates are the same as where the cursor last actually moved (that is, an element only came under it by scrolling) are ignored. When the cursor actually moves over an item, that item is shown.
+- **Test**: a step was added that focuses a distant work with the keyboard while the cursor rests at the top of the list. It failed every time on the code before the fix, and passed 10 times in a row after.
 
-## ビューの選択：4つの同格のボタンとCategories
+## Choosing the view: 4 equal buttons and Categories
 
-著者の指示で、ビューの切り替えを、ヘッダーに並べた **Categories | Timeline | Mechanics | Axes** の4つのボタンに改めた。
+At the author's instruction, switching views was changed to 4 buttons in the header: **Categories | Timeline | Mechanics | Axes**.
 
-- **以前の問題**：Timelineのボタンは押すたびに「Star map」と表示が入れ替わり、今いるビューと押した結果が同じボタンに混ざっていた。Mechanics・Axesは、もう一度押すとStarへ戻る一方で、Starへ戻るボタン自体はなかった。
-- **選択中の表示**：4つは1つのグループ（role=group）で、選択中の1つだけが`aria-pressed=true`になり、下線で示す。選択中のボタンをもう一度押しても何も起きない。
-- **名前**：Starは、並べ方（カタログ分類ごとの星群）を表す **Categories** に改めた。ほかの3つが並べ方を表すのにそろえた。星のような見た目は全ビューに共通なので、「Star Map」はアプリ全体の名前として残す。
-  - Catalogは、Timelineも同じカタログを並べるため区別にならない。PlatformsはONE BUTTONやMISCを含むため合わない。Groupsは、Mechanicsの群と紛らわしい。
-  - 詳細の「Show in Star」は「Show in Categories」にした。内部の名前（`#view=`、`window.starMap.view`の`star`）は変えていない。
-- **キーボード**：C・T・M・Xで、それぞれのビューへ移る。同じキーでCategoriesへ戻る動きはなくした。
-- **狭い画面**：600px未満では略称（Cat / Time / Mech / Axes）にする。320pxでも、Find・4つのビュー・List・?が画面内に収まる（`tests/mechanics.cjs`で確認）。
+- **The earlier problem**: the Timeline button swapped its label to "Star map" on every press, mixing the current view and the result of pressing in the same button. Mechanics and Axes returned to Star on a second press, but there was no button to go back to Star itself.
+- **Showing the selection**: the 4 are one group (role=group), and only the selected one has `aria-pressed=true`, shown by an underline. Pressing the selected button again does nothing.
+- **Names**: Star was renamed **Categories**, after its arrangement (clusters by catalog category), matching the other 3, which name arrangements. The star-like look is common to all views, so "Star Map" remains the name of the whole app.
+  - Catalog would not distinguish it, as Timeline arranges the same catalog. Platforms does not fit because it includes ONE BUTTON and MISC. Groups could be confused with the groups in Mechanics.
+  - "Show in Star" in the details became "Show in Categories". Internal names (`#view=`, `star` in `window.starMap.view`) are unchanged.
+- **Keyboard**: C, T, M and X go to each view. Returning to Categories with the same key was removed.
+- **Narrow screens**: below 600px abbreviations are used (Cat / Time / Mech / Axes). Even at 320px, Find, the 4 views, List and ? fit on screen (checked in `tests/mechanics.cjs`).
 
-## 色の統一
+## Unifying colour
 
-著者の判断で、Colorの選択を全ビュー共通にした（初期値はImage）。
+By the author's decision, the Color choice is shared by all views (initially Image).
 
-- **理由**：色は作品の目印であり、ビューを替えても同じ作品が同じ色なら、別のビューでの位置を追える。ビューごとに記憶すると、切り替えのたびに全点の色が変わって目印が途切れ、選んだ色が消えたようにも見える。
-- **Group**：全ビューで選べる。
-  - カタログ項目は、対応するvariantの粗い段の確かな群の色で塗る。variantが複数あって群が異なる（片方が群なしの場合も含む）ときは淡い灰の「variants in different groups」、対応する群がなければ灰にする。
-  - Categories / TimelineでGroupを選ぶと、Mechanicsのデータをその場で読み込む。読み込めないときは選択を元に戻す。
-- **Yearの凡例**：年の色は連続的に変わるので、3色の見本ではなく、最初の年から最後の年までの色の帯（両端に年）で示す。不明（灰）は帯とは別の見本にする。
-- **意味がビューで変わる色**：Platformは、Categories / Timelineではカタログの分類、Mechanics / Axesでは調査した版の動作環境である。凡例の見出しで区別する。
+- **Reason**: colour marks a work, and if the same work has the same colour when the view changes, its position can be followed in another view. Remembering it per view changes the colour of every point on each switch, breaking the marks and making the chosen colour seem to vanish.
+- **Group**: selectable in all views.
+  - Catalog items are coloured with the stable coarse-level group of the corresponding variant. When there are several variants in different groups (including when one has no group), pale grey "variants in different groups"; with no corresponding group, grey.
+  - Choosing Group in Categories / Timeline loads the Mechanics data on the spot. If it cannot load, the choice is reverted.
+- **Year legend**: year colours change continuously, so instead of 3 swatches they are shown as a colour band from the first year to the last (with the years at both ends). Unknown (grey) is a separate swatch apart from the band.
+- **Colours whose meaning changes by view**: Platform is the catalog category in Categories / Timeline, and the surveyed version's runtime environment in Mechanics / Axes. The legend heading tells them apart.
 
-## ビューをまたぐ切り替えの動き
+## Movement when switching across views
 
-著者の指示で、Categories / TimelineとMechanics / Axesの間の切り替えにも、点の動きを加えた。以前は、基準の1点を同じ画面位置に置いて、表示を一度に入れ替えていた。
+At the author's instruction, movement of points was added to switches between Categories / Timeline and Mechanics / Axes as well. Before, one reference point was placed at the same screen position and the display was swapped all at once.
 
-- **対応**：カタログ項目と調査variantの対応（`catalog_coverage`）に従う。
-  - 1対1の492件は新しい位置へ移動する。
-  - variantが複数ある6項目（20 variant）は、1点から分かれる。逆向きは合流する。
-  - 調査対象外の24項目はその場で薄れて消え、カタログ外の11作品はその場に現れる。
-- **座標**：2つのビューは座標の単位も倍率も違うため、画面座標で補間する。切り替え前のカメラでの位置から、切り替え後のカメラでの位置へ動かす。到着側の位置は毎フレーム求めるので、移動中にパンしてもずれない。基準の点（選択中の作品または画面中央に近い点）は動かない。
-- **時間**：820ms。基準点から遠い点ほど最大220ms遅れて動き出し、追いやすくする。
-- **色**：色の種類は全ビュー共通だが、Platformのようにカタログ項目とvariantで値が違う場合があるため、移動に合わせて色を混ぜる。
-- **表示**：移動中は、カテゴリ名、群の領域・名前、画像を出さず、点だけを描く。
-- **中断**：移動中に別のビューを選ぶと、動きを打ち切って新しい切り替えを始める。
-- **モーション低減**：設定されていれば、従来どおり即座に切り替える。
-- **確認**：移動・分裂・消える・現れるの件数がデータの対応と一致すること、中断、モーション低減を`tests/mechanics.cjs`で確かめた。1440×1000のヘッドレスChromiumで、移動中のフレーム間隔はp95で16.8ms。
+- **Correspondence**: follows the correspondence between catalog items and surveyed variants (`catalog_coverage`).
+  - The 492 one-to-one items move to their new positions.
+  - The 6 items with several variants (20 variants) split from one point. In the other direction they merge.
+  - The 24 items out of the survey's scope fade out in place, and the 11 works outside the catalog appear in place.
+- **Coordinates**: the 2 views differ in coordinate units and zoom, so interpolation is in screen coordinates, from the position under the camera before the switch to the position under the camera after. The arrival position is computed every frame, so panning during the move does not throw it off. The reference point (the selected work or the point nearest the centre of the screen) does not move.
+- **Time**: 820ms. Points further from the reference point start moving up to 220ms later, to make them easier to follow.
+- **Colour**: the kind of colour is shared by all views, but values can differ between catalog items and variants, as with Platform, so colours are blended along the movement.
+- **Display**: during the move, category names, group areas and names, and images are not shown; only points are drawn.
+- **Interruption**: choosing another view during the move stops the movement and starts the new switch.
+- **Reduced motion**: if set, the switch is instant as before.
+- **Checks**: `tests/mechanics.cjs` confirms that the counts moving, splitting, disappearing and appearing match the data's correspondence, plus interruption and reduced motion. In headless Chromium at 1440×1000, the frame interval during movement was 16.8ms at p95.
 
-## 軸の見直し
+## Reviewing the axes
 
-著者の依頼で、Axesの軸を、記録の細かさへの依存（記録の行数とのSpearman相関）、軸どうしの重なり、値の散らばりで点検した。著者は提案どおりとした。軸は次の5つになった。
+At the author's request, the Axes axes were checked for dependence on how fine-grained the records are (Spearman correlation with the number of record rows), overlap between axes, and spread of values. The author accepted the proposal. The axes became these 5.
 
-| 軸 | 扱い | 根拠 |
+| Axis | Treatment | Basis |
 | --- | --- | --- |
-| Signal variety | 残す | 行数との相関0.31。値は1〜5と少ないが意味が明確。Automationとの相関は−0.34 |
-| Automation | 残す | 行数との相関0.19。年との相関0.48で、新しい作品ほど自動の割合が高い |
-| Role swaps | Role transformation typesを置き換え | 外れる役割と付く役割の両方がある変化だけを数える。行数との相関は0.33から0.09に下がった。HEAD RUSHは8から3。値は0が453作品で、ほぼ「入れ替わりの有無」 |
-| Year | 追加 | カタログ項目の最初の年（範囲なら最初の年、複数なら最も早い年、推定を含む）。調査した版の年ではない。カタログ外の11作品は値なし |
-| Isolation | 残す | 行数との相関0.02 |
+| Signal variety | Kept | Correlation with row count 0.31. Few values (1–5) but a clear meaning. Correlation with Automation −0.34 |
+| Automation | Kept | Correlation with row count 0.19. Correlation with year 0.48; newer works have a higher automatic share |
+| Role swaps | Replaced Role transformation types | Counts only changes where a role is both lost and gained. Correlation with row count fell from 0.33 to 0.09. HEAD RUSH went from 8 to 3. 453 works have 0, so it is nearly "whether roles swap" |
+| Year | Added | The catalog item's first year (the first year of a range, the earliest of several, estimates included). Not the year of the surveyed version. No value for the 11 works outside the catalog |
+| Isolation | Kept | Correlation with row count 0.02 |
 
-- **Rule countを外した**：記録の行数との相関が0.84で、規則の量というより記録の量を測っていたため。
-- **追加しなかった候補**：
-  - 得点と生き残りの関係：記録で値があるのは1作品だけ。
-  - 入力のタイミングの厳しさ：該当は101作品だけで、多くが0。
-  - 資源変換・相互作用の数：記録の行数との相関が0.54と0.67。
-  - 終わり方の種類：数値でないので、軸ではなく色に向く。
-- **既定**：Signal variety × Automation のまま。
-- **注記**：全ての軸に1行の説明を付ける（著者判断）。Axesの図の下には選んでいる2軸の説明を出し、詳細では各軸の値の下に出す。
-- **生成**：生成器0.6.0（`build-atlas.py`の`AXES`）。Isolationは`build-atlas-clusters.py`の`EXTRA_AXES`で、manifestの`extra_axes`に、記録の行数・年などとの相関を残す。
+- **Rule count removed**: its correlation with the number of record rows was 0.84; it measured the amount of record rather than the amount of rules.
+- **Candidates not added**:
+  - The relation between score and survival: only 1 work has a value in the records.
+  - Strictness of input timing: only 101 works apply, mostly 0.
+  - Counts of resource conversions and interactions: correlations with the record row count of 0.54 and 0.67.
+  - Kinds of ending: not numeric, so suited to colour rather than an axis.
+- **Default**: still Signal variety × Automation.
+- **Notes**: every axis gets a one-line description (the author's decision). Below the Axes chart the descriptions of the 2 chosen axes are shown, and in the details below each axis's value.
+- **Generation**: generator 0.6.0 (`AXES` in `build-atlas.py`). Isolation is in `EXTRA_AXES` of `build-atlas-clusters.py`, and the manifest's `extra_axes` keeps the correlations with the record row count, year and so on.
 
 
-## 点の集合からMAZTICの自動回答を外す
+## Removing MAZTIC's automatic solution from the set of points
 
-著者の指摘で、MAZTICのURL `a`（生成時の操作列＝解答の再生。プレイヤーは操作しない）の記録をvariantから外した（[MAZTIC](games/mechanics/maztic/README.md)）。Mechanics / Axesの点は522 variant（509 game）になった。作り直した後、群の構成は、このvariantが抜けたほかは変わらない。MAZTICを含む粗い段の群はh0.65-21からh0.65-28へ番号が変わり、名前の「操作」の要素が同じ観点の「入力」の要素に入れ替わった。群の番号は並び順で振るため、h0.65-22〜28も1つずつ繰り上がった。試行1〜3と点検の報告の数値は、それぞれの時点のまま。
+At the author's pointing out, the record of MAZTIC's URL `a` (replaying the input sequence from generation = the solution; the player does not operate) was removed from the variants ([MAZTIC](games/mechanics/maztic/README.md)). The points of Mechanics / Axes became 522 variants (509 games). After rebuilding, the composition of groups is unchanged apart from this variant leaving. The coarse-level group containing MAZTIC was renumbered from h0.65-21 to h0.65-28, and the "action" element of its name was replaced by the "input" element of the same aspect. Group numbers are assigned in sort order, so h0.65-22 to 28 also moved up by one. The figures in the reports of trials 1–3 and the audits stay as of their time.
 
-## 時間の難度変化の表記とtarget役
+## Wording of time difficulty changes and the target role
 
-著者判断（[点検の追補](docs/history/atlas-token-audits.md#atlas-token点検不適切な要素と自明な要素)）。time分類の難度変化は「Waits and durations get shorter / longer over play」と表示する（対象の多くは出現間隔で、タイマーではない）。feature `tokens-0.6`で、他の役も持つ実体の`target`役からtokenを作らない。作り直した後、群は細かい段33（確か26）、中間43（10）、粗い段40（15）。群の番号は変わった。
+The author's decision ([the audit addendum](docs/history/atlas-token-audits.md#atlas-token-audit-unsuitable-and-self-evident-elements)). Difficulty changes of class time are shown as "Waits and durations get shorter / longer over play" (most targets are spawn intervals, not timers). With feature `tokens-0.6`, no tokens are made from the `target` role of entities that also hold other roles. After rebuilding, the groups are 33 at the fine level (26 stable), 43 middle (10) and 40 coarse (15). Group numbers changed.
 
-## 詳細の簡素化
+## Simplifying the details
 
-著者の指示で、Mechanics / Axesの詳細から、調査記録（JSON）と記録ページ（README）へのリンクを外した。「Rule structure」の見出しの「(stage-1 features)」の注釈も外した。
+At the author's instruction, links to the survey record (JSON) and the record page (README) were removed from the Mechanics / Axes details. The "(stage-1 features)" annotation on the "Rule structure" heading was removed too.
 
-## 資源変換の表記
+## Wording of resource conversion
 
-著者判断。資源変換は、入力が消えるもの（`consumed=true`）を「A collectible is used up for score」、残るもの（`consumed=false`）を「The player earns score and stays」と表示する。記録がないものは「… turns into …」のまま。以前の「turns into … (used up)」は、注記のない場合にも消えるように読めた。
+The author's decision. Resource conversions whose input disappears (`consumed=true`) are shown as "A collectible is used up for score", and those whose input remains (`consumed=false`) as "The player earns score and stays". Those without a record stay "… turns into …". The former "turns into … (used up)" read as disappearing even where there was no annotation.
 
-詳細の「Compared on the main rules confirmed in stage 1 …」と、似ている作品の上の「Nearest by the original feature distance … Point at a shared item …」の2つの注記も外した（著者の指示）。
+The 2 notes "Compared on the main rules confirmed in stage 1 …" in the details and "Nearest by the original feature distance … Point at a shared item …" above the similar works were also removed (the author's instruction).
 
-画面上の「stage-1」の表記はすべて外した（凡例、Axesの注記、群のカードの注記。著者の指示）。版の照合に使うprofile名`stage1-core-sets-v1`と、生成物の軸の定義文（画面には出ない）はそのまま。
+Every on-screen "stage-1" was removed (the legend, Axes notes, group card notes; the author's instruction). The profile name `stage1-core-sets-v1` used for version checks and the axis definition texts in the outputs (not shown on screen) remain.
 
-## 年の注記
+## Year annotations
 
-著者の指示で、詳細の年の後ろにあった長い注記（例：「(inferred) Provisional placement year; original release year unconfirmed.」）を外した。短い区分（Provisional year、Estimated release、Revised edition、Release）は残し、推定の年が確定した年に見えないようにした。
+At the author's instruction, the long annotation after the year in the details (for example "(inferred) Provisional placement year; original release year unconfirmed.") was removed. The short kinds (Provisional year, Estimated release, Revised edition, Release) remain, so that estimated years do not look settled.
 
-## target役だけを失う変化の表記
+## Wording of changes that only lose the target role
 
-著者判断。役の変化のうち、target役だけを失い、新しい役を得ないもの（`transition=-{target}+{}`。19作品29件）は「Can no longer be hit or scored (target spent)」と表示する。例は、加点済みのバー（CATAPULT）、使用済みの島（ECHO BRIDGE）、押しつぶした人（DOSHIN）。以前の「Stops being a target」では、何が起きるのかが読み取れなかった。A7Xpg の無敵中の自機のように、target は敵の攻撃を受ける側にも付くため、「hit」を含めた。他の役も一緒に失うもの（「Stops being a hazard/target」など）は従来の表記のまま。
+The author's decision. Role changes that only lose the target role and gain no new role (`transition=-{target}+{}`; 29 cases in 19 works) are shown as "Can no longer be hit or scored (target spent)". Examples are bars already scored (CATAPULT), used islands (ECHO BRIDGE) and crushed people (DOSHIN). The former "Stops being a target" did not convey what happens. As with A7Xpg's ship while invincible, target is also given to the side that takes enemy attacks, so "hit" was included. Those that lose other roles too ("Stops being a hazard/target" and the like) keep their wording.
 
-## 詳細の群の表示から段階名を外す
+## Removing level names from the groups in the details
 
-著者判断。詳細の「Groups」は、Fine / Middle / Coarse の段階ごとの行をやめ、入っている安定した群だけを小さい順に「N games」付きで並べる。顔ぶれが同じまま上の段階にも現れる群は1つにまとめる（何かの群に入る259 variantのうち193は実質1群、66は入れ子の2群）。どの群にも入らなければ「Not in a group」と1行だけ書き、理由（近い作品が足りない／群が不安定で非表示）は分けない。群のカードでも、見出しの段階名と「cut at distance …」を外し、「Other levels（Coarser/Finer）」を「Larger and smaller groups（Larger/Smaller）」にした（顔ぶれが同じ段階は飛ばす）。段階は地図上のズームによる切り替えとGroup colour（Coarse）にだけ使い、そちらは変えない。
+The author's decision. "Groups" in the details no longer has a row per level (Fine / Middle / Coarse); it lists only the stable groups the work is in, smallest first, with "N games". A group that appears at a higher level with the same members is merged into one (of the 259 variants in some group, 193 are effectively in 1 group and 66 in 2 nested groups). If it is in no group, a single line "Not in a group" is written, without separating the reasons (not enough close works / the group is unstable and hidden). On group cards too, the level name in the heading and "cut at distance …" were removed, and "Other levels (Coarser/Finer)" became "Larger and smaller groups (Larger/Smaller)" (levels with the same members are skipped). Levels are used only for switching by zoom on the map and for the Group colour (Coarse), which are unchanged.
 
-## 規則による移動の表記
+## Wording of movement by rules
 
-著者判断。行為者のない移動（`interaction=none|move|state:position`。143 variant）は、「The game moves things」から「Things move on their own (enemies, walls, balls, …)」に変えた。元の記録の279件のうち251件は時間経過（毎フレーム）がきっかけで、敵・障害物・壁・弾・ボールなどが自分で動くものである。tokenの対象は位置という状態の種類だけで、何が動くかはtokenから分からないため、例は記録で多いものを挙げた。行為者のある移動（「The player moves things」など）は従来の表記のまま。
+The author's decision. Movement without an actor (`interaction=none|move|state:position`; 143 variants) was changed from "The game moves things" to "Things move on their own (enemies, walls, balls, …)". Of the 279 cases in the original records, 251 are triggered by the passage of time (every frame): enemies, obstacles, walls, bullets, balls and so on moving by themselves. The token's target is only the kind of state, position, and the token does not say what moves, so the examples are those common in the records. Movement with an actor ("The player moves things" and the like) keeps its wording.
 
-## 行為者のない相互作用の主語
+## Subjects of interactions without an actor
 
-著者判断。行為者のない相互作用（ゲームの規則による変化）のうち、「The game」を主語にすると誤って読める3群を変えた。
-- 得点（`interaction=none|score|state:score`。92 variant）：「The game scores」は相手が得点するように読めるため、「Score is added by a rule (over time, on clearing, …)」。中身は毎フレームの距離点、ノルマ達成、目標値との一致、敵の弾が敵に当たる、など。
-- 除去（`interaction=none|destroy|…`。player以外）：「The game destroys a hazard」は壊すように読めるが、記録の315件は状態の閾値174件・時間経過114件・衝突21件などで、画面外・時間切れ・長さ0による消滅が中心。「A hazard is removed by a rule (off screen, timed out, …)」とし、先の「The player is removed by a rule (…)」と形を揃えた。
-- 効果なし（`interaction=none|-|…`）：「The game meets a terrain」は意味が通らないため、「A rule involves a terrain (no direct effect)」、対象もないものは「A rule with no direct effect」。
+The author's decision. Of the interactions without an actor (changes by the game's rules), 3 groups that read wrongly with "The game" as the subject were changed.
+- Scoring (`interaction=none|score|state:score`; 92 variants): "The game scores" reads as if the opponent scores, so it is "Score is added by a rule (over time, on clearing, …)". The content is distance points every frame, meeting quotas, matching target values, enemy bullets hitting enemies, and so on.
+- Removal (`interaction=none|destroy|…`, other than player): "The game destroys a hazard" reads as destroying, but the 315 cases in the records are mostly state thresholds 174, passage of time 114, collisions 21 and so on, centring on vanishing off screen, on timing out or at length 0. It is "A hazard is removed by a rule (off screen, timed out, …)", matching the form of the earlier "The player is removed by a rule (…)".
+- No effect (`interaction=none|-|…`): "The game meets a terrain" makes no sense, so it is "A rule involves a terrain (no direct effect)", and where there is no target either, "A rule with no direct effect".
 
-「The game spawns/changes/moves …」は「規則が出す・変える・動かす」として自然に読めるのでそのまま。1件ずつのぎこちない表記（damages the health など）と、「a terrain」の冠詞は未変更。
+"The game spawns/changes/moves …" reads naturally as "the rules spawn, change, move", so it stays. Awkward one-off wordings (damages the health and the like) and the article in "a terrain" are unchanged.
 
-## Axesビューの廃止
+## Removing the Axes view
 
-著者の問い（Axesは作品の俯瞰に役立っているか、Mechanicsだけで足りるか）に対する分析を受け、著者は案(a)を採った。Axesビューを外し、その指標を色・Inputの分割・一覧の並べ替えに移した。
+After an analysis answering the author's question (does Axes help to survey the works, is Mechanics alone enough?), the author took option (a). The Axes view was removed, and its measures moved to colour, a split of Input, and sorting of the list.
 
-分析（521 variant、`data/atlas/` の生成物から集計。人間による探索評価ではない）：
+The analysis (521 variants, aggregated from the outputs in `data/atlas/`; not a human evaluation of exploration):
 
-- **値の集中**：Signal varietyは1・2で89%、Role swapsは0が87%。既定の2軸（Signal variety × Automation）では521点が26か所に重なった（最多128点）。
-- **Automationの粒度**：機能的actionが1〜4個の割り算で、「2つのうち1つが自動」が140点。値は規則より記録の分け方に左右される。
-- **Mechanicsとの対応**：軸の値の差と元の距離のSpearman相関は、Signal variety 0.09、Automation 0.11、Role swaps 0.21、Isolation 0.18、Year 0.33。距離0.6未満の組が既定の2軸で同じ位置になる割合は28%で、ランダムな組の15%と大差ない。粗い段の群は軸の上で散らばった（82作品の群は10か所）。
-- **色としてのまとまり**：Mechanicsの配置で最も近い5点が同じ値の割合と、ランダムな2点が同じ値の割合の差は、Automation +0.17、Signal variety +0.15、Isolation +0.11、Role swaps +0.06。
-- **Signal varietyとInput**：MixedはすべてSignal variety 2以上、Continuousはほぼすべて1。新しい情報はDiscreteの内側だけで、1が196件、2以上が182件。
+- **Concentration of values**: Signal variety is 1 or 2 for 89%, and Role swaps is 0 for 87%. On the default 2 axes (Signal variety × Automation), 521 points overlapped at 26 places (at most 128 points).
+- **Granularity of Automation**: it is a ratio over 1–4 functional actions, and 140 points are "1 of 2 automatic". Its value depends on how the record splits things more than on the rules.
+- **Correspondence with Mechanics**: the Spearman correlations between differences in axis values and the original distance are Signal variety 0.09, Automation 0.11, Role swaps 0.21, Isolation 0.18, Year 0.33. The share of pairs with distance under 0.6 at the same position on the default 2 axes is 28%, not much different from 15% for random pairs. The coarse-level groups were scattered across the axes (the group of 82 works at 10 places).
+- **Coherence as colour**: the difference between the share of the 5 nearest points in the Mechanics layout with the same value and the share of random pairs with the same value is Automation +0.17, Signal variety +0.15, Isolation +0.11, Role swaps +0.06.
+- **Signal variety and Input**: Mixed is all Signal variety 2 or more, Continuous nearly all 1. The only new information is within Discrete: 196 with 1, 182 with 2 or more.
 
-判断と実装：
+Decisions and implementation:
 
-- **Axesビュー**：外した。ヘッダーのボタン、`X`キー、軸の選択、同じ位置の候補一覧をなくした。以前の `#view=axes` のリンクはMechanicsで開く。
-- **色**：AutomationとIsolationをColorに加えた。Yearと同じ帯の凡例で示し、色相は紫（低い）から黄緑（高い）にして年と区別する。両端の表記は、Automationが「all by input」「all automatic」、Isolationが「close」「isolated」。凡例に指標の1行の説明を付ける。カタログ項目は、対応するvariantの値がそろえばその値、異なれば「variants differ」、対応がなければ「not compared」にする。Categories / Timelineで選ぶと、Mechanicsのデータをその場で読み込む。
-- **Signal variety**：単独の色にしない。InputのDiscreteを「Discrete, one kind」と「Discrete, several kinds」に分ける（ビューアで分ける。`variants.json` の `input_family` は変えていない）。押す＋押し続けるの1ボタン作品も「several kinds」になるので、ボタンの数ではない。凡例に「kinds: press, hold, point, …」と添える。
-- **Role swaps**：色にしない。Mechanicsの一覧の並べ替えに残す。
-- **一覧の並べ替え**：Mechanicsの一覧にフッターのSortを置き、5つの指標の大きい順（不明は最後、同じ値は題名順）に並べ、各項目に値を示す。Defaultで元の順に戻る。地図の位置は変えない。
-- **詳細**：見出し「Axes」を「Measures」にした。5つの指標の値と1行の説明は残す。
-- **生成物**：変えていない。`layouts.json` の `axes`（値・根拠・null理由）は、色・並べ替え・詳細が読む。
+- **Axes view**: removed. The header button, the `X` key, the axis choice and the list of candidates at the same position are gone. Old `#view=axes` links open Mechanics.
+- **Colour**: Automation and Isolation were added to Color. They are shown with the same band legend as Year, with hues from purple (low) to yellow-green (high) to tell them from years. The ends are labelled "all by input" / "all automatic" for Automation and "close" / "isolated" for Isolation. The legend gets a one-line description of the measure. Catalog items take the value if the corresponding variants agree, "variants differ" if they differ, and "not compared" if there is no counterpart. Choosing them in Categories / Timeline loads the Mechanics data on the spot.
+- **Signal variety**: not a colour of its own. Input's Discrete is split into "Discrete, one kind" and "Discrete, several kinds" (split in the viewer; `input_family` in `variants.json` is unchanged). One-button works with press + hold also become "several kinds", so it is not the number of buttons. The legend adds "kinds: press, hold, point, …".
+- **Role swaps**: not a colour. It remains as a sort of the Mechanics list.
+- **Sorting the list**: a Sort in the footer of the Mechanics list orders by any of the 5 measures, highest first (unknown last, ties by title), showing the value on each item. Default returns to the original order. Map positions do not change.
+- **Details**: the heading "Axes" became "Measures". The values of the 5 measures and their one-line descriptions remain.
+- **Outputs**: unchanged. `axes` in `layouts.json` (values, basis, reasons for null) is read by colour, sorting and details.
 
-未確定：色の帯で値の差が読み取れるか、一覧の並べ替えが探索に使われるかは、人間による評価をしていない。
+Unsettled: whether differences in value can be read from the colour band, and whether sorting the list is used in exploring, have not been evaluated by people.
 
-## 一覧の検索欄への統合
+## Merging the list into the Search field
 
-著者の問い（ListをCategories・Timeline・Mechanicsと同格のタブにすべきか、そもそも廃止できるか）に対し、次を検討した。
+On the author's question (should List be a tab equal to Categories, Timeline and Mechanics, or could it be removed altogether?), the following was considered.
 
-- **タブにしない理由**：Listは並べ方ではなく、現在のビューの点の集合の見せ方だった（Categories / Timelineではカタログ527件で同じ並び、Mechanicsでは調査した521 variantとSort）。タブにすると、カタログとvariantのどちらを並べるかをList側で別に選ぶ必要が出る。
-- **当時の切り替えの問題**：ボタンの文字がList / Mapと入れ替わり（Timelineで以前に直したのと同じ問題）、一覧の途中でビューを押すと何も告げずに地図へ戻った。
-- **廃止できない役割**：キーボードで全作品に届く唯一の経路（地図はcanvas）、題名を知らなくても収録物を見せる経路、検索結果の60件を超えた分の受け皿、指標による並べ替え。
+- **Why not a tab**: List was not an arrangement but a way of showing the current view's set of points (in Categories / Timeline the 527 catalog entries in the same order, in Mechanics the 521 surveyed variants and Sort). As a tab, List would need its own choice of whether to list catalog entries or variants.
+- **Problems with the switch at the time**: the button label swapped between List and Map (the same problem fixed earlier for Timeline), and pressing a view in the middle of the list returned to the map without telling.
+- **Roles that cannot be dropped**: the only route by keyboard to all works (the map is a canvas), a route that shows the collection without knowing titles, a place for results beyond 60 search hits, and sorting by measures.
 
-著者は、Listの役割をSearchの欄に移す統合案を採った。
+The author took the plan to merge List's roles into the Search field.
 
-- **欄の中身**：検索語が空なら、現在のビューの作品をすべて並べる（60件の上限をなくした）。Mechanicsでは調査したvariantの後に、調査対象外のカタログ項目を「not in Mechanics」として続ける。件数は「521 variants · 24 entries not in Mechanics」のように分けて示す。
-- **Sort**：フッターから欄の中へ移した。Mechanicsだけで出し、並べたときは件数の行に「by …, highest first」と添え、各行に値を示す。
-- **ビューへの追従**：欄を開いたままビューを切り替えると、一覧がそのビューの作品に替わる。
-- **戻り先**：一覧から作品を選ぶと欄を閉じて詳細を開き、詳細を閉じると欄・スクロール位置・選んだ行へ戻る。検索語で1件を選んだ場合も同じ。
-- **ホバーとキーボード**：以前の一覧の作法を欄の行に移した。フォーカスとホバーでステータスに作品を示し、スクロールで止まったカーソルの下に来た行はステータスを書き換えない（[一覧のキーボード操作とマウスの競合](#一覧のキーボード操作とマウスの競合)）。
-- **なくしたもの**：Map / Listのボタン、`L`キー、画像を並べた表示（グリッド）。画像は地図を拡大すると見える。グリッドの代わりになるかは、人間による評価をしていない。
-- **ボタンの名前**：ヘッダーのボタンは「Search」（狭い画面では「Find」）のまま。説明（title・Help）は「一覧も兼ねる」ことを示す文言にした。
+- **Contents of the field**: with an empty search term, it lists all works of the current view (the 60-entry limit was removed). In Mechanics, after the surveyed variants come the catalog items out of the survey's scope, as "not in Mechanics". Counts are shown separately, as in "521 variants · 24 entries not in Mechanics".
+- **Sort**: moved from the footer into the field. Shown only in Mechanics; when sorted, the count line adds "by …, highest first" and each row shows its value.
+- **Following the view**: switching views with the field open replaces the list with that view's works.
+- **Where you return**: choosing a work from the list closes the field and opens the details, and closing the details returns to the field, its scroll position and the chosen row. The same holds when choosing one item from a search term.
+- **Hover and keyboard**: the conventions of the former list moved to the field's rows. Focus and hover show the work in the status, and a row that came under a resting cursor by scrolling does not rewrite the status ([Conflict between keyboard and mouse in the list](#conflict-between-keyboard-and-mouse-in-the-list)).
+- **Removed**: the Map / List button, the `L` key, and the display of images in a grid. Images can be seen by zooming the map. Whether this replaces the grid has not been evaluated by people.
+- **Button name**: the header button stays "Search" ("Find" on narrow screens). The description (title, Help) was worded to say that it also serves as the list.
 
-## Group色の廃止
+## Removing the Group colour
 
-著者の判断で、ColorからGroupを外した。
+By the author's decision, Group was removed from Color.
 
-- **当時の意味**：粗い段（高さ0.65）の、確かな群（区切りの高さ±0.025・各観点の重み±20%で構成員の半分以上が残る群）の色で点を塗った。カタログ項目は対応するvariantの群の色、群が異なれば「variants in different groups」、なければ灰。
-- **外した理由**：確かな群は14で、含まれるのは143 variant（521の27%）。82作品の群が1つ、残り13群は3〜9作品。色にすると約73%が灰で、全体を色で分ける役に立たない。凡例の「colors repeat」は群が37あった頃の表記で、14群では当たらなくなっていた。
-- **残したもの**：群そのもの。Mechanicsの地図の影と名前（縮尺による段の切り替え）、群のカード、詳細の「Groups」、`#group=` の直接リンクはそのまま。群の領域の色（`groupColor`）も変えていない。
-- **影響**：Categories / TimelineからMechanicsのデータを読み込む色は、AutomationとIsolationだけになった。カタログ項目に群の色を付ける処理を外した。
+- **Its meaning at the time**: points were coloured by the stable groups (groups where more than half the members remain under ±0.025 of the cut height and ±20% of each aspect's weight) of the coarse level (height 0.65). Catalog items took the colour of the corresponding variant's group, "variants in different groups" if the groups differed, and grey if there was none.
+- **Why it was removed**: there are 14 stable groups, covering 143 variants (27% of 521). One group has 82 works, and the other 13 have 3–9 works. As a colour, about 73% would be grey, which does not help to divide the whole by colour. The legend's "colors repeat" was written when there were 37 groups, and no longer applied with 14.
+- **Kept**: the groups themselves. The shading and names on the Mechanics map (switching levels by scale), group cards, the details' "Groups" and direct `#group=` links are unchanged. The colours of group areas (`groupColor`) are unchanged too.
+- **Effect**: the colours that load Mechanics data from Categories / Timeline are now only Automation and Isolation. The processing that gave catalog items a group colour was removed.
 
-## None色の廃止
+## Removing the None colour
 
-著者の判断で、ColorからNoneを外した。Colorは Image / Year / Platform / Input / Automation / Isolation の6つになった。
+By the author's decision, None was removed from Color. Color now has 6: Image / Year / Platform / Input / Automation / Isolation.
 
-- **当時の意味**：全点を同じ中立色（`#9fb1bd`）で塗り、凡例は「No color」。拡張案の「Noneは共通の中立色」以外に、使う場面の記録はなかった。
-- **外した理由**：重ねて示す情報は、点の色に頼らない。検索の絞り込みと規則の骨格の強調は対象外の点を薄くし（不透明度0.12）、強調は緑の輪、選択は金色の輪、似ている作品は点線の輪と線で示す。中立色が少し役立つのはMechanicsの群の影を読むときだけで、影は点より大きな面なのでImageの色のままでも読める。
-- **移行**：色の選択は保存しないので、手当ては要らない。既定はImageのまま。
+- **Its meaning at the time**: all points painted the same neutral colour (`#9fb1bd`), with the legend "No color". Apart from "None is a common neutral colour" in the extension plan, there was no record of when it was used.
+- **Why it was removed**: information shown on top does not rely on point colour. Search filtering and highlighting rule skeletons dim the points not involved (opacity 0.12); highlighting is a green ring, selection a gold ring, and similar works dotted rings and lines. The neutral colour helps a little only when reading Mechanics group shading, and shading is an area larger than the points, so it can be read with Image colours too.
+- **Migration**: the colour choice is not saved, so nothing is needed. The default stays Image.
 
-## 画像の色枠
+## Colour frames on images
 
-著者の判断。以前は、拡大して点が作品画像に替わると、画像の背景と画像が点を覆い、選んだ色（Year・Input など）が地図から消えた。凡例は出たままなので、見えている地図と凡例が食い違っていた。
+The author's decision. Before, when zooming in turned points into work images, the image background and the image covered the point, and the chosen colour (Year, Input and so on) vanished from the map. The legend stayed, so the visible map and the legend disagreed.
 
-- **枠**：Image以外の色では、画像の外周に作品の色で1pxの四角い枠を描く（当初2px、主張が強すぎるとの著者判断で1pxに）。画像と同じ倍率（1.05〜1.85）で現れる。画像を取得できず題名で代える場合も同じ。
-- **Image**：枠を付けない。色は画像から取った特徴色なので、枠にしても画像の繰り返しになる。
-- **ほかの印との区別**：選択（金）、似ている作品（青の点線）、規則の骨格の強調（緑）は、画像の外側の円で示す。色の枠は画像の縁に沿う四角なので、形で区別できる。年の色の青・緑と似た色になることがあるが、形が違う。
-- **確認**：検査で、枠の画素がInputとYearで変わること、Imageでは枠がないことを確かめた。外部画像が遮断された環境（題名で代える状態）のスクリーンショットでは、枠の色と輪の区別を確認した。実際の画像の上での見え方は未確認。
+- **Frame**: for colours other than Image, a 1px square frame in the work's colour is drawn around the image (2px at first, made 1px by the author's decision that it was too assertive). It appears at the same zooms as images (1.05–1.85). The same applies when a title stands in for an image that could not be fetched.
+- **Image**: no frame. The colour is the characteristic colour taken from the image, so a frame would repeat the image.
+- **Telling it from other marks**: selection (gold), similar works (blue dotted) and highlighting of rule skeletons (green) are shown by circles outside the image. The colour frame is a square along the image's edge, so they can be told apart by shape. It may come close to the blue and green of year colours, but the shapes differ.
+- **Checks**: the tests confirm that frame pixels change between Input and Year, and that Image has no frame. On screenshots in an environment with external images blocked (titles standing in), the frame colour and its distinction from rings were confirmed. How it looks over real images is unconfirmed.
 
-## 名前のない群
+## Groups without names
 
-記録の再分類（語彙0.5のdistanceなど）で、確かな群のうち、群に偏るtokenが1つもない群（粗い段の68作品）が初めて現れた。名前は群に偏るtokenから作るので、この群には名前がない。地図には名前を出さず（領域からは開ける）、カードと一覧では「A group with no distinctive rules」と示す。
+Reclassifying records (distance in vocabulary 0.5 and others) produced, for the first time, a stable group with no token leaning towards it (68 works at the coarse level). Names are made from leaning tokens, so this group has no name. No name is shown on the map (it can be opened from its area), and cards and lists show "A group with no distinctive rules".
 
-## よくあるtoken
+## Common tokens
 
-4割以上のvariantが持つtokenは、似ている根拠にしない（著者判断）。反対側に意味があるものは「〜がない」tokenにし、少数派の値が既にtokenなら多数派の値を削り、それ以外は削る。ほぼ半々で反対側が決まらないものは残す。共通tokenが減ると距離が全体に広がるので、群の高さと`close_limit`は、変更前と同じくらいの作品が群・近傍に入るよう分布から決める。詳細は[README](README.md)の続く節。
+Tokens held by 40% or more of variants are not used as grounds for similarity (the author's decision). Where the opposite side has meaning, they become "there is no …" tokens; where the minority value is already a token, the majority value is dropped; otherwise they are dropped. Those split roughly half and half with no clear opposite side are kept. With fewer common tokens, distances widen overall, so the group heights and `close_limit` are set from the distribution so that about as many works enter groups and neighbours as before the change. Details are in the following sections of the [README](README.md).
