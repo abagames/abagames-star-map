@@ -167,3 +167,8 @@ By the author's decision ("1. ok 2. ok 3. field:3d"), the publication year was c
 ## Translating the documents into English
 
 On the author's instruction ("I want to translate all the documents into English"), all Markdown in the repository was translated into English. The history documents keep their numbers, paths and dates as they were, and quotes of the author's words were replaced with English translations (the author's decision). The JSON records, the ledgers and the scripts keep their existing language.
+
+- Scope: the main documents, the history documents and the 515 per-game READMEs under `games/mechanics/`. Proper names stay as they are (業平 / Narihira, the credit 長 健太).
+- Translated headings changed their anchors. Links inside the repository were pointed at the new English anchors, and a check of all relative links and anchors in the tracked Markdown found no broken anchors. The links to files that exist only in the KB (such as `BACKLOG.md`, `CONVENTIONS.md` and `archive/`) were already unresolved before the translation and were left as they were.
+- Not translated: some script docstrings and comments still name the old Japanese section headings (`scripts/build-atlas.py`, `scripts/build-atlas-layout.py`, `scripts/build-atlas-clusters.py` and `scripts/analyze-atlas.py`), because the scripts were out of scope.
+- Tests: the 4 checks, `sync-ledgers.py` ("in step"), `tests/data-update.py`, `tests/ledger-sync.py`, `tests/atlas-build.py` and all 11 browser tests passed.

@@ -30,7 +30,7 @@ Oldest first.
 | Stage 1 survey of all games | [Stage 1 survey record](../../games/mechanics-stage1.md) |
 | Trial 1: features, distances, neighbors | [Trial 1](atlas-plan-and-trials.md#atlas-trial-1-report-features-distances-neighbors) |
 | Trial 2: projection and Axes. First version of the Mechanics / Axes views | [Trial 2](atlas-plan-and-trials.md#atlas-trial-2-report-projection-and-axes) |
-| Trial 3: groups and isolation. Second version of the viewer. Token audit | [Trial 3](atlas-plan-and-trials.md#atlas-trial-3-report-groups-group-names-rule-volume-isolation), [token audit](atlas-token-audits.md#atlas-token-audit-unsuitable-and-self-evident-elements) |
+| Trial 3: groups and isolation. Second version of the viewer. Token audit | [Trial 3](atlas-plan-and-trials.md#atlas-trial-3-report-groups-group-names-rule-volume--isolation), [token audit](atlas-token-audits.md#atlas-token-audit-unsuitable-and-self-evident-elements) |
 | Token notation revised | [DESIGN.md](../../DESIGN.md) |
 | 5 works added. Axes view, list, Group colour and None colour removed. The recovery convention dropped (tokens-0.7) | [Changelog](changelog.md), [DESIGN.md](../../DESIGN.md#removing-the-axes-view) |
 | Common tokens reorganised (tokens-0.9). Operation purposes and the author's tags (tokens-1.0–1.2) | [Changelog](changelog.md), [omission audit](atlas-token-audits.md#atlas-token-audit-omitted-characteristic-elements) |

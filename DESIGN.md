@@ -127,7 +127,7 @@ Items of the plan not implemented in the first version: on mobile, "the first ta
 
 ## Mechanics / Axes version 2: groups and reasons for similarity
 
-Added on the basis of the author's decisions on [trial 3](docs/history/atlas-plan-and-trials.md#atlas-trial-3-report-groups-group-names-rule-volume-isolation) (all as proposed). Groups, group names and certainty are read from `data/atlas/clusters.json` (clusters-0.2) and are not computed in the browser. If this file is missing or its version differs, only the group display is omitted.
+Added on the basis of the author's decisions on [trial 3](docs/history/atlas-plan-and-trials.md#atlas-trial-3-report-groups-group-names-rule-volume--isolation) (all as proposed). Groups, group names and certainty are read from `data/atlas/clusters.json` (clusters-0.2) and are not computed in the browser. If this file is missing or its version differs, only the group display is omitted.
 
 - **Group areas**: in Mechanics, a group made from the original distances is shaded faintly as a union of circles centred on each member's point. To keep overlapping circles of the same group from getting darker, they are drawn on one layer and then composited. Only stable groups are shaded, in a colour per group. Unstable groups are neither shown nor selectable (not in the map shading, selection from areas, the details' "Groups", related groups on cards, the Group colour, or direct links; the author's decision). They remain in `clusters.json` in the data.
 - **Levels by scale**: relative to the zoom that fits everything, below 1.8× the coarse level (h0.65), below 3.5× the middle (h0.60), and above that the fine level (h0.50) is shown.
