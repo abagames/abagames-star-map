@@ -10,7 +10,7 @@ Choose a view in the header:
 - **Timeline**: years on the horizontal axis, categories on the vertical.
 - **Mechanics**: the surveyed variants, placed by how similar their main rules are. The details of a work show its similar works, a comparison and the structure of its rules.
 
-Search in the header doubles as the list of works. With Color in the footer, stars can be colored by Image, Year, Platform, Input, Automation or Isolation. The color stays the same across the views.
+Search in the header doubles as the list of works. With Color in the footer, stars can be colored by Image, Year, Platform, Input, Automation or Isolation. The color stays the same across the views. Copy link in the footer copies a URL that reopens the current view.
 
 Things to know when reading the map:
 
@@ -29,6 +29,7 @@ Things to know when reading the map:
 | `0` / Home             | Full view                                                                  |
 | `/` / `F`              | Search and list                                                            |
 | `C`, `T`, `M`          | Categories, Timeline, Mechanics                                            |
+| `L`                    | Copy a link to the current view                                            |
 | `?`                    | Help                                                                       |
 | Escape                 | Close, in order: overlapping-point candidates, comparison, search, details |
 

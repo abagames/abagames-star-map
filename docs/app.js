@@ -317,10 +317,12 @@ function drawTime(){
 }
 function resize(){stopCamera();const r=canvas.getBoundingClientRect();if(r.width){width=r.width;height=r.height;}else{width=innerWidth;}canvas.width=Math.round(width*devicePixelRatio);canvas.height=Math.round(height*devicePixelRatio);if(works.length)updateViewControls();redraw();}
 function fitScale(box){return Math.max(sideMode?.025:.07,Math.min((width-60)/box.w,(height-(sideMode?130:0)-90)/box.h,4));}
+function fitTarget(box){
+ const next=fitScale(box),availableHeight=height-(sideMode?130:0);
+ return {scale:next,tx:(width-box.w*next)/2-box.x*next,ty:(availableHeight-box.h*next)/2-box.y*next+12};
+}
 function fit(box,animate=false){
- stopCamera();finishProjection();const availableHeight=height-(sideMode?130:0);
- const next=fitScale(box);
- const target={scale:next,tx:(width-box.w*next)/2-box.x*next,ty:(availableHeight-box.h*next)/2-box.y*next+12};
+ stopCamera();finishProjection();const target=fitTarget(box);
  if(animate){clearHover();moveCamera(target);}else{scale=target.scale;tx=target.tx;ty=target.ty;redraw();}
 }
 
@@ -568,13 +570,62 @@ canvas.addEventListener('pointerup',e=>{const r=canvas.getBoundingClientRect(),x
 canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);gesture=null;clearHover();});
 canvas.addEventListener('pointerleave',clearHover);
 $('search-open').onclick=()=>{if($('search-panel').hidden)openPanel();else closePanel();};$('query').oninput=updateSearch;$('play-only').onchange=updateSearch;$('categories').onclick=()=>switchView('star');$('projection').onclick=()=>switchView('timeline');$('mechanics').onclick=()=>switchView('mechanics');$('close').onclick=closeDetail;$('home').onclick=home;$('plus').onclick=()=>zoom(1.4);$('minus').onclick=()=>zoom(1/1.4);$('about-open').onclick=()=>$('about').showModal();
-$('color-mode').onchange=async()=>{const next=$('color-mode').value;
+async function setColorMode(next){
  // Measure colors come with the Mechanics data; load it on demand from Categories / Timeline.
  if(MEASURE_COLORS.includes(next)&&!await ensureAtlas()){$('color-mode').value=colorMode;return;}
- colorMode=next;updateLegend();redraw();};$('list-sort').onchange=()=>{listSort=$('list-sort').value;renderResults();$('results').scrollTop=0;};
+ colorMode=next;$('color-mode').value=next;updateLegend();redraw();
+}
+$('color-mode').onchange=()=>setColorMode($('color-mode').value);
+$('list-sort').onchange=()=>{listSort=$('list-sort').value;renderResults();$('results').scrollTop=0;};
+// Links to the current view. An open detail is linked by its ID, since regenerating the Atlas moves the positions in
+// Mechanics; the camera (center x, center y, scale) is written only when nothing is open and the map is not at "All".
+function viewLink(){
+ finishProjection();const params=new URLSearchParams({view});
+ if($('color-mode').value!=='image')params.set('color',$('color-mode').value);
+ if($('query').value.trim())params.set('q',$('query').value.trim());
+ if($('play-only').checked)params.set('play','1');
+ if(!$('detail').hidden){
+  const shown=new URLSearchParams(location.hash.slice(1));
+  if(focusGroup)params.set('group',focusGroup.group.id);
+  else if(selected)params.set(selected.kind==='variant'?'variant':'work',selected.id);
+  else if(shown.get('work'))params.set('work',shown.get('work'));
+ }else{
+  const now=cameraMotion?.to||{scale,tx,ty},all=fitTarget(mapBounds);
+  if(Math.abs(now.scale/all.scale-1)>1e-3||Math.hypot(now.tx-all.tx,now.ty-all.ty)>1)
+   params.set('at',[((width/2-now.tx)/now.scale).toFixed(1),((height/2-now.ty)/now.scale).toFixed(1),+now.scale.toPrecision(4)].join());
+ }
+ const url=new URL(location.href);url.hash=params.toString().replaceAll('%2C',',');return url.href;
+}
+async function openLink(hash){
+ const params=new URLSearchParams(hash.slice(1));
+ // Links made while the Axes view existed open in Mechanics; links to a work from before the views were recorded in Categories.
+ const asked=params.get('view')==='axes'?'mechanics':params.get('view'),next=Object.hasOwn(viewName,asked)?asked:'star';
+ $('query').value=params.get('q')||'';$('play-only').checked=params.get('play')==='1';updateSearch();
+ const color=params.get('color');await setColorMode([...$('color-mode').options].some(o=>o.value===color)?color:'image');
+ await switchView(next);
+ const v=isVariantView(view)&&variantById.get(params.get('variant')),w=works.find(w=>w.id===params.get('work')),g=isVariantView(view)&&groupById.get(params.get('group'));
+ if(v)return go(v);if(w)return go(w);if(g)return openGroup(g);
+ crossFade=null;home();
+ const at=(params.get('at')||'').split(',').map(Number);
+ if(view===next&&at.length===3&&at.every(Number.isFinite)&&at[2]>0){
+  scale=Math.max(sideMode?.025:.07,Math.min(6,at[2]));tx=width/2-at[0]*scale;ty=height/2-at[1]*scale;$('hint').hidden=true;redraw();
+ }
+}
+let copiedTimer=0;
+function hideLinkBox(){$('link-box').hidden=true;}
+async function copyLink(){
+ const url=viewLink(),button=$('copy-link');hideLinkBox();clearTimeout(copiedTimer);button.classList.remove('copied');$('copy-label').textContent='Copy link';$('copy-status').textContent='';
+ try{await navigator.clipboard.writeText(url);}
+ // No clipboard (not a secure context, or permission denied): offer the link for copying by hand.
+ catch{$('link-box').hidden=false;$('link-url').value=url;$('link-url').focus();$('link-url').select();return;}
+ button.classList.add('copied');$('copy-label').textContent='Copied';$('copy-status').textContent='Link copied';
+ copiedTimer=setTimeout(()=>{button.classList.remove('copied');$('copy-label').textContent='Copy link';$('copy-status').textContent='';},1500);
+}
+$('copy-link').onclick=copyLink;$('link-url').onblur=hideLinkBox;
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||$('about').open)return;
  if(e.key==='Escape'){
+  if(!$('link-box').hidden){hideLinkBox();$('copy-link').focus();return;}
   if(!$('pick').hidden){closePick();canvas.focus?.();}
   else if(compare)closeCompare(true);
   else if(!$('search-panel').hidden){closePanel();$('search-open').focus();}
@@ -584,6 +635,7 @@ document.addEventListener('keydown',e=>{
  if(e.target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]')||!works.length)return;
  const key=e.key.toLowerCase();
  if(key==='/'||key==='f'){e.preventDefault();openPanel();return;}
+ if(key==='l'){e.preventDefault();if(!e.repeat)copyLink();return;}
  const viewKeys={c:'star',t:'timeline',m:'mechanics'};
  if(viewKeys[key]){e.preventDefault();switchView(viewKeys[key]);return;}
  if(key==='?'){e.preventDefault();$('about').showModal();return;}
@@ -604,11 +656,9 @@ try{const response=await fetch('data/works.json');if(!response.ok)throw Error('C
  const left=Math.min(...groups.map(g=>g.x))-140,top=Math.min(...groups.map(g=>g.y))-130,right=Math.max(...groups.map(g=>g.x+g.w))+140,bottom=Math.max(...groups.map(g=>g.y+g.h))+100;mapBounds={x:left,y:top,w:right-left,h:bottom-top};
  starBounds={...mapBounds};for(const w of works){w.mapX=w.x;w.mapY=w.y;}const sideOrder=[...grouped.keys()].sort((a,b)=>{const mean=key=>grouped.get(key).reduce((sum,w)=>sum+w.mapY+tile/2,0)/grouped.get(key).length;return mean(a)-mean(b)||a.localeCompare(b);});timeLayout=sideLayout(works,sideOrder);for(const w of works){w.sideX=w.x;w.sideY=w.y;w.x=w.mapX;w.y=w.mapY;}for(const g of groups)g.side=timeLayout.lanes.find(l=>l.key===g.key);
  resize();home();updateViewControls();updateSearch();
- const params=new URLSearchParams(location.hash.slice(1));
- // Links made while the Axes view existed open in Mechanics.
- if(params.get('view')==='axes')params.set('view','mechanics');
- if(params.get('view')&&isVariantView(params.get('view'))){await switchView(params.get('view'));const v=variants.find(v=>v.id===params.get('variant')),w=works.find(w=>w.id===params.get('work')),g=groupById.get(params.get('group'));if(v)go(v);else if(w)go(w);else if(g)openGroup(g);}
- else{const w=works.find(w=>w.id===params.get('work'));if(w)go(w);}
+ if(location.hash.length>1)await openLink(location.hash);
+ // A link pasted into a tab that already shows the map changes only the hash (replaceState does not fire this).
+ window.addEventListener('hashchange',()=>{const hash=location.hash;exploration=null;closePanel();if(!$('detail').hidden){closeDetail();history.replaceState(null,'',hash||location.pathname+location.search);}openLink(hash);});
  window.starMap={get transitioning(){return !!transition||!!cameraMotion||!!crossFade;},get crossSummary(){return crossSummary;},get crossing(){return !!crossFade;},get anchorId(){return transition?.anchor.id;},get sideMode(){return sideMode;},get view(){return view;},get dates(){return works.map(w=>({id:w.id,...w.chronology}));},get count(){return works.length;},get scale(){return scale;},get camera(){return {x:tx,y:ty};},get positions(){return works.map(w=>({id:w.id,x:w.x,y:w.y,group:w.platform_name}));},get variantPositions(){return variants.map(v=>({id:v.id,game:v.game,x:v.x,y:v.y,placed:placed(v)}));},get selectedId(){return selected?.id||null;},get colorMode(){return colorMode;},get atlasReady(){return !!atlas;},get atlasHashChecked(){return atlas?.hashChecked;},get groupLevel(){return view==='mechanics'?shownLevel?.id||null:null;},get groupLabels(){return [...groupButtons.entries()].filter(([,b])=>!b.hidden).map(([id])=>id);},get focusGroupId(){return focusGroup?.group.id||null;},get hoverGroupId(){return hoverGroup?.id||null;},groupAt(x,y){return groupAt(x,y)?.id||null;},hitAt(x,y){return hit(x,y)?.id||null;},get highlightCount(){return highlight?.ids.size??null;},get listSort(){return listSort;},
   screenOf(id){const p=points().find(p=>p.id===id);return p?{x:(p.x+tile/2)*scale+tx,y:(p.y+tile/2)*scale+ty}:null;},get colorStates(){return works.reduce((a,w)=>(a[w.colorStatus]=(a[w.colorStatus]||0)+1,a),{});},get imageStates(){return [...images.values()].reduce((a,v)=>(a[v.state]=(a[v.state]||0)+1,a),{});}};
 }catch(error){$('count').textContent='Loading failed';$('hint').textContent=error.message+'. Open this page through an HTTP server.';}

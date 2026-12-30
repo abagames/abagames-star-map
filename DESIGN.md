@@ -345,3 +345,14 @@ Reclassifying records (distance in vocabulary 0.5 and others) produced, for the 
 ## Common tokens
 
 Tokens held by 40% or more of variants are not used as grounds for similarity (the author's decision). Where the opposite side has meaning, they become "there is no …" tokens; where the minority value is already a token, the majority value is dropped; otherwise they are dropped. Those split roughly half and half with no clear opposite side are kept. With fewer common tokens, distances widen overall, so the group heights and `close_limit` are set from the distribution so that about as many works enter groups and neighbors as before the change. Details are in the following sections of the [README](README.md).
+
+## Copying a link to the view
+
+"Copy link" in the footer (and the `L` key) copies a URL that reopens what is on screen. It sits with Color and zoom because it is about the current state of the map; the header has no room on narrow screens. Narrow screens show the icon only.
+
+- **Contents**: `view` always; `color`, `q` (search term) and `play=1` only when they differ from the initial state. An open detail is written as `work`, `variant` or `group`. With no detail open, `at=center x,center y,scale` is added unless the map is at "All".
+- **ID before position**: regenerating the Atlas moves the works in Mechanics, so a position is not written when there is an ID. A link with only a position can point elsewhere after a regeneration, and the range visible depends on the screen size.
+- **Not included**: an open comparison, the list's sort and whether the Find panel is open.
+- **Address bar**: not updated by panning, zooming or switching views. The link is made when the button is pressed.
+- **Opening**: earlier links (`#work=`, `#view=axes` and others) still work. A link pasted into a tab that already shows the map is applied too.
+- **Feedback**: the button shows "Copied" for 1.5 seconds and it is announced. Where the clipboard cannot be used, a field with the link selected is shown for copying by hand.

@@ -183,3 +183,9 @@ On the author's instruction ("I want to publish the map with Pages under docs"),
 - Generators, checks and tests read and write `docs/data/`; `update.py` serves `docs/`. The viewing and test server is now `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs`.
 - The Atlas data was regenerated only to record the new input path (`docs/data/works.json`) in the manifest; coordinates, neighbors and groups did not change.
 - Tests: the 4 checks, `sync-ledgers.py` ("in step"), `tests/data-update.py`, `tests/ledger-sync.py`, `tests/atlas-build.py`, all 11 browser tests, and a full `update.py` run passed.
+
+## Copying a link to the view
+
+The author asked whether a URL that reopens the current view could be copied to the clipboard and what the UI should be, and told the agent to go ahead with the proposal. "Copy link" was added to the footer with the `L` key, and links now restore Timeline, color, search term, play filter and map position. The design is in [DESIGN.md](../../DESIGN.md#copying-a-link-to-the-view). The data did not change.
+
+- Tests: `tests/copy-link.cjs` was added. The 4 checks, `sync-ledgers.py` ("in step"), the 3 Python tests and all 11 browser tests passed.
